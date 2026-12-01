@@ -1,0 +1,1201 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_ja.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ja')
+  ];
+
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabetai'**
+  String get appName;
+
+  /// No description provided for @tagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat more, pay less'**
+  String get tagline;
+
+  /// No description provided for @tabHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get tabHome;
+
+  /// No description provided for @tabRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurants'**
+  String get tabRestaurants;
+
+  /// No description provided for @tabScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get tabScan;
+
+  /// No description provided for @tabStamps.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamps'**
+  String get tabStamps;
+
+  /// No description provided for @tabProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get tabProfile;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get getStarted;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submit;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
+
+  /// No description provided for @onb1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Discounts on chosen days'**
+  String get onb1Title;
+
+  /// No description provided for @onb1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Each restaurant picks two days a week with a fixed discount.'**
+  String get onb1Body;
+
+  /// No description provided for @onb2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan at the restaurant'**
+  String get onb2Title;
+
+  /// No description provided for @onb2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the table QR code when you are at the restaurant.'**
+  String get onb2Body;
+
+  /// No description provided for @onb3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph the bill'**
+  String get onb3Title;
+
+  /// No description provided for @onb3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a live photo of your bill. Gallery photos are not accepted.'**
+  String get onb3Body;
+
+  /// No description provided for @onb4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect stamps'**
+  String get onb4Title;
+
+  /// No description provided for @onb4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Every valid visit earns a stamp at that restaurant.'**
+  String get onb4Body;
+
+  /// No description provided for @onb5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a 25% coupon'**
+  String get onb5Title;
+
+  /// No description provided for @onb5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Four stamps at one restaurant in a month unlock a 25% coupon.'**
+  String get onb5Body;
+
+  /// No description provided for @phoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile phone number'**
+  String get phoneLabel;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// No description provided for @codeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get codeLabel;
+
+  /// No description provided for @verify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verify;
+
+  /// No description provided for @resendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend in {s}s'**
+  String resendIn(int s);
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get nameLabel;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email (optional)'**
+  String get emailLabel;
+
+  /// No description provided for @acceptTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I accept the Terms and Privacy Policy'**
+  String get acceptTerms;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccount;
+
+  /// No description provided for @errWrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is not correct.'**
+  String get errWrongCode;
+
+  /// No description provided for @errTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again later.'**
+  String get errTooMany;
+
+  /// No description provided for @errNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your internet.'**
+  String get errNetwork;
+
+  /// No description provided for @errGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong.'**
+  String get errGeneric;
+
+  /// No description provided for @greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, {name}'**
+  String greeting(String name);
+
+  /// No description provided for @todaysDiscounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s discounts'**
+  String get todaysDiscounts;
+
+  /// No description provided for @nearYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Near you'**
+  String get nearYou;
+
+  /// No description provided for @noRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'No restaurants in this area yet'**
+  String get noRestaurants;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search restaurants'**
+  String get search;
+
+  /// No description provided for @sortNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest'**
+  String get sortNearest;
+
+  /// No description provided for @sortDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest discount'**
+  String get sortDiscount;
+
+  /// No description provided for @sortRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Best rated'**
+  String get sortRated;
+
+  /// No description provided for @openToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount today'**
+  String get openToday;
+
+  /// No description provided for @discountPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{p}% off'**
+  String discountPercent(int p);
+
+  /// No description provided for @discountDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount days'**
+  String get discountDays;
+
+  /// No description provided for @menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get menu;
+
+  /// No description provided for @ratings.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings'**
+  String get ratings;
+
+  /// No description provided for @openInMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Maps'**
+  String get openInMaps;
+
+  /// No description provided for @scanHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan here'**
+  String get scanHere;
+
+  /// No description provided for @yourStamps.
+  ///
+  /// In en, this message translates to:
+  /// **'Your stamps: {n} of 4'**
+  String yourStamps(int n);
+
+  /// No description provided for @days_0.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get days_0;
+
+  /// No description provided for @days_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get days_1;
+
+  /// No description provided for @days_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get days_2;
+
+  /// No description provided for @days_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get days_3;
+
+  /// No description provided for @days_4.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get days_4;
+
+  /// No description provided for @days_5.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get days_5;
+
+  /// No description provided for @days_6.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get days_6;
+
+  /// No description provided for @wrongDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} gives its discount on {days}. Come back then.'**
+  String wrongDay(String name, String days);
+
+  /// No description provided for @useMyCoupon.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my coupon'**
+  String get useMyCoupon;
+
+  /// No description provided for @errTooFar.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not at a Tabetai restaurant.'**
+  String get errTooFar;
+
+  /// No description provided for @errWeakGps.
+  ///
+  /// In en, this message translates to:
+  /// **'We can\'t confirm where you are. Move outdoors and retry.'**
+  String get errWeakGps;
+
+  /// No description provided for @errClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This restaurant is closed right now.'**
+  String get errClosed;
+
+  /// No description provided for @errAlreadyUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'You already used the discount here today.'**
+  String get errAlreadyUsed;
+
+  /// No description provided for @errQrExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This QR is out of date. Ask staff to refresh it.'**
+  String get errQrExpired;
+
+  /// No description provided for @errQrInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a Tabetai QR code.'**
+  String get errQrInvalid;
+
+  /// No description provided for @errBillDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This bill photo was already used.'**
+  String get errBillDuplicate;
+
+  /// No description provided for @errSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning is paused for your account.'**
+  String get errSuspended;
+
+  /// No description provided for @errSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe to keep using Tabetai.'**
+  String get errSubscription;
+
+  /// No description provided for @errMock.
+  ///
+  /// In en, this message translates to:
+  /// **'Mock locations are not allowed.'**
+  String get errMock;
+
+  /// No description provided for @locTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location'**
+  String get locTitle;
+
+  /// No description provided for @locBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabetai uses your location only when you scan, to confirm you are at the restaurant.'**
+  String get locBody;
+
+  /// No description provided for @locAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location'**
+  String get locAllow;
+
+  /// No description provided for @checkLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get checkLocation;
+
+  /// No description provided for @checkDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount day'**
+  String get checkDay;
+
+  /// No description provided for @checkRestaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant'**
+  String get checkRestaurant;
+
+  /// No description provided for @scanQrHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at the restaurant QR'**
+  String get scanQrHint;
+
+  /// No description provided for @takeBillPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo of the bill'**
+  String get takeBillPhoto;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get takePhoto;
+
+  /// No description provided for @retake.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake'**
+  String get retake;
+
+  /// No description provided for @usePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Use photo'**
+  String get usePhoto;
+
+  /// No description provided for @billAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill amount'**
+  String get billAmount;
+
+  /// No description provided for @youSave.
+  ///
+  /// In en, this message translates to:
+  /// **'You save'**
+  String get youSave;
+
+  /// No description provided for @youPay.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay'**
+  String get youPay;
+
+  /// No description provided for @billBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill'**
+  String get billBefore;
+
+  /// No description provided for @cancelVisitQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this visit?'**
+  String get cancelVisitQ;
+
+  /// No description provided for @showCashier.
+  ///
+  /// In en, this message translates to:
+  /// **'Show to the cashier'**
+  String get showCashier;
+
+  /// No description provided for @holdToClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to close'**
+  String get holdToClose;
+
+  /// No description provided for @closeWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing now may stop the cashier from seeing this.'**
+  String get closeWarning;
+
+  /// No description provided for @stampEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp collected!'**
+  String get stampEarned;
+
+  /// No description provided for @couponUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon unlocked!'**
+  String get couponUnlocked;
+
+  /// No description provided for @couponUnlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'25% off at {name}.'**
+  String couponUnlockedBody(String name);
+
+  /// No description provided for @stampsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamps'**
+  String get stampsTitle;
+
+  /// No description provided for @stampsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{d} days left this month'**
+  String stampsLeft(int d);
+
+  /// No description provided for @noStamps.
+  ///
+  /// In en, this message translates to:
+  /// **'No stamps this month'**
+  String get noStamps;
+
+  /// No description provided for @findRestaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a restaurant'**
+  String get findRestaurant;
+
+  /// No description provided for @receipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts'**
+  String get receipts;
+
+  /// No description provided for @noReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'No receipts yet'**
+  String get noReceipts;
+
+  /// No description provided for @rate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get rate;
+
+  /// No description provided for @rated.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated'**
+  String get rated;
+
+  /// No description provided for @statusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get statusApproved;
+
+  /// No description provided for @statusEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get statusEdited;
+
+  /// No description provided for @statusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get statusCancelled;
+
+  /// No description provided for @reportProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get reportProblem;
+
+  /// No description provided for @editHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit history'**
+  String get editHistory;
+
+  /// No description provided for @rateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How was it?'**
+  String get rateTitle;
+
+  /// No description provided for @rateComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment (optional)'**
+  String get rateComment;
+
+  /// No description provided for @thanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you!'**
+  String get thanks;
+
+  /// No description provided for @coupons.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupons'**
+  String get coupons;
+
+  /// No description provided for @available.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get available;
+
+  /// No description provided for @used.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get used;
+
+  /// No description provided for @expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get expired;
+
+  /// No description provided for @validUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {d}'**
+  String validUntil(String d);
+
+  /// No description provided for @useCoupon.
+  ///
+  /// In en, this message translates to:
+  /// **'Use coupon'**
+  String get useCoupon;
+
+  /// No description provided for @noCoupons.
+  ///
+  /// In en, this message translates to:
+  /// **'No coupons here'**
+  String get noCoupons;
+
+  /// No description provided for @couponRules.
+  ///
+  /// In en, this message translates to:
+  /// **'One use. Not combined with the daily discount. Earns no stamp.'**
+  String get couponRules;
+
+  /// No description provided for @badgesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Badges & Discounts'**
+  String get badgesTitle;
+
+  /// No description provided for @savedThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved this month'**
+  String get savedThisMonth;
+
+  /// No description provided for @savedTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved in total'**
+  String get savedTotal;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get markAllRead;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications'**
+  String get noNotifications;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfile;
+
+  /// No description provided for @subscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get subscription;
+
+  /// No description provided for @manage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get manage;
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get restore;
+
+  /// No description provided for @visits.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits'**
+  String get visits;
+
+  /// No description provided for @stamps.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamps'**
+  String get stamps;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @languageJa.
+  ///
+  /// In en, this message translates to:
+  /// **'日本語'**
+  String get languageJa;
+
+  /// No description provided for @languageEn.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEn;
+
+  /// No description provided for @pushSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get pushSettings;
+
+  /// No description provided for @prefs.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get prefs;
+
+  /// No description provided for @privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacy;
+
+  /// No description provided for @downloadData.
+  ///
+  /// In en, this message translates to:
+  /// **'Download my data'**
+  String get downloadData;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// No description provided for @about.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get about;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @support.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get support;
+
+  /// No description provided for @faq.
+  ///
+  /// In en, this message translates to:
+  /// **'FAQ'**
+  String get faq;
+
+  /// No description provided for @terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get terms;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @reportCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get reportCategory;
+
+  /// No description provided for @reportWrongAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong amount'**
+  String get reportWrongAmount;
+
+  /// No description provided for @reportRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant refused the discount'**
+  String get reportRefused;
+
+  /// No description provided for @reportBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill problem'**
+  String get reportBill;
+
+  /// No description provided for @reportOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get reportOther;
+
+  /// No description provided for @reportText.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the problem'**
+  String get reportText;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent. Reference {ref}'**
+  String reportSent(String ref);
+
+  /// No description provided for @paywallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat more, pay less'**
+  String get paywallTitle;
+
+  /// No description provided for @paywallB1.
+  ///
+  /// In en, this message translates to:
+  /// **'Discounts on your restaurant\'s chosen days'**
+  String get paywallB1;
+
+  /// No description provided for @paywallB2.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamps and 25% coupons'**
+  String get paywallB2;
+
+  /// No description provided for @paywallB3.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts and ratings'**
+  String get paywallB3;
+
+  /// No description provided for @monthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get monthly;
+
+  /// No description provided for @yearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get yearly;
+
+  /// No description provided for @bestValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Best value'**
+  String get bestValue;
+
+  /// No description provided for @subscribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe'**
+  String get subscribe;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// No description provided for @renewalText.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews automatically. Cancel anytime in your store settings.'**
+  String get renewalText;
+
+  /// No description provided for @offline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline'**
+  String get offline;
+
+  /// No description provided for @paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause discounts'**
+  String get paused;
+
+  /// No description provided for @minPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum {amount}'**
+  String minPurchase(String amount);
+
+  /// No description provided for @minPurchaseLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum purchase {amount} per visit, same on both discount days. Below it there is no discount and no stamp.'**
+  String minPurchaseLong(String amount);
+
+  /// No description provided for @belowMinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill is below the minimum'**
+  String get belowMinTitle;
+
+  /// No description provided for @belowMinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We read your bill as {bill}. {name} needs at least {min} to give the discount and a stamp.'**
+  String belowMinBody(String bill, String name, String min);
+
+  /// No description provided for @belowMinNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No discount was applied and no stamp was added. This visit did not use up your discount for today.'**
+  String get belowMinNote;
+
+  /// No description provided for @belowMinWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Below the minimum of {min}. No discount or stamp for this bill.'**
+  String belowMinWarn(String min);
+
+  /// No description provided for @belowMinRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount is wrong? Retake the photo'**
+  String get belowMinRetake;
+
+  /// No description provided for @errBelowMin.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is below the restaurant\'s minimum purchase.'**
+  String get errBelowMin;
+
+  /// No description provided for @minPurchaseSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum purchase'**
+  String get minPurchaseSetting;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'ja'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'ja':
+      return AppLocalizationsJa();
+  }
+
+  throw FlutterError(
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
+}

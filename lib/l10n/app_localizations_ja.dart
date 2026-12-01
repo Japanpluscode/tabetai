@@ -1,0 +1,570 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Japanese (`ja`).
+class AppLocalizationsJa extends AppLocalizations {
+  AppLocalizationsJa([String locale = 'ja']) : super(locale);
+
+  @override
+  String get appName => 'Tabetai';
+
+  @override
+  String get tagline => 'もっと食べて、もっと節約';
+
+  @override
+  String get tabHome => 'ホーム';
+
+  @override
+  String get tabRestaurants => 'レストラン';
+
+  @override
+  String get tabScan => 'スキャン';
+
+  @override
+  String get tabStamps => 'スタンプ';
+
+  @override
+  String get tabProfile => 'プロフィール';
+
+  @override
+  String get next => '次へ';
+
+  @override
+  String get skip => 'スキップ';
+
+  @override
+  String get getStarted => 'はじめる';
+
+  @override
+  String get back => '戻る';
+
+  @override
+  String get cancel => 'キャンセル';
+
+  @override
+  String get confirm => '確認';
+
+  @override
+  String get retry => '再試行';
+
+  @override
+  String get done => '完了';
+
+  @override
+  String get save => '保存';
+
+  @override
+  String get submit => '送信';
+
+  @override
+  String get openSettings => '設定を開く';
+
+  @override
+  String get onb1Title => 'お店が選んだ日に割引';
+
+  @override
+  String get onb1Body => '各レストランが週に2日、固定の割引日を設定します。';
+
+  @override
+  String get onb2Title => 'お店でスキャン';
+
+  @override
+  String get onb2Body => 'お店にいるときにテーブルのQRコードをスキャンします。';
+
+  @override
+  String get onb3Title => 'レシートを撮影';
+
+  @override
+  String get onb3Body => '会計のレシートをその場で撮影します。ギャラリーの写真は使えません。';
+
+  @override
+  String get onb4Title => 'スタンプを集める';
+
+  @override
+  String get onb4Body => '有効な来店ごとにそのお店のスタンプがたまります。';
+
+  @override
+  String get onb5Title => '25%クーポンをゲット';
+
+  @override
+  String get onb5Body => '同じお店で1か月に4回スタンプで25%クーポンが解放されます。';
+
+  @override
+  String get phoneLabel => '携帯電話番号';
+
+  @override
+  String get sendCode => 'コードを送信';
+
+  @override
+  String get codeLabel => '6桁のコード';
+
+  @override
+  String get verify => '認証する';
+
+  @override
+  String resendIn(int s) {
+    return '$s秒後に再送信';
+  }
+
+  @override
+  String get nameLabel => 'お名前';
+
+  @override
+  String get emailLabel => 'メール(任意)';
+
+  @override
+  String get acceptTerms => '利用規約とプライバシーポリシーに同意します';
+
+  @override
+  String get createAccount => 'アカウントを作成';
+
+  @override
+  String get errWrongCode => 'コードが正しくありません。';
+
+  @override
+  String get errTooMany => '試行回数が多すぎます。後でもう一度お試しください。';
+
+  @override
+  String get errNetwork => '接続できません。通信環境をご確認ください。';
+
+  @override
+  String get errGeneric => '問題が発生しました。';
+
+  @override
+  String greeting(String name) {
+    return 'こんにちは、$nameさん';
+  }
+
+  @override
+  String get todaysDiscounts => '今日の割引';
+
+  @override
+  String get nearYou => '近くのお店';
+
+  @override
+  String get noRestaurants => 'このエリアにはまだお店がありません';
+
+  @override
+  String get search => 'レストランを検索';
+
+  @override
+  String get sortNearest => '近い順';
+
+  @override
+  String get sortDiscount => '割引が大きい順';
+
+  @override
+  String get sortRated => '評価が高い順';
+
+  @override
+  String get openToday => '今日割引あり';
+
+  @override
+  String discountPercent(int p) {
+    return '$p%オフ';
+  }
+
+  @override
+  String get discountDays => '割引日';
+
+  @override
+  String get menu => 'メニュー';
+
+  @override
+  String get ratings => '評価';
+
+  @override
+  String get openInMaps => '地図で開く';
+
+  @override
+  String get scanHere => 'ここでスキャン';
+
+  @override
+  String yourStamps(int n) {
+    return 'あなたのスタンプ: $n/4';
+  }
+
+  @override
+  String get days_0 => '日';
+
+  @override
+  String get days_1 => '月';
+
+  @override
+  String get days_2 => '火';
+
+  @override
+  String get days_3 => '水';
+
+  @override
+  String get days_4 => '木';
+
+  @override
+  String get days_5 => '金';
+
+  @override
+  String get days_6 => '土';
+
+  @override
+  String wrongDay(String name, String days) {
+    return '$nameの割引日は$daysです。その日にお越しください。';
+  }
+
+  @override
+  String get useMyCoupon => 'クーポンを使う';
+
+  @override
+  String get errTooFar => 'Tabetai対象のお店にいません。';
+
+  @override
+  String get errWeakGps => '現在地を確認できません。屋外に移動してもう一度お試しください。';
+
+  @override
+  String get errClosed => 'このお店は現在営業時間外です。';
+
+  @override
+  String get errAlreadyUsed => '今日はすでにこのお店で割引を利用しました。';
+
+  @override
+  String get errQrExpired => 'このQRコードは期限切れです。スタッフに更新を依頼してください。';
+
+  @override
+  String get errQrInvalid => 'TabetaiのQRコードではありません。';
+
+  @override
+  String get errBillDuplicate => 'このレシート写真はすでに使用されています。';
+
+  @override
+  String get errSuspended => 'お客様のアカウントはスキャンが一時停止されています。';
+
+  @override
+  String get errSubscription => 'Tabetaiを続けるには購読が必要です。';
+
+  @override
+  String get errMock => '模擬位置情報は使用できません。';
+
+  @override
+  String get locTitle => '位置情報を許可';
+
+  @override
+  String get locBody => 'Tabetaiはスキャン時のみ、お店にいることを確認するために位置情報を使います。';
+
+  @override
+  String get locAllow => '位置情報を許可';
+
+  @override
+  String get checkLocation => '位置情報';
+
+  @override
+  String get checkDay => '割引日';
+
+  @override
+  String get checkRestaurant => 'レストラン';
+
+  @override
+  String get scanQrHint => 'お店のQRコードにカメラを向けてください';
+
+  @override
+  String get takeBillPhoto => 'レシートを撮影してください';
+
+  @override
+  String get takePhoto => '撮影';
+
+  @override
+  String get retake => '撮り直す';
+
+  @override
+  String get usePhoto => 'この写真を使う';
+
+  @override
+  String get billAmount => '会計金額';
+
+  @override
+  String get youSave => '割引額';
+
+  @override
+  String get youPay => 'お支払い額';
+
+  @override
+  String get billBefore => '会計';
+
+  @override
+  String get cancelVisitQ => 'この来店をキャンセルしますか?';
+
+  @override
+  String get showCashier => 'レジでこの画面を見せてください';
+
+  @override
+  String get holdToClose => '長押しして閉じる';
+
+  @override
+  String get closeWarning => '今閉じると、レジで確認できなくなる場合があります。';
+
+  @override
+  String get stampEarned => 'スタンプを獲得!';
+
+  @override
+  String get couponUnlocked => 'クーポン解放!';
+
+  @override
+  String couponUnlockedBody(String name) {
+    return '$nameで25%オフ。';
+  }
+
+  @override
+  String get stampsTitle => 'スタンプ';
+
+  @override
+  String stampsLeft(int d) {
+    return '今月はあと$d日';
+  }
+
+  @override
+  String get noStamps => '今月のスタンプはありません';
+
+  @override
+  String get findRestaurant => 'お店を探す';
+
+  @override
+  String get receipts => 'レシート';
+
+  @override
+  String get noReceipts => 'レシートはまだありません';
+
+  @override
+  String get rate => '評価する';
+
+  @override
+  String get rated => '評価済み';
+
+  @override
+  String get statusApproved => '承認済み';
+
+  @override
+  String get statusEdited => '修正済み';
+
+  @override
+  String get statusCancelled => '取り消し';
+
+  @override
+  String get reportProblem => '問題を報告';
+
+  @override
+  String get editHistory => '修正履歴';
+
+  @override
+  String get rateTitle => 'いかがでしたか?';
+
+  @override
+  String get rateComment => 'コメント(任意)';
+
+  @override
+  String get thanks => 'ありがとうございます!';
+
+  @override
+  String get coupons => 'クーポン';
+
+  @override
+  String get available => '利用可能';
+
+  @override
+  String get used => '使用済み';
+
+  @override
+  String get expired => '期限切れ';
+
+  @override
+  String validUntil(String d) {
+    return '$dまで有効';
+  }
+
+  @override
+  String get useCoupon => 'クーポンを使う';
+
+  @override
+  String get noCoupons => 'クーポンはありません';
+
+  @override
+  String get couponRules => '1回のみ利用可。その日の割引とは併用できません。スタンプは付きません。';
+
+  @override
+  String get badgesTitle => 'バッジと割引';
+
+  @override
+  String get savedThisMonth => '今月の節約額';
+
+  @override
+  String get savedTotal => '累計の節約額';
+
+  @override
+  String get notifications => 'お知らせ';
+
+  @override
+  String get markAllRead => 'すべて既読にする';
+
+  @override
+  String get noNotifications => 'お知らせはありません';
+
+  @override
+  String get profile => 'プロフィール';
+
+  @override
+  String get editProfile => 'プロフィールを編集';
+
+  @override
+  String get subscription => '購読';
+
+  @override
+  String get manage => '管理';
+
+  @override
+  String get restore => '購入を復元';
+
+  @override
+  String get visits => '来店回数';
+
+  @override
+  String get stamps => 'スタンプ';
+
+  @override
+  String get settings => '設定';
+
+  @override
+  String get language => '言語';
+
+  @override
+  String get languageJa => '日本語';
+
+  @override
+  String get languageEn => 'English';
+
+  @override
+  String get pushSettings => '通知';
+
+  @override
+  String get prefs => '環境設定';
+
+  @override
+  String get privacy => 'プライバシー';
+
+  @override
+  String get downloadData => '自分のデータをダウンロード';
+
+  @override
+  String get deleteAccount => 'アカウントを削除';
+
+  @override
+  String get about => 'アプリについて';
+
+  @override
+  String get signOut => 'ログアウト';
+
+  @override
+  String get support => 'サポート';
+
+  @override
+  String get faq => 'よくある質問';
+
+  @override
+  String get terms => '利用規約';
+
+  @override
+  String get privacyPolicy => 'プライバシーポリシー';
+
+  @override
+  String get reportCategory => 'カテゴリ';
+
+  @override
+  String get reportWrongAmount => '金額が違う';
+
+  @override
+  String get reportRefused => '割引を断られた';
+
+  @override
+  String get reportBill => 'レシートの問題';
+
+  @override
+  String get reportOther => 'その他';
+
+  @override
+  String get reportText => '問題の内容';
+
+  @override
+  String reportSent(String ref) {
+    return '報告を送信しました。受付番号 $ref';
+  }
+
+  @override
+  String get paywallTitle => 'もっと食べて、もっと節約';
+
+  @override
+  String get paywallB1 => 'お店が選んだ日に割引';
+
+  @override
+  String get paywallB2 => 'スタンプと25%クーポン';
+
+  @override
+  String get paywallB3 => 'レシートと評価';
+
+  @override
+  String get monthly => '月額';
+
+  @override
+  String get yearly => '年額';
+
+  @override
+  String get bestValue => 'おすすめ';
+
+  @override
+  String get subscribe => '購読する';
+
+  @override
+  String get notNow => '今はしない';
+
+  @override
+  String get renewalText => '自動更新されます。ストアの設定からいつでも解約できます。';
+
+  @override
+  String get offline => 'オフラインです';
+
+  @override
+  String get paused => '割引を一時停止';
+
+  @override
+  String minPurchase(String amount) {
+    return '最低利用額 $amount';
+  }
+
+  @override
+  String minPurchaseLong(String amount) {
+    return '1回の来店で最低$amount以上のご利用が必要です(2つの割引日で共通)。下回ると割引もスタンプもありません。';
+  }
+
+  @override
+  String get belowMinTitle => '最低利用額に届いていません';
+
+  @override
+  String belowMinBody(String bill, String name, String min) {
+    return 'レシートの金額を$billと読み取りました。$nameでは割引とスタンプに$min以上のご利用が必要です。';
+  }
+
+  @override
+  String get belowMinNote => '割引もスタンプも付与されていません。今日の割引の利用回数は消費されません。';
+
+  @override
+  String belowMinWarn(String min) {
+    return '最低利用額$minに届いていません。この会計では割引もスタンプもありません。';
+  }
+
+  @override
+  String get belowMinRetake => '金額が違いますか?写真を撮り直す';
+
+  @override
+  String get errBelowMin => '会計金額がお店の最低利用額に届いていません。';
+
+  @override
+  String get minPurchaseSetting => '最低利用額';
+}

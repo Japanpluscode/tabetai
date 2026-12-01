@@ -1,0 +1,2 @@
+"NSLocationWhenInUseUsageDescription" = "Tabetai uses your location only when you scan, to confirm you are at the restaurant.";
+"NSCameraUsageDescription" = "Tabetai uses the camera to scan the restaurant QR code and photograph your bill.";

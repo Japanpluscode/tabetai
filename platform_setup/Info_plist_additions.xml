@@ -1,0 +1,13 @@
+<!-- Add inside <dict> of ios/Runner/Info.plist. Provide Japanese and English texts in
+     ios/Runner/en.lproj/InfoPlist.strings and ios/Runner/ja.lproj/InfoPlist.strings -->
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>Tabetai uses your location only when you scan, to confirm you are at the restaurant.</string>
+<key>NSCameraUsageDescription</key>
+<string>Tabetai uses the camera to scan the restaurant QR code and photograph your bill.</string>
+<key>CFBundleLocalizations</key>
+<array><string>en</string><string>ja</string></array>
+<key>CFBundleURLTypes</key>
+<array><dict><key>CFBundleURLSchemes</key><array><string>tabetai</string></array></dict></array>
+<key>UIBackgroundModes</key>
+<array><string>remote-notification</string></array>
+<!-- Xcode: enable capabilities Push Notifications, In-App Purchase, App Attest. -->

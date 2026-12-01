@@ -1,0 +1,210 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+DateTime _dt(dynamic v) {
+  if (v is Timestamp) return v.toDate();
+  if (v is DateTime) return v;
+  return DateTime.fromMillisecondsSinceEpoch(0);
+}
+
+class AppUser {
+  final String uid, name, phone, email, lang, role;
+  final int freeViews;
+  final String subStatus; // none | active | grace | expired
+  final DateTime? subExpires;
+  final Map<String, dynamic> notifPrefs;
+  AppUser({
+    required this.uid,
+    required this.name,
+    required this.phone,
+    required this.email,
+    required this.lang,
+    required this.role,
+    required this.freeViews,
+    required this.subStatus,
+    required this.subExpires,
+    required this.notifPrefs,
+  });
+  bool get subscribed => subStatus == 'active' || subStatus == 'grace';
+  factory AppUser.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
+    final m = d.data() ?? {};
+    final sub = (m['subscription'] as Map?) ?? {};
+    return AppUser(
+      uid: d.id,
+      name: (m['name'] ?? '') as String,
+      phone: (m['phone'] ?? '') as String,
+      email: (m['email'] ?? '') as String,
+      lang: (m['lang'] ?? 'en') as String,
+      role: (m['role'] ?? 'customer') as String,
+      freeViews: (m['freeViews'] ?? 0) as int,
+      subStatus: (sub['status'] ?? 'none') as String,
+      subExpires: sub['expiresAt'] == null ? null : _dt(sub['expiresAt']),
+      notifPrefs: Map<String, dynamic>.from((m['notifPrefs'] as Map?) ?? {}),
+    );
+  }
+}
+
+class Dish {
+  final String name;
+  final int price;
+  Dish(this.name, this.price);
+}
+
+class Restaurant {
+  final String id, nameJa, nameEn, category, address, photo, status;
+  final double lat, lng, radiusM, ratingAvg;
+  final int percent, ratingCount, minPurchase; // minPurchase: 500 or 1000 (JPY)
+  final List<int> discountDays; // 0 = Sunday ... 6 = Saturday
+  final Map<String, dynamic> hours;
+  Restaurant({
+    required this.id,
+    required this.nameJa,
+    required this.nameEn,
+    required this.category,
+    required this.address,
+    required this.photo,
+    required this.status,
+    required this.lat,
+    required this.lng,
+    required this.radiusM,
+    required this.ratingAvg,
+    required this.percent,
+    required this.ratingCount,
+    required this.minPurchase,
+    required this.discountDays,
+    required this.hours,
+  });
+  String name(String lang) => (lang == 'ja' || nameEn.isEmpty) ? nameJa : nameEn;
+
+  /// Display only. The server decides. [jstNow] must already be in JST.
+  bool isDiscountDay(DateTime jstNow) => discountDays.contains(jstNow.weekday % 7);
+
+  factory Restaurant.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
+    final m = d.data() ?? {};
+    final photos = (m['photos'] as List?) ?? const [];
+    return Restaurant(
+      id: d.id,
+      nameJa: (m['nameJa'] ?? '') as String,
+      nameEn: (m['nameEn'] ?? '') as String,
+      category: (m['category'] ?? '') as String,
+      address: (m['address'] ?? '') as String,
+      photo: photos.isEmpty ? '' : photos.first as String,
+      status: (m['status'] ?? 'pending') as String,
+      lat: ((m['lat'] ?? 0) as num).toDouble(),
+      lng: ((m['lng'] ?? 0) as num).toDouble(),
+      radiusM: ((m['radiusM'] ?? 100) as num).toDouble(),
+      ratingAvg: ((m['ratingAvg'] ?? 0) as num).toDouble(),
+      percent: ((m['percent'] ?? 0) as num).toInt(),
+      ratingCount: ((m['ratingCount'] ?? 0) as num).toInt(),
+      minPurchase: ((m['minPurchase'] ?? 1000) as num).toInt(),
+      discountDays: List<int>.from((m['discountDays'] as List?) ?? const []),
+      hours: Map<String, dynamic>.from((m['hours'] as Map?) ?? {}),
+    );
+  }
+}
+
+class Visit {
+  final String id, rid, uid, status, kind;
+  final int percent, billTotal, discountAmount, payable;
+  final DateTime createdAt;
+  final bool rated;
+  final String restaurantName;
+  Visit({
+    required this.id,
+    required this.rid,
+    required this.uid,
+    required this.status,
+    required this.kind,
+    required this.percent,
+    required this.billTotal,
+    required this.discountAmount,
+    required this.payable,
+    required this.createdAt,
+    required this.rated,
+    required this.restaurantName,
+  });
+  bool get canRate =>
+      !rated && status != 'cancelled' && DateTime.now().difference(createdAt).inDays < 14;
+  factory Visit.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
+    final m = d.data() ?? {};
+    return Visit(
+      id: d.id,
+      rid: (m['rid'] ?? '') as String,
+      uid: (m['uid'] ?? '') as String,
+      status: (m['status'] ?? '') as String,
+      kind: (m['kind'] ?? 'discount') as String,
+      percent: ((m['percent'] ?? 0) as num).toInt(),
+      billTotal: ((m['billTotal'] ?? 0) as num).toInt(),
+      discountAmount: ((m['discountAmount'] ?? 0) as num).toInt(),
+      payable: ((m['payable'] ?? 0) as num).toInt(),
+      createdAt: _dt(m['createdAt']),
+      rated: m['ratedAt'] != null,
+      restaurantName: (m['restaurantName'] ?? '') as String,
+    );
+  }
+}
+
+class StampCard {
+  final String rid, restaurantName;
+  final int count;
+  StampCard(this.rid, this.restaurantName, this.count);
+  factory StampCard.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
+    final m = d.data() ?? {};
+    return StampCard((m['rid'] ?? '') as String, (m['restaurantName'] ?? '') as String,
+        ((m['count'] ?? 0) as num).toInt());
+  }
+}
+
+class Coupon {
+  final String id, rid, restaurantName, status;
+  final int percent;
+  final DateTime expiresAt;
+  Coupon(this.id, this.rid, this.restaurantName, this.status, this.percent, this.expiresAt);
+  bool get isAvailable => status == 'available' && expiresAt.isAfter(DateTime.now());
+  factory Coupon.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
+    final m = d.data() ?? {};
+    return Coupon(d.id, (m['rid'] ?? '') as String, (m['restaurantName'] ?? '') as String,
+        (m['status'] ?? 'available') as String, ((m['percent'] ?? 25) as num).toInt(), _dt(m['expiresAt']));
+  }
+}
+
+class AppNotification {
+  final String id, type, title, body, link;
+  final bool read;
+  final DateTime createdAt;
+  AppNotification(this.id, this.type, this.title, this.body, this.link, this.read, this.createdAt);
+  factory AppNotification.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
+    final m = d.data() ?? {};
+    return AppNotification(
+        d.id,
+        (m['type'] ?? '') as String,
+        (m['title'] ?? '') as String,
+        (m['body'] ?? '') as String,
+        (m['link'] ?? '') as String,
+        (m['read'] ?? false) as bool,
+        _dt(m['createdAt']));
+  }
+}
+
+/// Result of server function startVisit.
+class StartVisitResult {
+  final String visitId;
+  final int percent;
+  final DateTime expiresAt;
+  StartVisitResult(this.visitId, this.percent, this.expiresAt);
+}
+
+/// Result of server function submitBill.
+class BillResult {
+  final int billTotal, discountAmount, payable, stampCount;
+  final bool couponCreated, flagged;
+  BillResult(this.billTotal, this.discountAmount, this.payable, this.stampCount, this.couponCreated, this.flagged);
+}
+
+/// Thrown by services when the server refuses; [code] maps to a localized message.
+class AppError implements Exception {
+  final String code;
+  final Map<String, dynamic> data;
+  AppError(this.code, [this.data = const {}]);
+  @override
+  String toString() => 'AppError($code)';
+}

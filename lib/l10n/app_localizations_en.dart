@@ -1,0 +1,581 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'Tabetai';
+
+  @override
+  String get tagline => 'Eat more, pay less';
+
+  @override
+  String get tabHome => 'Home';
+
+  @override
+  String get tabRestaurants => 'Restaurants';
+
+  @override
+  String get tabScan => 'Scan';
+
+  @override
+  String get tabStamps => 'Stamps';
+
+  @override
+  String get tabProfile => 'Profile';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get getStarted => 'Get started';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get onb1Title => 'Discounts on chosen days';
+
+  @override
+  String get onb1Body =>
+      'Each restaurant picks two days a week with a fixed discount.';
+
+  @override
+  String get onb2Title => 'Scan at the restaurant';
+
+  @override
+  String get onb2Body =>
+      'Scan the table QR code when you are at the restaurant.';
+
+  @override
+  String get onb3Title => 'Photograph the bill';
+
+  @override
+  String get onb3Body =>
+      'Take a live photo of your bill. Gallery photos are not accepted.';
+
+  @override
+  String get onb4Title => 'Collect stamps';
+
+  @override
+  String get onb4Body => 'Every valid visit earns a stamp at that restaurant.';
+
+  @override
+  String get onb5Title => 'Get a 25% coupon';
+
+  @override
+  String get onb5Body =>
+      'Four stamps at one restaurant in a month unlock a 25% coupon.';
+
+  @override
+  String get phoneLabel => 'Mobile phone number';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String get codeLabel => '6-digit code';
+
+  @override
+  String get verify => 'Verify';
+
+  @override
+  String resendIn(int s) {
+    return 'Resend in ${s}s';
+  }
+
+  @override
+  String get nameLabel => 'Your name';
+
+  @override
+  String get emailLabel => 'Email (optional)';
+
+  @override
+  String get acceptTerms => 'I accept the Terms and Privacy Policy';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get errWrongCode => 'The code is not correct.';
+
+  @override
+  String get errTooMany => 'Too many attempts. Try again later.';
+
+  @override
+  String get errNetwork => 'No connection. Check your internet.';
+
+  @override
+  String get errGeneric => 'Something went wrong.';
+
+  @override
+  String greeting(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String get todaysDiscounts => 'Today\'s discounts';
+
+  @override
+  String get nearYou => 'Near you';
+
+  @override
+  String get noRestaurants => 'No restaurants in this area yet';
+
+  @override
+  String get search => 'Search restaurants';
+
+  @override
+  String get sortNearest => 'Nearest';
+
+  @override
+  String get sortDiscount => 'Highest discount';
+
+  @override
+  String get sortRated => 'Best rated';
+
+  @override
+  String get openToday => 'Discount today';
+
+  @override
+  String discountPercent(int p) {
+    return '$p% off';
+  }
+
+  @override
+  String get discountDays => 'Discount days';
+
+  @override
+  String get menu => 'Menu';
+
+  @override
+  String get ratings => 'Ratings';
+
+  @override
+  String get openInMaps => 'Open in Maps';
+
+  @override
+  String get scanHere => 'Scan here';
+
+  @override
+  String yourStamps(int n) {
+    return 'Your stamps: $n of 4';
+  }
+
+  @override
+  String get days_0 => 'Sun';
+
+  @override
+  String get days_1 => 'Mon';
+
+  @override
+  String get days_2 => 'Tue';
+
+  @override
+  String get days_3 => 'Wed';
+
+  @override
+  String get days_4 => 'Thu';
+
+  @override
+  String get days_5 => 'Fri';
+
+  @override
+  String get days_6 => 'Sat';
+
+  @override
+  String wrongDay(String name, String days) {
+    return '$name gives its discount on $days. Come back then.';
+  }
+
+  @override
+  String get useMyCoupon => 'Use my coupon';
+
+  @override
+  String get errTooFar => 'You are not at a Tabetai restaurant.';
+
+  @override
+  String get errWeakGps =>
+      'We can\'t confirm where you are. Move outdoors and retry.';
+
+  @override
+  String get errClosed => 'This restaurant is closed right now.';
+
+  @override
+  String get errAlreadyUsed => 'You already used the discount here today.';
+
+  @override
+  String get errQrExpired => 'This QR is out of date. Ask staff to refresh it.';
+
+  @override
+  String get errQrInvalid => 'This is not a Tabetai QR code.';
+
+  @override
+  String get errBillDuplicate => 'This bill photo was already used.';
+
+  @override
+  String get errSuspended => 'Scanning is paused for your account.';
+
+  @override
+  String get errSubscription => 'Subscribe to keep using Tabetai.';
+
+  @override
+  String get errMock => 'Mock locations are not allowed.';
+
+  @override
+  String get locTitle => 'Allow location';
+
+  @override
+  String get locBody =>
+      'Tabetai uses your location only when you scan, to confirm you are at the restaurant.';
+
+  @override
+  String get locAllow => 'Allow location';
+
+  @override
+  String get checkLocation => 'Location';
+
+  @override
+  String get checkDay => 'Discount day';
+
+  @override
+  String get checkRestaurant => 'Restaurant';
+
+  @override
+  String get scanQrHint => 'Point the camera at the restaurant QR';
+
+  @override
+  String get takeBillPhoto => 'Take a photo of the bill';
+
+  @override
+  String get takePhoto => 'Take photo';
+
+  @override
+  String get retake => 'Retake';
+
+  @override
+  String get usePhoto => 'Use photo';
+
+  @override
+  String get billAmount => 'Bill amount';
+
+  @override
+  String get youSave => 'You save';
+
+  @override
+  String get youPay => 'You pay';
+
+  @override
+  String get billBefore => 'Bill';
+
+  @override
+  String get cancelVisitQ => 'Cancel this visit?';
+
+  @override
+  String get showCashier => 'Show to the cashier';
+
+  @override
+  String get holdToClose => 'Hold to close';
+
+  @override
+  String get closeWarning =>
+      'Closing now may stop the cashier from seeing this.';
+
+  @override
+  String get stampEarned => 'Stamp collected!';
+
+  @override
+  String get couponUnlocked => 'Coupon unlocked!';
+
+  @override
+  String couponUnlockedBody(String name) {
+    return '25% off at $name.';
+  }
+
+  @override
+  String get stampsTitle => 'Stamps';
+
+  @override
+  String stampsLeft(int d) {
+    return '$d days left this month';
+  }
+
+  @override
+  String get noStamps => 'No stamps this month';
+
+  @override
+  String get findRestaurant => 'Find a restaurant';
+
+  @override
+  String get receipts => 'Receipts';
+
+  @override
+  String get noReceipts => 'No receipts yet';
+
+  @override
+  String get rate => 'Rate';
+
+  @override
+  String get rated => 'Rated';
+
+  @override
+  String get statusApproved => 'Approved';
+
+  @override
+  String get statusEdited => 'Edited';
+
+  @override
+  String get statusCancelled => 'Cancelled';
+
+  @override
+  String get reportProblem => 'Report a problem';
+
+  @override
+  String get editHistory => 'Edit history';
+
+  @override
+  String get rateTitle => 'How was it?';
+
+  @override
+  String get rateComment => 'Comment (optional)';
+
+  @override
+  String get thanks => 'Thank you!';
+
+  @override
+  String get coupons => 'Coupons';
+
+  @override
+  String get available => 'Available';
+
+  @override
+  String get used => 'Used';
+
+  @override
+  String get expired => 'Expired';
+
+  @override
+  String validUntil(String d) {
+    return 'Valid until $d';
+  }
+
+  @override
+  String get useCoupon => 'Use coupon';
+
+  @override
+  String get noCoupons => 'No coupons here';
+
+  @override
+  String get couponRules =>
+      'One use. Not combined with the daily discount. Earns no stamp.';
+
+  @override
+  String get badgesTitle => 'Badges & Discounts';
+
+  @override
+  String get savedThisMonth => 'Saved this month';
+
+  @override
+  String get savedTotal => 'Saved in total';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get markAllRead => 'Mark all as read';
+
+  @override
+  String get noNotifications => 'No notifications';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get subscription => 'Subscription';
+
+  @override
+  String get manage => 'Manage';
+
+  @override
+  String get restore => 'Restore purchases';
+
+  @override
+  String get visits => 'Visits';
+
+  @override
+  String get stamps => 'Stamps';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get languageJa => '日本語';
+
+  @override
+  String get languageEn => 'English';
+
+  @override
+  String get pushSettings => 'Notifications';
+
+  @override
+  String get prefs => 'Preferences';
+
+  @override
+  String get privacy => 'Privacy';
+
+  @override
+  String get downloadData => 'Download my data';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get about => 'About';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get support => 'Support';
+
+  @override
+  String get faq => 'FAQ';
+
+  @override
+  String get terms => 'Terms';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get reportCategory => 'Category';
+
+  @override
+  String get reportWrongAmount => 'Wrong amount';
+
+  @override
+  String get reportRefused => 'Restaurant refused the discount';
+
+  @override
+  String get reportBill => 'Bill problem';
+
+  @override
+  String get reportOther => 'Other';
+
+  @override
+  String get reportText => 'Describe the problem';
+
+  @override
+  String reportSent(String ref) {
+    return 'Report sent. Reference $ref';
+  }
+
+  @override
+  String get paywallTitle => 'Eat more, pay less';
+
+  @override
+  String get paywallB1 => 'Discounts on your restaurant\'s chosen days';
+
+  @override
+  String get paywallB2 => 'Stamps and 25% coupons';
+
+  @override
+  String get paywallB3 => 'Receipts and ratings';
+
+  @override
+  String get monthly => 'Monthly';
+
+  @override
+  String get yearly => 'Yearly';
+
+  @override
+  String get bestValue => 'Best value';
+
+  @override
+  String get subscribe => 'Subscribe';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get renewalText =>
+      'Renews automatically. Cancel anytime in your store settings.';
+
+  @override
+  String get offline => 'You\'re offline';
+
+  @override
+  String get paused => 'Pause discounts';
+
+  @override
+  String minPurchase(String amount) {
+    return 'Minimum $amount';
+  }
+
+  @override
+  String minPurchaseLong(String amount) {
+    return 'Minimum purchase $amount per visit, same on both discount days. Below it there is no discount and no stamp.';
+  }
+
+  @override
+  String get belowMinTitle => 'Bill is below the minimum';
+
+  @override
+  String belowMinBody(String bill, String name, String min) {
+    return 'We read your bill as $bill. $name needs at least $min to give the discount and a stamp.';
+  }
+
+  @override
+  String get belowMinNote =>
+      'No discount was applied and no stamp was added. This visit did not use up your discount for today.';
+
+  @override
+  String belowMinWarn(String min) {
+    return 'Below the minimum of $min. No discount or stamp for this bill.';
+  }
+
+  @override
+  String get belowMinRetake => 'The amount is wrong? Retake the photo';
+
+  @override
+  String get errBelowMin =>
+      'The bill is below the restaurant\'s minimum purchase.';
+
+  @override
+  String get minPurchaseSetting => 'Minimum purchase';
+}

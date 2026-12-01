@@ -1,0 +1,281 @@
+{
+  "@@locale": "en",
+  "appName": "Tabetai",
+  "tagline": "Eat more, pay less",
+  "tabHome": "Home",
+  "tabRestaurants": "Restaurants",
+  "tabScan": "Scan",
+  "tabStamps": "Stamps",
+  "tabProfile": "Profile",
+  "next": "Next",
+  "skip": "Skip",
+  "getStarted": "Get started",
+  "back": "Back",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "retry": "Retry",
+  "done": "Done",
+  "save": "Save",
+  "submit": "Submit",
+  "openSettings": "Open settings",
+  "onb1Title": "Discounts on chosen days",
+  "onb1Body": "Each restaurant picks two days a week with a fixed discount.",
+  "onb2Title": "Scan at the restaurant",
+  "onb2Body": "Scan the table QR code when you are at the restaurant.",
+  "onb3Title": "Photograph the bill",
+  "onb3Body": "Take a live photo of your bill. Gallery photos are not accepted.",
+  "onb4Title": "Collect stamps",
+  "onb4Body": "Every valid visit earns a stamp at that restaurant.",
+  "onb5Title": "Get a 25% coupon",
+  "onb5Body": "Four stamps at one restaurant in a month unlock a 25% coupon.",
+  "phoneLabel": "Mobile phone number",
+  "sendCode": "Send code",
+  "codeLabel": "6-digit code",
+  "verify": "Verify",
+  "resendIn": "Resend in {s}s",
+  "@resendIn": {
+    "placeholders": {
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "nameLabel": "Your name",
+  "emailLabel": "Email (optional)",
+  "acceptTerms": "I accept the Terms and Privacy Policy",
+  "createAccount": "Create account",
+  "errWrongCode": "The code is not correct.",
+  "errTooMany": "Too many attempts. Try again later.",
+  "errNetwork": "No connection. Check your internet.",
+  "errGeneric": "Something went wrong.",
+  "greeting": "Hello, {name}",
+  "@greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todaysDiscounts": "Today's discounts",
+  "nearYou": "Near you",
+  "noRestaurants": "No restaurants in this area yet",
+  "search": "Search restaurants",
+  "sortNearest": "Nearest",
+  "sortDiscount": "Highest discount",
+  "sortRated": "Best rated",
+  "openToday": "Discount today",
+  "discountPercent": "{p}% off",
+  "@discountPercent": {
+    "placeholders": {
+      "p": {
+        "type": "int"
+      }
+    }
+  },
+  "discountDays": "Discount days",
+  "menu": "Menu",
+  "ratings": "Ratings",
+  "openInMaps": "Open in Maps",
+  "scanHere": "Scan here",
+  "yourStamps": "Your stamps: {n} of 4",
+  "@yourStamps": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "days_0": "Sun",
+  "days_1": "Mon",
+  "days_2": "Tue",
+  "days_3": "Wed",
+  "days_4": "Thu",
+  "days_5": "Fri",
+  "days_6": "Sat",
+  "wrongDay": "{name} gives its discount on {days}. Come back then.",
+  "@wrongDay": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "useMyCoupon": "Use my coupon",
+  "errTooFar": "You are not at a Tabetai restaurant.",
+  "errWeakGps": "We can't confirm where you are. Move outdoors and retry.",
+  "errClosed": "This restaurant is closed right now.",
+  "errAlreadyUsed": "You already used the discount here today.",
+  "errQrExpired": "This QR is out of date. Ask staff to refresh it.",
+  "errQrInvalid": "This is not a Tabetai QR code.",
+  "errBillDuplicate": "This bill photo was already used.",
+  "errSuspended": "Scanning is paused for your account.",
+  "errSubscription": "Subscribe to keep using Tabetai.",
+  "errMock": "Mock locations are not allowed.",
+  "locTitle": "Allow location",
+  "locBody": "Tabetai uses your location only when you scan, to confirm you are at the restaurant.",
+  "locAllow": "Allow location",
+  "checkLocation": "Location",
+  "checkDay": "Discount day",
+  "checkRestaurant": "Restaurant",
+  "scanQrHint": "Point the camera at the restaurant QR",
+  "takeBillPhoto": "Take a photo of the bill",
+  "takePhoto": "Take photo",
+  "retake": "Retake",
+  "usePhoto": "Use photo",
+  "billAmount": "Bill amount",
+  "youSave": "You save",
+  "youPay": "You pay",
+  "billBefore": "Bill",
+  "cancelVisitQ": "Cancel this visit?",
+  "showCashier": "Show to the cashier",
+  "holdToClose": "Hold to close",
+  "closeWarning": "Closing now may stop the cashier from seeing this.",
+  "stampEarned": "Stamp collected!",
+  "couponUnlocked": "Coupon unlocked!",
+  "couponUnlockedBody": "25% off at {name}.",
+  "@couponUnlockedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stampsTitle": "Stamps",
+  "stampsLeft": "{d} days left this month",
+  "@stampsLeft": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      }
+    }
+  },
+  "noStamps": "No stamps this month",
+  "findRestaurant": "Find a restaurant",
+  "receipts": "Receipts",
+  "noReceipts": "No receipts yet",
+  "rate": "Rate",
+  "rated": "Rated",
+  "statusApproved": "Approved",
+  "statusEdited": "Edited",
+  "statusCancelled": "Cancelled",
+  "reportProblem": "Report a problem",
+  "editHistory": "Edit history",
+  "rateTitle": "How was it?",
+  "rateComment": "Comment (optional)",
+  "thanks": "Thank you!",
+  "coupons": "Coupons",
+  "available": "Available",
+  "used": "Used",
+  "expired": "Expired",
+  "validUntil": "Valid until {d}",
+  "@validUntil": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "useCoupon": "Use coupon",
+  "noCoupons": "No coupons here",
+  "couponRules": "One use. Not combined with the daily discount. Earns no stamp.",
+  "badgesTitle": "Badges & Discounts",
+  "savedThisMonth": "Saved this month",
+  "savedTotal": "Saved in total",
+  "notifications": "Notifications",
+  "markAllRead": "Mark all as read",
+  "noNotifications": "No notifications",
+  "profile": "Profile",
+  "editProfile": "Edit profile",
+  "subscription": "Subscription",
+  "manage": "Manage",
+  "restore": "Restore purchases",
+  "visits": "Visits",
+  "stamps": "Stamps",
+  "settings": "Settings",
+  "language": "Language",
+  "languageJa": "日本語",
+  "languageEn": "English",
+  "pushSettings": "Notifications",
+  "prefs": "Preferences",
+  "privacy": "Privacy",
+  "downloadData": "Download my data",
+  "deleteAccount": "Delete account",
+  "about": "About",
+  "signOut": "Sign out",
+  "support": "Support",
+  "faq": "FAQ",
+  "terms": "Terms",
+  "privacyPolicy": "Privacy Policy",
+  "reportCategory": "Category",
+  "reportWrongAmount": "Wrong amount",
+  "reportRefused": "Restaurant refused the discount",
+  "reportBill": "Bill problem",
+  "reportOther": "Other",
+  "reportText": "Describe the problem",
+  "reportSent": "Report sent. Reference {ref}",
+  "@reportSent": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallTitle": "Eat more, pay less",
+  "paywallB1": "Discounts on your restaurant's chosen days",
+  "paywallB2": "Stamps and 25% coupons",
+  "paywallB3": "Receipts and ratings",
+  "monthly": "Monthly",
+  "yearly": "Yearly",
+  "bestValue": "Best value",
+  "subscribe": "Subscribe",
+  "notNow": "Not now",
+  "renewalText": "Renews automatically. Cancel anytime in your store settings.",
+  "offline": "You're offline",
+  "paused": "Pause discounts",
+  "minPurchase": "Minimum {amount}",
+  "@minPurchase": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "minPurchaseLong": "Minimum purchase {amount} per visit, same on both discount days. Below it there is no discount and no stamp.",
+  "@minPurchaseLong": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "belowMinTitle": "Bill is below the minimum",
+  "belowMinBody": "We read your bill as {bill}. {name} needs at least {min} to give the discount and a stamp.",
+  "@belowMinBody": {
+    "placeholders": {
+      "bill": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "belowMinNote": "No discount was applied and no stamp was added. This visit did not use up your discount for today.",
+  "belowMinWarn": "Below the minimum of {min}. No discount or stamp for this bill.",
+  "@belowMinWarn": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "belowMinRetake": "The amount is wrong? Retake the photo",
+  "errBelowMin": "The bill is below the restaurant's minimum purchase.",
+  "minPurchaseSetting": "Minimum purchase"
+}

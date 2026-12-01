@@ -1,0 +1,68 @@
+import 'package:flutter/widgets.dart';
+import '../l10n/app_localizations.dart';
+import '../models/models.dart';
+
+/// Maps a server error code (blueprint 3.7) to a localized message.
+String errorText(BuildContext context, Object e) {
+  final l = AppLocalizations.of(context)!;
+  final code = e is AppError ? e.code : 'GENERIC';
+  switch (code) {
+    case 'WRONG_DAY':
+      final days = e is AppError ? (e.data['days'] as List?)?.cast<int>() ?? const [] : const <int>[];
+      final name = e is AppError ? (e.data['name'] ?? '') as String : '';
+      return l.wrongDay(name, dayNames(l, days));
+    case 'TOO_FAR':
+      return l.errTooFar;
+    case 'WEAK_GPS':
+      return l.errWeakGps;
+    case 'MOCK_LOCATION':
+      return l.errMock;
+    case 'CLOSED':
+      return l.errClosed;
+    case 'ALREADY_USED_TODAY':
+      return l.errAlreadyUsed;
+    case 'QR_EXPIRED':
+      return l.errQrExpired;
+    case 'QR_INVALID':
+      return l.errQrInvalid;
+    case 'BILL_DUPLICATE':
+      return l.errBillDuplicate;
+    case 'SUSPENDED':
+      return l.errSuspended;
+    case 'SUBSCRIPTION_REQUIRED':
+      return l.errSubscription;
+    case 'BELOW_MINIMUM':
+      return l.errBelowMin;
+    case 'NETWORK':
+      return l.errNetwork;
+    case 'WRONG_CODE':
+      return l.errWrongCode;
+    case 'TOO_MANY':
+      return l.errTooMany;
+    default:
+      return l.errGeneric;
+  }
+}
+
+String dayNames(AppLocalizations l, List<int> days) {
+  final names = <String>[];
+  for (final d in days) {
+    switch (d % 7) {
+      case 0:
+        names.add(l.days_0);
+      case 1:
+        names.add(l.days_1);
+      case 2:
+        names.add(l.days_2);
+      case 3:
+        names.add(l.days_3);
+      case 4:
+        names.add(l.days_4);
+      case 5:
+        names.add(l.days_5);
+      default:
+        names.add(l.days_6);
+    }
+  }
+  return names.join(' / ');
+}

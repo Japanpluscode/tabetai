@@ -1,0 +1,17 @@
+<!-- Add inside <manifest> of android/app/src/main/AndroidManifest.xml -->
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.CAMERA"/>
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+<uses-permission android:name="android.permission.WAKE_LOCK"/>
+<uses-feature android:name="android.hardware.camera" android:required="true"/>
+
+<!-- Add inside the main <activity> -->
+<intent-filter>
+  <action android:name="android.intent.action.VIEW"/>
+  <category android:name="android.intent.category.DEFAULT"/>
+  <category android:name="android.intent.category.BROWSABLE"/>
+  <data android:scheme="tabetai"/>
+</intent-filter>
+
+<!-- android/app/build.gradle: minSdkVersion 26 (or flutter.minSdkVersion if >= 26) -->
