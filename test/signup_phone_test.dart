@@ -183,6 +183,20 @@ void main() {
       expect(find.byKey(const Key('regError')), findsOneWidget);
     });
 
+    testWidgets('profile already exists for the signed-in account: carries on to Home instead of showing an error', (t) async {
+      auth
+        ..signedIn = true
+        ..failWith = 'ALREADY_REGISTERED';
+      await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/home']);
+      await t.enterText(find.byKey(const Key('regName')), 'Ken');
+      await t.tap(find.byKey(const Key('regTerms')));
+      await t.pump();
+      await t.tap(find.byKey(const Key('regCreate')));
+      await t.pumpAndSettle();
+      expect(find.text('AT /home'), findsOneWidget);
+      expect(find.byKey(const Key('regError')), findsNothing);
+    });
+
     testWidgets('an email that already has an account is explained', (t) async {
       auth.failWith = 'EMAIL_IN_USE';
       await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/home']);

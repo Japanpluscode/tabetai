@@ -321,6 +321,11 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       await NotificationService.registerToken().catchError((_) {});
       if (mounted) context.go('/home');
     } catch (e) {
+      // The profile already exists (an earlier attempt worked): there is nothing left to create.
+      if (e is AppError && e.code == 'ALREADY_REGISTERED' && ref.read(authServiceProvider).isSignedIn) {
+        if (mounted) context.go('/home');
+        return;
+      }
       if (mounted) setState(() => _error = errorText(context, e is AppError ? e : AppError('GENERIC')));
     } finally {
       if (mounted) setState(() => _busy = false);

@@ -83,6 +83,7 @@ class FakeAuth extends Fake implements AuthService {
   Future<void> signUp(String name, String email, String password, String lang) async {
     if (failWith == 'SIGNUP') throw AppError('NETWORK');
     if (failWith == 'EMAIL_IN_USE') throw AppError('EMAIL_IN_USE');
+    if (failWith == 'ALREADY_REGISTERED') throw AppError('ALREADY_REGISTERED');
     signUps.add([name, email, password, lang]);
   }
 
