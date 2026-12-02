@@ -5,6 +5,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../models/models.dart';
 import '../models/owner_models.dart';
 import 'owner_service.dart';
+import 'location_service.dart';
+import 'photo_picker.dart';
 import 'locale_service.dart';
 import 'paywall_service.dart';
 import 'repositories.dart';
@@ -73,3 +75,21 @@ final ownerReviewsProvider = StreamProvider.family<List<OwnerReview>, String>((_
     .limit(100)
     .snapshots()
     .map((s) => s.docs.map(OwnerReview.fromDoc).toList()));
+
+final photoPickerProvider = Provider<PhotoPicker>((_) => PhotoPicker());
+
+/// Current position for pinning the restaurant. Overridden in tests.
+typedef LocationFix = Future<({double lat, double lng})> Function();
+final locationFixProvider = Provider<LocationFix>((_) => () async {
+      final st = await LocationService.status(request: true);
+      if (st != LocStatus.ok) throw AppError('GENERIC');
+      final p = await LocationService.fix();
+      return (lat: p.latitude, lng: p.longitude);
+    });
+
+final ownerStaffProvider = StreamProvider.family<List<OwnerStaff>, String>((_, rid) => FirebaseFirestore.instance
+    .collection('restaurants')
+    .doc(rid)
+    .collection('staff')
+    .snapshots()
+    .map((s) => s.docs.map(OwnerStaff.fromDoc).toList()));

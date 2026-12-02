@@ -13,7 +13,7 @@ Product rules: see the blueprint. Open items for you: `TODO_FOR_YOU.md`. Mac ste
 
 ## Status
 - Android build has NOT been run (no Android SDK where this was written). iOS not run either.
-- App: `flutter analyze` clean, 80 tests. Rules: 21 tests. Functions: 126 tests (Firebase emulator).
+- App: `flutter analyze` clean, 109 tests. Rules: 24 tests. Functions: 148 tests (Firebase emulator).
 - Nothing has talked to a real Firebase project yet.
 
 ## Run the tests

@@ -178,6 +178,28 @@ test('storage: only the visit owner reads the bill', async () => {
   await assertFails(getBytes(ref(st('bob'), 'visits/v1/bill.jpg')));
 });
 
+test('storage: restaurant photos must be images under 5 MB', async () => {
+  await assertFails(uploadBytes(ref(st('owner'), 'restaurants/r1/a.pdf'), jpeg, { contentType: 'application/pdf' }));
+  await assertFails(uploadBytes(ref(st('owner'), 'restaurants/r1/big.jpg'), new Uint8Array(5 * 1024 * 1024 + 1), { contentType: 'image/jpeg' }));
+  await assertSucceeds(uploadBytes(ref(st('owner'), 'restaurants/r1/ok.png'), jpeg, { contentType: 'image/png' }));
+});
+
+test('storage: the business license is write-only for the owner and never public', async () => {
+  const lic = (uid) => ref(st(uid), 'restaurant-private/r1/license.jpg');
+  await assertSucceeds(uploadBytes(lic('owner'), jpeg, { contentType: 'image/jpeg' }));
+  await assertFails(getBytes(lic('owner')));
+  await assertFails(getBytes(ref(env.unauthenticatedContext().storage(), 'restaurant-private/r1/license.jpg')));
+  await assertFails(uploadBytes(lic('alice'), jpeg, { contentType: 'image/jpeg' }));
+  await assertFails(uploadBytes(lic('owner'), jpeg, { contentType: 'image/png' }));
+});
+
+test('firestore: staff invites, subscriptions and counters are closed to clients', async () => {
+  for (const p of ['staffInvites/x', 'subscriptions/x', 'counters/reports']) {
+    await assertFails(getDoc(doc(as('alice'), p)));
+    await assertFails(setDoc(doc(as('alice'), p), { a: 1 }));
+  }
+});
+
 test('storage: restaurant photos public read, owner write only', async () => {
   await assertSucceeds(uploadBytes(ref(st('owner'), 'restaurants/r1/cover.jpg'), jpeg, { contentType: 'image/jpeg' }));
   await assertFails(uploadBytes(ref(st('alice'), 'restaurants/r1/cover2.jpg'), jpeg, { contentType: 'image/jpeg' }));

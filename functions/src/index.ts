@@ -14,6 +14,8 @@ import * as owner from './handlers/owner';
 import * as account from './handlers/account';
 import * as billing from './handlers/billing';
 import * as jobs from './handlers/jobs';
+import * as rest from './handlers/restaurant';
+import * as admin from './handlers/admin';
 
 initializeApp();
 
@@ -65,6 +67,22 @@ export const submitReport = onCall(opts, (req) => account.submitReport(deps(), u
 export const exportMyData = onCall(opts, (req) => account.exportMyData(deps(), uidOf(req)));
 export const deleteAccount = onCall(opts, (req) => account.deleteAccount(deps(), uidOf(req), req.auth?.token.auth_time));
 export const verifyPurchase = onCall(opts, (req) => billing.verifyPurchase(deps(), uidOf(req), data(req) as any));
+
+export const registerRestaurant = onCall(opts, (req) => rest.registerRestaurant(deps(), uidOf(req), data(req) as any));
+export const setRestaurantPaused = onCall(opts, (req) => rest.setRestaurantPaused(deps(), uidOf(req), data(req) as any));
+export const inviteStaff = onCall(opts, (req) => rest.inviteStaff(deps(), uidOf(req), data(req) as any));
+export const removeStaff = onCall(opts, (req) => rest.removeStaff(deps(), uidOf(req), data(req) as any));
+export const replyToReview = onCall(opts, (req) => rest.replyToReview(deps(), uidOf(req), data(req) as any));
+export const reportReview = onCall(opts, (req) => rest.reportReview(deps(), uidOf(req), data(req) as any));
+
+/** Admin actions: need the `admin` claim on the signed-in account. */
+const isAdmin = (req: CallableRequest) => { uidOf(req); return req.auth?.token.admin === true; };
+export const adminApproveRestaurant = onCall(opts, (req) => admin.approveRestaurant(deps(), isAdmin(req), String(data(req).rid ?? '')));
+export const adminRejectRestaurant = onCall(opts, (req) => admin.rejectRestaurant(deps(), isAdmin(req), data(req) as any));
+export const adminSetRestaurantSuspended = onCall(opts, (req) => admin.setRestaurantSuspended(deps(), isAdmin(req), data(req) as any));
+export const adminHideRating = onCall(opts, (req) => admin.hideRating(deps(), isAdmin(req), data(req) as any));
+export const adminResolveReport = onCall(opts, (req) => admin.resolveReport(deps(), isAdmin(req), data(req) as any));
+export const adminReviewHeldVisit = onCall(opts, (req) => admin.reviewHeldVisit(deps(), isAdmin(req), data(req) as any));
 
 /** Scheduled jobs (Japan time). */
 const job = (schedule: string) => ({ schedule, timeZone: 'Asia/Tokyo', region: 'asia-northeast1', secrets: [QR_SECRET, GEMINI_API_KEY] });

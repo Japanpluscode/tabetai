@@ -69,6 +69,47 @@ for k, en, ja in [
  ('errReauth','Please confirm your phone number again.','もう一度電話番号を確認してください。'),
 ]:
     add(k, en, ja)
+
+# ---- restaurant side (onboarding, profile, staff, plan)
+for k, en, ja in [
+ ('ownerStart','I own a restaurant','レストランを運営しています'),
+ ('regTitle','Register your restaurant','レストランを登録'),
+ ('regIntro','Fill in the form. We review every restaurant before it appears in the app.','フォームに入力してください。掲載前に審査を行います。'),
+ ('secInfo','Restaurant info','店舗情報'),('secLocation','Location','場所'),('secHours','Opening hours','営業時間'),
+ ('secDiscount','Discount','割引'),('secPhotos','Photos','写真'),('secLicense','Business license','営業許可証'),
+ ('nameJaLabel','Name (Japanese)','店名(日本語)'),('nameEnLabel','Name (English, optional)','店名(英語・任意)'),
+ ('categoryLabel','Category','カテゴリ'),('addressLabel','Address','住所'),('phoneShopLabel','Restaurant phone (optional)','店舗電話番号(任意)'),
+ ('useMyLocation','Use my current location (be at the restaurant)','現在地を使用(店舗で操作してください)'),
+ ('locationSet','Location saved','位置を保存しました'),('locationNeeded','Set the location first','先に位置を設定してください'),
+ ('radiusLabel','Scan radius (m)','スキャン範囲(m)'),('closedDay','Closed','定休日'),('opensAt','Opens','開店'),('closesAt','Closes','閉店'),
+ ('twoDaysNeeded','Choose exactly 2 discount days','割引日を2日選択してください'),
+ ('addPhoto','Add photo','写真を追加'),('coverPhoto','The first photo is the cover (up to 6)','最初の写真がカバーになります(最大6枚)'),
+ ('licenseHint','Upload a photo of your business license. It is only seen by our team.','営業許可証の写真をアップロードしてください。スタッフのみが確認します。'),
+ ('licenseNeeded','Add the license photo','許可証の写真を追加してください'),('licenseAdded','License photo added','許可証の写真を追加しました'),
+ ('submitApplication','Submit for review','審査に申し込む'),('applicationSent','Application sent. We will tell you when it is reviewed.','申し込みを送信しました。審査結果をお知らせします。'),
+ ('statusPending','Under review. Your restaurant is hidden until it is approved.','審査中です。承認されるまで表示されません。'),
+ ('statusRejected','Needs changes','修正が必要です'),('statusPaused','Discounts are paused','割引を一時停止中です'),
+ ('statusSuspended','Your restaurant is suspended. Contact support.','店舗は停止されています。サポートにご連絡ください。'),
+ ('pauseDiscounts','Pause discounts','割引を一時停止'),('pauseHint','While paused, customers cannot scan (shown as closed).','一時停止中はスキャンできません(閉店扱い)。'),
+ ('restProfile','Restaurant profile','店舗プロフィール'),('staffTitle','Staff & access','スタッフとアクセス'),
+ ('planTitle','Plan & billing','プランとお支払い'),('menuMore','Restaurant menu','店舗メニュー'),
+ ('inviteStaff','Invite staff','スタッフを招待'),('staffPhone','Phone number (+81...)','電話番号(+81...)'),
+ ('roleManager','Manager (edit and cancel transactions, menu)','マネージャー(取引の修正・取消、メニュー)'),('roleStaff','Staff (view only)','スタッフ(閲覧のみ)'),
+ ('staffAdded','Staff added','スタッフを追加しました'),('staffInvited','Invite saved. It starts when they sign up.','招待を保存しました。登録後に有効になります。'),
+ ('staffRemove','Remove','削除'),('staffNone','No staff yet (max 5)','スタッフはまだいません(最大5名)'),('staffLimit','You reached 5 staff.','スタッフは5名までです。'),
+ ('planFree','Free','無料'),('planPremium','Premium','プレミアム'),('planCurrent','Your plan','現在のプラン'),
+ ('planFreeBody','Up to 6 dishes. No commission.','料理6品まで。手数料なし。'),
+ ('planPremiumBody','Unlimited dishes and extra analytics. Price to be announced.','料理数無制限と分析機能。価格は後日発表。'),
+ ('planSoon','Premium is coming soon','プレミアムは近日公開'),
+ ('replyReview','Reply','返信'),('replyHint','Your reply (max 200 characters, once)','返信(200文字まで・1回のみ)'),
+ ('yourReply','Your reply','あなたの返信'),('reportReview','Report','報告'),('reportReviewHint','Why is this review abusive?','このレビューが不適切な理由'),
+ ('reportReviewSent','Report sent to our team.','報告を送信しました。'),
+ ('errStaffLimit','You reached the limit of 5 staff.','スタッフは5名までです。'),('errAlreadyReplied','You already replied to this review.','このレビューにはすでに返信済みです。'),
+ ('errAlreadyRegistered','This is already registered.','すでに登録されています。'),
+ ('catSushi','Sushi','寿司'),('catRamen','Ramen','ラーメン'),('catIzakaya','Izakaya','居酒屋'),('catCafe','Cafe','カフェ'),
+ ('catYakiniku','Yakiniku','焼肉'),('catNoodles','Udon / Soba','うどん・そば'),('catOther','Other','その他'),
+]:
+    add(k, en, ja)
 add('statusLabel', 'Status', '状態')
 
 for lang, idx in (('en', 0), ('ja', 1)):

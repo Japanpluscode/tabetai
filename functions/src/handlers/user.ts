@@ -3,6 +3,7 @@ import { AppError } from '../lib/errors';
 import { makeQrToken, qrPayload } from '../lib/qr';
 import { notify } from '../lib/notify';
 import { Deps } from './deps';
+import { applyStaffInvites } from './restaurant';
 
 export async function hasProfile(deps: Deps, uid: string) {
   return { exists: (await deps.db.doc(`users/${uid}`).get()).exists };
@@ -24,6 +25,7 @@ export async function registerUser(deps: Deps, uid: string, phone: string | unde
       subscription: { status: 'none' }, createdAt: Timestamp.fromDate(now),
     });
   });
+  await applyStaffInvites(deps, uid, phone, name);
   await notify(deps.db, deps.pusher, uid, 'N19', {}, '/home', now, false);
   return { uid, name, email, lang, phone };
 }

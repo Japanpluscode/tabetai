@@ -1627,6 +1627,426 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please confirm your phone number again.'**
   String get errReauth;
+
+  /// No description provided for @ownerStart.
+  ///
+  /// In en, this message translates to:
+  /// **'I own a restaurant'**
+  String get ownerStart;
+
+  /// No description provided for @regTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Register your restaurant'**
+  String get regTitle;
+
+  /// No description provided for @regIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the form. We review every restaurant before it appears in the app.'**
+  String get regIntro;
+
+  /// No description provided for @secInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant info'**
+  String get secInfo;
+
+  /// No description provided for @secLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get secLocation;
+
+  /// No description provided for @secHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours'**
+  String get secHours;
+
+  /// No description provided for @secDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get secDiscount;
+
+  /// No description provided for @secPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get secPhotos;
+
+  /// No description provided for @secLicense.
+  ///
+  /// In en, this message translates to:
+  /// **'Business license'**
+  String get secLicense;
+
+  /// No description provided for @nameJaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (Japanese)'**
+  String get nameJaLabel;
+
+  /// No description provided for @nameEnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (English, optional)'**
+  String get nameEnLabel;
+
+  /// No description provided for @categoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get categoryLabel;
+
+  /// No description provided for @addressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get addressLabel;
+
+  /// No description provided for @phoneShopLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant phone (optional)'**
+  String get phoneShopLabel;
+
+  /// No description provided for @useMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my current location (be at the restaurant)'**
+  String get useMyLocation;
+
+  /// No description provided for @locationSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Location saved'**
+  String get locationSet;
+
+  /// No description provided for @locationNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the location first'**
+  String get locationNeeded;
+
+  /// No description provided for @radiusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan radius (m)'**
+  String get radiusLabel;
+
+  /// No description provided for @closedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get closedDay;
+
+  /// No description provided for @opensAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens'**
+  String get opensAt;
+
+  /// No description provided for @closesAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Closes'**
+  String get closesAt;
+
+  /// No description provided for @twoDaysNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose exactly 2 discount days'**
+  String get twoDaysNeeded;
+
+  /// No description provided for @addPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get addPhoto;
+
+  /// No description provided for @coverPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'The first photo is the cover (up to 6)'**
+  String get coverPhoto;
+
+  /// No description provided for @licenseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a photo of your business license. It is only seen by our team.'**
+  String get licenseHint;
+
+  /// No description provided for @licenseNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the license photo'**
+  String get licenseNeeded;
+
+  /// No description provided for @licenseAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'License photo added'**
+  String get licenseAdded;
+
+  /// No description provided for @submitApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit for review'**
+  String get submitApplication;
+
+  /// No description provided for @applicationSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Application sent. We will tell you when it is reviewed.'**
+  String get applicationSent;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review. Your restaurant is hidden until it is approved.'**
+  String get statusPending;
+
+  /// No description provided for @statusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs changes'**
+  String get statusRejected;
+
+  /// No description provided for @statusPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Discounts are paused'**
+  String get statusPaused;
+
+  /// No description provided for @statusSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Your restaurant is suspended. Contact support.'**
+  String get statusSuspended;
+
+  /// No description provided for @pauseDiscounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause discounts'**
+  String get pauseDiscounts;
+
+  /// No description provided for @pauseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'While paused, customers cannot scan (shown as closed).'**
+  String get pauseHint;
+
+  /// No description provided for @restProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant profile'**
+  String get restProfile;
+
+  /// No description provided for @staffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff & access'**
+  String get staffTitle;
+
+  /// No description provided for @planTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan & billing'**
+  String get planTitle;
+
+  /// No description provided for @menuMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant menu'**
+  String get menuMore;
+
+  /// No description provided for @inviteStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite staff'**
+  String get inviteStaff;
+
+  /// No description provided for @staffPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number (+81...)'**
+  String get staffPhone;
+
+  /// No description provided for @roleManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Manager (edit and cancel transactions, menu)'**
+  String get roleManager;
+
+  /// No description provided for @roleStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff (view only)'**
+  String get roleStaff;
+
+  /// No description provided for @staffAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff added'**
+  String get staffAdded;
+
+  /// No description provided for @staffInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite saved. It starts when they sign up.'**
+  String get staffInvited;
+
+  /// No description provided for @staffRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get staffRemove;
+
+  /// No description provided for @staffNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No staff yet (max 5)'**
+  String get staffNone;
+
+  /// No description provided for @staffLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached 5 staff.'**
+  String get staffLimit;
+
+  /// No description provided for @planFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get planFree;
+
+  /// No description provided for @planPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get planPremium;
+
+  /// No description provided for @planCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get planCurrent;
+
+  /// No description provided for @planFreeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 6 dishes. No commission.'**
+  String get planFreeBody;
+
+  /// No description provided for @planPremiumBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited dishes and extra analytics. Price to be announced.'**
+  String get planPremiumBody;
+
+  /// No description provided for @planSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium is coming soon'**
+  String get planSoon;
+
+  /// No description provided for @replyReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get replyReview;
+
+  /// No description provided for @replyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reply (max 200 characters, once)'**
+  String get replyHint;
+
+  /// No description provided for @yourReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reply'**
+  String get yourReply;
+
+  /// No description provided for @reportReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get reportReview;
+
+  /// No description provided for @reportReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is this review abusive?'**
+  String get reportReviewHint;
+
+  /// No description provided for @reportReviewSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent to our team.'**
+  String get reportReviewSent;
+
+  /// No description provided for @errStaffLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached the limit of 5 staff.'**
+  String get errStaffLimit;
+
+  /// No description provided for @errAlreadyReplied.
+  ///
+  /// In en, this message translates to:
+  /// **'You already replied to this review.'**
+  String get errAlreadyReplied;
+
+  /// No description provided for @errAlreadyRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'This is already registered.'**
+  String get errAlreadyRegistered;
+
+  /// No description provided for @catSushi.
+  ///
+  /// In en, this message translates to:
+  /// **'Sushi'**
+  String get catSushi;
+
+  /// No description provided for @catRamen.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramen'**
+  String get catRamen;
+
+  /// No description provided for @catIzakaya.
+  ///
+  /// In en, this message translates to:
+  /// **'Izakaya'**
+  String get catIzakaya;
+
+  /// No description provided for @catCafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Cafe'**
+  String get catCafe;
+
+  /// No description provided for @catYakiniku.
+  ///
+  /// In en, this message translates to:
+  /// **'Yakiniku'**
+  String get catYakiniku;
+
+  /// No description provided for @catNoodles.
+  ///
+  /// In en, this message translates to:
+  /// **'Udon / Soba'**
+  String get catNoodles;
+
+  /// No description provided for @catOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get catOther;
 }
 
 class _AppLocalizationsDelegate

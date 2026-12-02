@@ -805,4 +805,214 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get errReauth => 'もう一度電話番号を確認してください。';
+
+  @override
+  String get ownerStart => 'レストランを運営しています';
+
+  @override
+  String get regTitle => 'レストランを登録';
+
+  @override
+  String get regIntro => 'フォームに入力してください。掲載前に審査を行います。';
+
+  @override
+  String get secInfo => '店舗情報';
+
+  @override
+  String get secLocation => '場所';
+
+  @override
+  String get secHours => '営業時間';
+
+  @override
+  String get secDiscount => '割引';
+
+  @override
+  String get secPhotos => '写真';
+
+  @override
+  String get secLicense => '営業許可証';
+
+  @override
+  String get nameJaLabel => '店名(日本語)';
+
+  @override
+  String get nameEnLabel => '店名(英語・任意)';
+
+  @override
+  String get categoryLabel => 'カテゴリ';
+
+  @override
+  String get addressLabel => '住所';
+
+  @override
+  String get phoneShopLabel => '店舗電話番号(任意)';
+
+  @override
+  String get useMyLocation => '現在地を使用(店舗で操作してください)';
+
+  @override
+  String get locationSet => '位置を保存しました';
+
+  @override
+  String get locationNeeded => '先に位置を設定してください';
+
+  @override
+  String get radiusLabel => 'スキャン範囲(m)';
+
+  @override
+  String get closedDay => '定休日';
+
+  @override
+  String get opensAt => '開店';
+
+  @override
+  String get closesAt => '閉店';
+
+  @override
+  String get twoDaysNeeded => '割引日を2日選択してください';
+
+  @override
+  String get addPhoto => '写真を追加';
+
+  @override
+  String get coverPhoto => '最初の写真がカバーになります(最大6枚)';
+
+  @override
+  String get licenseHint => '営業許可証の写真をアップロードしてください。スタッフのみが確認します。';
+
+  @override
+  String get licenseNeeded => '許可証の写真を追加してください';
+
+  @override
+  String get licenseAdded => '許可証の写真を追加しました';
+
+  @override
+  String get submitApplication => '審査に申し込む';
+
+  @override
+  String get applicationSent => '申し込みを送信しました。審査結果をお知らせします。';
+
+  @override
+  String get statusPending => '審査中です。承認されるまで表示されません。';
+
+  @override
+  String get statusRejected => '修正が必要です';
+
+  @override
+  String get statusPaused => '割引を一時停止中です';
+
+  @override
+  String get statusSuspended => '店舗は停止されています。サポートにご連絡ください。';
+
+  @override
+  String get pauseDiscounts => '割引を一時停止';
+
+  @override
+  String get pauseHint => '一時停止中はスキャンできません(閉店扱い)。';
+
+  @override
+  String get restProfile => '店舗プロフィール';
+
+  @override
+  String get staffTitle => 'スタッフとアクセス';
+
+  @override
+  String get planTitle => 'プランとお支払い';
+
+  @override
+  String get menuMore => '店舗メニュー';
+
+  @override
+  String get inviteStaff => 'スタッフを招待';
+
+  @override
+  String get staffPhone => '電話番号(+81...)';
+
+  @override
+  String get roleManager => 'マネージャー(取引の修正・取消、メニュー)';
+
+  @override
+  String get roleStaff => 'スタッフ(閲覧のみ)';
+
+  @override
+  String get staffAdded => 'スタッフを追加しました';
+
+  @override
+  String get staffInvited => '招待を保存しました。登録後に有効になります。';
+
+  @override
+  String get staffRemove => '削除';
+
+  @override
+  String get staffNone => 'スタッフはまだいません(最大5名)';
+
+  @override
+  String get staffLimit => 'スタッフは5名までです。';
+
+  @override
+  String get planFree => '無料';
+
+  @override
+  String get planPremium => 'プレミアム';
+
+  @override
+  String get planCurrent => '現在のプラン';
+
+  @override
+  String get planFreeBody => '料理6品まで。手数料なし。';
+
+  @override
+  String get planPremiumBody => '料理数無制限と分析機能。価格は後日発表。';
+
+  @override
+  String get planSoon => 'プレミアムは近日公開';
+
+  @override
+  String get replyReview => '返信';
+
+  @override
+  String get replyHint => '返信(200文字まで・1回のみ)';
+
+  @override
+  String get yourReply => 'あなたの返信';
+
+  @override
+  String get reportReview => '報告';
+
+  @override
+  String get reportReviewHint => 'このレビューが不適切な理由';
+
+  @override
+  String get reportReviewSent => '報告を送信しました。';
+
+  @override
+  String get errStaffLimit => 'スタッフは5名までです。';
+
+  @override
+  String get errAlreadyReplied => 'このレビューにはすでに返信済みです。';
+
+  @override
+  String get errAlreadyRegistered => 'すでに登録されています。';
+
+  @override
+  String get catSushi => '寿司';
+
+  @override
+  String get catRamen => 'ラーメン';
+
+  @override
+  String get catIzakaya => '居酒屋';
+
+  @override
+  String get catCafe => 'カフェ';
+
+  @override
+  String get catYakiniku => '焼肉';
+
+  @override
+  String get catNoodles => 'うどん・そば';
+
+  @override
+  String get catOther => 'その他';
 }

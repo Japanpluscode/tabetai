@@ -59,6 +59,12 @@ String errorText(BuildContext context, Object e) {
       return l.errAlreadyRated;
     case 'REAUTH_REQUIRED':
       return l.errReauth;
+    case 'STAFF_LIMIT':
+      return l.errStaffLimit;
+    case 'ALREADY_REPLIED':
+      return l.errAlreadyReplied;
+    case 'ALREADY_REGISTERED':
+      return l.errAlreadyRegistered;
     case 'NETWORK':
       return l.errNetwork;
     case 'WRONG_CODE':

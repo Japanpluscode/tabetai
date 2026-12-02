@@ -40,13 +40,14 @@ class OwnerVisit {
 }
 
 class OwnerReview {
-  final String id, comment;
+  final String id, comment, reply;
   final int stars;
   final bool hidden;
-  const OwnerReview(this.id, this.stars, this.comment, this.hidden);
+  const OwnerReview(this.id, this.stars, this.comment, this.hidden, {this.reply = ''});
   factory OwnerReview.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
     final m = d.data() ?? {};
-    return OwnerReview(d.id, ((m['stars'] ?? 0) as num).toInt(), (m['comment'] ?? '') as String, (m['hidden'] ?? false) as bool);
+    return OwnerReview(d.id, ((m['stars'] ?? 0) as num).toInt(), (m['comment'] ?? '') as String, (m['hidden'] ?? false) as bool,
+        reply: (m['ownerReply'] ?? '') as String);
   }
 }
 
@@ -77,4 +78,13 @@ List<String> reorderedIds(List<String> ids, int oldIndex, int newIndex) {
   if (newIndex > oldIndex) newIndex -= 1;
   out.insert(newIndex, out.removeAt(oldIndex));
   return out;
+}
+
+class OwnerStaff {
+  final String uid, role, name, phoneLast4;
+  const OwnerStaff(this.uid, this.role, this.name, this.phoneLast4);
+  factory OwnerStaff.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
+    final m = d.data() ?? {};
+    return OwnerStaff(d.id, (m['role'] ?? 'staff') as String, (m['name'] ?? '') as String, (m['phoneLast4'] ?? '') as String);
+  }
 }

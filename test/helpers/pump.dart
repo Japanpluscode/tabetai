@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -35,6 +36,27 @@ Future<void> pumpApp(WidgetTester t, Widget child, {List<Override> overrides = c
       supportedLocales: const [Locale('en'), Locale('ja')],
       localizationsDelegates: localizationsForTest,
       home: Scaffold(body: child),
+    ),
+  ));
+}
+
+
+/// Like [pumpApp] but with a router (for pages that call context.go / pop) and a tall screen.
+Future<void> pumpRouted(WidgetTester t, Widget child, {List<Override> overrides = const [], String lang = 'en'}) async {
+  t.view.physicalSize = const Size(800, 6000);
+  t.view.devicePixelRatio = 1;
+  addTearDown(t.view.reset);
+  final router = GoRouter(routes: [
+    GoRoute(path: '/', builder: (_, __) => child),
+    GoRoute(path: '/owner', builder: (_, __) => const Scaffold(body: Text('OWNER HOME'))),
+  ]);
+  await t.pumpWidget(ProviderScope(
+    overrides: overrides,
+    child: MaterialApp.router(
+      routerConfig: router,
+      locale: Locale(lang),
+      supportedLocales: const [Locale('en'), Locale('ja')],
+      localizationsDelegates: localizationsForTest,
     ),
   ));
 }

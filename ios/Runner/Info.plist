@@ -78,5 +78,7 @@
 	<array><string>remote-notification</string></array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Tabetai uses your photos only when you choose pictures for your restaurant.</string>
 </dict>
 </plist>

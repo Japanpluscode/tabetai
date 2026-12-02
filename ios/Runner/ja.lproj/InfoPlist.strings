@@ -1,2 +1,3 @@
 "NSLocationWhenInUseUsageDescription" = "Tabetaiは、スキャン時にのみ位置情報を使用し、お店にいることを確認します。";
 "NSCameraUsageDescription" = "Tabetaiは、お店のQRコードの読み取りとお会計の撮影にカメラを使用します。";
+"NSPhotoLibraryUsageDescription" = "Tabetaiは、店舗の写真を選択するときにのみ写真ライブラリを使用します。";

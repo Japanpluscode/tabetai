@@ -826,4 +826,221 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errReauth => 'Please confirm your phone number again.';
+
+  @override
+  String get ownerStart => 'I own a restaurant';
+
+  @override
+  String get regTitle => 'Register your restaurant';
+
+  @override
+  String get regIntro =>
+      'Fill in the form. We review every restaurant before it appears in the app.';
+
+  @override
+  String get secInfo => 'Restaurant info';
+
+  @override
+  String get secLocation => 'Location';
+
+  @override
+  String get secHours => 'Opening hours';
+
+  @override
+  String get secDiscount => 'Discount';
+
+  @override
+  String get secPhotos => 'Photos';
+
+  @override
+  String get secLicense => 'Business license';
+
+  @override
+  String get nameJaLabel => 'Name (Japanese)';
+
+  @override
+  String get nameEnLabel => 'Name (English, optional)';
+
+  @override
+  String get categoryLabel => 'Category';
+
+  @override
+  String get addressLabel => 'Address';
+
+  @override
+  String get phoneShopLabel => 'Restaurant phone (optional)';
+
+  @override
+  String get useMyLocation => 'Use my current location (be at the restaurant)';
+
+  @override
+  String get locationSet => 'Location saved';
+
+  @override
+  String get locationNeeded => 'Set the location first';
+
+  @override
+  String get radiusLabel => 'Scan radius (m)';
+
+  @override
+  String get closedDay => 'Closed';
+
+  @override
+  String get opensAt => 'Opens';
+
+  @override
+  String get closesAt => 'Closes';
+
+  @override
+  String get twoDaysNeeded => 'Choose exactly 2 discount days';
+
+  @override
+  String get addPhoto => 'Add photo';
+
+  @override
+  String get coverPhoto => 'The first photo is the cover (up to 6)';
+
+  @override
+  String get licenseHint =>
+      'Upload a photo of your business license. It is only seen by our team.';
+
+  @override
+  String get licenseNeeded => 'Add the license photo';
+
+  @override
+  String get licenseAdded => 'License photo added';
+
+  @override
+  String get submitApplication => 'Submit for review';
+
+  @override
+  String get applicationSent =>
+      'Application sent. We will tell you when it is reviewed.';
+
+  @override
+  String get statusPending =>
+      'Under review. Your restaurant is hidden until it is approved.';
+
+  @override
+  String get statusRejected => 'Needs changes';
+
+  @override
+  String get statusPaused => 'Discounts are paused';
+
+  @override
+  String get statusSuspended =>
+      'Your restaurant is suspended. Contact support.';
+
+  @override
+  String get pauseDiscounts => 'Pause discounts';
+
+  @override
+  String get pauseHint =>
+      'While paused, customers cannot scan (shown as closed).';
+
+  @override
+  String get restProfile => 'Restaurant profile';
+
+  @override
+  String get staffTitle => 'Staff & access';
+
+  @override
+  String get planTitle => 'Plan & billing';
+
+  @override
+  String get menuMore => 'Restaurant menu';
+
+  @override
+  String get inviteStaff => 'Invite staff';
+
+  @override
+  String get staffPhone => 'Phone number (+81...)';
+
+  @override
+  String get roleManager => 'Manager (edit and cancel transactions, menu)';
+
+  @override
+  String get roleStaff => 'Staff (view only)';
+
+  @override
+  String get staffAdded => 'Staff added';
+
+  @override
+  String get staffInvited => 'Invite saved. It starts when they sign up.';
+
+  @override
+  String get staffRemove => 'Remove';
+
+  @override
+  String get staffNone => 'No staff yet (max 5)';
+
+  @override
+  String get staffLimit => 'You reached 5 staff.';
+
+  @override
+  String get planFree => 'Free';
+
+  @override
+  String get planPremium => 'Premium';
+
+  @override
+  String get planCurrent => 'Your plan';
+
+  @override
+  String get planFreeBody => 'Up to 6 dishes. No commission.';
+
+  @override
+  String get planPremiumBody =>
+      'Unlimited dishes and extra analytics. Price to be announced.';
+
+  @override
+  String get planSoon => 'Premium is coming soon';
+
+  @override
+  String get replyReview => 'Reply';
+
+  @override
+  String get replyHint => 'Your reply (max 200 characters, once)';
+
+  @override
+  String get yourReply => 'Your reply';
+
+  @override
+  String get reportReview => 'Report';
+
+  @override
+  String get reportReviewHint => 'Why is this review abusive?';
+
+  @override
+  String get reportReviewSent => 'Report sent to our team.';
+
+  @override
+  String get errStaffLimit => 'You reached the limit of 5 staff.';
+
+  @override
+  String get errAlreadyReplied => 'You already replied to this review.';
+
+  @override
+  String get errAlreadyRegistered => 'This is already registered.';
+
+  @override
+  String get catSushi => 'Sushi';
+
+  @override
+  String get catRamen => 'Ramen';
+
+  @override
+  String get catIzakaya => 'Izakaya';
+
+  @override
+  String get catCafe => 'Cafe';
+
+  @override
+  String get catYakiniku => 'Yakiniku';
+
+  @override
+  String get catNoodles => 'Udon / Soba';
+
+  @override
+  String get catOther => 'Other';
 }

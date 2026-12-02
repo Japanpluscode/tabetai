@@ -1,52 +1,51 @@
-# TODO for you (things only you can provide)
+# TODO for you (things only you can provide or decide)
 
-Status: [ ] open  [x] done
+## 1. Do first (nothing else works without these)
+- [ ] **Package ID**: confirm `com.tabetaiapp.app` (temporary, same for Android and iOS). Change it BEFORE step 2 if you want another. Buy tabetaiapp.com if you keep it.
+- [ ] **Firebase project** (Blaze plan, needed for Cloud Functions). Firestore in region `asia-northeast1` (Native mode). Enable: Authentication (Phone), Firestore, Storage, Functions, Cloud Messaging, App Check, Remote Config, Crashlytics, Analytics.
+- [ ] Add the Android app (ID above). Run `dart pub global activate flutterfire_cli`, then `flutterfire configure` in the project folder. It replaces `lib/firebase_options.dart` and adds `google-services.json`.
+- [ ] **Gemini API key**.
+- [ ] Install the Firebase CLI, then: `firebase login`, `firebase use <project-id>`, `firebase functions:secrets:set QR_SECRET` (any long random text), `firebase functions:secrets:set GEMINI_API_KEY`.
+- [ ] Deploy: `firebase deploy --only functions,firestore:rules,firestore:indexes,storage`.
+- [ ] App Check: for debug runs on Android, register the debug token shown in the log (Firebase console > App Check).
+- [ ] Run on a real Android phone from Android Studio. **Send me any build error.**
 
-## Needed soon
-- [ ] Confirm package ID `com.tabetaiapp.app` (currently temporary, same for Android and iOS). Change it BEFORE creating the Firebase project if you want another.
-- [ ] Buy tabetaiapp.com (only if you keep that ID).
-- [ ] Create Firebase project (Blaze plan needed for Cloud Functions), region asia-northeast1.
-      Enable: Auth (Phone), Firestore, Storage, Functions, Messaging, App Check, Remote Config, Crashlytics, Analytics.
-- [ ] Add Android app (ID above) -> give me `google-services.json` (or place in `android/app/`).
-- [ ] Add iOS app (ID above) -> `GoogleService-Info.plist` (place in `ios/Runner/` on the Mac).
-- [ ] Run `dart pub global activate flutterfire_cli` then `flutterfire configure` (replaces `lib/firebase_options.dart`).
-- [ ] Gemini API key (store as a Firebase secret, never in the app).
-
-## Cloud Functions (after the Firebase project exists)
-- [ ] `firebase login`, then `firebase use <your-project-id>`.
-- [ ] Set secrets: `firebase functions:secrets:set QR_SECRET` (any long random text) and `firebase functions:secrets:set GEMINI_API_KEY`.
-- [ ] Confirm the Gemini model name (default `gemini-2.5-flash`; change with the `GEMINI_MODEL` param).
-- [ ] `firebase deploy --only functions,firestore:rules,firestore:indexes,storage`.
-- [ ] Create `config/app` in Firestore: `{ freeViewLimit: 5 }` (optional, 5 is the default).
-- [ ] Create the Firestore database in region asia-northeast1 (Native mode) before deploying.
-- [ ] Create a test restaurant document by hand (or wait for owner onboarding): fields in blueprint section 9; `hours` format: `{"0":[{"open":"11:00","close":"22:00"}], ...}` keyed by weekday (0 = Sunday); empty `hours` = always open.
-
-## Later
-- [ ] iOS App Store URL for the update screen (`K.iosStoreUrl` in `lib/core/constants.dart`).
-- [ ] In Firebase Remote Config add the string `minVersion` (e.g. `1.0.0`). Raise it to force an update.
-- [ ] Logo (app icon + splash), images for pages.
-- [ ] Final subscription prices; store accounts (Google Play, Apple) and product IDs.
-- [ ] Restaurant Premium price and billing method.
-- [ ] Terms, Privacy, FAQ text (JA + EN); legal entity name and address (特定商取引法 page).
+## 2. Needed before launch
+- [ ] Logo (app icon + splash) and your images.
+- [ ] Final subscription prices and store accounts (Google Play, Apple). Create the two subscription products and tell me their IDs (now placeholders `tabetai_monthly`, `tabetai_yearly`).
+- [ ] Store credentials so I can finish receipt checking: Apple (App Store Server API key + issuer + key ID) and Google (service account with Play access). Until then `verifyPurchase` refuses everything (`NOT_CONFIGURED`), so nobody can subscribe.
+- [ ] Terms, Privacy and FAQ final text (JA + EN); legal entity name and address (特定商取引法 page). Pages show a placeholder now.
 - [ ] Support email.
-- [ ] Google Maps key (only if you want the Nearby map).
-- [ ] Decide: geofence default (100 m), Gemini monthly cost cap.
+- [ ] iOS App Store URL for the update screen (`K.iosStoreUrl` in `lib/core/constants.dart`).
+- [ ] Firebase Remote Config: add string `minVersion` (e.g. `1.0.0`). Raise it to force an update.
+- [ ] Premium price for restaurants and how it is billed (store or web). Plan screen shows "coming soon".
+- [ ] Google Maps key, only if you want the Nearby map (not built; list only).
 
-## Mac / iOS (after Android works)
-- [ ] `flutter pub get` then `cd ios && pod install`.
-- [ ] Xcode: add `en.lproj` and `ja.lproj` `InfoPlist.strings` to the Runner target.
-- [ ] Xcode capabilities: Push Notifications, In-App Purchase, App Attest.
-- [ ] Set your Apple Team for signing.
+## 3. Admin work (you, in the Firebase console)
+- [ ] Make yourself admin: `GOOGLE_CLOUD_PROJECT=<project-id> node tools/set-admin.mjs <your-uid>` (sign out and in after).
+- [ ] There is no admin screen. Admin actions exist as functions: `adminApproveRestaurant`, `adminRejectRestaurant`, `adminSetRestaurantSuspended`, `adminHideRating`, `adminResolveReport`, `adminReviewHeldVisit`. Tell me if you want an admin screen in the app or a small web page.
+- [ ] New restaurants stay hidden until approved. The business license photo is at Storage `restaurant-private/<restaurantId>/license.jpg` (readable only in the console).
+- [ ] Create `config/app` in Firestore: `{ freeViewLimit: 5 }` (optional, 5 is the default).
+
+## 4. Decisions I need from you
+- [ ] When a restaurant edits or cancels a visit where a **coupon** was used: should the customer get the coupon back? (now: no, it stays used)
+- [ ] The 6-dish free limit is checked in the app only. Keep, or move dish writes behind a Cloud Function so it cannot be bypassed?
+- [ ] Held visits (over ¥200,000, or impossible travel) wait for `adminReviewHeldVisit`. OK?
+- [ ] Restaurant categories are a fixed list (Sushi, Ramen, Izakaya, Cafe, Yakiniku, Udon / Soba, Other). Want others?
+
+## 5. Mac / iOS (after Android works)
+See `docs/MAC_CHECKLIST.md`.
+
+## Assumptions I made (tell me if you disagree)
+- Unpaid users may scan until their free views run out (more than 5 views and no subscription = `SUBSCRIPTION_REQUIRED`).
+- Photo capture time (EXIF) is read as Japan time. Bill photos are deleted from Storage after a retake result so the customer can upload again.
+- `deleteAccount` needs a sign-in from the last 5 minutes (the app asks for a fresh SMS code first).
+- `scheduleDiscountChange` also takes `minPurchase`; the next change is allowed 2 months after the start date; refusal code `CHANGE_TOO_SOON` with `nextAllowed`.
+- `rotateQrSlot` is a callable function (not an HTTP GET).
+- Opening hours format: `{"0":[{"open":"11:00","close":"22:00"}], ...}` (0 = Sunday); empty = always open. The editor keeps one range per day.
+- Restaurant location is pinned with "use my current location" (be at the restaurant); the admin checks it. No map picker.
+- One restaurant per owner account for now.
+- Skipped: IP rate limit (needs the IP), audit-log cleanup after 3 years, restaurant photos by managers (owner only).
 
 ## Notes
-- Server rules I assumed (scan): unpaid users may scan until their free views run out (more than 5 views and no subscription = SUBSCRIPTION_REQUIRED). EXIF capture time is read as Japan time. Bill photos are deleted from Storage after a retake result so the customer can upload again (storage rules allow create only). Over-¥200,000 and impossible-travel visits are `held`: no stamp, no coupon use, until an admin tool exists (not built).
-- Functions now built: all callables in blueprint section 10 and all scheduled jobs. Skipped: IP rate limit (F15, needs the IP), audit-log cleanup after 3 years, owner reply/report on reviews (no contract), admin tools (held visits, fraud reports, restaurant approval).
-- `verifyPurchase` refuses everything (`NOT_CONFIGURED`) until the store verifier is written: it needs your Apple (App Store Server API key) and Google (service account) credentials plus the final product IDs. The store webhook endpoints (App Store Notifications v2, Google RTDN) are not exposed yet for the same reason; the update logic exists and is tested (`applyStoreEvent`).
-- Open question: when a restaurant edits a coupon visit below the minimum, or cancels a coupon visit, the coupon stays "used" (blueprint is silent). Tell me if it should be given back.
-- Edit above the minimum after a below-minimum edit does not give the stamp back (kept simple).
-- Rating note: restaurants' average is a running average rounded to 2 decimals.
-- Android build was NOT run here (no Android SDK in this environment): first `flutter run` on your machine may need small Gradle fixes. Tell me the error and I will fix it.
-- Server rules I assumed (tell me if you disagree): `deleteAccount` requires a recent sign-in (the app re-checks the SMS code first); `scheduleDiscountChange` also takes `minPurchase` and returns `effectiveOn` as `YYYY-MM-DD`, and refuses with code `CHANGE_TOO_SOON` + `nextAllowed`; `rotateQrSlot` is a callable function (not a GET).
-- Gap in the blueprint: the 6-dish free limit can't be enforced by Firestore rules (dish writes are direct). Decide: keep as is, or move dish writes behind a Cloud Function.
-- Blueprint lists owner reply/report on reviews but defines no function for it, so it is not built yet.
-- Flutter 3.50 is used. `material.dart` deprecation notices are silenced in `analysis_options.yaml`.
+- The Android build was NOT run (no Android SDK where this was written). Flutter 3.50 deprecation notices are silenced in `analysis_options.yaml`.

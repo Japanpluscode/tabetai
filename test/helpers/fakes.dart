@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tabetai/models/models.dart';
 import 'package:tabetai/services/auth_service.dart';
+import 'dart:io';
 import 'package:tabetai/services/owner_service.dart';
+import 'package:tabetai/services/photo_picker.dart';
 import 'package:tabetai/services/repositories.dart';
 import 'package:tabetai/services/scan_service.dart';
 
@@ -87,6 +89,60 @@ class FakeOwner extends Fake implements OwnerService {
   Future<void> updateDish(String rid, String id, {String? name, int? price, bool? hidden}) async =>
       calls.add('update:$id:$name:$price:$hidden');
 
+  Map<String, dynamic>? registered;
+  bool failNextUpload = false;
+  int uploads = 0;
+  final updates = <Map<String, dynamic>>[];
+  String inviteResult = 'invited';
+
+  @override
+  Future<String> registerRestaurant(Map<String, dynamic> data) async {
+    if (failWith != null) throw failWith!;
+    registered = data;
+    calls.add('register');
+    return 'newrid';
+  }
+
+  @override
+  Future<String> uploadPhoto(String rid, File f) async {
+    if (failNextUpload) {
+      failNextUpload = false;
+      throw AppError('NETWORK');
+    }
+    return 'https://x/photo${++uploads}.jpg';
+  }
+
+  @override
+  Future<String> uploadLicense(String rid, File f) async => 'restaurant-private/$rid/license.jpg';
+
+  @override
+  Future<void> updateRestaurant(String rid, Map<String, dynamic> fields) async {
+    updates.add({'rid': rid, ...fields});
+    calls.add('updateRestaurant');
+  }
+
+  @override
+  Future<void> setPaused(String rid, bool paused) async => calls.add('paused:$paused');
+
+  @override
+  Future<String> inviteStaff(String rid, String phone, String role) async {
+    if (failWith != null) throw failWith!;
+    calls.add('invite:$phone:$role');
+    return inviteResult;
+  }
+
+  @override
+  Future<void> removeStaff(String rid, String staffUid) async => calls.add('removeStaff:$staffUid');
+
+  @override
+  Future<void> replyToReview(String visitId, String text) async {
+    if (failWith != null) throw failWith!;
+    calls.add('reply:$visitId:$text');
+  }
+
+  @override
+  Future<void> reportReview(String visitId, String reason) async => calls.add('reportReview:$visitId:$reason');
+
   @override
   Future<void> reorderDishes(String rid, List<String> idsInOrder) async => calls.add('reorder:${idsInOrder.join(',')}');
 }
@@ -97,3 +153,10 @@ Restaurant testRestaurant({String plan = 'free', int percent = 20, int minPurcha
       lat: 35, lng: 139, radiusM: 100, ratingAvg: 4, percent: percent, ratingCount: 3, minPurchase: minPurchase,
       discountDays: days, hours: const {}, plan: plan, pendingChange: pending,
     );
+
+
+class FakePicker extends Fake implements PhotoPicker {
+  int picks = 0;
+  @override
+  Future<File?> pick({bool camera = false}) async => File('/tmp/fake_${picks++}.jpg');
+}

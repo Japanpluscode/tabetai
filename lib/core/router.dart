@@ -13,7 +13,9 @@ import '../features/home/shell.dart';
 import '../features/notifications/notifications_page.dart';
 import '../features/onboarding/onboarding_page.dart';
 import '../features/owner/owner_pages.dart';
+import '../features/owner/owner_extra_pages.dart';
 import '../features/owner/owner_qr_page.dart';
+import '../features/owner/register_restaurant_page.dart';
 import '../features/profile/edit_profile_page.dart';
 import '../features/profile/profile_page.dart';
 import '../features/receipts/receipts_pages.dart';
@@ -103,6 +105,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/support', builder: (_, __) => const SupportPage()),
       GoRoute(path: '/report', builder: (_, s) => ReportPage(visitId: s.uri.queryParameters['visit'])),
       GoRoute(path: '/owner', builder: (_, __) => const OwnerDashboard()),
+      GoRoute(path: '/owner/register', builder: (_, __) => const RegisterRestaurantPage()),
+      GoRoute(path: '/owner/profile', builder: (_, s) => EditRestaurantPage(rid: s.uri.queryParameters['rid'] ?? '')),
+      GoRoute(path: '/owner/staff', builder: (_, s) => StaffPage(rid: s.uri.queryParameters['rid'] ?? '')),
+      GoRoute(path: '/owner/plan', builder: (_, s) => PlanPage(rid: s.uri.queryParameters['rid'] ?? '')),
       GoRoute(path: '/owner/qr', builder: (_, s) => OwnerQrPage(rid: s.uri.queryParameters['rid'] ?? '')),
     ],
   );
