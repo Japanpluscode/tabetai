@@ -55,6 +55,8 @@ class SettingsPage extends ConsumerWidget {
         ListTile(title: Text(l.deleteAccount, style: const TextStyle(color: T.red)), onTap: () => showDeleteAccountDialog(context)),
         group(l.about),
         const ListTile(title: Text('Tabetai 1.0.0')),
+        // Without a verified phone nobody could sign back in, so sign-out is hidden.
+        if (user?.phone.isNotEmpty ?? false)
         ListTile(
           title: Text(l.signOut),
           onTap: () async {

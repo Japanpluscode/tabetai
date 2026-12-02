@@ -46,6 +46,11 @@ describe('registerRestaurant', () => {
     assert.equal((await db.collection('restaurants').get()).size, 0);
     assert.equal((await db.doc('users/own').get()).get('role'), 'customer');
   });
+  test('the owner must have a verified phone', async () => {
+    await seedUser('nophone', { phone: '' });
+    assert.equal((await code(rest.registerRestaurant(env.deps, 'nophone', input()))).code, 'PHONE_REQUIRED');
+    assert.equal((await db.collection('restaurants').get()).size, 0);
+  });
   test('one restaurant per owner; unknown user', async () => {
     await rest.registerRestaurant(env.deps, 'own', input());
     assert.equal((await code(rest.registerRestaurant(env.deps, 'own', input()))).code, 'ALREADY_REGISTERED');

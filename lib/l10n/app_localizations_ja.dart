@@ -1015,4 +1015,42 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get catOther => 'その他';
+
+  @override
+  String get haveAccount => 'すでにアカウントをお持ちの方';
+
+  @override
+  String get signInTitle => 'ログイン';
+
+  @override
+  String get signInBody => 'アカウントの電話番号を入力してください。';
+
+  @override
+  String get verifyPhoneTitle => '電話番号を確認';
+
+  @override
+  String get verifyPhoneBody =>
+      'ありがとうございます！割引を使うために電話番号を確認してください。1つの電話番号につき1つのアカウントのみ利用できます。';
+
+  @override
+  String get verifyPhoneBodyScan =>
+      'お店でスキャンするには、先に電話番号を確認してください。1つの電話番号につき1つのアカウントのみ利用できます。';
+
+  @override
+  String get verifyPhoneRow => '電話番号を確認';
+
+  @override
+  String get existingAccountFound => '既存のアカウントが見つかりログインしました。定期購読を復元しています…';
+
+  @override
+  String get errPhoneRequired => '続けるには電話番号の確認が必要です。';
+
+  @override
+  String get errPhoneInUse => 'この電話番号は別のアカウントで使用されています。';
+
+  @override
+  String get phoneVerified => '電話番号を確認しました';
+
+  @override
+  String get deleteNoPhoneBody => 'アカウントと個人データが削除されます。この操作は元に戻せません。';
 }

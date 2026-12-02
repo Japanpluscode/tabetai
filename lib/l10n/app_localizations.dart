@@ -2047,6 +2047,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other'**
   String get catOther;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get haveAccount;
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signInTitle;
+
+  /// No description provided for @signInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the phone number of your account.'**
+  String get signInBody;
+
+  /// No description provided for @verifyPhoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your phone'**
+  String get verifyPhoneTitle;
+
+  /// No description provided for @verifyPhoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! Please verify your phone number to start using your discounts. One phone number can only be used for one account.'**
+  String get verifyPhoneBody;
+
+  /// No description provided for @verifyPhoneBodyScan.
+  ///
+  /// In en, this message translates to:
+  /// **'To scan at a restaurant, verify your phone number first. One phone number can only be used for one account.'**
+  String get verifyPhoneBodyScan;
+
+  /// No description provided for @verifyPhoneRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify phone number'**
+  String get verifyPhoneRow;
+
+  /// No description provided for @existingAccountFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We found your existing account and signed you in. Restoring your subscription…'**
+  String get existingAccountFound;
+
+  /// No description provided for @errPhoneRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your phone number to continue.'**
+  String get errPhoneRequired;
+
+  /// No description provided for @errPhoneInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone number already belongs to another account.'**
+  String get errPhoneInUse;
+
+  /// No description provided for @phoneVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone verified'**
+  String get phoneVerified;
+
+  /// No description provided for @deleteNoPhoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and personal data will be removed. This cannot be undone.'**
+  String get deleteNoPhoneBody;
 }
 
 class _AppLocalizationsDelegate

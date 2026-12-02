@@ -3,6 +3,7 @@ import 'package:tabetai/models/models.dart';
 import 'package:tabetai/services/auth_service.dart';
 import 'dart:io';
 import 'package:tabetai/services/owner_service.dart';
+import 'package:tabetai/services/paywall_service.dart';
 import 'package:tabetai/services/photo_picker.dart';
 import 'package:tabetai/services/repositories.dart';
 import 'package:tabetai/services/scan_service.dart';
@@ -10,11 +11,19 @@ import 'package:tabetai/services/scan_service.dart';
 class FakeAuth extends Fake implements AuthService {
   String? phone = '+819012345678';
   bool sent = false, reauthed = false, signedOut = false;
-  String? failWith; // error code thrown by reauthenticate
+  String? failWith; // 'WRONG_CODE' for reauth/link, 'SEND' for sendCode
+  // sign-up and phone linking
+  final signUps = <List<String>>[];
+  LinkResult linkResult = LinkResult.linked;
+  String? linkError;
+  bool lastSendWasLink = false;
+  void Function(LinkResult)? autoCallback;
   @override
   String? get currentPhone => phone;
   @override
-  Future<void> sendCode(String p, {required void Function() onSent, required void Function(AppError) onError}) async {
+  Future<void> sendCode(String p, {required void Function() onSent, required void Function(AppError) onError, bool link = false, void Function(LinkResult)? onAuto}) async {
+    lastSendWasLink = link;
+    autoCallback = onAuto;
     if (failWith == 'SEND') return onError(AppError('TOO_MANY'));
     sent = true;
     onSent();
@@ -24,6 +33,18 @@ class FakeAuth extends Fake implements AuthService {
   Future<void> reauthenticate(String code) async {
     if (failWith == 'WRONG_CODE') throw AppError('WRONG_CODE');
     reauthed = true;
+  }
+
+  @override
+  Future<LinkResult> linkPhone(String code) async {
+    if (linkError != null) throw AppError(linkError!);
+    return linkResult;
+  }
+
+  @override
+  Future<void> signUp(String name, String email, String lang) async {
+    if (failWith == 'SIGNUP') throw AppError('NETWORK');
+    signUps.add([name, email, lang]);
   }
 
   @override
@@ -159,4 +180,11 @@ class FakePicker extends Fake implements PhotoPicker {
   int picks = 0;
   @override
   Future<File?> pick({bool camera = false}) async => File('/tmp/fake_${picks++}.jpg');
+}
+
+
+class FakePaywall extends Fake implements PaywallService {
+  int restores = 0;
+  @override
+  Future<void> restore() async => restores++;
 }

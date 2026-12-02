@@ -1,0 +1,294 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tabetai/core/router.dart';
+import 'package:tabetai/features/auth/auth_pages.dart';
+import 'package:tabetai/features/auth/verify_phone_page.dart';
+import 'package:tabetai/features/onboarding/onboarding_page.dart';
+import 'package:tabetai/features/profile/profile_page.dart';
+import 'package:tabetai/features/settings/delete_account_dialog.dart';
+import 'package:tabetai/models/models.dart';
+import 'package:tabetai/services/auth_service.dart';
+import 'package:tabetai/services/providers.dart';
+import 'helpers/fakes.dart';
+import 'helpers/pump.dart';
+
+void main() {
+  group('routeRedirect', () {
+    String? r(String loc, {bool signedIn = true, bool done = true, bool? exists = true, bool needsPhone = false}) =>
+        routeRedirect(signedIn: signedIn, onboardingDone: done, profileExists: exists, needsPhone: needsPhone, loc: loc);
+
+    test('first launch: the intro, only the intro', () {
+      expect(r('/home', signedIn: false, done: false), '/onboarding');
+      expect(r('/register', signedIn: false, done: false), '/onboarding');
+      expect(r('/onboarding', signedIn: false, done: false), isNull);
+    });
+    test('after the intro it never shows again: signed-out users go to sign-up', () {
+      expect(r('/home', signedIn: false), '/register');
+      expect(r('/onboarding', signedIn: false), '/register');
+      expect(r('/register', signedIn: false), isNull);
+    });
+    test('"I already have an account" (/signin) is always reachable while signed out', () {
+      expect(r('/signin', signedIn: false), isNull);
+      expect(r('/signin', signedIn: false, done: false), isNull);
+    });
+    test('signed in with a profile: auth screens bounce to home, the app is open', () {
+      for (final loc in ['/onboarding', '/signin', '/register']) {
+        expect(r(loc), '/home', reason: loc);
+      }
+      expect(r('/home'), isNull);
+      expect(r('/restaurant/abc'), isNull);
+    });
+    test('signed in but no profile yet: sign-up', () {
+      expect(r('/home', exists: false), '/register');
+      expect(r('/register', exists: false), isNull);
+    });
+    test('profile still loading: do not move the user', () {
+      expect(r('/home', exists: null), isNull);
+    });
+    test('paid but no verified phone: the phone step and nothing else', () {
+      for (final loc in ['/home', '/scan', '/restaurants', '/profile', '/register', '/settings']) {
+        expect(r(loc, needsPhone: true), '/verify-phone', reason: loc);
+      }
+      expect(r('/verify-phone', needsPhone: true), isNull);
+    });
+    test('the phone step can be opened freely by people who are not forced (to scan)', () {
+      expect(r('/verify-phone'), isNull);
+    });
+  });
+
+  group('needsPhoneProvider', () {
+    Future<bool> needs({required bool? exists, required String sub, required String phone}) async {
+      final c = ProviderContainer(overrides: [
+        profileExistsProvider.overrideWith((_) => Stream.value(exists)),
+        userProvider.overrideWith((_) => Stream.value(AppUser(
+              uid: 'u', name: 'n', phone: phone, email: '', lang: 'en', role: 'customer', freeViews: 0, subStatus: sub, subExpires: null, notifPrefs: const {}))),
+      ]);
+      addTearDown(c.dispose);
+      await c.read(profileExistsProvider.future);
+      await c.read(userProvider.future);
+      return c.read(needsPhoneProvider);
+    }
+
+    test('only paid + no phone', () async {
+      expect(await needs(exists: true, sub: 'active', phone: ''), true);
+      expect(await needs(exists: true, sub: 'grace', phone: ''), true);
+      expect(await needs(exists: true, sub: 'active', phone: '+8190'), false);
+      expect(await needs(exists: true, sub: 'none', phone: ''), false);
+      expect(await needs(exists: true, sub: 'expired', phone: ''), false);
+      expect(await needs(exists: false, sub: 'active', phone: ''), false);
+      expect(await needs(exists: null, sub: 'active', phone: ''), false);
+    });
+  });
+
+  group('onboarding', () {
+    setUp(() => SharedPreferences.setMockInitialValues({}));
+
+    testWidgets('after the last slide: sign-up, and it is remembered as done', (t) async {
+      await pumpRouted(t, const OnboardingPage(), extraRoutes: ['/register', '/signin']);
+      for (var i = 0; i < 4; i++) {
+        await t.tap(find.text('Next'));
+        await t.pumpAndSettle();
+      }
+      await t.tap(find.text('Get started'));
+      await t.pumpAndSettle();
+      expect(find.text('AT /register'), findsOneWidget);
+      expect(onboardingDone, true);
+      expect((await SharedPreferences.getInstance()).getBool('tabetai_onboarding_done'), true);
+    });
+
+    testWidgets('Skip does the same', (t) async {
+      await pumpRouted(t, const OnboardingPage(), extraRoutes: ['/register']);
+      await t.tap(find.text('Skip'));
+      await t.pumpAndSettle();
+      expect(find.text('AT /register'), findsOneWidget);
+    });
+
+    testWidgets('"I already have an account" goes to sign-in', (t) async {
+      await pumpRouted(t, const OnboardingPage(), extraRoutes: ['/signin']);
+      await t.tap(find.byKey(const Key('haveAccount')));
+      await t.pumpAndSettle();
+      expect(find.text('AT /signin'), findsOneWidget);
+    });
+  });
+
+  group('sign-up (no phone field)', () {
+    late FakeAuth auth;
+    setUp(() => auth = FakeAuth());
+    List<Override> ov() => [authServiceProvider.overrideWithValue(auth)];
+
+    testWidgets('has no phone field; needs a name and the terms', (t) async {
+      await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/home', '/signin']);
+      expect(find.text('Phone number'), findsNothing);
+      expect(find.textContaining('+81'), findsNothing);
+      bool enabled() => t.widget<ElevatedButton>(find.byKey(const Key('regCreate'))).onPressed != null;
+      expect(enabled(), false);
+      await t.enterText(find.byKey(const Key('regName')), 'Hana');
+      await t.pump();
+      expect(enabled(), false, reason: 'terms not accepted');
+      await t.tap(find.byKey(const Key('regTerms')));
+      await t.pump();
+      expect(enabled(), true);
+    });
+
+    testWidgets('creates the account with name, email and the app language', (t) async {
+      await pumpRouted(t, const RegisterPage(), overrides: [...ov(), localeProvider.overrideWith((_) => LocaleNotifier())], extraRoutes: ['/home', '/signin']);
+      await t.enterText(find.byKey(const Key('regName')), ' Hana ');
+      await t.enterText(find.byKey(const Key('regEmail')), 'h@x.com');
+      await t.tap(find.byKey(const Key('regTerms')));
+      await t.pump();
+      await t.tap(find.byKey(const Key('regCreate')));
+      await t.pumpAndSettle();
+      expect(auth.signUps.single.sublist(0, 2), ['Hana', 'h@x.com']);
+      expect(find.text('AT /home'), findsOneWidget);
+    });
+
+    testWidgets('a failure is shown and nothing moves on', (t) async {
+      auth.failWith = 'SIGNUP';
+      await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/home']);
+      await t.enterText(find.byKey(const Key('regName')), 'Hana');
+      await t.tap(find.byKey(const Key('regTerms')));
+      await t.pump();
+      await t.tap(find.byKey(const Key('regCreate')));
+      await t.pumpAndSettle();
+      expect(find.text('AT /home'), findsNothing);
+      expect(find.textContaining('connection', findRichText: true), findsWidgets);
+    });
+
+    testWidgets('"I already have an account" link', (t) async {
+      await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/signin']);
+      await t.tap(find.byKey(const Key('regHaveAccount')));
+      await t.pumpAndSettle();
+      expect(find.text('AT /signin'), findsOneWidget);
+    });
+  });
+
+  group('verify phone (after payment)', () {
+    late FakeAuth auth;
+    late FakePaywall pay;
+    setUp(() {
+      auth = FakeAuth();
+      pay = FakePaywall();
+    });
+    List<Override> ov({bool forced = true}) => [
+          authServiceProvider.overrideWithValue(auth),
+          paywallServiceProvider.overrideWithValue(pay),
+          needsPhoneProvider.overrideWithValue(forced),
+        ];
+    Future<void> sendAndEnter(WidgetTester t, {String code = '123456'}) async {
+      await t.enterText(find.byKey(const Key('verifyPhone')), '09012345678');
+      await t.tap(find.byKey(const Key('verifyGo')));
+      await t.pumpAndSettle();
+      await t.enterText(find.byKey(const Key('verifyCode')), code);
+      await t.tap(find.byKey(const Key('verifyGo')));
+      await t.pumpAndSettle();
+    }
+
+    testWidgets('paid users: no way out (no back button) and the paid text', (t) async {
+      await pumpRouted(t, const VerifyPhonePage(), overrides: ov(), extraRoutes: ['/home']);
+      expect(find.byType(BackButton), findsNothing);
+      expect(find.textContaining('Thank you'), findsOneWidget);
+      expect(t.widget<PopScope>(find.byType(PopScope).first).canPop, false);
+    });
+
+    testWidgets('people who only want to scan see the scan text and may leave', (t) async {
+      await pumpRouted(t, const VerifyPhonePage(), overrides: ov(forced: false), extraRoutes: ['/home']);
+      expect(find.textContaining('To scan at a restaurant'), findsOneWidget);
+      expect(t.widget<PopScope>(find.byType(PopScope).first).canPop, true);
+    });
+
+    testWidgets('sends the code in link mode, then links and goes home', (t) async {
+      await pumpRouted(t, const VerifyPhonePage(), overrides: ov(), extraRoutes: ['/home']);
+      await sendAndEnter(t);
+      expect(auth.sent, true);
+      expect(auth.lastSendWasLink, true, reason: 'must link, not sign in');
+      expect(find.text('AT /home'), findsOneWidget);
+      expect(pay.restores, 0);
+    });
+
+    testWidgets('the number already has an account: signed in to it, subscription restored', (t) async {
+      auth.linkResult = LinkResult.switched;
+      await pumpRouted(t, const VerifyPhonePage(), overrides: ov(), extraRoutes: ['/home']);
+      await sendAndEnter(t);
+      expect(pay.restores, 1);
+      expect(find.text('AT /home'), findsOneWidget);
+    });
+
+    testWidgets('wrong code stays on the page with a message', (t) async {
+      auth.linkError = 'WRONG_CODE';
+      await pumpRouted(t, const VerifyPhonePage(), overrides: ov(), extraRoutes: ['/home']);
+      await sendAndEnter(t, code: '000000');
+      expect(find.byKey(const Key('verifyError')), findsOneWidget);
+      expect(find.text('AT /home'), findsNothing);
+    });
+
+    testWidgets('a number used by another account is explained', (t) async {
+      auth.linkError = 'PHONE_IN_USE';
+      await pumpRouted(t, const VerifyPhonePage(), overrides: ov(), extraRoutes: ['/home']);
+      await sendAndEnter(t);
+      expect(find.text('This phone number already belongs to another account.'), findsOneWidget);
+    });
+
+    testWidgets('SMS send failure is shown', (t) async {
+      auth.failWith = 'SEND';
+      await pumpRouted(t, const VerifyPhonePage(), overrides: ov(), extraRoutes: ['/home']);
+      await t.enterText(find.byKey(const Key('verifyPhone')), '09012345678');
+      await t.tap(find.byKey(const Key('verifyGo')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('verifyError')), findsOneWidget);
+      expect(find.byKey(const Key('verifyCode')), findsNothing);
+    });
+
+    testWidgets('Android auto-verification finishes without typing a code', (t) async {
+      await pumpRouted(t, const VerifyPhonePage(), overrides: ov(), extraRoutes: ['/home']);
+      await t.enterText(find.byKey(const Key('verifyPhone')), '09012345678');
+      await t.tap(find.byKey(const Key('verifyGo')));
+      await t.pumpAndSettle();
+      auth.autoCallback!(LinkResult.linked);
+      await t.pumpAndSettle();
+      expect(find.text('AT /home'), findsOneWidget);
+    });
+
+    testWidgets('Japanese text', (t) async {
+      await pumpRouted(t, const VerifyPhonePage(), overrides: ov(), extraRoutes: ['/home'], lang: 'ja');
+      expect(find.text('電話番号を確認'), findsWidgets);
+    });
+  });
+
+  group('delete account without a phone', () {
+    testWidgets('one confirmation, no SMS', (t) async {
+      final auth = FakeAuth()..phone = null;
+      final scan = FakeScan();
+      await pumpLocalized(t, ProviderScope(overrides: [authServiceProvider.overrideWithValue(auth), scanServiceProvider.overrideWithValue(scan)], child: const DeleteAccountDialog()));
+      expect(find.byKey(const Key('deleteSend')), findsNothing);
+      await t.tap(find.byKey(const Key('deleteNow')));
+      await t.pumpAndSettle();
+      expect(auth.sent, false);
+      expect(auth.reauthed, false);
+      expect(scan.deletedWith, '');
+      expect(auth.signedOut, true);
+    });
+  });
+
+  group('profile', () {
+    List<Override> ov(String phone) => [
+          userProvider.overrideWith((_) => Stream.value(testUser().copyPhone(phone))),
+          visitsProvider.overrideWith((_) => Stream.value(const <Visit>[])),
+        ];
+    testWidgets('shows "Verify phone number" only when no phone is attached', (t) async {
+      await pumpRouted(t, const ProfilePage(), overrides: ov(''), extraRoutes: ['/verify-phone']);
+      await t.pumpAndSettle();
+      expect(find.text('Verify phone number'), findsOneWidget);
+    });
+    testWidgets('hidden when the phone is verified', (t) async {
+      await pumpRouted(t, const ProfilePage(), overrides: ov('+819012345678'));
+      await t.pumpAndSettle();
+      expect(find.text('Verify phone number'), findsNothing);
+    });
+  });
+}
+
+extension on AppUser {
+  AppUser copyPhone(String p) => AppUser(uid: uid, name: name, phone: p, email: email, lang: lang, role: role, avatar: avatar, freeViews: freeViews, subStatus: subStatus, subExpires: subExpires, notifPrefs: notifPrefs);
+}

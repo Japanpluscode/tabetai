@@ -1043,4 +1043,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catOther => 'Other';
+
+  @override
+  String get haveAccount => 'I already have an account';
+
+  @override
+  String get signInTitle => 'Sign in';
+
+  @override
+  String get signInBody => 'Use the phone number of your account.';
+
+  @override
+  String get verifyPhoneTitle => 'Verify your phone';
+
+  @override
+  String get verifyPhoneBody =>
+      'Thank you! Please verify your phone number to start using your discounts. One phone number can only be used for one account.';
+
+  @override
+  String get verifyPhoneBodyScan =>
+      'To scan at a restaurant, verify your phone number first. One phone number can only be used for one account.';
+
+  @override
+  String get verifyPhoneRow => 'Verify phone number';
+
+  @override
+  String get existingAccountFound =>
+      'We found your existing account and signed you in. Restoring your subscription…';
+
+  @override
+  String get errPhoneRequired => 'Verify your phone number to continue.';
+
+  @override
+  String get errPhoneInUse =>
+      'This phone number already belongs to another account.';
+
+  @override
+  String get phoneVerified => 'Phone verified';
+
+  @override
+  String get deleteNoPhoneBody =>
+      'Your account and personal data will be removed. This cannot be undone.';
 }

@@ -65,6 +65,10 @@ String errorText(BuildContext context, Object e) {
       return l.errAlreadyReplied;
     case 'ALREADY_REGISTERED':
       return l.errAlreadyRegistered;
+    case 'PHONE_REQUIRED':
+      return l.errPhoneRequired;
+    case 'PHONE_IN_USE':
+      return l.errPhoneInUse;
     case 'NETWORK':
       return l.errNetwork;
     case 'WRONG_CODE':

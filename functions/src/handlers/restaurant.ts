@@ -38,6 +38,7 @@ export async function registerRestaurant(deps: Deps, uid: string, i: RegisterRes
   const now = deps.now();
   const user = await db.doc(`users/${uid}`).get();
   if (!user.exists) throw new AppError('NOT_REGISTERED');
+  if (!user.get('phone')) throw new AppError('PHONE_REQUIRED');
   const days = Array.isArray(i.days) ? [...new Set(i.days.map(Number))].sort((a, b) => a - b) : [];
   const minPurchase = i.minPurchase ?? 1000;
   const radiusM = i.radiusM ?? 100;

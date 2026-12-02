@@ -3,6 +3,15 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../core/constants.dart';
 import '../models/models.dart';
 
+/// Result of attaching a verified phone number to the current account.
+enum LinkResult {
+  /// The phone is now part of this account.
+  linked,
+
+  /// The number already had an account: we signed in to it instead (this one was empty).
+  switched,
+}
+
 class AuthService {
   final _auth = FirebaseAuth.instance;
   String? _verificationId;
@@ -20,12 +29,24 @@ class AuthService {
     return '+81$s';
   }
 
-  Future<void> sendCode(String phone, {required void Function() onSent, required void Function(AppError) onError}) async {
+  /// With [link], the code is attached to the signed-in account instead of signing in.
+  /// [onAuto] is called when Android verifies the SMS by itself (no code typing).
+  Future<void> sendCode(String phone, {required void Function() onSent, required void Function(AppError) onError, bool link = false, void Function(LinkResult)? onAuto}) async {
     await _auth.verifyPhoneNumber(
       phoneNumber: normalizeJp(phone),
       forceResendingToken: _resendToken,
       timeout: const Duration(seconds: 60),
-      verificationCompleted: (cred) async => _auth.signInWithCredential(cred),
+      verificationCompleted: (cred) async {
+        if (!link) {
+          await _auth.signInWithCredential(cred);
+          return;
+        }
+        try {
+          onAuto?.call(await _linkCredential(cred));
+        } on AppError catch (e) {
+          onError(e);
+        }
+      },
       verificationFailed: (e) {
         onError(AppError(e.code == 'too-many-requests' ? 'TOO_MANY' : (e.code == 'network-request-failed' ? 'NETWORK' : 'GENERIC')));
       },
@@ -52,6 +73,51 @@ class AuthService {
     return r.data['exists'] == true;
   }
 
+  /// Attaches the phone to the current (anonymous) account. If the number already has an account,
+  /// signs in to that one instead and reports [LinkResult.switched].
+  Future<LinkResult> linkPhone(String code) async {
+    final id = _verificationId;
+    if (id == null) throw AppError('GENERIC');
+    return _linkCredential(PhoneAuthProvider.credential(verificationId: id, smsCode: code));
+  }
+
+  Future<LinkResult> _linkCredential(AuthCredential cred) async {
+    final user = _auth.currentUser;
+    if (user == null) throw AppError('GENERIC');
+    try {
+      await user.linkWithCredential(cred);
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'credential-already-in-use' || e.code == 'account-exists-with-different-credential') {
+        await _auth.signInWithCredential(e.credential ?? cred);
+        return LinkResult.switched;
+      }
+      if (e.code == 'invalid-verification-code') throw AppError('WRONG_CODE');
+      if (e.code == 'too-many-requests') throw AppError('TOO_MANY');
+      throw AppError('GENERIC');
+    }
+    await user.getIdToken(true); // the new token carries the phone number
+    try {
+      await FirebaseFunctions.instanceFor(region: K.region).httpsCallable('completePhone').call();
+    } on FirebaseFunctionsException catch (e) {
+      final d = e.details;
+      throw AppError(d is Map && d['code'] is String ? d['code'] as String : 'GENERIC');
+    }
+    return LinkResult.linked;
+  }
+
+  /// Sign-up without a phone: a hidden anonymous account plus the profile. The phone comes after payment.
+  Future<void> signUp(String name, String email, String lang) async {
+    final created = _auth.currentUser == null;
+    if (created) await _auth.signInAnonymously();
+    try {
+      await register(name, email, lang);
+    } catch (_) {
+      // Do not leave an account without a profile behind.
+      if (created) await _auth.currentUser?.delete().catchError((_) {});
+      rethrow;
+    }
+  }
+
   /// Re-checks the signed-in user with a fresh SMS code (needed before account deletion).
   Future<void> reauthenticate(String code) async {
     final id = _verificationId;
@@ -65,9 +131,12 @@ class AuthService {
   }
 
   Future<void> register(String name, String email, String lang) async {
-    await FirebaseFunctions.instanceFor(region: K.region)
-        .httpsCallable('registerUser')
-        .call({'name': name, 'email': email, 'lang': lang});
+    try {
+      await FirebaseFunctions.instanceFor(region: K.region).httpsCallable('registerUser').call({'name': name, 'email': email, 'lang': lang});
+    } on FirebaseFunctionsException catch (e) {
+      final d = e.details;
+      throw AppError(d is Map && d['code'] is String ? d['code'] as String : 'GENERIC');
+    }
   }
 
   Future<void> signOut() => _auth.signOut();

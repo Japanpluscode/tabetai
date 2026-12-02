@@ -42,7 +42,8 @@ export async function evaluate(deps: Deps, uid: string, i: GeoInput): Promise<Fa
   if (!restSnap.exists) return { ok: false, code: 'NOT_FOUND' };
   const u = userSnap.data()!, r = restSnap.data()!;
 
-  // 1. account not suspended
+  // 1. verified phone (blueprint B8) and account not suspended
+  if (!u.phone) return { ok: false, code: 'PHONE_REQUIRED' };
   const susp = (u.suspendedUntil as Timestamp | undefined)?.toDate();
   if (susp && susp > now) return { ok: false, code: 'SUSPENDED', until: susp.getTime() };
 
@@ -52,6 +53,8 @@ export async function evaluate(deps: Deps, uid: string, i: GeoInput): Promise<Fa
   const cfg = (await db.doc('config/app').get()).data() ?? {};
   const limit = typeof cfg.freeViewLimit === 'number' ? cfg.freeViewLimit : 5;
   if (!subscribed && ((u.freeViews as number) ?? 0) > limit) return { ok: false, code: 'SUBSCRIPTION_REQUIRED' };
+  // Optional switch (config/app.scanNeedsSubscription): only paying users may scan, so only they ever cost an SMS.
+  if (!subscribed && cfg.scanNeedsSubscription === true) return { ok: false, code: 'SUBSCRIPTION_REQUIRED' };
 
   // 3-4. a fresh, accurate, real GPS fix
   if (i.mocked) return { ok: false, code: 'MOCK_LOCATION' };

@@ -338,5 +338,17 @@
   "catCafe": "カフェ",
   "catYakiniku": "焼肉",
   "catNoodles": "うどん・そば",
-  "catOther": "その他"
+  "catOther": "その他",
+  "haveAccount": "すでにアカウントをお持ちの方",
+  "signInTitle": "ログイン",
+  "signInBody": "アカウントの電話番号を入力してください。",
+  "verifyPhoneTitle": "電話番号を確認",
+  "verifyPhoneBody": "ありがとうございます！割引を使うために電話番号を確認してください。1つの電話番号につき1つのアカウントのみ利用できます。",
+  "verifyPhoneBodyScan": "お店でスキャンするには、先に電話番号を確認してください。1つの電話番号につき1つのアカウントのみ利用できます。",
+  "verifyPhoneRow": "電話番号を確認",
+  "existingAccountFound": "既存のアカウントが見つかりログインしました。定期購読を復元しています…",
+  "errPhoneRequired": "続けるには電話番号の確認が必要です。",
+  "errPhoneInUse": "この電話番号は別のアカウントで使用されています。",
+  "phoneVerified": "電話番号を確認しました",
+  "deleteNoPhoneBody": "アカウントと個人データが削除されます。この操作は元に戻せません。"
 }

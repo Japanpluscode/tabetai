@@ -12,7 +12,8 @@ export async function hasProfile(deps: Deps, uid: string) {
 export async function registerUser(deps: Deps, uid: string, phone: string | undefined, i: { name: string; email?: string; lang?: string }) {
   const name = (i.name ?? '').trim();
   const email = (i.email ?? '').trim();
-  if (!phone) throw new AppError('FORBIDDEN'); // phone sign-in is required (one account per number)
+  // The phone is optional here: new users register first and verify the phone after paying (see completePhone).
+  phone = phone ?? '';
   if (!name || name.length > 50) throw new AppError('INVALID_ARGUMENT');
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new AppError('INVALID_ARGUMENT');
   const lang = i.lang === 'ja' ? 'ja' : 'en';
@@ -25,9 +26,25 @@ export async function registerUser(deps: Deps, uid: string, phone: string | unde
       subscription: { status: 'none' }, createdAt: Timestamp.fromDate(now),
     });
   });
-  await applyStaffInvites(deps, uid, phone, name);
+  if (phone) await applyStaffInvites(deps, uid, phone, name);
   await notify(deps.db, deps.pusher, uid, 'N19', {}, '/home', now, false);
   return { uid, name, email, lang, phone };
+}
+
+/**
+ * Called after the app linked a verified phone number to the account (Firebase Auth already refuses a number
+ * that belongs to another account). Stores it on the profile, so one phone = one account (blueprint B8).
+ */
+export async function completePhone(deps: Deps, uid: string, phone: string | undefined) {
+  if (!phone) throw new AppError('PHONE_REQUIRED');
+  const { db } = deps;
+  const user = await db.doc(`users/${uid}`).get();
+  if (!user.exists) throw new AppError('NOT_REGISTERED');
+  const other = await db.collection('users').where('phone', '==', phone).limit(2).get();
+  if (other.docs.some((d) => d.id !== uid && d.get('deleted') !== true)) throw new AppError('PHONE_IN_USE');
+  await db.doc(`users/${uid}`).update({ phone });
+  await applyStaffInvites(deps, uid, phone, (user.get('name') as string) ?? '');
+  return { ok: true };
 }
 
 /** One call per restaurant detail open (blueprint P1-P2). Re-opening counts again. */

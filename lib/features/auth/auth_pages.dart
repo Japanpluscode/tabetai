@@ -97,7 +97,7 @@ class _SignInPageState extends ConsumerState<SignInPage> {
         child: ListView(padding: const EdgeInsets.all(24), children: [
           const SizedBox(height: 40),
           Text(l.appName, style: Theme.of(context).textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w900)),
-          Text(l.tagline),
+          Text(l.signInBody),
           const SizedBox(height: 32),
           TextField(
             controller: _phone,
@@ -149,8 +149,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       _error = null;
     });
     try {
-      await ref.read(authServiceProvider).register(_name.text.trim(), _email.text.trim(), ref.read(localeProvider).languageCode);
-      await NotificationService.registerToken();
+      await ref.read(authServiceProvider).signUp(_name.text.trim(), _email.text.trim(), ref.read(localeProvider).languageCode);
+      await NotificationService.registerToken().catchError((_) {});
       if (mounted) context.go('/home');
     } catch (e) {
       if (mounted) setState(() => _error = errorText(context, e is AppError ? e : AppError('GENERIC')));
@@ -166,13 +166,14 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     return Scaffold(
       appBar: AppBar(title: Text(l.createAccount)),
       body: ListView(padding: const EdgeInsets.all(24), children: [
-        TextField(controller: _name, onChanged: (_) => setState(() {}), decoration: InputDecoration(labelText: l.nameLabel, border: const OutlineInputBorder())),
+        TextField(key: const Key('regName'), controller: _name, onChanged: (_) => setState(() {}), decoration: InputDecoration(labelText: l.nameLabel, border: const OutlineInputBorder())),
         const SizedBox(height: 16),
-        TextField(controller: _email, keyboardType: TextInputType.emailAddress, decoration: InputDecoration(labelText: l.emailLabel, border: const OutlineInputBorder())),
-        CheckboxListTile(contentPadding: EdgeInsets.zero, value: _terms, onChanged: (v) => setState(() => _terms = v ?? false), title: Text(l.acceptTerms)),
+        TextField(key: const Key('regEmail'), controller: _email, keyboardType: TextInputType.emailAddress, decoration: InputDecoration(labelText: l.emailLabel, border: const OutlineInputBorder())),
+        CheckboxListTile(key: const Key('regTerms'), contentPadding: EdgeInsets.zero, value: _terms, onChanged: (v) => setState(() => _terms = v ?? false), title: Text(l.acceptTerms)),
         if (_error != null) Text(_error!, style: const TextStyle(color: Colors.red)),
         const SizedBox(height: 12),
-        ElevatedButton(onPressed: ok && !_busy ? _create : null, child: Text(l.createAccount)),
+        ElevatedButton(key: const Key('regCreate'), onPressed: ok && !_busy ? _create : null, child: Text(l.createAccount)),
+        TextButton(key: const Key('regHaveAccount'), onPressed: () => context.go('/signin'), child: Text(l.haveAccount)),
       ]),
     );
   }

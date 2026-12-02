@@ -29,6 +29,7 @@ class ScanFlow extends ConsumerStatefulWidget {
 class _ScanFlowState extends ConsumerState<ScanFlow> {
   _Step _step = _Step.precheck;
   String? _error;
+  bool _needsPhone = false;
   LocStatus? _locStatus;
   String? _rid;
   Restaurant? _rest;
@@ -63,6 +64,7 @@ class _ScanFlowState extends ConsumerState<ScanFlow> {
     setState(() {
       _busy = false;
       _error = errorText(context, e);
+      _needsPhone = e is AppError && e.code == 'PHONE_REQUIRED';
     });
   }
 
@@ -296,7 +298,8 @@ class _ScanFlowState extends ConsumerState<ScanFlow> {
       return _ErrorCard(message: _error!, retry: l.retry, onRetry: () {
         _rid = widget.restaurantId;
         _precheck();
-      }, useCoupon: _canOfferCoupon() ? l.useMyCoupon : null, onCoupon: _offerCoupon);
+      }, useCoupon: _canOfferCoupon() ? l.useMyCoupon : null, onCoupon: _offerCoupon,
+          verifyPhone: _needsPhone ? l.verifyPhoneRow : null, onVerifyPhone: () => context.push('/verify-phone'));
     }
     Widget dot(int i, String t) => ListTile(
           leading: i < _progress ? const Icon(Icons.check_circle, color: T.green) : (i == _progress ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.circle_outlined)),
@@ -413,7 +416,9 @@ class _ErrorCard extends StatelessWidget {
   final VoidCallback onRetry;
   final String? useCoupon;
   final VoidCallback onCoupon;
-  const _ErrorCard({required this.message, required this.retry, required this.onRetry, this.useCoupon, required this.onCoupon});
+  final String? verifyPhone;
+  final VoidCallback? onVerifyPhone;
+  const _ErrorCard({required this.message, required this.retry, required this.onRetry, this.useCoupon, required this.onCoupon, this.verifyPhone, this.onVerifyPhone});
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.all(24),
@@ -423,6 +428,7 @@ class _ErrorCard extends StatelessWidget {
           Text(message, textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
           const SizedBox(height: 24),
           if (useCoupon != null) ...[ElevatedButton(onPressed: onCoupon, child: Text(useCoupon!)), const SizedBox(height: 8)],
+          if (verifyPhone != null) ...[ElevatedButton(key: const Key('verifyPhoneBtn'), onPressed: onVerifyPhone, child: Text(verifyPhone!)), const SizedBox(height: 8)],
           OutlinedButton(onPressed: onRetry, child: Text(retry)),
         ]),
       );

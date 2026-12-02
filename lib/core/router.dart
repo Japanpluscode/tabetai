@@ -3,12 +3,14 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../services/providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../features/auth/auth_pages.dart';
 import '../features/badges/badges_page.dart';
 import '../features/coupons/coupons_pages.dart';
 import '../features/detail/restaurant_detail_page.dart';
 import '../features/home/home_page.dart';
+import '../features/auth/verify_phone_page.dart';
 import '../features/home/shell.dart';
 import '../features/notifications/notifications_page.dart';
 import '../features/onboarding/onboarding_page.dart';
@@ -29,6 +31,7 @@ import '../features/support/legal_pages.dart';
 import '../features/support/support_pages.dart';
 
 class _AuthRefresh extends ChangeNotifier {
+  void poke() => notifyListeners();
   late final StreamSubscription<User?> _s;
   _AuthRefresh() {
     _s = FirebaseAuth.instance.authStateChanges().listen((_) => notifyListeners());
@@ -53,25 +56,52 @@ Future<void> setOnboardingDone() async {
   onboardingDone = true;
 }
 
+const _authRoutes = {'/onboarding', '/signin', '/register'};
+
+/// Where the app should be. Pure so it can be tested:
+/// - signed out: intro once, then sign-up (the "I already have an account" link opens /signin);
+/// - signed in without a profile: sign-up;
+/// - paid but no verified phone: the phone step, nothing else.
+String? routeRedirect({
+  required bool signedIn,
+  required bool onboardingDone,
+  required bool? profileExists,
+  required bool needsPhone,
+  required String loc,
+}) {
+  if (!signedIn) {
+    if (loc == '/signin') return null;
+    if (!onboardingDone) return loc == '/onboarding' ? null : '/onboarding';
+    return loc == '/register' ? null : '/register';
+  }
+  if (profileExists == null) return null; // still loading
+  if (!profileExists) return loc == '/register' ? null : '/register';
+  if (needsPhone) return loc == '/verify-phone' ? null : '/verify-phone';
+  if (_authRoutes.contains(loc)) return '/home';
+  return null;
+}
+
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = _AuthRefresh();
   ref.onDispose(refresh.dispose);
-  loadOnboardingFlag();
+  // Re-check the route when the profile or the paid/phone state changes.
+  ref.listen(profileExistsProvider, (_, __) => refresh.poke());
+  ref.listen(needsPhoneProvider, (_, __) => refresh.poke());
   return GoRouter(
     initialLocation: '/home',
     refreshListenable: refresh,
-    redirect: (context, state) {
-      final signedIn = FirebaseAuth.instance.currentUser != null;
-      final loc = state.matchedLocation;
-      final isAuthRoute = loc == '/onboarding' || loc == '/signin' || loc == '/register';
-      if (!signedIn && !isAuthRoute) return onboardingDone ? '/signin' : '/onboarding';
-      if (signedIn && (loc == '/onboarding' || loc == '/signin')) return '/home';
-      return null;
-    },
+    redirect: (context, state) => routeRedirect(
+      signedIn: FirebaseAuth.instance.currentUser != null,
+      onboardingDone: onboardingDone,
+      profileExists: ref.read(profileExistsProvider).valueOrNull,
+      needsPhone: ref.read(needsPhoneProvider),
+      loc: state.matchedLocation,
+    ),
     routes: [
       GoRoute(path: '/onboarding', builder: (_, __) => const OnboardingPage()),
       GoRoute(path: '/signin', builder: (_, __) => const SignInPage()),
       GoRoute(path: '/register', builder: (_, __) => const RegisterPage()),
+      GoRoute(path: '/verify-phone', builder: (_, __) => const VerifyPhonePage()),
       ShellRoute(
         builder: (_, state, child) => MainShell(location: state.matchedLocation, child: child),
         routes: [

@@ -99,10 +99,12 @@ async function deleteAll(db: Firestore, q: FirebaseFirestore.Query) {
  */
 export async function deleteAccount(deps: Deps, uid: string, authTime: number | undefined) {
   const now = deps.now();
-  if (!authTime || now.getTime() - authTime * 1000 > 5 * 60_000) throw new AppError('REAUTH_REQUIRED');
   const { db } = deps;
   const user = await db.doc(`users/${uid}`).get();
   if (!user.exists) throw new AppError('NOT_REGISTERED');
+  // Accounts with a verified phone must have signed in again in the last 5 minutes. Accounts that never
+  // verified a phone have no SMS to repeat.
+  if (user.get('phone') && (!authTime || now.getTime() - authTime * 1000 > 5 * 60_000)) throw new AppError('REAUTH_REQUIRED');
 
   const visits = await db.collection('visits').where('uid', '==', uid).get();
   for (const d of visits.docs) {

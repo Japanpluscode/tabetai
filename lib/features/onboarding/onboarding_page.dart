@@ -16,7 +16,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   Future<void> _finish() async {
     await setOnboardingDone();
-    if (mounted) context.go('/signin');
+    if (mounted) context.go('/register');
   }
 
   @override
@@ -69,12 +69,21 @@ class _OnboardingPageState extends State<OnboardingPage> {
               ),
           ]),
           Padding(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
             child: ElevatedButton(
               onPressed: last ? _finish : () => _c.nextPage(duration: const Duration(milliseconds: 250), curve: Curves.easeOut),
               child: Text(last ? l.getStarted : l.next),
             ),
           ),
+          TextButton(
+            key: const Key('haveAccount'),
+            onPressed: () async {
+              await setOnboardingDone();
+              if (context.mounted) context.go('/signin');
+            },
+            child: Text(l.haveAccount),
+          ),
+          const SizedBox(height: 8),
         ]),
       ),
     );

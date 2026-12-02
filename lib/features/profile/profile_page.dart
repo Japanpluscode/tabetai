@@ -44,6 +44,7 @@ class ProfilePage extends ConsumerWidget {
             Expanded(child: OutlinedButton(onPressed: () => InAppPurchase.instance.restorePurchases(), child: Text(l.restore))),
           ]),
         ])),
+        if (user != null && user.phone.isEmpty) row(Icons.phone_iphone, l.verifyPhoneRow, () => context.push('/verify-phone')),
         row(Icons.edit_outlined, l.editProfile, () => context.push('/profile/edit')),
         row(Icons.receipt_long, l.receipts, () => context.push('/receipts')),
         row(Icons.confirmation_number_outlined, l.coupons, () => context.push('/coupons')),

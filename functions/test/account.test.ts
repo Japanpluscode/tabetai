@@ -138,6 +138,12 @@ describe('deleteAccount (blueprint 13)', () => {
     assert.equal((await db.doc(`ratings/${id}`).get()).get('comment'), '');
     assert.deepEqual(env.authDeleted, ['u1']);
   });
+  test('an account that never verified a phone can be deleted without a fresh SMS', async () => {
+    await seedUser('anon', { phone: '' });
+    await account.deleteAccount(env.deps, 'anon', undefined);
+    assert.equal((await db.doc('users/anon').get()).get('deleted'), true);
+    assert.deepEqual(env.authDeleted, ['anon']);
+  });
   test('unknown user', async () => {
     assert.equal((await code(account.deleteAccount(env.deps, 'ghost', env.clock.t.getTime() / 1000))).code, 'NOT_REGISTERED');
   });
@@ -172,6 +178,33 @@ describe('subscriptions (P7, P9)', () => {
     await billing.verifyPurchase(env.deps, 'u3', purchase);
     assert.equal((await code(billing.verifyPurchase(env.deps, 'u1', purchase))).code, 'FORBIDDEN');
     await billing.verifyPurchase(env.deps, 'u3', purchase); // same user again (restore) is fine
+  });
+  test('paid before verifying: the subscription moves to the existing verified account (no double payment)', async () => {
+    await seedUser('anon', { phone: '', subscription: { status: 'none' } });
+    await seedUser('existing', { phone: '+819011112222', subscription: { status: 'none' } });
+    env.verifier.result = verified();
+    await billing.verifyPurchase(env.deps, 'anon', purchase); // paid on the new anonymous account
+    assert.equal((await db.doc('users/anon').get()).get('subscription.status'), 'active');
+    await billing.verifyPurchase(env.deps, 'existing', purchase); // restore after signing in to the old account
+    assert.equal((await db.doc('users/existing').get()).get('subscription.status'), 'active');
+    assert.equal((await db.doc('users/anon').get()).get('subscription.status'), 'none');
+    assert.equal((await db.doc('subscriptions/tx1').get()).get('uid'), 'existing');
+  });
+  test('a subscription of a VERIFIED account never moves to someone else', async () => {
+    await seedUser('a', { phone: '+819011112222', subscription: { status: 'none' } });
+    await seedUser('b', { phone: '+819033334444', subscription: { status: 'none' } });
+    env.verifier.result = verified();
+    await billing.verifyPurchase(env.deps, 'a', purchase);
+    assert.equal((await code(billing.verifyPurchase(env.deps, 'b', purchase))).code, 'FORBIDDEN');
+    assert.equal((await db.doc('users/a').get()).get('subscription.status'), 'active');
+  });
+  test('moving a subscription needs the receiving account to be verified', async () => {
+    await seedUser('anon1', { phone: '', subscription: { status: 'none' } });
+    await seedUser('anon2', { phone: '', subscription: { status: 'none' } });
+    env.verifier.result = verified();
+    await billing.verifyPurchase(env.deps, 'anon1', purchase);
+    assert.equal((await code(billing.verifyPurchase(env.deps, 'anon2', purchase))).code, 'PHONE_REQUIRED');
+    assert.equal((await db.doc('users/anon1').get()).get('subscription.status'), 'active');
   });
   test('bad input', async () => {
     assert.equal((await code(billing.verifyPurchase(env.deps, 'u1', { store: 'x', productId: 'p', receipt: '' }))).code, 'INVALID_ARGUMENT');

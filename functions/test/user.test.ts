@@ -1,6 +1,7 @@
 import { test, beforeEach, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import * as user from '../src/handlers/user';
+import * as rest from '../src/handlers/restaurant';
 import { verifyQrToken } from '../src/lib/qr';
 import { Env, SECRET, clearAll, code, db, makeEnv, seedRestaurant, seedUser } from './helpers';
 
@@ -32,8 +33,14 @@ describe('registerUser / hasProfile', () => {
     assert.equal((await code(user.registerUser(env.deps, 'u1', '+819012345678', { name: 'B' }))).code, 'ALREADY_REGISTERED');
     assert.equal((await db.doc('users/u1').get()).get('name'), 'A');
   });
-  test('needs a verified phone number, a name and a sane email', async () => {
-    assert.equal((await code(user.registerUser(env.deps, 'u1', undefined, { name: 'A' }))).code, 'FORBIDDEN');
+  test('sign-up needs no phone: the profile starts without one', async () => {
+    await user.registerUser(env.deps, 'anon1', undefined, { name: 'Ken' });
+    const u = (await db.doc('users/anon1').get()).data()!;
+    assert.equal(u.phone, '');
+    assert.equal(u.name, 'Ken');
+    assert.deepEqual(u.subscription, { status: 'none' });
+  });
+  test('a name and a sane email are still required', async () => {
     assert.equal((await code(user.registerUser(env.deps, 'u1', '+81', { name: '  ' }))).code, 'INVALID_ARGUMENT');
     assert.equal((await code(user.registerUser(env.deps, 'u1', '+81', { name: 'x'.repeat(51) }))).code, 'INVALID_ARGUMENT');
     assert.equal((await code(user.registerUser(env.deps, 'u1', '+81', { name: 'A', email: 'nope' }))).code, 'INVALID_ARGUMENT');
@@ -44,6 +51,41 @@ describe('registerUser / hasProfile', () => {
     const u = (await db.doc('users/u1').get()).data()!;
     assert.equal(u.lang, 'en');
     assert.equal(u.role, 'customer');
+  });
+});
+
+describe('completePhone (after payment)', () => {
+  test('stores the verified phone and applies waiting staff invites', async () => {
+    await seedRestaurant('r1', { ownerUid: 'own' });
+    await seedUser('own');
+    await rest.inviteStaff(env.deps, 'own', { rid: 'r1', phone: '+819077778888', role: 'staff' });
+    await user.registerUser(env.deps, 'anon1', undefined, { name: 'Mika' });
+    assert.equal((await db.collection('restaurants/r1/staff').get()).size, 0, 'no phone yet, so no staff access yet');
+    assert.deepEqual(await user.completePhone(env.deps, 'anon1', '+819077778888'), { ok: true });
+    assert.equal((await db.doc('users/anon1').get()).get('phone'), '+819077778888');
+    assert.equal((await db.doc('restaurants/r1/staff/anon1').get()).get('role'), 'staff');
+  });
+  test('needs the phone from the sign-in token; unknown user', async () => {
+    await user.registerUser(env.deps, 'anon1', undefined, { name: 'Mika' });
+    assert.equal((await code(user.completePhone(env.deps, 'anon1', undefined))).code, 'PHONE_REQUIRED');
+    assert.equal((await code(user.completePhone(env.deps, 'ghost', '+8190'))).code, 'NOT_REGISTERED');
+    assert.equal((await db.doc('users/anon1').get()).get('phone'), '');
+  });
+  test('one phone, one account: a number already on another profile is refused', async () => {
+    await seedUser('old', { phone: '+819011112222' });
+    await user.registerUser(env.deps, 'anon1', undefined, { name: 'Mika' });
+    assert.equal((await code(user.completePhone(env.deps, 'anon1', '+819011112222'))).code, 'PHONE_IN_USE');
+    assert.equal((await db.doc('users/anon1').get()).get('phone'), '');
+  });
+  test('a deleted account does not block its number', async () => {
+    await seedUser('gone', { phone: '+819011112222', deleted: true });
+    await user.registerUser(env.deps, 'anon1', undefined, { name: 'Mika' });
+    await user.completePhone(env.deps, 'anon1', '+819011112222');
+  });
+  test('calling it again with the same phone is fine', async () => {
+    await user.registerUser(env.deps, 'anon1', undefined, { name: 'Mika' });
+    await user.completePhone(env.deps, 'anon1', '+819011112222');
+    await user.completePhone(env.deps, 'anon1', '+819011112222');
   });
 });
 

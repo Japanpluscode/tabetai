@@ -106,6 +106,20 @@ describe('eligibility (blueprint 3.1)', () => {
     await seedUser('owner1');
     assert.equal((await elig({}, 'owner1')).code, 'SELF_SCAN');
   });
+  test('a profile without a verified phone cannot scan (PHONE_REQUIRED), even when subscribed', async () => {
+    await seedUser('u1', { phone: '' });
+    assert.equal((await elig()).code, 'PHONE_REQUIRED');
+    assert.equal((await code(start(env))).code, 'PHONE_REQUIRED');
+    assert.equal((await db.collection('visits').get()).size, 0);
+  });
+  test('config scanNeedsSubscription: only paying users may scan', async () => {
+    await seedUser('u1', { subscription: { status: 'none' }, freeViews: 1 });
+    assert.equal((await elig()).ok, true);
+    await db.doc('config/app').set({ scanNeedsSubscription: true });
+    assert.equal((await elig()).code, 'SUBSCRIPTION_REQUIRED');
+    await seedUser('u1', { subscription: { status: 'active' } });
+    assert.equal((await elig()).ok, true);
+  });
   test('unknown user and unknown restaurant', async () => {
     assert.equal((await elig({}, 'ghost')).code, 'NOT_REGISTERED');
     assert.equal((await elig({}, 'u1', 'nope')).code, 'NOT_FOUND');

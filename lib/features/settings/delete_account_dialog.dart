@@ -23,6 +23,8 @@ class DeleteAccountDialog extends ConsumerStatefulWidget {
 }
 
 class _DeleteAccountDialogState extends ConsumerState<DeleteAccountDialog> {
+  /// No verified phone = nothing to re-check by SMS: one confirmation is enough.
+  late final bool _noPhone = ref.read(authServiceProvider).currentPhone == null;
   _Step _step = _Step.warn;
   final _code = TextEditingController();
   bool _busy = false;
@@ -62,13 +64,13 @@ class _DeleteAccountDialogState extends ConsumerState<DeleteAccountDialog> {
   }
 
   Future<void> _delete() async {
-    final code = _code.text.trim();
+    final code = _noPhone ? '' : _code.text.trim();
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
-      await ref.read(authServiceProvider).reauthenticate(code);
+      if (!_noPhone) await ref.read(authServiceProvider).reauthenticate(code);
       await ref.read(scanServiceProvider).deleteAccount(code);
       await ref.read(authServiceProvider).signOut();
       if (mounted) Navigator.pop(context, true);
@@ -109,7 +111,9 @@ class _DeleteAccountDialogState extends ConsumerState<DeleteAccountDialog> {
       ),
       actions: [
         TextButton(onPressed: _busy ? null : () => Navigator.pop(context, false), child: Text(l.cancel)),
-        if (_step == _Step.warn)
+        if (_noPhone)
+          TextButton(key: const Key('deleteNow'), onPressed: _busy ? null : _delete, child: Text(l.deleteConfirmBtn, style: const TextStyle(color: T.red)))
+        else if (_step == _Step.warn)
           TextButton(key: const Key('deleteSend'), onPressed: _busy ? null : _sendCode, child: Text(l.deleteSendCode, style: const TextStyle(color: T.red)))
         else
           TextButton(

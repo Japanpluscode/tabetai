@@ -110,6 +110,23 @@ for k, en, ja in [
  ('catYakiniku','Yakiniku','焼肉'),('catNoodles','Udon / Soba','うどん・そば'),('catOther','Other','その他'),
 ]:
     add(k, en, ja)
+
+# ---- sign up without phone, verify phone after payment
+for k, en, ja in [
+ ('haveAccount','I already have an account','すでにアカウントをお持ちの方'),
+ ('signInTitle','Sign in','ログイン'),
+ ('signInBody','Use the phone number of your account.','アカウントの電話番号を入力してください。'),
+ ('verifyPhoneTitle','Verify your phone','電話番号を確認'),
+ ('verifyPhoneBody','Thank you! Please verify your phone number to start using your discounts. One phone number can only be used for one account.','ありがとうございます！割引を使うために電話番号を確認してください。1つの電話番号につき1つのアカウントのみ利用できます。'),
+ ('verifyPhoneBodyScan','To scan at a restaurant, verify your phone number first. One phone number can only be used for one account.','お店でスキャンするには、先に電話番号を確認してください。1つの電話番号につき1つのアカウントのみ利用できます。'),
+ ('verifyPhoneRow','Verify phone number','電話番号を確認'),
+ ('existingAccountFound','We found your existing account and signed you in. Restoring your subscription…','既存のアカウントが見つかりログインしました。定期購読を復元しています…'),
+ ('errPhoneRequired','Verify your phone number to continue.','続けるには電話番号の確認が必要です。'),
+ ('errPhoneInUse','This phone number already belongs to another account.','この電話番号は別のアカウントで使用されています。'),
+ ('phoneVerified','Phone verified','電話番号を確認しました'),
+ ('deleteNoPhoneBody','Your account and personal data will be removed. This cannot be undone.','アカウントと個人データが削除されます。この操作は元に戻せません。'),
+]:
+    add(k, en, ja)
 add('statusLabel', 'Status', '状態')
 
 for lang, idx in (('en', 0), ('ja', 1)):

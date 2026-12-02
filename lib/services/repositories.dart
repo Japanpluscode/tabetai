@@ -7,6 +7,10 @@ class Repo {
   final _db = FirebaseFirestore.instance;
   String get uid => FirebaseAuth.instance.currentUser!.uid;
 
+  /// null when signed out; otherwise whether the profile document exists.
+  Stream<bool?> profileExists() => FirebaseAuth.instance.authStateChanges().asyncExpand(
+      (u) => u == null ? Stream<bool?>.value(null) : _db.collection('users').doc(u.uid).snapshots().map<bool?>((s) => s.exists));
+
   Stream<AppUser> user() => _db.collection('users').doc(uid).snapshots().map(AppUser.fromDoc);
 
   Stream<List<Restaurant>> restaurants() => _db

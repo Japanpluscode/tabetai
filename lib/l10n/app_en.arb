@@ -438,5 +438,17 @@
   "catCafe": "Cafe",
   "catYakiniku": "Yakiniku",
   "catNoodles": "Udon / Soba",
-  "catOther": "Other"
+  "catOther": "Other",
+  "haveAccount": "I already have an account",
+  "signInTitle": "Sign in",
+  "signInBody": "Use the phone number of your account.",
+  "verifyPhoneTitle": "Verify your phone",
+  "verifyPhoneBody": "Thank you! Please verify your phone number to start using your discounts. One phone number can only be used for one account.",
+  "verifyPhoneBodyScan": "To scan at a restaurant, verify your phone number first. One phone number can only be used for one account.",
+  "verifyPhoneRow": "Verify phone number",
+  "existingAccountFound": "We found your existing account and signed you in. Restoring your subscription…",
+  "errPhoneRequired": "Verify your phone number to continue.",
+  "errPhoneInUse": "This phone number already belongs to another account.",
+  "phoneVerified": "Phone verified",
+  "deleteNoPhoneBody": "Your account and personal data will be removed. This cannot be undone."
 }

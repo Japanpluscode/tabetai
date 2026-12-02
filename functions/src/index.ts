@@ -64,6 +64,7 @@ const data = (req: CallableRequest) => (req.data ?? {}) as Record<string, any>;
 export const hasProfile = onCall(opts, async (req) => user.hasProfile(await ctx(), uidOf(req)));
 export const registerUser = onCall(opts, async (req) =>
   user.registerUser(await ctx(), uidOf(req), req.auth?.token.phone_number, data(req) as { name: string; email?: string; lang?: string }));
+export const completePhone = onCall(opts, async (req) => user.completePhone(await ctx(), uidOf(req), req.auth?.token.phone_number));
 export const registerFreeView = onCall(opts, async (req) => user.registerFreeView(await ctx(), uidOf(req), String(data(req).rid ?? '')));
 export const rotateQrSlot = onCall(opts, async (req) => user.rotateQrSlot(await ctx(), uidOf(req), String(data(req).rid ?? '')));
 

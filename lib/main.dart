@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'app.dart';
+import 'core/router.dart' show loadOnboardingFlag;
 import 'firebase_options.dart';
 
 Future<void> main() async {
@@ -19,5 +20,6 @@ Future<void> main() async {
     FirebaseCrashlytics.instance.recordError(e, st, fatal: true);
     return true;
   };
+  await loadOnboardingFlag(); // so the intro never shows twice
   runApp(const ProviderScope(child: TabetaiApp()));
 }

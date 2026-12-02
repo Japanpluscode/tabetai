@@ -33,8 +33,17 @@ export async function verifyPurchase(deps: Deps, uid: string, i: { store: string
   await db.runTransaction(async (tx) => {
     const link = db.doc(`subscriptions/${p.originalTransactionId}`);
     const cur = await tx.get(link);
-    // One store subscription belongs to one account only.
-    if (cur.exists && cur.get('uid') !== uid) throw new AppError('FORBIDDEN');
+    // One store subscription belongs to one account only. Exception: it may move from an account that never
+    // verified a phone (the user paid before verifying, then found their existing account) to a verified one.
+    let moveFrom: string | null = null;
+    if (cur.exists && cur.get('uid') !== uid) {
+      const old = await tx.get(db.doc(`users/${cur.get('uid')}`));
+      const newer = await tx.get(db.doc(`users/${uid}`));
+      if (old.exists && old.get('phone')) throw new AppError('FORBIDDEN');
+      if (!newer.get('phone')) throw new AppError('PHONE_REQUIRED');
+      moveFrom = cur.get('uid') as string;
+    }
+    if (moveFrom) tx.set(db.doc(`users/${moveFrom}`), { subscription: { status: 'none' } }, { merge: true });
     tx.set(link, { uid, store: i.store, updatedAt: Timestamp.fromDate(deps.now()) }, { merge: true });
     tx.set(db.doc(`users/${uid}`), {
       subscription: { status: p.status, plan: p.plan, expiresAt: Timestamp.fromDate(p.expiresAt), store: i.store, originalTransactionId: p.originalTransactionId },

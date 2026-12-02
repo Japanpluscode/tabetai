@@ -28,17 +28,44 @@ class LocaleNotifier extends StateNotifier<Locale> {
 
 final localeProvider = StateNotifierProvider<LocaleNotifier, Locale>((_) => LocaleNotifier());
 
-final userProvider = StreamProvider<AppUser>((ref) => ref.watch(repoProvider).user());
+/// Changes whenever the signed-in account changes. User-specific providers watch it so they never show the previous account.
+final authUidProvider = StreamProvider<String?>((_) => FirebaseAuth.instance.authStateChanges().map((u) => u?.uid));
+
+final userProvider = StreamProvider<AppUser>((ref) {
+  ref.watch(authUidProvider);
+  return ref.watch(repoProvider).user();
+});
+
+/// null = signed out or not known yet; false = signed in but no profile; true = profile exists.
+final profileExistsProvider = StreamProvider<bool?>((ref) => ref.watch(repoProvider).profileExists());
+
+/// Paid but the phone is not verified yet: the app shows the phone step and nothing else.
+final needsPhoneProvider = Provider<bool>((ref) {
+  if (ref.watch(profileExistsProvider).valueOrNull != true) return false;
+  final u = ref.watch(userProvider).valueOrNull;
+  return u != null && u.subscribed && u.phone.isEmpty;
+});
 final restaurantsProvider = StreamProvider<List<Restaurant>>((ref) => ref.watch(repoProvider).restaurants());
 final restaurantProvider =
     StreamProvider.family<Restaurant, String>((ref, id) => ref.watch(repoProvider).restaurant(id));
 final dishesProvider = StreamProvider.family<List<Dish>, String>((ref, id) => ref.watch(repoProvider).dishes(id));
-final visitsProvider = StreamProvider<List<Visit>>((ref) => ref.watch(repoProvider).myVisits());
+final visitsProvider = StreamProvider<List<Visit>>((ref) {
+  ref.watch(authUidProvider);
+  return ref.watch(repoProvider).myVisits();
+});
 final visitProvider = StreamProvider.family<Visit, String>((ref, id) => ref.watch(repoProvider).visit(id));
-final stampsProvider = StreamProvider<List<StampCard>>((ref) => ref.watch(repoProvider).myStamps());
-final couponsProvider = StreamProvider<List<Coupon>>((ref) => ref.watch(repoProvider).myCoupons());
-final notificationsProvider =
-    StreamProvider<List<AppNotification>>((ref) => ref.watch(repoProvider).notifications());
+final stampsProvider = StreamProvider<List<StampCard>>((ref) {
+  ref.watch(authUidProvider);
+  return ref.watch(repoProvider).myStamps();
+});
+final couponsProvider = StreamProvider<List<Coupon>>((ref) {
+  ref.watch(authUidProvider);
+  return ref.watch(repoProvider).myCoupons();
+});
+final notificationsProvider = StreamProvider<List<AppNotification>>((ref) {
+  ref.watch(authUidProvider);
+  return ref.watch(repoProvider).notifications();
+});
 
 /// True while the wall overlay should cover the app.
 final wallVisibleProvider = StateProvider<bool>((_) => false);
@@ -46,7 +73,8 @@ final wallVisibleProvider = StateProvider<bool>((_) => false);
 final ownerServiceProvider = Provider<OwnerService>((_) => OwnerService());
 
 /// The restaurant owned by the signed-in user (null when none).
-final ownerRestaurantIdProvider = FutureProvider<String?>((_) async {
+final ownerRestaurantIdProvider = FutureProvider<String?>((ref) async {
+  ref.watch(authUidProvider);
   final uid = FirebaseAuth.instance.currentUser?.uid;
   final s = await FirebaseFirestore.instance.collection('restaurants').where('ownerUid', isEqualTo: uid).limit(1).get();
   return s.docs.isEmpty ? null : s.docs.first.id;

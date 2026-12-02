@@ -42,13 +42,14 @@ Future<void> pumpApp(WidgetTester t, Widget child, {List<Override> overrides = c
 
 
 /// Like [pumpApp] but with a router (for pages that call context.go / pop) and a tall screen.
-Future<void> pumpRouted(WidgetTester t, Widget child, {List<Override> overrides = const [], String lang = 'en'}) async {
+Future<void> pumpRouted(WidgetTester t, Widget child, {List<Override> overrides = const [], String lang = 'en', List<String> extraRoutes = const []}) async {
   t.view.physicalSize = const Size(800, 6000);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
   final router = GoRouter(routes: [
     GoRoute(path: '/', builder: (_, __) => child),
     GoRoute(path: '/owner', builder: (_, __) => const Scaffold(body: Text('OWNER HOME'))),
+    for (final r in extraRoutes) GoRoute(path: r, builder: (_, __) => Scaffold(body: Text('AT $r'))),
   ]);
   await t.pumpWidget(ProviderScope(
     overrides: overrides,
