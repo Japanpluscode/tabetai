@@ -48,6 +48,9 @@ for k, en, ja in [
     add(k, en, ja)
 add('changeScheduled', 'Change scheduled. It starts on {date}.', '変更を予約しました。{date}に反映されます。', {'date': 'String'})
 add('minPurchaseLabel', 'Minimum purchase (¥500 or ¥1,000)', '最低利用額(500円または1,000円)')
+add('errChangeTooSoon', 'You can change the discount again on {date}.', '割引は{date}以降に再度変更できます。', {'date': 'String'})
+add('addedDishFirst', 'Add your first dish', '最初の料理を追加')
+add('moreActions', 'More', 'その他')
 add('statusLabel', 'Status', '状態')
 
 for lang, idx in (('en', 0), ('ja', 1)):

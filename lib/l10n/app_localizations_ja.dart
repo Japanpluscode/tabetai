@@ -758,4 +758,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get statusLabel => '状態';
+
+  @override
+  String errChangeTooSoon(String date) {
+    return '割引は$date以降に再度変更できます。';
+  }
+
+  @override
+  String get addedDishFirst => '最初の料理を追加';
+
+  @override
+  String get moreActions => 'その他';
 }

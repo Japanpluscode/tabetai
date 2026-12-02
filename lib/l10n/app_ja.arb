@@ -246,5 +246,15 @@
     }
   },
   "minPurchaseLabel": "最低利用額(500円または1,000円)",
-  "statusLabel": "状態"
+  "statusLabel": "状態",
+  "errChangeTooSoon": "割引は{date}以降に再度変更できます。",
+  "@errChangeTooSoon": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "addedDishFirst": "最初の料理を追加",
+  "moreActions": "その他"
 }

@@ -346,5 +346,15 @@
     }
   },
   "minPurchaseLabel": "Minimum purchase (¥500 or ¥1,000)",
-  "statusLabel": "Status"
+  "statusLabel": "Status",
+  "errChangeTooSoon": "You can change the discount again on {date}.",
+  "@errChangeTooSoon": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "addedDishFirst": "Add your first dish",
+  "moreActions": "More"
 }

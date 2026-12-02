@@ -55,6 +55,8 @@ class Restaurant {
   final String id, nameJa, nameEn, category, address, photo, status;
   final double lat, lng, radiusM, ratingAvg;
   final int percent, ratingCount, minPurchase; // minPurchase: 500 or 1000 (JPY)
+  final String plan; // free | premium
+  final Map<String, dynamic>? pendingChange; // {percent, days, effectiveOn, minPurchase?}
   final List<int> discountDays; // 0 = Sunday ... 6 = Saturday
   final Map<String, dynamic> hours;
   Restaurant({
@@ -74,6 +76,8 @@ class Restaurant {
     required this.minPurchase,
     required this.discountDays,
     required this.hours,
+    this.plan = 'free',
+    this.pendingChange,
   });
   String name(String lang) => (lang == 'ja' || nameEn.isEmpty) ? nameJa : nameEn;
 
@@ -100,6 +104,8 @@ class Restaurant {
       minPurchase: ((m['minPurchase'] ?? 1000) as num).toInt(),
       discountDays: List<int>.from((m['discountDays'] as List?) ?? const []),
       hours: Map<String, dynamic>.from((m['hours'] as Map?) ?? {}),
+      plan: (m['plan'] ?? 'free') as String,
+      pendingChange: m['pendingChange'] == null ? null : Map<String, dynamic>.from(m['pendingChange'] as Map),
     );
   }
 }

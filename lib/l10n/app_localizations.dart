@@ -1537,6 +1537,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Status'**
   String get statusLabel;
+
+  /// No description provided for @errChangeTooSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change the discount again on {date}.'**
+  String errChangeTooSoon(String date);
+
+  /// No description provided for @addedDishFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first dish'**
+  String get addedDishFirst;
+
+  /// No description provided for @moreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get moreActions;
 }
 
 class _AppLocalizationsDelegate

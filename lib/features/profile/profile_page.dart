@@ -49,6 +49,7 @@ class ProfilePage extends ConsumerWidget {
         row(Icons.confirmation_number_outlined, l.coupons, () => context.push('/coupons')),
         row(Icons.emoji_events_outlined, l.badgesTitle, () => context.push('/badges')),
         row(Icons.settings_outlined, l.settings, () => context.push('/settings')),
+        if (user?.role == 'owner') row(Icons.store_outlined, l.ownerTitle, () => context.push('/owner')),
         row(Icons.support_agent, l.support, () => context.push('/support')),
       ]),
     );

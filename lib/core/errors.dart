@@ -33,6 +33,8 @@ String errorText(BuildContext context, Object e) {
       return l.errSubscription;
     case 'BELOW_MINIMUM':
       return l.errBelowMin;
+    case 'CHANGE_TOO_SOON':
+      return l.errChangeTooSoon(e is AppError ? (e.data['nextAllowed'] ?? '').toString() : '');
     case 'NETWORK':
       return l.errNetwork;
     case 'WRONG_CODE':

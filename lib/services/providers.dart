@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import '../models/models.dart';
+import '../models/owner_models.dart';
+import 'owner_service.dart';
 import 'locale_service.dart';
 import 'paywall_service.dart';
 import 'repositories.dart';
@@ -36,3 +40,36 @@ final notificationsProvider =
 
 /// True while the wall overlay should cover the app.
 final wallVisibleProvider = StateProvider<bool>((_) => false);
+
+final ownerServiceProvider = Provider<OwnerService>((_) => OwnerService());
+
+/// The restaurant owned by the signed-in user (null when none).
+final ownerRestaurantIdProvider = FutureProvider<String?>((_) async {
+  final uid = FirebaseAuth.instance.currentUser?.uid;
+  final s = await FirebaseFirestore.instance.collection('restaurants').where('ownerUid', isEqualTo: uid).limit(1).get();
+  return s.docs.isEmpty ? null : s.docs.first.id;
+});
+
+final ownerDishesProvider = StreamProvider.family<List<OwnerDish>, String>((_, rid) => FirebaseFirestore.instance
+    .collection('restaurants')
+    .doc(rid)
+    .collection('dishes')
+    .orderBy('order')
+    .snapshots()
+    .map((s) => s.docs.map(OwnerDish.fromDoc).toList()));
+
+final ownerVisitsProvider = StreamProvider.family<List<OwnerVisit>, String>((_, rid) => FirebaseFirestore.instance
+    .collection('visits')
+    .where('rid', isEqualTo: rid)
+    .orderBy('createdAt', descending: true)
+    .limit(200)
+    .snapshots()
+    .map((s) => s.docs.map(OwnerVisit.fromDoc).toList()));
+
+final ownerReviewsProvider = StreamProvider.family<List<OwnerReview>, String>((_, rid) => FirebaseFirestore.instance
+    .collection('ratings')
+    .where('rid', isEqualTo: rid)
+    .orderBy('createdAt', descending: true)
+    .limit(100)
+    .snapshots()
+    .map((s) => s.docs.map(OwnerReview.fromDoc).toList()));

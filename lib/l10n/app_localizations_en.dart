@@ -775,4 +775,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statusLabel => 'Status';
+
+  @override
+  String errChangeTooSoon(String date) {
+    return 'You can change the discount again on $date.';
+  }
+
+  @override
+  String get addedDishFirst => 'Add your first dish';
+
+  @override
+  String get moreActions => 'More';
 }

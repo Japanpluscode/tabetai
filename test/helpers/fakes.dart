@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tabetai/models/models.dart';
 import 'package:tabetai/services/auth_service.dart';
+import 'package:tabetai/services/owner_service.dart';
 import 'package:tabetai/services/repositories.dart';
 import 'package:tabetai/services/scan_service.dart';
 
@@ -44,4 +45,55 @@ class FakeRepo extends Fake implements Repo {
 AppUser testUser({String name = 'Hana', String email = 'h@x.com', String avatar = ''}) => AppUser(
       uid: 'u1', name: name, phone: '+819012345678', email: email, lang: 'en', role: 'customer',
       avatar: avatar, freeViews: 0, subStatus: 'none', subExpires: null, notifPrefs: const {},
+    );
+
+class FakeOwner extends Fake implements OwnerService {
+  final calls = <String>[];
+  Object? failWith; // thrown by edit/cancel/schedule
+  int qrFetches = 0;
+  Duration qrValidFor = const Duration(seconds: 60);
+  bool qrFails = false;
+
+  @override
+  Future<void> editVisitAmount(String visitId, int newAmount, String reason) async {
+    if (failWith != null) throw failWith!;
+    calls.add('edit:$visitId:$newAmount:$reason');
+  }
+
+  @override
+  Future<void> cancelVisit(String visitId, String reason) async {
+    if (failWith != null) throw failWith!;
+    calls.add('cancel:$visitId:$reason');
+  }
+
+  @override
+  Future<String> scheduleDiscountChange(String rid, int percent, List<int> days, int minPurchase) async {
+    if (failWith != null) throw failWith!;
+    calls.add('schedule:$rid:$percent:${days.join(',')}:$minPurchase');
+    return '2027-01-01';
+  }
+
+  @override
+  Future<QrSlot> rotateQrSlot(String rid) async {
+    qrFetches++;
+    if (qrFails) throw AppError('NETWORK');
+    return QrSlot('tabetai://r/$rid?t=slot$qrFetches', DateTime.now().add(qrValidFor));
+  }
+
+  @override
+  Future<void> addDish(String rid, String name, int price, int order) async => calls.add('add:$name:$price:$order');
+
+  @override
+  Future<void> updateDish(String rid, String id, {String? name, int? price, bool? hidden}) async =>
+      calls.add('update:$id:$name:$price:$hidden');
+
+  @override
+  Future<void> reorderDishes(String rid, List<String> idsInOrder) async => calls.add('reorder:${idsInOrder.join(',')}');
+}
+
+Restaurant testRestaurant({String plan = 'free', int percent = 20, int minPurchase = 1000, List<int> days = const [1, 4], Map<String, dynamic>? pending}) =>
+    Restaurant(
+      id: 'r1', nameJa: '店', nameEn: 'Shop', category: 'sushi', address: 'Tokyo', photo: '', status: 'approved',
+      lat: 35, lng: 139, radiusM: 100, ratingAvg: 4, percent: percent, ratingCount: 3, minPurchase: minPurchase,
+      discountDays: days, hours: const {}, plan: plan, pendingChange: pending,
     );

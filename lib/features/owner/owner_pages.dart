@@ -1,150 +1,104 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../core/jst.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
+import '../../l10n/app_localizations.dart';
+import '../../models/owner_models.dart';
 import '../../services/providers.dart';
+import 'owner_discount.dart';
+import 'owner_menu.dart';
+import 'owner_tx.dart';
 
 /// Restaurant side. Tabs: Overview, Menu, Discount, Transactions, Reviews.
-/// English-only labels here to keep the sample small; move them to the ARB files like the customer app.
-class OwnerDashboard extends ConsumerStatefulWidget {
+class OwnerDashboard extends ConsumerWidget {
   const OwnerDashboard({super.key});
-  @override
-  ConsumerState<OwnerDashboard> createState() => _OwnerDashboardState();
-}
-
-class _OwnerDashboardState extends ConsumerState<OwnerDashboard> {
-  String? _rid;
 
   @override
-  void initState() {
-    super.initState();
-    final uid = FirebaseAuth.instance.currentUser?.uid;
-    FirebaseFirestore.instance.collection('restaurants').where('ownerUid', isEqualTo: uid).limit(1).get().then((s) {
-      if (s.docs.isNotEmpty && mounted) setState(() => _rid = s.docs.first.id);
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (_rid == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    return DefaultTabController(
-      length: 5,
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Restaurant'),
-          bottom: const TabBar(isScrollable: true, tabs: [Tab(text: 'Overview'), Tab(text: 'Menu'), Tab(text: 'Discount'), Tab(text: 'Transactions'), Tab(text: 'Reviews')]),
-        ),
-        body: TabBarView(children: [
-          _Overview(rid: _rid!),
-          _MenuTab(rid: _rid!),
-          _DiscountTab(rid: _rid!),
-          _TxTab(rid: _rid!),
-          _ReviewsTab(rid: _rid!),
-        ]),
-      ),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
+    final rid = ref.watch(ownerRestaurantIdProvider);
+    return rid.when(
+      loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
+      error: (_, __) => Scaffold(appBar: AppBar(title: Text(l.ownerTitle)), body: EmptyState(icon: Icons.error_outline, text: l.errGeneric, action: l.retry, onAction: () => ref.invalidate(ownerRestaurantIdProvider))),
+      data: (id) {
+        if (id == null) return Scaffold(appBar: AppBar(title: Text(l.ownerTitle)), body: EmptyState(icon: Icons.store_outlined, text: l.ownerNoRestaurant));
+        return DefaultTabController(
+          length: 5,
+          child: Scaffold(
+            appBar: AppBar(
+              title: Text(l.ownerTitle),
+              bottom: TabBar(isScrollable: true, tabs: [
+                Tab(text: l.ownerOverview), Tab(text: l.ownerMenu), Tab(text: l.ownerDiscount), Tab(text: l.ownerTx), Tab(text: l.ownerReviews),
+              ]),
+            ),
+            body: TabBarView(children: [
+              OwnerOverview(rid: id),
+              OwnerMenuTab(rid: id),
+              OwnerDiscountTab(rid: id),
+              OwnerTxTab(rid: id),
+              OwnerReviewsTab(rid: id),
+            ]),
+          ),
+        );
+      },
     );
   }
 }
 
-class _Overview extends StatelessWidget {
+class OwnerOverview extends ConsumerWidget {
   final String rid;
-  const _Overview({required this.rid});
-  @override
-  Widget build(BuildContext context) => StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-        stream: FirebaseFirestore.instance.collection('visits').where('rid', isEqualTo: rid).orderBy('createdAt', descending: true).limit(200).snapshots(),
-        builder: (c, s) {
-          final docs = s.data?.docs ?? [];
-          final now = DateTime.now();
-          final today = docs.where((d) {
-            final t = (d['createdAt'] as Timestamp?)?.toDate();
-            return t != null && t.year == now.year && t.month == now.month && t.day == now.day;
-          }).length;
-          final given = docs.fold<int>(0, (a, d) => a + ((d['discountAmount'] ?? 0) as num).toInt());
-          final flagged = docs.where((d) => (d['flags'] as List?)?.isNotEmpty == true).length;
-          Widget stat(String t, String v) => Expanded(child: AppCard(child: Column(children: [Text(v, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 22, color: T.orange)), Text(t, style: const TextStyle(fontSize: 12, color: T.mute))])));
-          return ListView(padding: const EdgeInsets.all(16), children: [
-            Row(children: [stat('Visits today', '$today'), const SizedBox(width: 8), stat('Discount given', yen(given))]),
-            Row(children: [stat('Flagged', '$flagged'), const SizedBox(width: 8), stat('Visits (latest 200)', '${docs.length}')]),
-            AppCard(child: Column(children: [
-              const Text('Restaurant QR'),
-              const SizedBox(height: 8),
-              // Rotating QR: call function rotateQrSlot every 60 s and render the payload with a QR widget
-              // (e.g. qr_flutter). A static printed QR is NOT accepted by the server.
-              ElevatedButton(onPressed: () {}, child: const Text('Show QR')),
-            ])),
-          ]);
-        },
-      );
-}
-
-class _MenuTab extends StatelessWidget {
-  final String rid;
-  const _MenuTab({required this.rid});
-  @override
-  Widget build(BuildContext context) => StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-        stream: FirebaseFirestore.instance.collection('restaurants').doc(rid).collection('dishes').orderBy('order').snapshots(),
-        builder: (c, s) => ListView(padding: const EdgeInsets.all(16), children: [
-          for (final d in s.data?.docs ?? [])
-            AppCard(child: Row(children: [Expanded(child: Text((d['name'] ?? '') as String)), Text(yen(((d['price'] ?? 0) as num)))])),
-          // Free plan: the 7th dish shows the Premium upsell (rule B10). Add/edit forms write via a function.
-        ]),
-      );
-}
-
-class _DiscountTab extends ConsumerWidget {
-  final String rid;
-  const _DiscountTab({required this.rid});
+  const OwnerOverview({super.key, required this.rid});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
+    final visits = ref.watch(ownerVisitsProvider(rid));
     final r = ref.watch(restaurantProvider(rid)).valueOrNull;
-    if (r == null) return const Center(child: CircularProgressIndicator());
-    return ListView(padding: const EdgeInsets.all(16), children: [
-      AppCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('${r.percent}% off', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 24, color: T.orange)),
-        Text('Days: ${r.discountDays.join(', ')} (0 = Sunday)'),
-        Text('Minimum purchase: ${yen(r.minPurchase)} (same on both days; change = function scheduleDiscountChange)'),
-        const SizedBox(height: 8),
-        const Text('A change is allowed once every 2 months and starts on the 1st of a month. Use function scheduleDiscountChange.', style: TextStyle(color: T.mute, fontSize: 12)),
-      ])),
-    ]);
+    return visits.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (_, __) => EmptyState(icon: Icons.error_outline, text: l.errGeneric, action: l.retry, onAction: () => ref.invalidate(ownerVisitsProvider(rid))),
+      data: (list) {
+        final st = OwnerStats.from(list, jstNow());
+        Widget stat(String t, String v) => Expanded(child: AppCard(child: Column(children: [Text(v, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 22, color: T.orange)), Text(t, style: const TextStyle(fontSize: 12, color: T.mute), textAlign: TextAlign.center)])));
+        return ListView(padding: const EdgeInsets.all(16), children: [
+          if (r?.pendingChange != null)
+            AppCard(child: Row(children: [const Icon(Icons.schedule, color: T.orange), const SizedBox(width: 8), Expanded(child: Text('${l.pendingChangeLabel}: ${r!.pendingChange!['percent']}% · ${r.pendingChange!['effectiveOn']}'))])),
+          Row(children: [stat(l.visitsToday, '${st.today}'), const SizedBox(width: 8), stat(l.discountGiven, yen(st.discountGiven))]),
+          Row(children: [stat(l.flaggedLabel, '${st.flagged}'), const SizedBox(width: 8), stat(l.visitsLatest, '${list.length}')]),
+          AppCard(
+            child: Column(children: [
+              Text(l.qrTitle, style: const TextStyle(fontWeight: FontWeight.w800)),
+              const SizedBox(height: 8),
+              ElevatedButton(key: const Key('showQr'), onPressed: () => context.push('/owner/qr?rid=$rid'), child: Text(l.showQr)),
+            ]),
+          ),
+        ]);
+      },
+    );
   }
 }
 
-class _TxTab extends StatelessWidget {
+class OwnerReviewsTab extends ConsumerWidget {
   final String rid;
-  const _TxTab({required this.rid});
+  const OwnerReviewsTab({super.key, required this.rid});
   @override
-  Widget build(BuildContext context) => StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-        stream: FirebaseFirestore.instance.collection('visits').where('rid', isEqualTo: rid).orderBy('createdAt', descending: true).limit(100).snapshots(),
-        builder: (c, s) => ListView(padding: const EdgeInsets.all(16), children: [
-          for (final d in s.data?.docs ?? [])
-            AppCard(
-              child: Row(children: [
-                if ((d['flags'] as List?)?.isNotEmpty == true) const Padding(padding: EdgeInsets.only(right: 8), child: Icon(Icons.flag, color: T.red)),
-                Expanded(child: Text('${yen(((d['billTotal'] ?? 0) as num))}  (${d['status']})')),
-                // Edit amount / Cancel visit call editVisitAmount / cancelVisit (reason required).
-                IconButton(icon: const Icon(Icons.edit), onPressed: () {}),
-                IconButton(icon: const Icon(Icons.cancel_outlined), onPressed: () {}),
-              ]),
-            ),
-        ]),
-      );
-}
-
-class _ReviewsTab extends StatelessWidget {
-  final String rid;
-  const _ReviewsTab({required this.rid});
-  @override
-  Widget build(BuildContext context) => StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-        stream: FirebaseFirestore.instance.collection('ratings').where('rid', isEqualTo: rid).orderBy('createdAt', descending: true).limit(100).snapshots(),
-        builder: (c, s) => ListView(padding: const EdgeInsets.all(16), children: [
-          for (final d in s.data?.docs ?? [])
-            AppCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [for (var i = 0; i < ((d['stars'] ?? 0) as num).toInt(); i++) const Icon(Icons.star_rounded, color: Colors.amber, size: 18)]),
-              Text((d['comment'] ?? '') as String),
-            ])),
-        ]),
-      );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
+    return ref.watch(ownerReviewsProvider(rid)).when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (_, __) => EmptyState(icon: Icons.error_outline, text: l.errGeneric, action: l.retry, onAction: () => ref.invalidate(ownerReviewsProvider(rid))),
+          data: (list) {
+            final shown = list.where((r) => !r.hidden).toList();
+            if (shown.isEmpty) return EmptyState(icon: Icons.star_border, text: l.noItems);
+            return ListView(padding: const EdgeInsets.all(16), children: [
+              for (final r in shown)
+                AppCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(children: [for (var i = 0; i < r.stars; i++) const Icon(Icons.star_rounded, color: Colors.amber, size: 18)]),
+                  if (r.comment.isNotEmpty) Text(r.comment),
+                ])),
+            ]);
+          },
+        );
+  }
 }
