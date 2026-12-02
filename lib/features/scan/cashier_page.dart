@@ -30,13 +30,13 @@ class _CashierPageState extends State<CashierPage> {
   @override
   void initState() {
     super.initState();
-    ScreenBrightness().setScreenBrightness(1.0).catchError((_) {});
+    ScreenBrightness().setApplicationScreenBrightness(1.0).catchError((_) {});
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   }
 
   @override
   void dispose() {
-    ScreenBrightness().resetScreenBrightness().catchError((_) {});
+    ScreenBrightness().resetApplicationScreenBrightness().catchError((_) {});
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
   }
