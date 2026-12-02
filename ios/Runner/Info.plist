@@ -76,5 +76,7 @@
 	<array><dict><key>CFBundleURLSchemes</key><array><string>tabetai</string></array></dict></array>
 	<key>UIBackgroundModes</key>
 	<array><string>remote-notification</string></array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>

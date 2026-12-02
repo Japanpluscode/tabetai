@@ -1,37 +1,34 @@
-# Tabetai Flutter project (starter, NOT yet compiled)
+# Tabetai
 
-This code was written without a Flutter SDK, so it has never been compiled or run.
-Expect to fix some analyzer messages on first build. The full rules are in the blueprint document;
-this project implements the customer app and a basic restaurant dashboard against the backend described there.
+Flutter app (Android + iOS) with a Firebase backend. "Eat more, pay less."
+Product rules: see the blueprint. Open items for you: `TODO_FOR_YOU.md`. Mac steps: `docs/MAC_CHECKLIST.md`.
 
-## First run in Android Studio
-1. Install Flutter 3.24 or newer plus the Flutter and Dart plugins.
-2. Open this folder. If `android/` and `ios/` are missing or incomplete, run once in a terminal:
-   `flutter create --project-name tabetai --org com.yourcompany .`
-   (it keeps the existing `lib/`, `pubspec.yaml` and `test/`).
-3. `flutter pub get`
-4. `flutter gen-l10n` (creates `lib/l10n/app_localizations.dart` from the ARB files).
-5. `dart pub global activate flutterfire_cli` then `flutterfire configure` (replaces `lib/firebase_options.dart`).
-6. Apply `platform_setup/AndroidManifest_additions.xml` and `platform_setup/Info_plist_additions.xml`.
-7. Deploy `firestore.rules` and `storage.rules` with the Firebase CLI.
-8. `flutter analyze`, fix messages, then `flutter run`.
+## What is here
+- `lib/` the app (customer screens, restaurant dashboard, EN/JA text in `lib/l10n`)
+- `functions/` Cloud Functions in TypeScript (all server rules, Gemini bill reading, scheduled jobs)
+- `firestore.rules`, `storage.rules`, `firestore.indexes.json`, `firebase.json`
+- `tools/rules-tests/` tests for the security rules
+- `test/` app tests, `functions/test/` server tests
+- `.github/workflows/flutter.yml` runs all tests on every push
 
-## What is included
-- Theme, English and Japanese ARB files (phone language Japanese -> ja, anything else -> en)
-- Router with sign-in guard, onboarding, phone SMS sign-in and registration
-- Home, Restaurants (search, filters), Nearby, Restaurant detail (counts one paywall view)
-- Scan flow: pre-checks, QR, live bill camera, amount check, "Show to the cashier" screen with hold-to-close
-- Minimum purchase (500 or 1000 yen) shown on cards and restaurant page; "bill is below the minimum" screen after the server reads the bill
-- Stamps, Receipts (+ rating), Coupons, Badges, Notifications, Profile, Settings, Support, Report
-- Paywall overlay (5 views, every open afterwards, "Not now" for the session)
-- Restaurant dashboard (overview, menu, discount, transactions, reviews) - basic
-- Firestore and Storage security rules
+## Status
+- Android build has NOT been run (no Android SDK where this was written). iOS not run either.
+- App: `flutter analyze` clean, 80 tests. Rules: 21 tests. Functions: 126 tests (Firebase emulator).
+- Nothing has talked to a real Firebase project yet.
 
-## Not included (must be built or finished)
-- Cloud Functions (checkScanEligibility, startVisit, submitBill, verifyPurchase, ...). Their contracts are in blueprint section 10.
-  The app calls them and shows their error codes; the rules are NOT enforced by the app.
-- Account deletion SMS re-verification step (stub in settings_page.dart).
-- Restaurant side forms: add/edit dish, schedule discount change, edit/cancel transaction dialogs, rotating QR display (needs `qr_flutter`).
-- Map view on Nearby (list only; add `google_maps_flutter` and a Maps key if wanted).
-- Avatar picker, edit profile form, FAQ content, Terms and Privacy pages, local notification display for foreground pushes.
-- Real store product ids and prices (placeholders `tabetai_monthly`, `tabetai_yearly`).
+## Run the tests
+```bash
+flutter pub get && flutter gen-l10n
+flutter analyze && flutter test
+(cd functions && npm install && npm test)          # needs Java 21
+(cd tools/rules-tests && npm install && npm test)  # needs Java 21
+```
+
+## First run on Android (Android Studio)
+1. Install Flutter 3.50+, Android Studio with the Flutter and Dart plugins.
+2. Open this folder, run `flutter pub get` and `flutter gen-l10n`.
+3. Create the Firebase project (see `TODO_FOR_YOU.md`), then `dart pub global activate flutterfire_cli` and `flutterfire configure` (replaces `lib/firebase_options.dart`, adds `google-services.json`).
+4. Deploy: `firebase deploy --only functions,firestore:rules,firestore:indexes,storage`.
+5. Run on a real phone (camera and GPS are needed): `flutter run`.
+
+Package ID (temporary): `com.tabetaiapp.app`.
