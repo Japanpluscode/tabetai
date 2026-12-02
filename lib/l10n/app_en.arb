@@ -356,5 +356,14 @@
     }
   },
   "addedDishFirst": "Add your first dish",
-  "moreActions": "More"
+  "moreActions": "More",
+  "errDailyLimit": "You reached the limit of 3 discounts today.",
+  "errRateLimited": "Too many attempts. Please try again later.",
+  "errVisitOpen": "You already have a visit in progress. Finish or cancel it first.",
+  "errSelfScan": "Restaurant owners cannot use discounts at their own restaurant.",
+  "errVisitExpired": "This visit has expired. Please scan again.",
+  "errBillInvalid": "We could not accept this photo. Please take a new photo of your bill.",
+  "errBillUnreadable": "We could not read the bill. Please retake the photo.",
+  "errAmountInvalid": "Enter a valid bill amount (¥300 or more).",
+  "errCouponInvalid": "This coupon cannot be used here."
 }

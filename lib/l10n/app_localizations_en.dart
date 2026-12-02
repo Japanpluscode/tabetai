@@ -786,4 +786,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moreActions => 'More';
+
+  @override
+  String get errDailyLimit => 'You reached the limit of 3 discounts today.';
+
+  @override
+  String get errRateLimited => 'Too many attempts. Please try again later.';
+
+  @override
+  String get errVisitOpen =>
+      'You already have a visit in progress. Finish or cancel it first.';
+
+  @override
+  String get errSelfScan =>
+      'Restaurant owners cannot use discounts at their own restaurant.';
+
+  @override
+  String get errVisitExpired => 'This visit has expired. Please scan again.';
+
+  @override
+  String get errBillInvalid =>
+      'We could not accept this photo. Please take a new photo of your bill.';
+
+  @override
+  String get errBillUnreadable =>
+      'We could not read the bill. Please retake the photo.';
+
+  @override
+  String get errAmountInvalid => 'Enter a valid bill amount (¥300 or more).';
+
+  @override
+  String get errCouponInvalid => 'This coupon cannot be used here.';
 }

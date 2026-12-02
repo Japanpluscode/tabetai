@@ -21,8 +21,8 @@ class ScanService {
   }
 
   /// Step 1: run all eligibility checks (3.1) on the server before opening the camera.
-  Future<Map<String, dynamic>> checkEligibility(String rid, double lat, double lng, double acc) =>
-      _call('checkScanEligibility', {'rid': rid, 'lat': lat, 'lng': lng, 'accuracy': acc}, (m) {
+  Future<Map<String, dynamic>> checkEligibility(String rid, double lat, double lng, double acc, {String? couponId}) =>
+      _call('checkScanEligibility', {'rid': rid, 'lat': lat, 'lng': lng, 'accuracy': acc, if (couponId != null) 'couponId': couponId}, (m) {
         if (m['ok'] != true) throw AppError((m['code'] ?? 'GENERIC') as String, m);
         return m;
       });

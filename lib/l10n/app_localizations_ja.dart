@@ -769,4 +769,31 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get moreActions => 'その他';
+
+  @override
+  String get errDailyLimit => '本日の割引利用は3回までです。';
+
+  @override
+  String get errRateLimited => '試行回数が多すぎます。しばらくしてからお試しください。';
+
+  @override
+  String get errVisitOpen => '進行中の来店があります。完了またはキャンセルしてください。';
+
+  @override
+  String get errSelfScan => '店舗オーナーは自店で割引を利用できません。';
+
+  @override
+  String get errVisitExpired => 'この来店は期限切れです。もう一度スキャンしてください。';
+
+  @override
+  String get errBillInvalid => 'この写真は使用できません。お会計をもう一度撮影してください。';
+
+  @override
+  String get errBillUnreadable => 'お会計を読み取れませんでした。撮り直してください。';
+
+  @override
+  String get errAmountInvalid => '有効な金額を入力してください(300円以上)。';
+
+  @override
+  String get errCouponInvalid => 'このクーポンは利用できません。';
 }

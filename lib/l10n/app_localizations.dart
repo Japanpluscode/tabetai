@@ -1555,6 +1555,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More'**
   String get moreActions;
+
+  /// No description provided for @errDailyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached the limit of 3 discounts today.'**
+  String get errDailyLimit;
+
+  /// No description provided for @errRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please try again later.'**
+  String get errRateLimited;
+
+  /// No description provided for @errVisitOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a visit in progress. Finish or cancel it first.'**
+  String get errVisitOpen;
+
+  /// No description provided for @errSelfScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant owners cannot use discounts at their own restaurant.'**
+  String get errSelfScan;
+
+  /// No description provided for @errVisitExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This visit has expired. Please scan again.'**
+  String get errVisitExpired;
+
+  /// No description provided for @errBillInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not accept this photo. Please take a new photo of your bill.'**
+  String get errBillInvalid;
+
+  /// No description provided for @errBillUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not read the bill. Please retake the photo.'**
+  String get errBillUnreadable;
+
+  /// No description provided for @errAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid bill amount (¥300 or more).'**
+  String get errAmountInvalid;
+
+  /// No description provided for @errCouponInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This coupon cannot be used here.'**
+  String get errCouponInvalid;
 }
 
 class _AppLocalizationsDelegate

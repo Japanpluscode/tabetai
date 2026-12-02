@@ -117,7 +117,7 @@ class _ScanFlowState extends ConsumerState<ScanFlow> {
     try {
       // The server repeats distance, day, hours, subscription and suspension checks.
       // On a wrong day it throws WRONG_DAY and the camera NEVER opens.
-      await ref.read(scanServiceProvider).checkEligibility(_rid!, _lat, _lng, _acc);
+      await ref.read(scanServiceProvider).checkEligibility(_rid!, _lat, _lng, _acc, couponId: widget.couponId);
     } catch (e) {
       return _fail(e);
     }

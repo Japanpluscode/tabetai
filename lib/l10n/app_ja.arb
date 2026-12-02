@@ -256,5 +256,14 @@
     }
   },
   "addedDishFirst": "最初の料理を追加",
-  "moreActions": "その他"
+  "moreActions": "その他",
+  "errDailyLimit": "本日の割引利用は3回までです。",
+  "errRateLimited": "試行回数が多すぎます。しばらくしてからお試しください。",
+  "errVisitOpen": "進行中の来店があります。完了またはキャンセルしてください。",
+  "errSelfScan": "店舗オーナーは自店で割引を利用できません。",
+  "errVisitExpired": "この来店は期限切れです。もう一度スキャンしてください。",
+  "errBillInvalid": "この写真は使用できません。お会計をもう一度撮影してください。",
+  "errBillUnreadable": "お会計を読み取れませんでした。撮り直してください。",
+  "errAmountInvalid": "有効な金額を入力してください(300円以上)。",
+  "errCouponInvalid": "このクーポンは利用できません。"
 }

@@ -35,6 +35,24 @@ String errorText(BuildContext context, Object e) {
       return l.errBelowMin;
     case 'CHANGE_TOO_SOON':
       return l.errChangeTooSoon(e is AppError ? (e.data['nextAllowed'] ?? '').toString() : '');
+    case 'DAILY_LIMIT':
+      return l.errDailyLimit;
+    case 'RATE_LIMITED':
+      return l.errRateLimited;
+    case 'VISIT_OPEN':
+      return l.errVisitOpen;
+    case 'SELF_SCAN':
+      return l.errSelfScan;
+    case 'VISIT_EXPIRED':
+      return l.errVisitExpired;
+    case 'BILL_INVALID':
+      return l.errBillInvalid;
+    case 'BILL_UNREADABLE':
+      return l.errBillUnreadable;
+    case 'AMOUNT_INVALID':
+      return l.errAmountInvalid;
+    case 'COUPON_INVALID':
+      return l.errCouponInvalid;
     case 'NETWORK':
       return l.errNetwork;
     case 'WRONG_CODE':

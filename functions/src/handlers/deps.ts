@@ -1,0 +1,35 @@
+import { Firestore } from 'firebase-admin/firestore';
+import { BillStore } from '../lib/bill';
+import { BillReader } from '../lib/ocr';
+import { Pusher } from '../lib/notify';
+
+/** Everything a handler needs from the outside world. Tests pass fakes. */
+export interface Deps {
+  db: Firestore;
+  now: () => Date;
+  qrSecret: string;
+  reader: BillReader;
+  bills: BillStore;
+  pusher: Pusher;
+  /** Real capture instant of the photo, or null when unknown. */
+  exif: (image: Buffer) => Promise<Date | null>;
+}
+
+export const LIMITS = {
+  geofenceDefaultM: 100,
+  maxAccuracyM: 50,
+  maxFixAgeMs: 60_000,
+  visitMinutes: 15,
+  startsPerHour: 10,
+  visitsPerDay: 3,
+  stampsForCoupon: 4,
+  couponPercent: 25,
+  couponDays: 30,
+  strikesToSuspend: 3,
+  suspendDays: 7,
+  travelKm: 2,
+  travelMinutes: 20,
+  exifMaxAgeMs: 5 * 60_000,
+  ocrMismatch: 0.05,
+  maxRetakes: 2,
+} as const;

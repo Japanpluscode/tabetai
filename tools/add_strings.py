@@ -51,6 +51,18 @@ add('minPurchaseLabel', 'Minimum purchase (¥500 or ¥1,000)', '最低利用額(
 add('errChangeTooSoon', 'You can change the discount again on {date}.', '割引は{date}以降に再度変更できます。', {'date': 'String'})
 add('addedDishFirst', 'Add your first dish', '最初の料理を追加')
 add('moreActions', 'More', 'その他')
+for k, en, ja in [
+ ('errDailyLimit','You reached the limit of 3 discounts today.','本日の割引利用は3回までです。'),
+ ('errRateLimited','Too many attempts. Please try again later.','試行回数が多すぎます。しばらくしてからお試しください。'),
+ ('errVisitOpen','You already have a visit in progress. Finish or cancel it first.','進行中の来店があります。完了またはキャンセルしてください。'),
+ ('errSelfScan','Restaurant owners cannot use discounts at their own restaurant.','店舗オーナーは自店で割引を利用できません。'),
+ ('errVisitExpired','This visit has expired. Please scan again.','この来店は期限切れです。もう一度スキャンしてください。'),
+ ('errBillInvalid','We could not accept this photo. Please take a new photo of your bill.','この写真は使用できません。お会計をもう一度撮影してください。'),
+ ('errBillUnreadable','We could not read the bill. Please retake the photo.','お会計を読み取れませんでした。撮り直してください。'),
+ ('errAmountInvalid','Enter a valid bill amount (¥300 or more).','有効な金額を入力してください(300円以上)。'),
+ ('errCouponInvalid','This coupon cannot be used here.','このクーポンは利用できません。'),
+]:
+    add(k, en, ja)
 add('statusLabel', 'Status', '状態')
 
 for lang, idx in (('en', 0), ('ja', 1)):
