@@ -13,6 +13,8 @@ Status: [ ] open  [x] done
 - [ ] Gemini API key (store as a Firebase secret, never in the app).
 
 ## Later
+- [ ] iOS App Store URL for the update screen (`K.iosStoreUrl` in `lib/core/constants.dart`).
+- [ ] In Firebase Remote Config add the string `minVersion` (e.g. `1.0.0`). Raise it to force an update.
 - [ ] Logo (app icon + splash), images for pages.
 - [ ] Final subscription prices; store accounts (Google Play, Apple) and product IDs.
 - [ ] Restaurant Premium price and billing method.
@@ -28,4 +30,8 @@ Status: [ ] open  [x] done
 - [ ] Set your Apple Team for signing.
 
 ## Notes
+- Android build was NOT run here (no Android SDK in this environment): first `flutter run` on your machine may need small Gradle fixes. Tell me the error and I will fix it.
+- Server rules I assumed (tell me if you disagree): `deleteAccount` requires a recent sign-in (the app re-checks the SMS code first); `scheduleDiscountChange` also takes `minPurchase` and returns `effectiveOn` as `YYYY-MM-DD`, and refuses with code `CHANGE_TOO_SOON` + `nextAllowed`; `rotateQrSlot` is a callable function (not a GET).
+- Gap in the blueprint: the 6-dish free limit can't be enforced by Firestore rules (dish writes are direct). Decide: keep as is, or move dish writes behind a Cloud Function.
+- Blueprint lists owner reply/report on reviews but defines no function for it, so it is not built yet.
 - Flutter 3.50 is used. `material.dart` deprecation notices are silenced in `analysis_options.yaml`.

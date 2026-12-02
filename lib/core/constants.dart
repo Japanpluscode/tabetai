@@ -9,6 +9,9 @@ class K {
   static const ratingWindowDays = 14;
   static const holdToCloseMs = 2000;
   static const region = 'asia-northeast1';
+  static const androidStoreUrl = 'https://play.google.com/store/apps/details?id=com.tabetaiapp.app';
+  // TODO: set after the App Store listing exists (see TODO_FOR_YOU.md).
+  static const iosStoreUrl = 'https://apps.apple.com/';
   // Placeholders. Real prices come from the store (product.price).
   static const monthlyProductId = 'tabetai_monthly';
   static const yearlyProductId = 'tabetai_yearly';
