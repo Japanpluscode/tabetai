@@ -311,9 +311,9 @@
   "discountGiven": "Discount given",
   "flaggedLabel": "Flagged",
   "visitsLatest": "Visits (latest 200)",
-  "showQr": "Show QR",
+  "showQr": "QR code & poster",
   "qrTitle": "Restaurant QR",
-  "qrHint": "This QR changes every minute. Keep this screen open for customers.",
+  "qrHint": "Your permanent QR code. Print the poster and display it at your counter.",
   "addDish": "Add dish",
   "editDish": "Edit dish",
   "dishName": "Dish name",
@@ -477,5 +477,10 @@
     }
   },
   "errDeviceNotTrusted": "Confirm this phone with an SMS code first.",
-  "deviceConfirmed": "This phone is confirmed"
+  "deviceConfirmed": "This phone is confirmed",
+  "qrPrintBtn": "Print poster / save as PDF",
+  "qrRegenerate": "Create a new QR code",
+  "qrRegenerateWarn": "The old printed QR code will stop working. Use this only if the code was copied or misused. Then print the new poster.",
+  "qrRegenerated": "New QR code created. Print the new poster.",
+  "qrPrintTip": "Print this and put it at your counter. Customers must be at your restaurant to use it."
 }

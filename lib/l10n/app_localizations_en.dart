@@ -685,14 +685,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get visitsLatest => 'Visits (latest 200)';
 
   @override
-  String get showQr => 'Show QR';
+  String get showQr => 'QR code & poster';
 
   @override
   String get qrTitle => 'Restaurant QR';
 
   @override
   String get qrHint =>
-      'This QR changes every minute. Keep this screen open for customers.';
+      'Your permanent QR code. Print the poster and display it at your counter.';
 
   @override
   String get addDish => 'Add dish';
@@ -1151,4 +1151,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deviceConfirmed => 'This phone is confirmed';
+
+  @override
+  String get qrPrintBtn => 'Print poster / save as PDF';
+
+  @override
+  String get qrRegenerate => 'Create a new QR code';
+
+  @override
+  String get qrRegenerateWarn =>
+      'The old printed QR code will stop working. Use this only if the code was copied or misused. Then print the new poster.';
+
+  @override
+  String get qrRegenerated => 'New QR code created. Print the new poster.';
+
+  @override
+  String get qrPrintTip =>
+      'Print this and put it at your counter. Customers must be at your restaurant to use it.';
 }

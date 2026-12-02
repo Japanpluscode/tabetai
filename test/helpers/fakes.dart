@@ -128,9 +128,6 @@ AppUser testUser({String name = 'Hana', String email = 'h@x.com', String avatar 
 class FakeOwner extends Fake implements OwnerService {
   final calls = <String>[];
   Object? failWith; // thrown by edit/cancel/schedule
-  int qrFetches = 0;
-  Duration qrValidFor = const Duration(seconds: 60);
-  bool qrFails = false;
 
   @override
   Future<void> editVisitAmount(String visitId, int newAmount, String reason) async {
@@ -151,11 +148,23 @@ class FakeOwner extends Fake implements OwnerService {
     return '2027-01-01';
   }
 
+  int qrVersion = 1;
+  int qrLoads = 0;
+  bool qrFails = false;
+
   @override
-  Future<QrSlot> rotateQrSlot(String rid) async {
-    qrFetches++;
+  Future<QrInfo> getQr(String rid) async {
+    qrLoads++;
     if (qrFails) throw AppError('NETWORK');
-    return QrSlot('tabetai://r/$rid?t=slot$qrFetches', DateTime.now().add(qrValidFor));
+    return QrInfo('tabetai://r/$rid?t=v$qrVersion', qrVersion);
+  }
+
+  @override
+  Future<QrInfo> regenerateQr(String rid) async {
+    if (failWith != null) throw failWith!;
+    qrVersion++;
+    calls.add('regenerate');
+    return QrInfo('tabetai://r/$rid?t=v$qrVersion', qrVersion);
   }
 
   @override

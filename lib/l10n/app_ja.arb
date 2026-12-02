@@ -211,9 +211,9 @@
   "discountGiven": "割引総額",
   "flaggedLabel": "要確認",
   "visitsLatest": "来店(直近200件)",
-  "showQr": "QRを表示",
+  "showQr": "QRコードとポスター",
   "qrTitle": "店舗QR",
-  "qrHint": "このQRは1分ごとに更新されます。お客様のためにこの画面を開いたままにしてください。",
+  "qrHint": "お店専用のQRコードです。ポスターを印刷してレジに置いてください。",
   "addDish": "料理を追加",
   "editDish": "料理を編集",
   "dishName": "料理名",
@@ -377,5 +377,10 @@
     }
   },
   "errDeviceNotTrusted": "先にSMSコードでこの端末を確認してください。",
-  "deviceConfirmed": "この端末を確認しました"
+  "deviceConfirmed": "この端末を確認しました",
+  "qrPrintBtn": "ポスターを印刷 / PDFで保存",
+  "qrRegenerate": "新しいQRコードを作成",
+  "qrRegenerateWarn": "印刷済みの古いQRコードは使えなくなります。コードがコピーされたり悪用された場合のみ実行してください。その後、新しいポスターを印刷してください。",
+  "qrRegenerated": "新しいQRコードを作成しました。新しいポスターを印刷してください。",
+  "qrPrintTip": "これを印刷してレジに置いてください。お客様は店内にいる場合のみ利用できます。"
 }

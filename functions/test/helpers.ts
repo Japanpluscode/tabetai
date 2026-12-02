@@ -103,7 +103,7 @@ export async function seedRestaurant(rid = 'r1', extra: Record<string, unknown> 
 export const nearTower = { ...TOWER, accuracy: 10, deviceId: 'dev1' };
 
 export function qrFor(env: Env, rid = 'r1') {
-  return makeQrToken(SECRET, rid, env.clock.now()).token;
+  return makeQrToken(SECRET, rid, 1);
 }
 
 /** Full happy path up to a started visit. */

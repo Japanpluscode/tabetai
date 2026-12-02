@@ -8,6 +8,7 @@ import 'owner_service.dart';
 import 'location_service.dart';
 import 'photo_picker.dart';
 import 'device_id.dart';
+import 'poster_service.dart';
 import 'locale_service.dart';
 import 'paywall_service.dart';
 import 'repositories.dart';
@@ -132,3 +133,6 @@ final needsDeviceProvider = Provider<bool>((ref) {
   final id = ref.watch(deviceIdProvider).valueOrNull;
   return u != null && id != null && u.phone.isNotEmpty && !u.trustedDeviceIds.contains(id);
 });
+
+/// Opens the system print dialog (or "save as PDF") for the poster. Overridden in tests.
+final printPosterProvider = Provider<PrintPoster>((_) => printPoster);

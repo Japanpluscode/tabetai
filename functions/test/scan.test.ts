@@ -148,14 +148,30 @@ describe('startVisit', () => {
     assert.equal(v.lat, 35.6586);
     assert.equal(v.lng, 139.7454);
   });
-  test('T20 QR older than 2 minutes is QR_EXPIRED', async () => {
-    const old = makeQrToken(SECRET, 'r1', new Date(env.clock.t.getTime() - 3 * 60_000)).token;
-    const c = await code(scan.startVisit(env.deps, 'u1', { rid: 'r1', ...nearTower, qrToken: old, deviceId: 'dev1' }));
+  test('the QR is permanent: a printed code works on any day, at any time', async () => {
+    const token = qrFor(env);
+    env.clock.advance(30 * 86_400_000);
+    await seedRestaurant('r1', { discountDays: [0, 1, 2, 3, 4, 5, 6] });
+    const r = await scan.startVisit(env.deps, 'u1', { rid: 'r1', ...nearTower, qrToken: token } as any);
+    assert.ok(r.visitId);
+  });
+  test('a replaced QR: the old printout is refused as out of date, the new one works', async () => {
+    const old = qrFor(env);
+    await db.doc('restaurants/r1').update({ qrVersion: 2 });
+    const c = await code(scan.startVisit(env.deps, 'u1', { rid: 'r1', ...nearTower, qrToken: old } as any));
     assert.equal(c.code, 'QR_EXPIRED');
+    assert.equal((await db.collection('visits').get()).size, 0);
+    const fresh = makeQrToken(SECRET, 'r1', 2);
+    assert.ok((await scan.startVisit(env.deps, 'u1', { rid: 'r1', ...nearTower, qrToken: fresh } as any)).visitId);
+  });
+  test('a photographed QR is useless away from the restaurant (location is the real check)', async () => {
+    const c = await code(scan.startVisit(env.deps, 'u1', { rid: 'r1', lat: TOWER.lat + 0.01, lng: TOWER.lng, accuracy: 5, deviceId: 'dev1', qrToken: qrFor(env) } as any));
+    assert.equal(c.code, 'TOO_FAR');
+    assert.equal((await db.collection('visits').get()).size, 0);
   });
   test('QR from another restaurant or forged is QR_INVALID', async () => {
     await seedRestaurant('r2');
-    const other = makeQrToken(SECRET, 'r2', env.clock.t).token;
+    const other = makeQrToken(SECRET, 'r2', 1);
     assert.equal((await code(scan.startVisit(env.deps, 'u1', { rid: 'r1', ...nearTower, qrToken: other, deviceId: 'dev1' }))).code, 'QR_INVALID');
     assert.equal((await code(scan.startVisit(env.deps, 'u1', { rid: 'r1', ...nearTower, qrToken: 'forged.token', deviceId: 'dev1' }))).code, 'QR_INVALID');
   });
@@ -210,7 +226,7 @@ describe('startVisit', () => {
     const a = await start(env, 'u1', 'r1');
     await bill(env, a.visitId, 2000);
     env.clock.advance(10 * 60_000);
-    const r2 = await scan.startVisit(env.deps, 'u1', { rid: 'r2', lat: TOWER.lat + 0.05, lng: TOWER.lng, accuracy: 5, qrToken: makeQrToken(SECRET, 'r2', env.clock.t).token, deviceId: 'dev1' });
+    const r2 = await scan.startVisit(env.deps, 'u1', { rid: 'r2', lat: TOWER.lat + 0.05, lng: TOWER.lng, accuracy: 5, qrToken: makeQrToken(SECRET, 'r2', 1), deviceId: 'dev1' });
     assert.deepEqual((await db.doc(`visits/${r2.visitId}`).get()).get('flags'), ['impossible_travel']);
     const res = await bill(env, r2.visitId, 2000);
     assert.equal(res.status, 'held');

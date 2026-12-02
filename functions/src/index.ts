@@ -73,7 +73,8 @@ export const confirmDevice = onCall(opts, async (req) =>
     provider: req.auth?.token.firebase?.sign_in_provider,
   }));
 export const registerFreeView = onCall(opts, async (req) => user.registerFreeView(await ctx(), uidOf(req), String(data(req).rid ?? '')));
-export const rotateQrSlot = onCall(opts, async (req) => user.rotateQrSlot(await ctx(), uidOf(req), String(data(req).rid ?? '')));
+export const getRestaurantQr = onCall(opts, async (req) => user.getRestaurantQr(await ctx(), uidOf(req), String(data(req).rid ?? '')));
+export const regenerateRestaurantQr = onCall(opts, async (req) => user.regenerateRestaurantQr(await ctx(), uidOf(req), String(data(req).rid ?? '')));
 
 export const checkScanEligibility = onCall(opts, async (req) => scan.checkScanEligibility(await ctx(), uidOf(req), data(req) as scan.GeoInput));
 export const startVisit = onCall(opts, async (req) => scan.startVisit(await ctx(), uidOf(req), data(req) as scan.StartInput));

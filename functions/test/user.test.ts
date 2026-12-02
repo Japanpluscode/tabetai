@@ -121,28 +121,40 @@ describe('registerFreeView (paywall counter)', () => {
   });
 });
 
-describe('rotateQrSlot', () => {
-  test('owner and staff get a valid signed payload for the current 60 s slot', async () => {
+describe('restaurant QR (permanent, printable)', () => {
+  test('owner and staff get the same permanent payload every time', async () => {
     await seedRestaurant('r1');
     await db.doc('restaurants/r1/staff/staff1').set({ role: 'staff' });
-    for (const uid of ['owner1', 'staff1']) {
-      const r = await user.rotateQrSlot(env.deps, uid, 'r1');
-      const token = new URL(r.payload).searchParams.get('t')!;
-      assert.match(r.payload, /^tabetai:\/\/r\/r1\?t=/);
-      verifyQrToken(SECRET, 'r1', token, env.clock.t);
-      assert.ok(r.validUntil > env.clock.t.getTime() && r.validUntil - env.clock.t.getTime() <= 60_000);
-    }
+    const a = await user.getRestaurantQr(env.deps, 'owner1', 'r1');
+    const b = await user.getRestaurantQr(env.deps, 'staff1', 'r1');
+    assert.equal(a.payload, b.payload);
+    assert.match(a.payload, /^tabetai:\/\/r\/r1\?t=/);
+    assert.equal(a.version, 1);
+    env.clock.advance(7 * 86_400_000);
+    assert.equal((await user.getRestaurantQr(env.deps, 'owner1', 'r1')).payload, a.payload, 'does not change with time');
+    verifyQrToken(SECRET, 'r1', new URL(a.payload).searchParams.get('t'), 1);
   });
-  test('customers and strangers are refused; unknown restaurant', async () => {
+  test('customers and strangers cannot read it; unknown restaurant', async () => {
     await seedRestaurant('r1');
-    assert.equal((await code(user.rotateQrSlot(env.deps, 'u1', 'r1'))).code, 'FORBIDDEN');
-    assert.equal((await code(user.rotateQrSlot(env.deps, 'owner1', 'nope'))).code, 'NOT_FOUND');
+    assert.equal((await code(user.getRestaurantQr(env.deps, 'u1', 'r1'))).code, 'FORBIDDEN');
+    assert.equal((await code(user.getRestaurantQr(env.deps, 'owner1', 'nope'))).code, 'NOT_FOUND');
   });
-  test('the payload changes with the next slot', async () => {
+  test('the owner can replace it: new payload, old one is out of date', async () => {
     await seedRestaurant('r1');
-    const a = await user.rotateQrSlot(env.deps, 'owner1', 'r1');
-    env.clock.advance(61_000);
-    const b = await user.rotateQrSlot(env.deps, 'owner1', 'r1');
+    const a = await user.getRestaurantQr(env.deps, 'owner1', 'r1');
+    const b = await user.regenerateRestaurantQr(env.deps, 'owner1', 'r1');
     assert.notEqual(a.payload, b.payload);
+    assert.equal(b.version, 2);
+    assert.equal((await user.getRestaurantQr(env.deps, 'owner1', 'r1')).payload, b.payload);
+    const c = await code((async () => verifyQrToken(SECRET, 'r1', new URL(a.payload).searchParams.get('t'), 2))());
+    assert.equal(c.code, 'QR_EXPIRED');
+    assert.equal((await user.regenerateRestaurantQr(env.deps, 'owner1', 'r1')).version, 3);
+  });
+  test('only the owner may replace it (not staff, not customers)', async () => {
+    await seedRestaurant('r1');
+    await db.doc('restaurants/r1/staff/m1').set({ role: 'manager' });
+    for (const uid of ['m1', 'u1']) assert.equal((await code(user.regenerateRestaurantQr(env.deps, uid, 'r1'))).code, 'FORBIDDEN', uid);
+    assert.equal((await code(user.regenerateRestaurantQr(env.deps, 'owner1', 'nope'))).code, 'NOT_FOUND');
+    assert.equal((await db.doc('restaurants/r1').get()).get('qrVersion'), undefined);
   });
 });

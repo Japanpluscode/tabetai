@@ -67,13 +67,27 @@ export async function registerFreeView(deps: Deps, uid: string, rid: string) {
   });
 }
 
-/** Current signed QR for the restaurant (owner or staff only). */
-export async function rotateQrSlot(deps: Deps, uid: string, rid: string) {
+/** The restaurant's permanent QR payload to print (owner or staff). */
+export async function getRestaurantQr(deps: Deps, uid: string, rid: string) {
   const r = await deps.db.doc(`restaurants/${rid}`).get();
   if (!r.exists) throw new AppError('NOT_FOUND');
   const isOwner = r.get('ownerUid') === uid;
   const isStaff = isOwner || (await deps.db.doc(`restaurants/${rid}/staff/${uid}`).get()).exists;
   if (!isStaff) throw new AppError('FORBIDDEN');
-  const { token, validUntil } = makeQrToken(deps.qrSecret, rid, deps.now());
-  return { payload: qrPayload(rid, token), validUntil: validUntil.getTime() };
+  const version = typeof r.get('qrVersion') === 'number' ? (r.get('qrVersion') as number) : 1;
+  return { payload: qrPayload(rid, makeQrToken(deps.qrSecret, rid, version)), version };
+}
+
+/** The owner replaces the QR (for example after it leaked): the old printout stops working at once. */
+export async function regenerateRestaurantQr(deps: Deps, uid: string, rid: string) {
+  const ref = deps.db.doc(`restaurants/${rid}`);
+  const version = await deps.db.runTransaction(async (tx) => {
+    const r = await tx.get(ref);
+    if (!r.exists) throw new AppError('NOT_FOUND');
+    if (r.get('ownerUid') !== uid) throw new AppError('FORBIDDEN');
+    const next = (typeof r.get('qrVersion') === 'number' ? (r.get('qrVersion') as number) : 1) + 1;
+    tx.update(ref, { qrVersion: next });
+    return next;
+  });
+  return { payload: qrPayload(rid, makeQrToken(deps.qrSecret, rid, version)), version };
 }

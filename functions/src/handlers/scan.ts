@@ -12,7 +12,7 @@ import { addStrike } from './strikes';
 export interface GeoInput { deviceId?: string; rid: string; lat: number; lng: number; accuracy: number; fixAt?: number; mocked?: boolean; couponId?: string }
 
 type Failure = { ok: false; code: ErrorCode; [k: string]: unknown };
-type Pass = { ok: true; kind: 'discount' | 'coupon'; percent: number; minPurchase: number; couponId?: string; discountDays: number[]; restaurantName: string; radiusM: number };
+type Pass = { qrVersion: number; ok: true; kind: 'discount' | 'coupon'; percent: number; minPurchase: number; couponId?: string; discountDays: number[]; restaurantName: string; radiusM: number };
 type VisitDoc = { id: string; [k: string]: any };
 const USED = new Set(['approved', 'edited', 'held']);
 
@@ -100,7 +100,7 @@ export async function evaluate(deps: Deps, uid: string, i: GeoInput): Promise<Fa
   if (today.some((v) => v.rid === i.rid && USED.has(v.status))) return { ok: false, code: 'ALREADY_USED_TODAY', days };
   if (today.filter((v) => USED.has(v.status)).length >= LIMITS.visitsPerDay) return { ok: false, code: 'DAILY_LIMIT' };
 
-  return { ok: true, kind, percent, minPurchase: num(r.minPurchase) || 1000, couponId: i.couponId, discountDays: days, restaurantName: name, radiusM };
+  return { ok: true, kind, percent, minPurchase: num(r.minPurchase) || 1000, qrVersion: typeof r.qrVersion === 'number' ? r.qrVersion : 1, couponId: i.couponId, discountDays: days, restaurantName: name, radiusM };
 }
 
 async function todaysVisits(deps: Deps, uid: string, now: Date) {
@@ -126,7 +126,7 @@ export async function startVisit(deps: Deps, uid: string, i: StartInput) {
     const { code, ...rest } = r;
     throw new AppError(code, rest);
   }
-  verifyQrToken(deps.qrSecret, i.rid, i.qrToken, now);
+  verifyQrToken(deps.qrSecret, i.rid, i.qrToken, r.qrVersion);
 
   return db.runTransaction(async (tx: Transaction) => {
     const dayStart = Timestamp.fromDate(jstDayStart(now));

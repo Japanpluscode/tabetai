@@ -38,29 +38,23 @@ test('JST: weekday, day start and month key cross the UTC boundary', () => {
   assert.equal(jstDateToInstant('2027-01-01').toISOString(), '2026-12-31T15:00:00.000Z');
 });
 
-test('QR token: valid, tampered, wrong restaurant, expired, future', () => {
-  const now = new Date('2026-12-02T03:00:30Z');
-  const { token, validUntil } = makeQrToken('s', 'r1', now);
-  assert.equal(validUntil.toISOString(), '2026-12-02T03:01:00.000Z');
-  verifyQrToken('s', 'r1', token, now);
-  verifyQrToken('s', 'r1', token, new Date(now.getTime() + 90_000)); // still inside 2 minutes
+test('QR token: permanent per restaurant, tamper-proof, replaceable', () => {
   const err = (fn: () => void) => { try { fn(); } catch (e: any) { return e.details.code; } return 'none'; };
-  assert.equal(err(() => verifyQrToken('s', 'r1', token, new Date(now.getTime() + 3 * 60_000))), 'QR_EXPIRED');
-  assert.equal(err(() => verifyQrToken('s', 'r2', token, now)), 'QR_INVALID');
-  assert.equal(err(() => verifyQrToken('other', 'r1', token, now)), 'QR_INVALID');
-  assert.equal(err(() => verifyQrToken('s', 'r1', token.slice(0, -2) + 'xx', now)), 'QR_INVALID');
-  assert.equal(err(() => verifyQrToken('s', 'r1', 'garbage', now)), 'QR_INVALID');
-  assert.equal(err(() => verifyQrToken('s', 'r1', '', now)), 'QR_INVALID');
-  assert.equal(err(() => verifyQrToken('s', 'r1', token, new Date(now.getTime() - 5 * 60_000))), 'QR_INVALID');
+  const t1 = makeQrToken('s', 'r1', 1);
+  assert.equal(makeQrToken('s', 'r1', 1), t1, 'same every time: it can be printed');
+  verifyQrToken('s', 'r1', t1, 1);
+  assert.notEqual(makeQrToken('s', 'r2', 1), t1);
+  assert.equal(err(() => verifyQrToken('s', 'r2', t1, 1)), 'QR_INVALID', 'another restaurant');
+  assert.equal(err(() => verifyQrToken('other-secret', 'r1', t1, 1)), 'QR_INVALID', 'forged with another secret');
+  assert.equal(err(() => verifyQrToken('s', 'r1', t1.slice(0, -2) + 'xx', 1)), 'QR_INVALID', 'tampered');
+  for (const bad of ['garbage', '', undefined, null, 42]) assert.equal(err(() => verifyQrToken('s', 'r1', bad, 1)), 'QR_INVALID', String(bad));
+  // the owner replaced the QR: the printout of version 1 is "out of date", not "not a Tabetai code"
+  const t2 = makeQrToken('s', 'r1', 2);
+  assert.notEqual(t1, t2);
+  verifyQrToken('s', 'r1', t2, 2);
+  assert.equal(err(() => verifyQrToken('s', 'r1', t1, 2)), 'QR_EXPIRED');
+  assert.equal(err(() => verifyQrToken('s', 'r1', t2, 1)), 'QR_INVALID', 'a version from the future is not valid');
   assert.equal(qrPayload('r1', 'abc'), 'tabetai://r/r1?t=abc');
-});
-
-test('QR token changes every 60 seconds', () => {
-  const a = makeQrToken('s', 'r1', new Date('2026-12-02T03:00:00Z')).token;
-  const b = makeQrToken('s', 'r1', new Date('2026-12-02T03:00:59Z')).token;
-  const c = makeQrToken('s', 'r1', new Date('2026-12-02T03:01:00Z')).token;
-  assert.equal(a, b);
-  assert.notEqual(a, c);
 });
 
 test('parseReading accepts only sane answers', () => {

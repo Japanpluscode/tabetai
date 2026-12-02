@@ -5,11 +5,11 @@ import 'package:cloud_functions/cloud_functions.dart';
 import '../core/constants.dart';
 import '../models/models.dart';
 
-/// Result of rotateQrSlot.
-class QrSlot {
+/// The restaurant's permanent QR.
+class QrInfo {
   final String payload;
-  final DateTime validUntil;
-  const QrSlot(this.payload, this.validUntil);
+  final int version;
+  const QrInfo(this.payload, this.version);
 }
 
 /// Restaurant-side writes. Amount and discount changes go through Cloud Functions; dishes are written
@@ -41,8 +41,10 @@ class OwnerService {
       {'rid': rid, 'percent': percent, 'days': days, 'minPurchase': minPurchase},
       (m) => (m['effectiveOn'] ?? '').toString());
 
-  Future<QrSlot> rotateQrSlot(String rid) => _call('rotateQrSlot', {'rid': rid},
-      (m) => QrSlot(m['payload'] as String, DateTime.fromMillisecondsSinceEpoch((m['validUntil'] as num).toInt())));
+  Future<QrInfo> getQr(String rid) => _call('getRestaurantQr', {'rid': rid}, (m) => QrInfo(m['payload'] as String, (m['version'] as num).toInt()));
+
+  /// The old printed code stops working at once.
+  Future<QrInfo> regenerateQr(String rid) => _call('regenerateRestaurantQr', {'rid': rid}, (m) => QrInfo(m['payload'] as String, (m['version'] as num).toInt()));
 
   CollectionReference<Map<String, dynamic>> _dishes(String rid) =>
       _db.collection('restaurants').doc(rid).collection('dishes');

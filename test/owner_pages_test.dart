@@ -8,6 +8,7 @@ import 'package:tabetai/features/owner/owner_qr_page.dart';
 import 'package:tabetai/features/owner/owner_tx.dart';
 import 'package:tabetai/models/models.dart';
 import 'package:tabetai/models/owner_models.dart';
+import 'package:tabetai/services/poster_service.dart';
 import 'package:tabetai/services/providers.dart';
 import 'helpers/fakes.dart';
 import 'helpers/pump.dart';
@@ -221,30 +222,89 @@ void main() {
     });
   });
 
-  group('rotating QR', () {
-    testWidgets('shows the QR and fetches a new slot before it ends', (t) async {
-      owner.qrValidFor = const Duration(seconds: 8);
-      await pumpApp(t, const OwnerQrPage(rid: rid), overrides: [ownerServiceProvider.overrideWithValue(owner)]);
-      await t.pump();
+  group('permanent printable QR', () {
+    final printed = <PosterData>[];
+    List<Override> ovQr() => [
+          ownerServiceProvider.overrideWithValue(owner),
+          printPosterProvider.overrideWithValue((d) async => printed.add(d)),
+          restaurantProvider(rid).overrideWith((_) => Stream.value(testRestaurant(percent: 22, days: const [4, 1], minPurchase: 500))),
+        ];
+    setUp(printed.clear);
+
+    testWidgets('shows the restaurant QR once; nothing changes by itself', (t) async {
+      await pumpApp(t, const OwnerQrPage(rid: rid), overrides: ovQr());
+      await t.pumpAndSettle();
       expect(find.byType(QrImageView), findsOneWidget);
-      expect(owner.qrFetches, 1);
-      await t.pump(const Duration(seconds: 4)); // 8 s slot - 5 s margin = 3 s
-      await t.pump();
-      expect(owner.qrFetches, 2);
-      expect(find.byKey(const ValueKey('tabetai://r/r1?t=slot2')), findsOneWidget);
-      await t.pumpWidget(const SizedBox()); // dispose cancels the timer
+      expect(find.byKey(const ValueKey('tabetai://r/r1?t=v1')), findsOneWidget);
+      await t.pump(const Duration(minutes: 5));
+      expect(owner.qrLoads, 1, reason: 'no refresh timer');
+      expect(find.byKey(const ValueKey('tabetai://r/r1?t=v1')), findsOneWidget);
     });
 
-    testWidgets('network failure shows an error and keeps retrying', (t) async {
+    testWidgets('print sends the poster data: names, payload, discount, sorted days, minimum', (t) async {
+      await pumpApp(t, const OwnerQrPage(rid: rid), overrides: ovQr());
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('qrPrint')));
+      await t.pumpAndSettle();
+      final d = printed.single;
+      expect((d.nameJa, d.nameEn, d.payload), ('店', 'Shop', 'tabetai://r/r1?t=v1'));
+      expect((d.percent, d.minPurchase), (22, 500));
+      expect(d.dayNamesEn, ['Mon', 'Thu']);
+      expect(d.dayNamesJa, ['月', '木']);
+    });
+
+    testWidgets('replacing the QR asks first, then shows the new code', (t) async {
+      await pumpApp(t, const OwnerQrPage(rid: rid), overrides: ovQr());
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('qrRegenerate')));
+      await t.pumpAndSettle();
+      expect(find.textContaining('old printed QR code will stop working'), findsOneWidget);
+      expect(owner.calls, isEmpty, reason: 'nothing happens before confirming');
+      await t.tap(find.byKey(const Key('regenConfirm')));
+      await t.pumpAndSettle();
+      expect(owner.calls, ['regenerate']);
+      expect(find.byKey(const ValueKey('tabetai://r/r1?t=v2')), findsOneWidget);
+      expect(find.text('New QR code created. Print the new poster.'), findsOneWidget);
+    });
+
+    testWidgets('cancelling the replacement changes nothing', (t) async {
+      await pumpApp(t, const OwnerQrPage(rid: rid), overrides: ovQr());
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('qrRegenerate')));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Cancel'));
+      await t.pumpAndSettle();
+      expect(owner.calls, isEmpty);
+      expect(find.byKey(const ValueKey('tabetai://r/r1?t=v1')), findsOneWidget);
+    });
+
+    testWidgets('a refused replacement shows the reason and keeps the old code', (t) async {
+      owner.failWith = AppError('FORBIDDEN');
+      await pumpApp(t, const OwnerQrPage(rid: rid), overrides: ovQr());
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('qrRegenerate')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('regenConfirm')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('tabetai://r/r1?t=v1')), findsOneWidget);
+    });
+
+    testWidgets('load failure shows an error with Retry', (t) async {
       owner.qrFails = true;
-      await pumpApp(t, const OwnerQrPage(rid: rid), overrides: [ownerServiceProvider.overrideWithValue(owner)]);
-      await t.pump();
+      await pumpApp(t, const OwnerQrPage(rid: rid), overrides: ovQr());
+      await t.pumpAndSettle();
       expect(find.byKey(const Key('qrError')), findsOneWidget);
+      expect(t.widget<ElevatedButton>(find.byKey(const Key('qrPrint'))).onPressed, isNull);
       owner.qrFails = false;
-      await t.pump(const Duration(seconds: 6));
-      await t.pump();
+      await t.tap(find.byKey(const Key('qrRetry')));
+      await t.pumpAndSettle();
       expect(find.byType(QrImageView), findsOneWidget);
-      await t.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('Japanese text', (t) async {
+      await pumpApp(t, const OwnerQrPage(rid: rid), overrides: ovQr(), lang: 'ja');
+      await t.pumpAndSettle();
+      expect(find.text('ポスターを印刷 / PDFで保存'), findsOneWidget);
     });
   });
 }

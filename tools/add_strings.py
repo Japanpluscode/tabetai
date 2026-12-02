@@ -162,6 +162,16 @@ for k, en, ja in [
  ('deviceConfirmed','This phone is confirmed','この端末を確認しました'),
 ]:
     add(k, en, ja, {'phone': 'String'} if k == 'verifyDeviceBody' else None)
+
+# ---- permanent printable QR
+for k, en, ja in [
+ ('qrPrintBtn','Print poster / save as PDF','ポスターを印刷 / PDFで保存'),
+ ('qrRegenerate','Create a new QR code','新しいQRコードを作成'),
+ ('qrRegenerateWarn','The old printed QR code will stop working. Use this only if the code was copied or misused. Then print the new poster.','印刷済みの古いQRコードは使えなくなります。コードがコピーされたり悪用された場合のみ実行してください。その後、新しいポスターを印刷してください。'),
+ ('qrRegenerated','New QR code created. Print the new poster.','新しいQRコードを作成しました。新しいポスターを印刷してください。'),
+ ('qrPrintTip','Print this and put it at your counter. Customers must be at your restaurant to use it.','これを印刷してレジに置いてください。お客様は店内にいる場合のみ利用できます。'),
+]:
+    add(k, en, ja)
 add('statusLabel', 'Status', '状態')
 
 for lang, idx in (('en', 0), ('ja', 1)):

@@ -92,7 +92,7 @@ test('restaurants: list query for approved works', async () => {
 test('owner edits profile fields but never discount fields', async () => {
   const d = doc(as('owner'), 'restaurants/r1');
   await assertSucceeds(updateDoc(d, { address: 'Tokyo' }));
-  for (const f of ['percent', 'minPurchase', 'discountDays', 'pendingChange', 'lastDiscountChangeAt', 'status', 'ownerUid', 'ratingAvg', 'ratingCount', 'plan']) {
+  for (const f of ['percent', 'minPurchase', 'discountDays', 'pendingChange', 'lastDiscountChangeAt', 'status', 'ownerUid', 'ratingAvg', 'ratingCount', 'plan', 'qrVersion']) {
     await assertFails(updateDoc(d, { [f]: 1 }));
   }
 });

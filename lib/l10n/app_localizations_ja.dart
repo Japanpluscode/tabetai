@@ -671,13 +671,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get visitsLatest => '来店(直近200件)';
 
   @override
-  String get showQr => 'QRを表示';
+  String get showQr => 'QRコードとポスター';
 
   @override
   String get qrTitle => '店舗QR';
 
   @override
-  String get qrHint => 'このQRは1分ごとに更新されます。お客様のためにこの画面を開いたままにしてください。';
+  String get qrHint => 'お店専用のQRコードです。ポスターを印刷してレジに置いてください。';
 
   @override
   String get addDish => '料理を追加';
@@ -1117,4 +1117,20 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get deviceConfirmed => 'この端末を確認しました';
+
+  @override
+  String get qrPrintBtn => 'ポスターを印刷 / PDFで保存';
+
+  @override
+  String get qrRegenerate => '新しいQRコードを作成';
+
+  @override
+  String get qrRegenerateWarn =>
+      '印刷済みの古いQRコードは使えなくなります。コードがコピーされたり悪用された場合のみ実行してください。その後、新しいポスターを印刷してください。';
+
+  @override
+  String get qrRegenerated => '新しいQRコードを作成しました。新しいポスターを印刷してください。';
+
+  @override
+  String get qrPrintTip => 'これを印刷してレジに置いてください。お客様は店内にいる場合のみ利用できます。';
 }

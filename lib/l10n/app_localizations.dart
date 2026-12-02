@@ -1367,7 +1367,7 @@ abstract class AppLocalizations {
   /// No description provided for @showQr.
   ///
   /// In en, this message translates to:
-  /// **'Show QR'**
+  /// **'QR code & poster'**
   String get showQr;
 
   /// No description provided for @qrTitle.
@@ -1379,7 +1379,7 @@ abstract class AppLocalizations {
   /// No description provided for @qrHint.
   ///
   /// In en, this message translates to:
-  /// **'This QR changes every minute. Keep this screen open for customers.'**
+  /// **'Your permanent QR code. Print the poster and display it at your counter.'**
   String get qrHint;
 
   /// No description provided for @addDish.
@@ -2239,6 +2239,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This phone is confirmed'**
   String get deviceConfirmed;
+
+  /// No description provided for @qrPrintBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Print poster / save as PDF'**
+  String get qrPrintBtn;
+
+  /// No description provided for @qrRegenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new QR code'**
+  String get qrRegenerate;
+
+  /// No description provided for @qrRegenerateWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'The old printed QR code will stop working. Use this only if the code was copied or misused. Then print the new poster.'**
+  String get qrRegenerateWarn;
+
+  /// No description provided for @qrRegenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'New QR code created. Print the new poster.'**
+  String get qrRegenerated;
+
+  /// No description provided for @qrPrintTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Print this and put it at your counter. Customers must be at your restaurant to use it.'**
+  String get qrPrintTip;
 }
 
 class _AppLocalizationsDelegate
