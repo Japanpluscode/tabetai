@@ -3,6 +3,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import '../core/constants.dart';
 import '../models/models.dart';
+import 'device_id.dart';
 
 /// Every rule is decided by the server. The app only sends data and shows the result.
 class ScanService {
@@ -21,11 +22,13 @@ class ScanService {
   }
 
   /// Step 1: run all eligibility checks (3.1) on the server before opening the camera.
-  Future<Map<String, dynamic>> checkEligibility(String rid, double lat, double lng, double acc, {String? couponId}) =>
-      _call('checkScanEligibility', {'rid': rid, 'lat': lat, 'lng': lng, 'accuracy': acc, if (couponId != null) 'couponId': couponId}, (m) {
-        if (m['ok'] != true) throw AppError((m['code'] ?? 'GENERIC') as String, m);
-        return m;
-      });
+  Future<Map<String, dynamic>> checkEligibility(String rid, double lat, double lng, double acc, {String? couponId}) async {
+    final device = await DeviceIdService.get();
+    return _call('checkScanEligibility', {'rid': rid, 'lat': lat, 'lng': lng, 'accuracy': acc, 'deviceId': device, if (couponId != null) 'couponId': couponId}, (m) {
+      if (m['ok'] != true) throw AppError((m['code'] ?? 'GENERIC') as String, m);
+      return m;
+    });
+  }
 
   /// Step 2: after reading the QR.
   Future<StartVisitResult> startVisit({

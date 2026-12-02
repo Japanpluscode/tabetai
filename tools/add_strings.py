@@ -153,6 +153,15 @@ for k, en, ja in [
  ('emailRequired','Enter a valid email','有効なメールアドレスを入力してください'),
 ]:
     add(k, en, ja)
+
+# ---- confirm a new phone with an SMS code
+for k, en, ja in [
+ ('verifyDeviceTitle','Confirm this phone','この端末を確認'),
+ ('verifyDeviceBody','For your security, we will send a code to your phone number {phone}. This is needed once on every new phone.','セキュリティのため、電話番号 {phone} にコードを送信します。新しい端末では最初に1回必要です。'),
+ ('errDeviceNotTrusted','Confirm this phone with an SMS code first.','先にSMSコードでこの端末を確認してください。'),
+ ('deviceConfirmed','This phone is confirmed','この端末を確認しました'),
+]:
+    add(k, en, ja, {'phone': 'String'} if k == 'verifyDeviceBody' else None)
 add('statusLabel', 'Status', '状態')
 
 for lang, idx in (('en', 0), ('ja', 1)):

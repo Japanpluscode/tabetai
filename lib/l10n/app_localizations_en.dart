@@ -1136,4 +1136,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emailRequired => 'Enter a valid email';
+
+  @override
+  String get verifyDeviceTitle => 'Confirm this phone';
+
+  @override
+  String verifyDeviceBody(String phone) {
+    return 'For your security, we will send a code to your phone number $phone. This is needed once on every new phone.';
+  }
+
+  @override
+  String get errDeviceNotTrusted =>
+      'Confirm this phone with an SMS code first.';
+
+  @override
+  String get deviceConfirmed => 'This phone is confirmed';
 }

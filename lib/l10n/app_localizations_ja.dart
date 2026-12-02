@@ -1103,4 +1103,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get emailRequired => '有効なメールアドレスを入力してください';
+
+  @override
+  String get verifyDeviceTitle => 'この端末を確認';
+
+  @override
+  String verifyDeviceBody(String phone) {
+    return 'セキュリティのため、電話番号 $phone にコードを送信します。新しい端末では最初に1回必要です。';
+  }
+
+  @override
+  String get errDeviceNotTrusted => '先にSMSコードでこの端末を確認してください。';
+
+  @override
+  String get deviceConfirmed => 'この端末を確認しました';
 }

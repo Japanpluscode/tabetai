@@ -89,7 +89,7 @@ export const ts = (d: Date) => Timestamp.fromDate(d);
 export async function seedUser(uid: string, extra: Record<string, unknown> = {}) {
   await db.doc(`users/${uid}`).set({
     name: 'Hana', phone: '+819012345678', email: '', lang: 'en', role: 'customer', freeViews: 0, strikes: 0,
-    subscription: { status: 'active' }, notifPrefs: {}, ...extra,
+    subscription: { status: 'active' }, notifPrefs: {}, trustedDeviceIds: ['dev1'], ...extra,
   });
 }
 
@@ -100,7 +100,7 @@ export async function seedRestaurant(rid = 'r1', extra: Record<string, unknown> 
   });
 }
 
-export const nearTower = { ...TOWER, accuracy: 10 };
+export const nearTower = { ...TOWER, accuracy: 10, deviceId: 'dev1' };
 
 export function qrFor(env: Env, rid = 'r1') {
   return makeQrToken(SECRET, rid, env.clock.now()).token;

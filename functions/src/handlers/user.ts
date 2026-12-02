@@ -3,6 +3,7 @@ import { AppError } from '../lib/errors';
 import { makeQrToken, qrPayload } from '../lib/qr';
 import { notify } from '../lib/notify';
 import { Deps } from './deps';
+import { addTrustedDevice, validDeviceId } from './device';
 import { applyStaffInvites } from './restaurant';
 
 export async function hasProfile(deps: Deps, uid: string) {
@@ -35,7 +36,7 @@ export async function registerUser(deps: Deps, uid: string, phone: string | unde
  * Called after the app linked a verified phone number to the account (Firebase Auth already refuses a number
  * that belongs to another account). Stores it on the profile, so one phone = one account (blueprint B8).
  */
-export async function completePhone(deps: Deps, uid: string, phone: string | undefined) {
+export async function completePhone(deps: Deps, uid: string, phone: string | undefined, deviceId?: unknown) {
   if (!phone) throw new AppError('PHONE_REQUIRED');
   const { db } = deps;
   const user = await db.doc(`users/${uid}`).get();
@@ -43,6 +44,8 @@ export async function completePhone(deps: Deps, uid: string, phone: string | und
   const other = await db.collection('users').where('phone', '==', phone).limit(2).get();
   if (other.docs.some((d) => d.id !== uid && d.get('deleted') !== true)) throw new AppError('PHONE_IN_USE');
   await db.doc(`users/${uid}`).update({ phone });
+  // The phone that just verified the number is the first trusted one.
+  if (validDeviceId(deviceId)) await addTrustedDevice(db, uid, deviceId, deps.now());
   await applyStaffInvites(deps, uid, phone, (user.get('name') as string) ?? '');
   return { ok: true };
 }

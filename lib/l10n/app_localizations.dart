@@ -2215,6 +2215,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a valid email'**
   String get emailRequired;
+
+  /// No description provided for @verifyDeviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm this phone'**
+  String get verifyDeviceTitle;
+
+  /// No description provided for @verifyDeviceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For your security, we will send a code to your phone number {phone}. This is needed once on every new phone.'**
+  String verifyDeviceBody(String phone);
+
+  /// No description provided for @errDeviceNotTrusted.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm this phone with an SMS code first.'**
+  String get errDeviceNotTrusted;
+
+  /// No description provided for @deviceConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone is confirmed'**
+  String get deviceConfirmed;
 }
 
 class _AppLocalizationsDelegate

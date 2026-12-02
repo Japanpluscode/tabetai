@@ -12,6 +12,8 @@ class AppUser {
   final String subStatus; // none | active | grace | expired
   final DateTime? subExpires;
   final Map<String, dynamic> notifPrefs;
+  /// Phones that proved (by SMS code) they belong to the account owner.
+  final List<String> trustedDeviceIds;
   AppUser({
     required this.uid,
     required this.name,
@@ -24,6 +26,7 @@ class AppUser {
     required this.subStatus,
     required this.subExpires,
     required this.notifPrefs,
+    this.trustedDeviceIds = const [],
   });
   bool get subscribed => subStatus == 'active' || subStatus == 'grace';
   factory AppUser.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
@@ -41,6 +44,7 @@ class AppUser {
       subStatus: (sub['status'] ?? 'none') as String,
       subExpires: sub['expiresAt'] == null ? null : _dt(sub['expiresAt']),
       notifPrefs: Map<String, dynamic>.from((m['notifPrefs'] as Map?) ?? {}),
+      trustedDeviceIds: [for (final d in (m['trustedDeviceIds'] as List?) ?? const []) d as String],
     );
   }
 }

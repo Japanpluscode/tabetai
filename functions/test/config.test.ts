@@ -65,7 +65,7 @@ describe('a changed limit takes effect in the rules', () => {
   test('visitsPerDay = 1 stops a second visit the same day', async () => {
     applyConfig({ limits: { visitsPerDay: 1 } });
     await db.collection('visits').add({ uid: 'u1', rid: 'x', status: 'approved', createdAt: ts(env.clock.t), lat: 0, lng: 0 });
-    const r = await scan.checkScanEligibility(env.deps, 'u1', { rid: 'r1', lat: 35.6586, lng: 139.7454, accuracy: 5 } as any) as any;
+    const r = await scan.checkScanEligibility(env.deps, 'u1', { rid: 'r1', lat: 35.6586, lng: 139.7454, accuracy: 5, deviceId: 'dev1' } as any) as any;
     assert.equal(r.code, 'DAILY_LIMIT');
   });
   test('minBill and maxBill follow the config', async () => {

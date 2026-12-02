@@ -10,6 +10,7 @@ import '../features/badges/badges_page.dart';
 import '../features/coupons/coupons_pages.dart';
 import '../features/detail/restaurant_detail_page.dart';
 import '../features/home/home_page.dart';
+import '../features/auth/verify_device_page.dart';
 import '../features/auth/verify_phone_page.dart';
 import '../features/home/shell.dart';
 import '../features/notifications/notifications_page.dart';
@@ -61,12 +62,14 @@ const _authRoutes = {'/onboarding', '/signin', '/register'};
 /// Where the app should be. Pure so it can be tested:
 /// - signed out: intro once, then sign-up (the "I already have an account" link opens /signin);
 /// - signed in without a profile: sign-up;
-/// - paid but no verified phone: the phone step, nothing else.
+/// - paid but no verified phone: the phone step, nothing else;
+/// - verified account on a phone that is not trusted yet: the SMS check, nothing else.
 String? routeRedirect({
   required bool signedIn,
   required bool onboardingDone,
   required bool? profileExists,
   required bool needsPhone,
+  bool needsDevice = false,
   required String loc,
 }) {
   if (!signedIn) {
@@ -77,6 +80,7 @@ String? routeRedirect({
   if (profileExists == null) return null; // still loading
   if (!profileExists) return loc == '/register' ? null : '/register';
   if (needsPhone) return loc == '/verify-phone' ? null : '/verify-phone';
+  if (needsDevice) return loc == '/verify-device' ? null : '/verify-device';
   if (_authRoutes.contains(loc)) return '/home';
   return null;
 }
@@ -87,6 +91,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   // Re-check the route when the profile or the paid/phone state changes.
   ref.listen(profileExistsProvider, (_, __) => refresh.poke());
   ref.listen(needsPhoneProvider, (_, __) => refresh.poke());
+  ref.listen(needsDeviceProvider, (_, __) => refresh.poke());
   return GoRouter(
     initialLocation: '/home',
     refreshListenable: refresh,
@@ -95,6 +100,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       onboardingDone: onboardingDone,
       profileExists: ref.read(profileExistsProvider).valueOrNull,
       needsPhone: ref.read(needsPhoneProvider),
+      needsDevice: ref.read(needsDeviceProvider),
       loc: state.matchedLocation,
     ),
     routes: [
@@ -102,6 +108,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/signin', builder: (_, __) => const SignInPage()),
       GoRoute(path: '/register', builder: (_, __) => const RegisterPage()),
       GoRoute(path: '/verify-phone', builder: (_, __) => const VerifyPhonePage()),
+      GoRoute(path: '/verify-device', builder: (_, __) => const VerifyDevicePage()),
       ShellRoute(
         builder: (_, state, child) => MainShell(location: state.matchedLocation, child: child),
         routes: [

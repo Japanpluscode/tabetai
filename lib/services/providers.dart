@@ -7,6 +7,7 @@ import '../models/owner_models.dart';
 import 'owner_service.dart';
 import 'location_service.dart';
 import 'photo_picker.dart';
+import 'device_id.dart';
 import 'locale_service.dart';
 import 'paywall_service.dart';
 import 'repositories.dart';
@@ -121,3 +122,13 @@ final ownerStaffProvider = StreamProvider.family<List<OwnerStaff>, String>((_, r
     .collection('staff')
     .snapshots()
     .map((s) => s.docs.map(OwnerStaff.fromDoc).toList()));
+
+final deviceIdProvider = FutureProvider<String>((_) => DeviceIdService.get());
+
+/// This phone is not trusted for the account yet: it must confirm itself with an SMS code before anything else.
+final needsDeviceProvider = Provider<bool>((ref) {
+  if (ref.watch(profileExistsProvider).valueOrNull != true) return false;
+  final u = ref.watch(userProvider).valueOrNull;
+  final id = ref.watch(deviceIdProvider).valueOrNull;
+  return u != null && id != null && u.phone.isNotEmpty && !u.trustedDeviceIds.contains(id);
+});

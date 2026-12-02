@@ -100,6 +100,7 @@ class _SignInPageState extends ConsumerState<SignInPage> {
     });
     await ref.read(authServiceProvider).sendCode(
       _phone.text,
+      onAuto: (_) => ref.read(authServiceProvider).confirmDevice().catchError((_) {}),
       onSent: () {
         if (!mounted) return;
         setState(() {
@@ -127,7 +128,9 @@ class _SignInPageState extends ConsumerState<SignInPage> {
       final exists = await ref.read(authServiceProvider).verify(_code.text.trim());
       if (!mounted) return;
       if (exists) {
-        await NotificationService.registerToken();
+        // They just proved the number by SMS, so this phone is trusted (no second code).
+        await ref.read(authServiceProvider).confirmDevice().catchError((_) {});
+        await NotificationService.registerToken().catchError((_) {});
         if (mounted) context.go('/home');
       } else {
         context.go('/register');
@@ -167,6 +170,7 @@ class _SignInPageState extends ConsumerState<SignInPage> {
           if (_sent) ...[
             const SizedBox(height: 16),
             TextField(
+              key: const Key('signInCode'),
               controller: _code,
               keyboardType: TextInputType.number,
               maxLength: 6,

@@ -48,6 +48,7 @@ In Firestore, open `config/app` and edit. Takes effect within about 1 minute.
     "travelMinutes": 20,
     "ocrMismatch": 0.05,
     "maxRetakes": 2,
+    "maxTrustedDevices": 1,
     "minBill": 300,
     "maxBill": 200000
   }

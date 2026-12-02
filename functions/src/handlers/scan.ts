@@ -9,7 +9,7 @@ import { sha256 } from '../lib/bill';
 import { Deps, LIMITS } from './deps';
 import { addStrike } from './strikes';
 
-export interface GeoInput { rid: string; lat: number; lng: number; accuracy: number; fixAt?: number; mocked?: boolean; couponId?: string }
+export interface GeoInput { deviceId?: string; rid: string; lat: number; lng: number; accuracy: number; fixAt?: number; mocked?: boolean; couponId?: string }
 
 type Failure = { ok: false; code: ErrorCode; [k: string]: unknown };
 type Pass = { ok: true; kind: 'discount' | 'coupon'; percent: number; minPurchase: number; couponId?: string; discountDays: number[]; restaurantName: string; radiusM: number };
@@ -56,6 +56,8 @@ export async function evaluate(deps: Deps, uid: string, i: GeoInput): Promise<Fa
   }
   // ... and they must have verified a phone (blueprint B8). The app asks for it right after payment.
   if (!u.phone) return { ok: false, code: 'PHONE_REQUIRED' };
+  // ... on a phone that proved (by SMS code) that it belongs to the account owner.
+  if (!i.deviceId || !(((u.trustedDeviceIds as string[] | undefined) ?? []).includes(i.deviceId))) return { ok: false, code: 'DEVICE_NOT_TRUSTED' };
 
   // 3-4. a fresh, accurate, real GPS fix
   if (i.mocked) return { ok: false, code: 'MOCK_LOCATION' };

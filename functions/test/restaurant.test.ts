@@ -35,7 +35,7 @@ describe('registerRestaurant', () => {
   test('a pending restaurant is hidden from customers (cannot be scanned)', async () => {
     const { rid } = await rest.registerRestaurant(env.deps, 'own', input({ days: [0, 1, 2, 3, 4, 5, 6].slice(0, 2) }));
     const { checkScanEligibility } = await import('../src/handlers/scan');
-    const r = await checkScanEligibility(env.deps, 'u1', { rid, ...TOWER, accuracy: 5 } as any) as any;
+    const r = await checkScanEligibility(env.deps, 'u1', { rid, ...TOWER, accuracy: 5, deviceId: 'dev1' } as any) as any;
     assert.equal(r.code, 'CLOSED');
   });
   test('validation', async () => {
@@ -106,7 +106,7 @@ describe('pause', () => {
     await seedRestaurant('r1', { discountDays: [0, 1, 2, 3, 4, 5, 6] });
     await rest.setRestaurantPaused(env.deps, 'owner1', { rid: 'r1', paused: true });
     const { checkScanEligibility } = await import('../src/handlers/scan');
-    assert.equal(((await checkScanEligibility(env.deps, 'u1', { rid: 'r1', ...TOWER, accuracy: 5 } as any)) as any).code, 'CLOSED');
+    assert.equal(((await checkScanEligibility(env.deps, 'u1', { rid: 'r1', ...TOWER, accuracy: 5, deviceId: 'dev1' } as any)) as any).code, 'CLOSED');
   });
 });
 

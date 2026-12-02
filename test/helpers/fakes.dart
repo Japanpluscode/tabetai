@@ -17,6 +17,10 @@ class FakeAuth extends Fake implements AuthService {
   LinkResult linkResult = LinkResult.linked;
   String? linkError;
   bool lastSendWasLink = false;
+  String? lastPhone;
+  bool profileExistsOnVerify = true;
+  @override
+  Future<bool> verify(String code) async => profileExistsOnVerify;
   void Function(LinkResult)? autoCallback;
   // email / Google / Apple
   String? name, email;
@@ -56,6 +60,7 @@ class FakeAuth extends Fake implements AuthService {
   @override
   Future<void> sendCode(String p, {required void Function() onSent, required void Function(AppError) onError, bool link = false, void Function(LinkResult)? onAuto}) async {
     lastSendWasLink = link;
+    lastPhone = p;
     autoCallback = onAuto;
     if (failWith == 'SEND') return onError(AppError('TOO_MANY'));
     sent = true;
@@ -81,6 +86,22 @@ class FakeAuth extends Fake implements AuthService {
     signUps.add([name, email, password, lang]);
   }
 
+  int deviceConfirms = 0;
+  final deviceCodes = <String>[];
+  String? deviceError;
+  @override
+  Future<void> confirmDevice() async {
+    if (deviceError != null) throw AppError(deviceError!);
+    deviceConfirms++;
+  }
+
+  @override
+  Future<void> confirmDeviceWithCode(String code) async {
+    if (deviceError != null) throw AppError(deviceError!);
+    deviceCodes.add(code);
+    deviceConfirms++;
+  }
+
   @override
   Future<void> signOut() async => signedOut = true;
 }
@@ -99,9 +120,9 @@ class FakeRepo extends Fake implements Repo {
   }
 }
 
-AppUser testUser({String name = 'Hana', String email = 'h@x.com', String avatar = ''}) => AppUser(
+AppUser testUser({String name = 'Hana', String email = 'h@x.com', String avatar = '', List<String> trusted = const []}) => AppUser(
       uid: 'u1', name: name, phone: '+819012345678', email: email, lang: 'en', role: 'customer',
-      avatar: avatar, freeViews: 0, subStatus: 'none', subExpires: null, notifPrefs: const {},
+      avatar: avatar, freeViews: 0, subStatus: 'none', subExpires: null, notifPrefs: const {}, trustedDeviceIds: trusted,
     );
 
 class FakeOwner extends Fake implements OwnerService {

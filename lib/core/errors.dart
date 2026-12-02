@@ -77,6 +77,8 @@ String errorText(BuildContext context, Object e) {
       return l.errEmailInUse;
     case 'WEAK_PASSWORD':
       return l.errWeakPassword;
+    case 'DEVICE_NOT_TRUSTED':
+      return l.errDeviceNotTrusted;
     case 'NETWORK':
       return l.errNetwork;
     case 'WRONG_CODE':

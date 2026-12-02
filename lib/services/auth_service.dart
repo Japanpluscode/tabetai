@@ -2,6 +2,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../core/constants.dart';
 import '../models/models.dart';
+import 'device_id.dart';
 
 /// Result of attaching a verified phone number to the current account.
 enum LinkResult {
@@ -42,6 +43,7 @@ class AuthService {
       verificationCompleted: (cred) async {
         if (!link) {
           await _auth.signInWithCredential(cred);
+          onAuto?.call(LinkResult.linked);
           return;
         }
         try {
@@ -92,6 +94,7 @@ class AuthService {
     } on FirebaseAuthException catch (e) {
       if (e.code == 'credential-already-in-use' || e.code == 'account-exists-with-different-credential') {
         await _auth.signInWithCredential(e.credential ?? cred);
+        await confirmDevice().catchError((_) {}); // they just proved the number: this phone is trusted
         return LinkResult.switched;
       }
       if (e.code == 'invalid-verification-code') throw AppError('WRONG_CODE');
@@ -100,7 +103,7 @@ class AuthService {
     }
     await user.getIdToken(true); // the new token carries the phone number
     try {
-      await FirebaseFunctions.instanceFor(region: K.region).httpsCallable('completePhone').call();
+      await FirebaseFunctions.instanceFor(region: K.region).httpsCallable('completePhone').call({'deviceId': await DeviceIdService.get()});
     } on FirebaseFunctionsException catch (e) {
       final d = e.details;
       throw AppError(d is Map && d['code'] is String ? d['code'] as String : 'GENERIC');
@@ -167,6 +170,32 @@ class AuthService {
     } on FirebaseAuthException catch (e) {
       if (e.code == 'network-request-failed') throw AppError('NETWORK');
     }
+  }
+
+  /// Trusts this phone. Works only right after a phone sign-in / SMS re-check (the server verifies the token).
+  Future<void> confirmDevice() async {
+    try {
+      await _auth.currentUser?.getIdToken(true);
+      await FirebaseFunctions.instanceFor(region: K.region).httpsCallable('confirmDevice').call({'deviceId': await DeviceIdService.get()});
+    } on FirebaseFunctionsException catch (e) {
+      final d = e.details;
+      throw AppError(d is Map && d['code'] is String ? d['code'] as String : 'GENERIC');
+    }
+  }
+
+  /// The user typed the SMS code sent to the account's own number: re-sign in with it, then trust this phone.
+  Future<void> confirmDeviceWithCode(String code) async {
+    final id = _verificationId;
+    final user = _auth.currentUser;
+    if (id == null || user == null) throw AppError('GENERIC');
+    try {
+      await user.reauthenticateWithCredential(PhoneAuthProvider.credential(verificationId: id, smsCode: code));
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'invalid-verification-code') throw AppError('WRONG_CODE');
+      if (e.code == 'too-many-requests') throw AppError('TOO_MANY');
+      throw AppError('GENERIC');
+    }
+    await confirmDevice();
   }
 
   /// Sign-up without a phone. Not signed in yet: creates an email + password account.

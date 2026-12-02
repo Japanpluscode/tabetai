@@ -16,8 +16,8 @@ import 'helpers/pump.dart';
 
 void main() {
   group('routeRedirect', () {
-    String? r(String loc, {bool signedIn = true, bool done = true, bool? exists = true, bool needsPhone = false}) =>
-        routeRedirect(signedIn: signedIn, onboardingDone: done, profileExists: exists, needsPhone: needsPhone, loc: loc);
+    String? r(String loc, {bool signedIn = true, bool done = true, bool? exists = true, bool needsPhone = false, bool needsDevice = false}) =>
+        routeRedirect(signedIn: signedIn, onboardingDone: done, profileExists: exists, needsPhone: needsPhone, needsDevice: needsDevice, loc: loc);
 
     test('first launch: the intro, only the intro', () {
       expect(r('/home', signedIn: false, done: false), '/onboarding');
@@ -52,6 +52,18 @@ void main() {
         expect(r(loc, needsPhone: true), '/verify-phone', reason: loc);
       }
       expect(r('/verify-phone', needsPhone: true), isNull);
+    });
+    test('verified account on a phone that is not trusted yet: the SMS check and nothing else', () {
+      for (final loc in ['/home', '/scan', '/restaurants', '/profile', '/settings', '/signin']) {
+        expect(r(loc, needsDevice: true), '/verify-device', reason: loc);
+      }
+      expect(r('/verify-device', needsDevice: true), isNull);
+    });
+    test('a trusted phone is never sent to the SMS check', () {
+      expect(r('/home'), isNull);
+    });
+    test('the SMS check does not apply to people who are signed out', () {
+      expect(r('/register', signedIn: false, needsDevice: true), isNull);
     });
     test('the phone step can be opened freely by people who are not forced (to scan)', () {
       expect(r('/verify-phone'), isNull);

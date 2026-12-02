@@ -466,5 +466,16 @@
   "passwordHint": "At least 6 characters. You will use it to sign in with your email.",
   "errEmailInUse": "This email already has an account. Use \"I already have an account\".",
   "errWeakPassword": "Choose a password with at least 6 characters.",
-  "emailRequired": "Enter a valid email"
+  "emailRequired": "Enter a valid email",
+  "verifyDeviceTitle": "Confirm this phone",
+  "verifyDeviceBody": "For your security, we will send a code to your phone number {phone}. This is needed once on every new phone.",
+  "@verifyDeviceBody": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "errDeviceNotTrusted": "Confirm this phone with an SMS code first.",
+  "deviceConfirmed": "This phone is confirmed"
 }

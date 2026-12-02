@@ -67,7 +67,7 @@ describe('eligibility (blueprint 3.1)', () => {
     assert.equal((await elig({ fixAt: env.clock.t.getTime() - 30_000 })).ok, true);
   });
   test('garbage coordinates are rejected', async () => {
-    assert.equal((await code(scan.checkScanEligibility(env.deps, 'u1', { rid: 'r1', lat: 'x', lng: 1, accuracy: 5 } as any))).code, 'INVALID_ARGUMENT');
+    assert.equal((await code(scan.checkScanEligibility(env.deps, 'u1', { rid: 'r1', lat: 'x', lng: 1, accuracy: 5, deviceId: 'dev1' } as any))).code, 'INVALID_ARGUMENT');
   });
   test('restaurant paused, pending or suspended reads as closed', async () => {
     for (const status of ['paused', 'pending', 'suspended']) {
@@ -143,21 +143,21 @@ describe('startVisit', () => {
     assert.equal(v.lat, 35.6586); // rounded to 4 decimals
   });
   test('stores the location rounded to 4 decimals only', async () => {
-    const r = await scan.startVisit(env.deps, 'u1', { rid: 'r1', lat: 35.658612345, lng: 139.745412345, accuracy: 9.6, qrToken: qrFor(env), deviceId: 'd' });
+    const r = await scan.startVisit(env.deps, 'u1', { rid: 'r1', lat: 35.658612345, lng: 139.745412345, accuracy: 9.6, qrToken: qrFor(env), deviceId: 'dev1' });
     const v = (await db.doc(`visits/${r.visitId}`).get()).data()!;
     assert.equal(v.lat, 35.6586);
     assert.equal(v.lng, 139.7454);
   });
   test('T20 QR older than 2 minutes is QR_EXPIRED', async () => {
     const old = makeQrToken(SECRET, 'r1', new Date(env.clock.t.getTime() - 3 * 60_000)).token;
-    const c = await code(scan.startVisit(env.deps, 'u1', { rid: 'r1', ...nearTower, qrToken: old, deviceId: 'd' }));
+    const c = await code(scan.startVisit(env.deps, 'u1', { rid: 'r1', ...nearTower, qrToken: old, deviceId: 'dev1' }));
     assert.equal(c.code, 'QR_EXPIRED');
   });
   test('QR from another restaurant or forged is QR_INVALID', async () => {
     await seedRestaurant('r2');
     const other = makeQrToken(SECRET, 'r2', env.clock.t).token;
-    assert.equal((await code(scan.startVisit(env.deps, 'u1', { rid: 'r1', ...nearTower, qrToken: other, deviceId: 'd' }))).code, 'QR_INVALID');
-    assert.equal((await code(scan.startVisit(env.deps, 'u1', { rid: 'r1', ...nearTower, qrToken: 'forged.token', deviceId: 'd' }))).code, 'QR_INVALID');
+    assert.equal((await code(scan.startVisit(env.deps, 'u1', { rid: 'r1', ...nearTower, qrToken: other, deviceId: 'dev1' }))).code, 'QR_INVALID');
+    assert.equal((await code(scan.startVisit(env.deps, 'u1', { rid: 'r1', ...nearTower, qrToken: 'forged.token', deviceId: 'dev1' }))).code, 'QR_INVALID');
   });
   test('rule failures come back as stable codes (wrong day)', async () => {
     await seedRestaurant('r1', { discountDays: [1] });
@@ -210,7 +210,7 @@ describe('startVisit', () => {
     const a = await start(env, 'u1', 'r1');
     await bill(env, a.visitId, 2000);
     env.clock.advance(10 * 60_000);
-    const r2 = await scan.startVisit(env.deps, 'u1', { rid: 'r2', lat: TOWER.lat + 0.05, lng: TOWER.lng, accuracy: 5, qrToken: makeQrToken(SECRET, 'r2', env.clock.t).token, deviceId: 'd' });
+    const r2 = await scan.startVisit(env.deps, 'u1', { rid: 'r2', lat: TOWER.lat + 0.05, lng: TOWER.lng, accuracy: 5, qrToken: makeQrToken(SECRET, 'r2', env.clock.t).token, deviceId: 'dev1' });
     assert.deepEqual((await db.doc(`visits/${r2.visitId}`).get()).get('flags'), ['impossible_travel']);
     const res = await bill(env, r2.visitId, 2000);
     assert.equal(res.status, 'held');

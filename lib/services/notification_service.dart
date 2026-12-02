@@ -1,9 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
+import 'device_id.dart';
 
 /// Only in-app paths are accepted from a push payload (never a full URL).
 String? safeLink(Object? link) =>
@@ -19,11 +19,7 @@ class NotificationService {
         s.authorizationStatus == AuthorizationStatus.provisional;
   }
 
-  static Future<String> deviceId() async {
-    final info = DeviceInfoPlugin();
-    if (defaultTargetPlatform == TargetPlatform.android) return (await info.androidInfo).id;
-    return (await info.iosInfo).identifierForVendor ?? 'ios';
-  }
+  static Future<String> deviceId() => DeviceIdService.get();
 
   static Future<void> registerToken() async {
     final uid = FirebaseAuth.instance.currentUser?.uid;

@@ -37,6 +37,7 @@ export const DEFAULT_LIMITS = {
   exifMaxAgeMs: 5 * 60_000,
   ocrMismatch: 0.05,
   maxRetakes: 2,
+  maxTrustedDevices: 1,
   minBill: 300,
   maxBill: 200_000,
 };
