@@ -59,6 +59,6 @@ In Firestore, open `config/app` and edit. Takes effect within about 1 minute.
 - Remove a key to go back to the default.
 - Not changeable here on purpose: stamps needed (4) and coupon percent (25), because the app texts say so.
 - Never put secrets here: signed-in users can read this document.
-- **Gemini model**: change `geminiModel` to switch (for example to a cheaper Flash-Lite, or when Google retires a model). The API key stays in Secret Manager.
+- **Gemini model**: change `geminiModel` to switch (for example to a cheaper Flash-Lite, or when Google retires a model). The API key stays in Secret Manager. If `geminiModel` is missing, the app uses the built-in default `gemini-2.5-flash`.
 - **Force an app update**: Remote Config string `minVersion`.
 - **Texts and prices shown in the app** come from the stores or the app files (a release is needed for text changes).

@@ -4,7 +4,7 @@ import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { setGlobalOptions } from 'firebase-functions/v2';
 import { getFirestore } from 'firebase-admin/firestore';
 import { CallableRequest, HttpsError, onCall } from 'firebase-functions/v2/https';
-import { defineSecret, defineString } from 'firebase-functions/params';
+import { defineSecret } from 'firebase-functions/params';
 import { adminBillStore, exifCaptureTime } from './lib/bill';
 import { fcmPusher } from './lib/fcm';
 import { GeminiBillReader } from './lib/ocr';
@@ -26,8 +26,6 @@ setGlobalOptions({ maxInstances: 20 });
 
 const QR_SECRET = defineSecret('QR_SECRET');
 const GEMINI_API_KEY = defineSecret('GEMINI_API_KEY');
-// Starting model only. The live model comes from Firestore config/app.geminiModel (no deploy needed).
-const GEMINI_MODEL = defineString('GEMINI_MODEL', { default: 'gemini-2.5-flash' });
 
 /** Every callable: Tokyo region, App Check required (blueprint F14). */
 const opts = { region: 'asia-northeast1', enforceAppCheck: true, secrets: [QR_SECRET, GEMINI_API_KEY] };
@@ -51,7 +49,6 @@ function deps(): Deps {
 /** Deps with the live settings loaded (one Firestore read per minute per instance). */
 async function ctx(): Promise<Deps> {
   const d = deps();
-  runtime.geminiModel = GEMINI_MODEL.value();
   await refreshConfig(d.db, d.now());
   return d;
 }
