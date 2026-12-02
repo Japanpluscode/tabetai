@@ -2191,6 +2191,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Or create your account with your details'**
   String get signUpOr;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 6 characters. You will use it to sign in with your email.'**
+  String get passwordHint;
+
+  /// No description provided for @errEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This email already has an account. Use \"I already have an account\".'**
+  String get errEmailInUse;
+
+  /// No description provided for @errWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a password with at least 6 characters.'**
+  String get errWeakPassword;
+
+  /// No description provided for @emailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get emailRequired;
 }
 
 class _AppLocalizationsDelegate

@@ -1122,4 +1122,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signUpOr => 'Or create your account with your details';
+
+  @override
+  String get passwordHint =>
+      'At least 6 characters. You will use it to sign in with your email.';
+
+  @override
+  String get errEmailInUse =>
+      'This email already has an account. Use \"I already have an account\".';
+
+  @override
+  String get errWeakPassword => 'Choose a password with at least 6 characters.';
+
+  @override
+  String get emailRequired => 'Enter a valid email';
 }

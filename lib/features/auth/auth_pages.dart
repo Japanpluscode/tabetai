@@ -279,11 +279,16 @@ class RegisterPage extends ConsumerStatefulWidget {
   ConsumerState<RegisterPage> createState() => _RegisterPageState();
 }
 
+final _emailOk = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
 class _RegisterPageState extends ConsumerState<RegisterPage> {
   final _name = TextEditingController();
   final _email = TextEditingController();
+  final _pass = TextEditingController();
   bool _terms = false, _busy = false;
   String? _error;
+  // Already signed in (Google, Apple or SMS) and only finishing the profile: no password needed.
+  late final bool _signedIn = ref.read(authServiceProvider).isSignedIn;
 
   @override
   void initState() {
@@ -298,6 +303,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   void dispose() {
     _name.dispose();
     _email.dispose();
+    _pass.dispose();
     super.dispose();
   }
 
@@ -307,7 +313,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       _error = null;
     });
     try {
-      await ref.read(authServiceProvider).signUp(_name.text.trim(), _email.text.trim(), ref.read(localeProvider).languageCode);
+      await ref.read(authServiceProvider).signUp(_name.text.trim(), _email.text.trim(), _pass.text, ref.read(localeProvider).languageCode);
       await NotificationService.registerToken().catchError((_) {});
       if (mounted) context.go('/home');
     } catch (e) {
@@ -320,17 +326,27 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final ok = _name.text.trim().isNotEmpty && _terms;
+    final emailGood = _emailOk.hasMatch(_email.text.trim());
+    final ok = _name.text.trim().isNotEmpty && _terms && (_signedIn || (emailGood && _pass.text.length >= 6));
     return Scaffold(
       appBar: AppBar(title: Text(l.createAccount)),
       body: ListView(padding: const EdgeInsets.all(24), children: [
-        // Not shown once they are signed in with a provider and only need to finish the profile.
-        if (ref.read(authServiceProvider).currentEmail == null && ref.read(authServiceProvider).currentName == null) ...[const SocialButtons(), OrDivider(l.signUpOr)],
+        if (!_signedIn) ...[const SocialButtons(), OrDivider(l.signUpOr)],
         TextField(key: const Key('regName'), controller: _name, onChanged: (_) => setState(() {}), decoration: InputDecoration(labelText: l.nameLabel, border: const OutlineInputBorder())),
         const SizedBox(height: 16),
-        TextField(key: const Key('regEmail'), controller: _email, keyboardType: TextInputType.emailAddress, decoration: InputDecoration(labelText: l.emailLabel, border: const OutlineInputBorder())),
+        TextField(
+          key: const Key('regEmail'),
+          controller: _email,
+          keyboardType: TextInputType.emailAddress,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(labelText: l.emailLabel, border: const OutlineInputBorder(), errorText: !_signedIn && _email.text.isNotEmpty && !emailGood ? l.emailRequired : null),
+        ),
+        if (!_signedIn) ...[
+          const SizedBox(height: 16),
+          TextField(key: const Key('regPassword'), controller: _pass, obscureText: true, onChanged: (_) => setState(() {}), decoration: InputDecoration(labelText: l.passwordLabel, helperText: l.passwordHint, border: const OutlineInputBorder())),
+        ],
         CheckboxListTile(key: const Key('regTerms'), contentPadding: EdgeInsets.zero, value: _terms, onChanged: (v) => setState(() => _terms = v ?? false), title: Text(l.acceptTerms)),
-        if (_error != null) Text(_error!, style: const TextStyle(color: Colors.red)),
+        if (_error != null) Text(_error!, key: const Key('regError'), style: const TextStyle(color: Colors.red)),
         const SizedBox(height: 12),
         ElevatedButton(key: const Key('regCreate'), onPressed: ok && !_busy ? _create : null, child: Text(l.createAccount)),
         TextButton(key: const Key('regHaveAccount'), onPressed: () => context.go('/signin'), child: Text(l.haveAccount)),

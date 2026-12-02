@@ -110,6 +110,7 @@ void main() {
 
     testWidgets('coming back from Google: name and email are filled in, buttons are gone', (t) async {
       auth
+        ..signedIn = true
         ..name = 'Hana Google'
         ..email = 'hana@gmail.com';
       await pumpRouted(t, const RegisterPage(), overrides: ov());

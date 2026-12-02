@@ -73,6 +73,10 @@ String errorText(BuildContext context, Object e) {
       return l.errWrongLogin;
     case 'ACCOUNT_EXISTS_OTHER':
       return l.errAccountExistsOther;
+    case 'EMAIL_IN_USE':
+      return l.errEmailInUse;
+    case 'WEAK_PASSWORD':
+      return l.errWeakPassword;
     case 'NETWORK':
       return l.errNetwork;
     case 'WRONG_CODE':

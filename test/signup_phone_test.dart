@@ -113,47 +113,85 @@ void main() {
     });
   });
 
-  group('sign-up (no phone field)', () {
+  group('sign-up (email + password, no phone field)', () {
     late FakeAuth auth;
     setUp(() => auth = FakeAuth());
     List<Override> ov() => [authServiceProvider.overrideWithValue(auth)];
 
-    testWidgets('has no phone field; needs a name and the terms', (t) async {
+    Future<void> fill(WidgetTester t, {String name = 'Hana', String email = 'h@x.com', String pass = 'secret12', bool terms = true}) async {
+      await t.enterText(find.byKey(const Key('regName')), name);
+      await t.enterText(find.byKey(const Key('regEmail')), email);
+      await t.enterText(find.byKey(const Key('regPassword')), pass);
+      if (terms) await t.tap(find.byKey(const Key('regTerms')));
+      await t.pump();
+    }
+
+    bool enabled(WidgetTester t) => t.widget<ElevatedButton>(find.byKey(const Key('regCreate'))).onPressed != null;
+
+    testWidgets('has no phone field; needs name, a valid email, a 6+ character password and the terms', (t) async {
       await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/home', '/signin']);
       expect(find.text('Phone number'), findsNothing);
       expect(find.textContaining('+81'), findsNothing);
-      bool enabled() => t.widget<ElevatedButton>(find.byKey(const Key('regCreate'))).onPressed != null;
-      expect(enabled(), false);
-      await t.enterText(find.byKey(const Key('regName')), 'Hana');
-      await t.pump();
-      expect(enabled(), false, reason: 'terms not accepted');
+      expect(enabled(t), false);
+      await fill(t, terms: false);
+      expect(enabled(t), false, reason: 'terms not accepted');
       await t.tap(find.byKey(const Key('regTerms')));
       await t.pump();
-      expect(enabled(), true);
+      expect(enabled(t), true);
+      await t.enterText(find.byKey(const Key('regPassword')), '12345');
+      await t.pump();
+      expect(enabled(t), false, reason: 'password too short');
+      await t.enterText(find.byKey(const Key('regPassword')), 'secret12');
+      await t.enterText(find.byKey(const Key('regEmail')), 'not-an-email');
+      await t.pump();
+      expect(enabled(t), false, reason: 'bad email');
+      expect(find.text('Enter a valid email'), findsOneWidget);
+      await t.enterText(find.byKey(const Key('regEmail')), 'h@x.com');
+      await t.enterText(find.byKey(const Key('regName')), '  ');
+      await t.pump();
+      expect(enabled(t), false, reason: 'no name');
     });
 
-    testWidgets('creates the account with name, email and the app language', (t) async {
+    testWidgets('creates the account with name, email, password and the app language', (t) async {
       await pumpRouted(t, const RegisterPage(), overrides: [...ov(), localeProvider.overrideWith((_) => LocaleNotifier())], extraRoutes: ['/home', '/signin']);
-      await t.enterText(find.byKey(const Key('regName')), ' Hana ');
-      await t.enterText(find.byKey(const Key('regEmail')), 'h@x.com');
-      await t.tap(find.byKey(const Key('regTerms')));
-      await t.pump();
+      await fill(t, name: ' Hana ', email: ' h@x.com ');
       await t.tap(find.byKey(const Key('regCreate')));
       await t.pumpAndSettle();
-      expect(auth.signUps.single.sublist(0, 2), ['Hana', 'h@x.com']);
+      expect(auth.signUps.single.sublist(0, 3), ['Hana', 'h@x.com', 'secret12']);
       expect(find.text('AT /home'), findsOneWidget);
     });
 
     testWidgets('a failure is shown and nothing moves on', (t) async {
       auth.failWith = 'SIGNUP';
       await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/home']);
-      await t.enterText(find.byKey(const Key('regName')), 'Hana');
-      await t.tap(find.byKey(const Key('regTerms')));
-      await t.pump();
+      await fill(t);
       await t.tap(find.byKey(const Key('regCreate')));
       await t.pumpAndSettle();
       expect(find.text('AT /home'), findsNothing);
-      expect(find.textContaining('connection', findRichText: true), findsWidgets);
+      expect(find.byKey(const Key('regError')), findsOneWidget);
+    });
+
+    testWidgets('an email that already has an account is explained', (t) async {
+      auth.failWith = 'EMAIL_IN_USE';
+      await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/home']);
+      await fill(t);
+      await t.tap(find.byKey(const Key('regCreate')));
+      await t.pumpAndSettle();
+      expect(find.textContaining('already has an account'), findsOneWidget);
+    });
+
+    testWidgets('already signed in (Google, Apple, SMS): no password, email optional', (t) async {
+      auth.signedIn = true;
+      await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/home']);
+      expect(find.byKey(const Key('regPassword')), findsNothing);
+      expect(find.byKey(const Key('googleBtn')), findsNothing);
+      await t.enterText(find.byKey(const Key('regName')), 'Ken');
+      await t.tap(find.byKey(const Key('regTerms')));
+      await t.pump();
+      expect(enabled(t), true);
+      await t.tap(find.byKey(const Key('regCreate')));
+      await t.pumpAndSettle();
+      expect(auth.signUps.single.sublist(0, 3), ['Ken', '', '']);
     });
 
     testWidgets('"I already have an account" link', (t) async {

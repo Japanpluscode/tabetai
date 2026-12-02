@@ -3,7 +3,7 @@
 ## 1. Do first (nothing else works without these)
 - [ ] **Package ID**: confirm `com.tabetaiapp.app` (temporary, same for Android and iOS). Change it BEFORE step 2 if you want another. Buy tabetaiapp.com if you keep it.
 - [ ] **Firebase project** (Blaze plan, needed for Cloud Functions). Firestore in region `asia-northeast1` (Native mode). Enable: Authentication (Phone), Firestore, Storage, Functions, Cloud Messaging, App Check, Remote Config, Crashlytics, Analytics.
-- [ ] **Authentication > Sign-in method: enable BOTH "Phone" and "Anonymous".** Sign-up now uses a hidden anonymous account; the phone is attached after payment.
+- [ ] **Authentication > Sign-in method: enable Phone, Email/Password and Google** (Apple later, with iOS). Anonymous is no longer used. The phone is attached after payment.
 - [ ] Add the Android app (ID above). Then add its **SHA-1 and SHA-256 fingerprints** (Project settings > your Android app > Add fingerprint). Get them in the Android Studio terminal: `cd android` then `.\gradlew signingReport` (use the `debug` values). Phone sign-in and Google sign-in need them. Run `dart pub global activate flutterfire_cli`, then `flutterfire configure` in the project folder. It replaces `lib/firebase_options.dart` and adds `google-services.json`.
 - [ ] **Gemini API key**.
 - [ ] Install the Firebase CLI, then: `firebase login`, `firebase use <project-id>`, `firebase functions:secrets:set QR_SECRET` (any long random text), `firebase functions:secrets:set GEMINI_API_KEY`.
@@ -43,11 +43,11 @@
 See `docs/MAC_CHECKLIST.md`.
 
 ## Assumptions I made (tell me if you disagree)
-- **Sign-up and phone (new flow):** intro once, then sign-up with name/email/avatar/terms and NO phone (hidden anonymous account). After payment the app forces a "Verify your phone" step that attaches the phone to the same account. If the number already has an account, the user is signed into that one and the subscription moves over (only from an account that never verified a phone). Scanning, and registering a restaurant, need a verified phone (`PHONE_REQUIRED`).
+- **Sign-up and phone (flow):** intro once, then sign-up: Google, Apple, or the form (name, email, password, terms) with NO phone. After payment the app forces a "Verify your phone" step that attaches the phone to the same account. If the number already has an account, the user is signed into that one and the subscription moves over (only from an account that never verified a phone). Scanning and registering a restaurant need a verified phone (`PHONE_REQUIRED`).
 - **Scanning is for paying users only.** An unpaid user who taps Scan sees the paywall (again, even after "Not now"). The server enforces it. So an SMS is only ever sent to people who paid. To allow the free views to scan again, set `scanNeedsSubscription: false` in `config/app`.
 - Login page offers Google, Apple, email + password and phone. Sign-up offers Google, Apple and the form. Whoever signs in with Google/Apple/email still verifies a phone after paying.
-- Accounts that never verify a phone cannot sign out (it would lock them out) and are deleted with one confirmation.
-- Anonymous accounts of people who never come back stay in Firebase Authentication (free); they can be cleaned up later.
+- Accounts without a verified phone are deleted with one confirmation (no SMS to repeat).
+- Emails are not verified by a link yet (anyone can sign up with an email they don't own). Tell me if you want email verification.
 - Unpaid users may scan until their free views run out (more than 5 views and no subscription = `SUBSCRIPTION_REQUIRED`).
 - Photo capture time (EXIF) is read as Japan time. Bill photos are deleted from Storage after a retake result so the customer can upload again.
 - `deleteAccount` needs a sign-in from the last 5 minutes (the app asks for a fresh SMS code first).

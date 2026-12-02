@@ -1090,4 +1090,17 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get signUpOr => 'またはご自身の情報でアカウントを作成';
+
+  @override
+  String get passwordHint => '6文字以上。メールでログインするときに使います。';
+
+  @override
+  String get errEmailInUse =>
+      'このメールアドレスはすでに登録されています。「すでにアカウントをお持ちの方」からログインしてください。';
+
+  @override
+  String get errWeakPassword => '6文字以上のパスワードを入力してください。';
+
+  @override
+  String get emailRequired => '有効なメールアドレスを入力してください';
 }

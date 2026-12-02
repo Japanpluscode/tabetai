@@ -20,6 +20,7 @@ class AuthService {
   Stream<User?> get changes => _auth.authStateChanges();
   User? get current => _auth.currentUser;
   String? get currentPhone => _auth.currentUser?.phoneNumber;
+  bool get isSignedIn => _auth.currentUser != null;
   String? get currentName => _auth.currentUser?.displayName;
   String? get currentEmail => _auth.currentUser?.email;
 
@@ -120,6 +121,10 @@ class AuthService {
         return AppError('NETWORK');
       case 'account-exists-with-different-credential':
         return AppError('ACCOUNT_EXISTS_OTHER');
+      case 'email-already-in-use':
+        return AppError('EMAIL_IN_USE');
+      case 'weak-password':
+        return AppError('WEAK_PASSWORD');
       case 'canceled':
       case 'cancelled':
       case 'web-context-canceled':
@@ -164,10 +169,18 @@ class AuthService {
     }
   }
 
-  /// Sign-up without a phone: a hidden anonymous account plus the profile. The phone comes after payment.
-  Future<void> signUp(String name, String email, String lang) async {
+  /// Sign-up without a phone. Not signed in yet: creates an email + password account.
+  /// Already signed in (Google, Apple or SMS): only the profile is created and the password is ignored.
+  /// The phone comes after payment.
+  Future<void> signUp(String name, String email, String password, String lang) async {
     final created = _auth.currentUser == null;
-    if (created) await _auth.signInAnonymously();
+    if (created) {
+      try {
+        await _auth.createUserWithEmailAndPassword(email: email.trim(), password: password);
+      } on FirebaseAuthException catch (e) {
+        throw _authError(e);
+      }
+    }
     try {
       await register(name, email, lang);
     } catch (_) {

@@ -144,6 +144,15 @@ for k, en, ja in [
  ('signUpOr','Or create your account with your details','またはご自身の情報でアカウントを作成'),
 ]:
     add(k, en, ja)
+
+# ---- sign-up with email + password
+for k, en, ja in [
+ ('passwordHint','At least 6 characters. You will use it to sign in with your email.','6文字以上。メールでログインするときに使います。'),
+ ('errEmailInUse','This email already has an account. Use "I already have an account".','このメールアドレスはすでに登録されています。「すでにアカウントをお持ちの方」からログインしてください。'),
+ ('errWeakPassword','Choose a password with at least 6 characters.','6文字以上のパスワードを入力してください。'),
+ ('emailRequired','Enter a valid email','有効なメールアドレスを入力してください'),
+]:
+    add(k, en, ja)
 add('statusLabel', 'Status', '状態')
 
 for lang, idx in (('en', 0), ('ja', 1)):

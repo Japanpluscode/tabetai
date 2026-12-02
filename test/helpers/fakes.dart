@@ -20,6 +20,9 @@ class FakeAuth extends Fake implements AuthService {
   void Function(LinkResult)? autoCallback;
   // email / Google / Apple
   String? name, email;
+  bool signedIn = false;
+  @override
+  bool get isSignedIn => signedIn;
   final emailLogins = <List<String>>[];
   int googleCalls = 0, appleCalls = 0;
   final resets = <String>[];
@@ -72,9 +75,10 @@ class FakeAuth extends Fake implements AuthService {
   }
 
   @override
-  Future<void> signUp(String name, String email, String lang) async {
+  Future<void> signUp(String name, String email, String password, String lang) async {
     if (failWith == 'SIGNUP') throw AppError('NETWORK');
-    signUps.add([name, email, lang]);
+    if (failWith == 'EMAIL_IN_USE') throw AppError('EMAIL_IN_USE');
+    signUps.add([name, email, password, lang]);
   }
 
   @override
