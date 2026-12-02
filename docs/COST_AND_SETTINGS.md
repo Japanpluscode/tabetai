@@ -10,7 +10,7 @@ Prices change. Check the pages linked below before launch. Figures marked (check
 | Cloud Scheduler | First 3 jobs free per account (check) | All scheduled work now runs as **one** job (every 5 minutes), so it stays free. |
 | Secret Manager | Small free allowance (check) | Only 2 secrets (`QR_SECRET`, `GEMINI_API_KEY`). Read once per cold start. |
 | Phone sign-in (SMS) | **Not free**: first 10 SMS per day free on Blaze, then per SMS (Japan price: check) | Biggest variable cost. See "Reduce SMS cost" below. |
-| Cloud Storage (bill photos) | Free allowance only for US buckets; Tokyo is billed normally (a few cents/month at first) | Photos are deleted after 13 months. |
+| Cloud Storage (bill photos) | Bucket is in US-WEST1, inside the free allowance (first 5 GB stored) | Photos are deleted after 13 months. Stored in the US: mention it in the Privacy Policy. |
 | Gemini | Free tier exists, but Google may use free-tier data; paid tier is very cheap per bill | Your choice of key/plan. |
 | App Check | Free (Play Integrity / App Attest have daily limits, check) | Stops fake apps from calling the server. |
 | Remote Config, Crashlytics, Analytics, Messaging | Free | |
