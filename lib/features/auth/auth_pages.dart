@@ -11,6 +11,56 @@ import '../../services/providers.dart';
 
 final authServiceProvider = Provider<AuthService>((_) => AuthService());
 
+/// "Continue with Google / Apple". The router moves on by itself: home if the profile exists, sign-up if not.
+class SocialButtons extends ConsumerStatefulWidget {
+  const SocialButtons({super.key});
+  @override
+  ConsumerState<SocialButtons> createState() => _SocialButtonsState();
+}
+
+class _SocialButtonsState extends ConsumerState<SocialButtons> {
+  bool _busy = false;
+  String? _error;
+
+  Future<void> _go(Future<void> Function() f) async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await f();
+      await NotificationService.registerToken().catchError((_) {});
+    } catch (e) {
+      // Closing the Google/Apple window is not an error.
+      if (mounted && !(e is AppError && e.code == 'CANCELLED')) setState(() => _error = errorText(context, e is AppError ? e : AppError('GENERIC')));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final auth = ref.read(authServiceProvider);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      OutlinedButton.icon(key: const Key('googleBtn'), onPressed: _busy ? null : () => _go(auth.signInWithGoogle), icon: const Icon(Icons.g_mobiledata, size: 28), label: Text(l.continueGoogle)),
+      const SizedBox(height: 8),
+      OutlinedButton.icon(key: const Key('appleBtn'), onPressed: _busy ? null : () => _go(auth.signInWithApple), icon: const Icon(Icons.apple), label: Text(l.continueApple)),
+      if (_error != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_error!, key: const Key('socialError'), style: const TextStyle(color: Colors.red))),
+    ]);
+  }
+}
+
+class OrDivider extends StatelessWidget {
+  final String text;
+  const OrDivider(this.text, {super.key});
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        child: Row(children: [const Expanded(child: Divider()), Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: Text(text)), const Expanded(child: Divider())]),
+      );
+}
+
 class SignInPage extends ConsumerStatefulWidget {
   const SignInPage({super.key});
   @override
@@ -98,8 +148,17 @@ class _SignInPageState extends ConsumerState<SignInPage> {
           const SizedBox(height: 40),
           Text(l.appName, style: Theme.of(context).textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w900)),
           Text(l.signInBody),
-          const SizedBox(height: 32),
+          const SizedBox(height: 24),
+          const SocialButtons(),
+          const OrDivider('·'),
+          Text(l.signInEmail, style: const TextStyle(fontWeight: FontWeight.w800)),
+          const SizedBox(height: 8),
+          const _EmailLogin(),
+          const OrDivider('·'),
+          Text(l.signInPhoneTitle, style: const TextStyle(fontWeight: FontWeight.w800)),
+          const SizedBox(height: 8),
           TextField(
+            key: const Key('signInPhone'),
             controller: _phone,
             enabled: !_sent,
             keyboardType: TextInputType.phone,
@@ -131,6 +190,89 @@ class _SignInPageState extends ConsumerState<SignInPage> {
   }
 }
 
+/// Email and password sign-in for accounts that have one.
+class _EmailLogin extends ConsumerStatefulWidget {
+  const _EmailLogin();
+  @override
+  ConsumerState<_EmailLogin> createState() => _EmailLoginState();
+}
+
+class _EmailLoginState extends ConsumerState<_EmailLogin> {
+  final _email = TextEditingController();
+  final _pass = TextEditingController();
+  bool _busy = false;
+  String? _msg;
+  bool _isError = true;
+
+  @override
+  void dispose() {
+    _email.dispose();
+    _pass.dispose();
+    super.dispose();
+  }
+
+  Future<void> _login() async {
+    setState(() {
+      _busy = true;
+      _msg = null;
+    });
+    try {
+      await ref.read(authServiceProvider).signInWithEmail(_email.text, _pass.text);
+      await NotificationService.registerToken().catchError((_) {});
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _isError = true;
+          _msg = errorText(context, e is AppError ? e : AppError('GENERIC'));
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _reset() async {
+    final l = AppLocalizations.of(context)!;
+    if (_email.text.trim().isEmpty) {
+      setState(() {
+        _isError = true;
+        _msg = l.enterEmailFirst;
+      });
+      return;
+    }
+    try {
+      await ref.read(authServiceProvider).sendPasswordReset(_email.text);
+      if (mounted) {
+        setState(() {
+          _isError = false;
+          _msg = l.resetSent;
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _isError = true;
+          _msg = errorText(context, e);
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      TextField(key: const Key('loginEmail'), controller: _email, keyboardType: TextInputType.emailAddress, autofillHints: const [AutofillHints.email], decoration: InputDecoration(labelText: l.emailLabel, border: const OutlineInputBorder())),
+      const SizedBox(height: 12),
+      TextField(key: const Key('loginPassword'), controller: _pass, obscureText: true, autofillHints: const [AutofillHints.password], decoration: InputDecoration(labelText: l.passwordLabel, border: const OutlineInputBorder())),
+      if (_msg != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_msg!, key: const Key('emailMsg'), style: TextStyle(color: _isError ? Colors.red : Colors.green))),
+      const SizedBox(height: 12),
+      ElevatedButton(key: const Key('loginEmailBtn'), onPressed: _busy ? null : _login, child: Text(l.signInTitle)),
+      TextButton(key: const Key('forgotBtn'), onPressed: _busy ? null : _reset, child: Text(l.forgotPassword)),
+    ]);
+  }
+}
+
 class RegisterPage extends ConsumerStatefulWidget {
   const RegisterPage({super.key});
   @override
@@ -142,6 +284,22 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   final _email = TextEditingController();
   bool _terms = false, _busy = false;
   String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    // Arrived through Google / Apple: they already gave a name and email.
+    final auth = ref.read(authServiceProvider);
+    _name.text = auth.currentName ?? '';
+    _email.text = auth.currentEmail ?? '';
+  }
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _email.dispose();
+    super.dispose();
+  }
 
   Future<void> _create() async {
     setState(() {
@@ -166,6 +324,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     return Scaffold(
       appBar: AppBar(title: Text(l.createAccount)),
       body: ListView(padding: const EdgeInsets.all(24), children: [
+        // Not shown once they are signed in with a provider and only need to finish the profile.
+        if (ref.read(authServiceProvider).currentEmail == null && ref.read(authServiceProvider).currentName == null) ...[const SocialButtons(), OrDivider(l.signUpOr)],
         TextField(key: const Key('regName'), controller: _name, onChanged: (_) => setState(() {}), decoration: InputDecoration(labelText: l.nameLabel, border: const OutlineInputBorder())),
         const SizedBox(height: 16),
         TextField(key: const Key('regEmail'), controller: _email, keyboardType: TextInputType.emailAddress, decoration: InputDecoration(labelText: l.emailLabel, border: const OutlineInputBorder())),

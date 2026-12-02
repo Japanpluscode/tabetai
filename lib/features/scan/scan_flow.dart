@@ -11,6 +11,7 @@ import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
 import '../../services/location_service.dart';
 import '../../services/notification_service.dart';
+import '../../services/paywall_service.dart';
 import '../../services/providers.dart';
 import 'cashier_page.dart';
 
@@ -61,6 +62,11 @@ class _ScanFlowState extends ConsumerState<ScanFlow> {
 
   void _fail(Object e) {
     if (!mounted) return;
+    if (e is AppError && e.code == 'SUBSCRIPTION_REQUIRED') {
+      // Show the paywall again, even if the user pressed "Not now" earlier this session.
+      PaywallService.dismissedThisSession = false;
+      ref.read(wallVisibleProvider.notifier).state = true;
+    }
     setState(() {
       _busy = false;
       _error = errorText(context, e);
@@ -74,9 +80,16 @@ class _ScanFlowState extends ConsumerState<ScanFlow> {
       _progress = 0;
       _choices = const [];
     });
-    // 1. subscription / wall is enforced by the server too; check locally for a fast message.
-    final user = ref.read(userProvider).valueOrNull;
-    if (user != null && !user.subscribed && ref.read(wallVisibleProvider)) return;
+    // 1. only paying users scan. The server enforces it too; check here to show the paywall at once.
+    AppUser? user = ref.read(userProvider).valueOrNull;
+    if (user == null) {
+      // Not loaded yet (the screen was opened straight away): wait a moment for it.
+      try {
+        user = await ref.read(userProvider.future).timeout(const Duration(seconds: 3));
+      } catch (_) {}
+    }
+    if (!mounted) return;
+    if (user != null && !user.subscribed) return _fail(AppError('SUBSCRIPTION_REQUIRED'));
 
     // 2. location permission and service
     final st = await LocationService.status(request: true);

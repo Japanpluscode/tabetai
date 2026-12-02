@@ -450,5 +450,17 @@
   "errPhoneRequired": "Verify your phone number to continue.",
   "errPhoneInUse": "This phone number already belongs to another account.",
   "phoneVerified": "Phone verified",
-  "deleteNoPhoneBody": "Your account and personal data will be removed. This cannot be undone."
+  "deleteNoPhoneBody": "Your account and personal data will be removed. This cannot be undone.",
+  "continueGoogle": "Continue with Google",
+  "continueApple": "Continue with Apple",
+  "orDivider": "or",
+  "passwordLabel": "Password",
+  "signInEmail": "Sign in with email",
+  "signInPhoneTitle": "Sign in with phone number",
+  "forgotPassword": "Forgot password?",
+  "resetSent": "If this email has an account, we sent a link to reset the password.",
+  "enterEmailFirst": "Enter your email first.",
+  "errWrongLogin": "Wrong email or password.",
+  "errAccountExistsOther": "This email is already used with another sign-in method. Use that method.",
+  "signUpOr": "Or create your account with your details"
 }

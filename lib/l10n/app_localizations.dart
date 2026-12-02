@@ -2119,6 +2119,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account and personal data will be removed. This cannot be undone.'**
   String get deleteNoPhoneBody;
+
+  /// No description provided for @continueGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueGoogle;
+
+  /// No description provided for @continueApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Apple'**
+  String get continueApple;
+
+  /// No description provided for @orDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get orDivider;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @signInEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with email'**
+  String get signInEmail;
+
+  /// No description provided for @signInPhoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with phone number'**
+  String get signInPhoneTitle;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
+
+  /// No description provided for @resetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If this email has an account, we sent a link to reset the password.'**
+  String get resetSent;
+
+  /// No description provided for @enterEmailFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email first.'**
+  String get enterEmailFirst;
+
+  /// No description provided for @errWrongLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email or password.'**
+  String get errWrongLogin;
+
+  /// No description provided for @errAccountExistsOther.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already used with another sign-in method. Use that method.'**
+  String get errAccountExistsOther;
+
+  /// No description provided for @signUpOr.
+  ///
+  /// In en, this message translates to:
+  /// **'Or create your account with your details'**
+  String get signUpOr;
 }
 
 class _AppLocalizationsDelegate

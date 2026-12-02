@@ -20,6 +20,8 @@ class AuthService {
   Stream<User?> get changes => _auth.authStateChanges();
   User? get current => _auth.currentUser;
   String? get currentPhone => _auth.currentUser?.phoneNumber;
+  String? get currentName => _auth.currentUser?.displayName;
+  String? get currentEmail => _auth.currentUser?.email;
 
   /// Japan numbers: user types 090..., we convert to +8190...
   static String normalizeJp(String raw) {
@@ -103,6 +105,63 @@ class AuthService {
       throw AppError(d is Map && d['code'] is String ? d['code'] as String : 'GENERIC');
     }
     return LinkResult.linked;
+  }
+
+  AppError _authError(FirebaseAuthException e) {
+    switch (e.code) {
+      case 'user-not-found':
+      case 'wrong-password':
+      case 'invalid-credential':
+      case 'invalid-email':
+        return AppError('WRONG_LOGIN');
+      case 'too-many-requests':
+        return AppError('TOO_MANY');
+      case 'network-request-failed':
+        return AppError('NETWORK');
+      case 'account-exists-with-different-credential':
+        return AppError('ACCOUNT_EXISTS_OTHER');
+      case 'canceled':
+      case 'cancelled':
+      case 'web-context-canceled':
+      case 'popup-closed-by-user':
+      case 'user-cancelled':
+        return AppError('CANCELLED'); // the user closed the window: not an error to show
+      default:
+        return AppError('GENERIC');
+    }
+  }
+
+  Future<void> signInWithEmail(String email, String password) async {
+    try {
+      await _auth.signInWithEmailAndPassword(email: email.trim(), password: password);
+    } on FirebaseAuthException catch (e) {
+      throw _authError(e);
+    }
+  }
+
+  Future<void> signInWithGoogle() async {
+    try {
+      await _auth.signInWithProvider(GoogleAuthProvider()..addScope('email'));
+    } on FirebaseAuthException catch (e) {
+      throw _authError(e);
+    }
+  }
+
+  Future<void> signInWithApple() async {
+    try {
+      await _auth.signInWithProvider(AppleAuthProvider()..addScope('email')..addScope('name'));
+    } on FirebaseAuthException catch (e) {
+      throw _authError(e);
+    }
+  }
+
+  /// Always looks successful to the caller, so it cannot be used to find out which emails have accounts.
+  Future<void> sendPasswordReset(String email) async {
+    try {
+      await _auth.sendPasswordResetEmail(email: email.trim());
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'network-request-failed') throw AppError('NETWORK');
+    }
   }
 
   /// Sign-up without a phone: a hidden anonymous account plus the profile. The phone comes after payment.

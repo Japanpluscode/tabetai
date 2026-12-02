@@ -15,6 +15,11 @@ push background mode, export-compliance flag, `Runner.entitlements` (push + App 
 9. `flutter run` on a real iPhone (camera, GPS and push do not work in the simulator).
 10. Check: sign-in SMS, location prompt (while using), camera, a scan on a discount day, push after the first visit.
 
+## Sign in with Apple and Google (iOS)
+- Xcode > Signing & Capabilities: add **Sign in with Apple** (the entitlement is already in `Runner.entitlements`).
+- Firebase Authentication > Apple: Services ID, Team ID, key ID and the private key from your Apple Developer account.
+- Open `GoogleService-Info.plist`, copy the value of `REVERSED_CLIENT_ID`, and add it in Xcode: Runner > Info > URL Types > + > URL Schemes. Phone, Google and Apple sign-in need it.
+
 ## Known risks
 - Push, App Attest and purchases need a paid Apple Developer account.
 - The `ios/` folder was generated without Xcode. If Xcode reports a signing or entitlement error, send me the message.

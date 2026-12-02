@@ -127,6 +127,23 @@ for k, en, ja in [
  ('deleteNoPhoneBody','Your account and personal data will be removed. This cannot be undone.','アカウントと個人データが削除されます。この操作は元に戻せません。'),
 ]:
     add(k, en, ja)
+
+# ---- login with email / Google / Apple
+for k, en, ja in [
+ ('continueGoogle','Continue with Google','Googleで続ける'),
+ ('continueApple','Continue with Apple','Appleで続ける'),
+ ('orDivider','or','または'),
+ ('passwordLabel','Password','パスワード'),
+ ('signInEmail','Sign in with email','メールでログイン'),
+ ('signInPhoneTitle','Sign in with phone number','電話番号でログイン'),
+ ('forgotPassword','Forgot password?','パスワードをお忘れですか？'),
+ ('resetSent','If this email has an account, we sent a link to reset the password.','このメールアドレスのアカウントがある場合、パスワード再設定のリンクを送信しました。'),
+ ('enterEmailFirst','Enter your email first.','先にメールアドレスを入力してください。'),
+ ('errWrongLogin','Wrong email or password.','メールアドレスまたはパスワードが違います。'),
+ ('errAccountExistsOther','This email is already used with another sign-in method. Use that method.','このメールアドレスは別のログイン方法で使用されています。その方法でログインしてください。'),
+ ('signUpOr','Or create your account with your details','またはご自身の情報でアカウントを作成'),
+]:
+    add(k, en, ja)
 add('statusLabel', 'Status', '状態')
 
 for lang, idx in (('en', 0), ('ja', 1)):

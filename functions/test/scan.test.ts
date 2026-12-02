@@ -92,15 +92,28 @@ describe('eligibility (blueprint 3.1)', () => {
     await seedUser('u1', { suspendedUntil: ts(new Date(env.clock.t.getTime() - 1000)) });
     assert.equal((await elig()).ok, true);
   });
-  test('T14 subscription: unpaid user over the free views is refused', async () => {
-    await seedUser('u1', { subscription: { status: 'none' }, freeViews: 6 });
+  test('T14 only paying users can scan: unpaid users are sent to the paywall', async () => {
+    await seedUser('u1', { subscription: { status: 'none' }, freeViews: 0 });
     assert.equal((await elig()).code, 'SUBSCRIPTION_REQUIRED');
-    await seedUser('u1', { subscription: { status: 'none' }, freeViews: 5 });
-    assert.equal((await elig()).ok, true);
+    assert.equal((await code(start(env))).code, 'SUBSCRIPTION_REQUIRED');
     await seedUser('u1', { subscription: { status: 'expired' }, freeViews: 9 });
     assert.equal((await elig()).code, 'SUBSCRIPTION_REQUIRED');
-    await seedUser('u1', { subscription: { status: 'grace' }, freeViews: 9 });
+    for (const status of ['active', 'grace']) {
+      await seedUser('u1', { subscription: { status }, freeViews: 9 });
+      assert.equal((await elig()).ok, true, status);
+    }
+    assert.equal((await db.collection('visits').get()).size, 0);
+  });
+  test('config scanNeedsSubscription=false lets the free views scan (old behaviour)', async () => {
+    await db.doc('config/app').set({ scanNeedsSubscription: false });
+    await seedUser('u1', { subscription: { status: 'none' }, freeViews: 5 });
     assert.equal((await elig()).ok, true);
+    await seedUser('u1', { subscription: { status: 'none' }, freeViews: 6 });
+    assert.equal((await elig()).code, 'SUBSCRIPTION_REQUIRED');
+  });
+  test('an unpaid user without a phone is sent to the paywall first, not asked for a phone', async () => {
+    await seedUser('u1', { subscription: { status: 'none' }, phone: '' });
+    assert.equal((await elig()).code, 'SUBSCRIPTION_REQUIRED');
   });
   test('F16 owner cannot scan their own restaurant', async () => {
     await seedUser('owner1');
@@ -111,14 +124,6 @@ describe('eligibility (blueprint 3.1)', () => {
     assert.equal((await elig()).code, 'PHONE_REQUIRED');
     assert.equal((await code(start(env))).code, 'PHONE_REQUIRED');
     assert.equal((await db.collection('visits').get()).size, 0);
-  });
-  test('config scanNeedsSubscription: only paying users may scan', async () => {
-    await seedUser('u1', { subscription: { status: 'none' }, freeViews: 1 });
-    assert.equal((await elig()).ok, true);
-    await db.doc('config/app').set({ scanNeedsSubscription: true });
-    assert.equal((await elig()).code, 'SUBSCRIPTION_REQUIRED');
-    await seedUser('u1', { subscription: { status: 'active' } });
-    assert.equal((await elig()).ok, true);
   });
   test('unknown user and unknown restaurant', async () => {
     assert.equal((await elig({}, 'ghost')).code, 'NOT_REGISTERED');

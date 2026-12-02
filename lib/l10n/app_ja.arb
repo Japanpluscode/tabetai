@@ -350,5 +350,17 @@
   "errPhoneRequired": "続けるには電話番号の確認が必要です。",
   "errPhoneInUse": "この電話番号は別のアカウントで使用されています。",
   "phoneVerified": "電話番号を確認しました",
-  "deleteNoPhoneBody": "アカウントと個人データが削除されます。この操作は元に戻せません。"
+  "deleteNoPhoneBody": "アカウントと個人データが削除されます。この操作は元に戻せません。",
+  "continueGoogle": "Googleで続ける",
+  "continueApple": "Appleで続ける",
+  "orDivider": "または",
+  "passwordLabel": "パスワード",
+  "signInEmail": "メールでログイン",
+  "signInPhoneTitle": "電話番号でログイン",
+  "forgotPassword": "パスワードをお忘れですか？",
+  "resetSent": "このメールアドレスのアカウントがある場合、パスワード再設定のリンクを送信しました。",
+  "enterEmailFirst": "先にメールアドレスを入力してください。",
+  "errWrongLogin": "メールアドレスまたはパスワードが違います。",
+  "errAccountExistsOther": "このメールアドレスは別のログイン方法で使用されています。その方法でログインしてください。",
+  "signUpOr": "またはご自身の情報でアカウントを作成"
 }

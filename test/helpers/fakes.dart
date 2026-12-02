@@ -18,6 +18,36 @@ class FakeAuth extends Fake implements AuthService {
   String? linkError;
   bool lastSendWasLink = false;
   void Function(LinkResult)? autoCallback;
+  // email / Google / Apple
+  String? name, email;
+  final emailLogins = <List<String>>[];
+  int googleCalls = 0, appleCalls = 0;
+  final resets = <String>[];
+  String? socialError; // code thrown by email / Google / Apple sign-in
+  @override
+  String? get currentName => name;
+  @override
+  String? get currentEmail => email;
+  @override
+  Future<void> signInWithEmail(String e, String p) async {
+    if (socialError != null) throw AppError(socialError!);
+    emailLogins.add([e, p]);
+  }
+
+  @override
+  Future<void> signInWithGoogle() async {
+    if (socialError != null) throw AppError(socialError!);
+    googleCalls++;
+  }
+
+  @override
+  Future<void> signInWithApple() async {
+    if (socialError != null) throw AppError(socialError!);
+    appleCalls++;
+  }
+
+  @override
+  Future<void> sendPasswordReset(String e) async => resets.add(e);
   @override
   String? get currentPhone => phone;
   @override

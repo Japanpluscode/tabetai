@@ -42,19 +42,20 @@ export async function evaluate(deps: Deps, uid: string, i: GeoInput): Promise<Fa
   if (!restSnap.exists) return { ok: false, code: 'NOT_FOUND' };
   const u = userSnap.data()!, r = restSnap.data()!;
 
-  // 1. verified phone (blueprint B8) and account not suspended
-  if (!u.phone) return { ok: false, code: 'PHONE_REQUIRED' };
+  // 1. account not suspended
   const susp = (u.suspendedUntil as Timestamp | undefined)?.toDate();
   if (susp && susp > now) return { ok: false, code: 'SUSPENDED', until: susp.getTime() };
 
-  // 2. subscription, or the free views are not used up yet
+  // 2. only paying users scan (config/app.scanNeedsSubscription = false would allow the free views to scan too)
   const sub = (u.subscription ?? {}) as { status?: string };
   const subscribed = sub.status === 'active' || sub.status === 'grace';
   const cfg = (await db.doc('config/app').get()).data() ?? {};
   const limit = typeof cfg.freeViewLimit === 'number' ? cfg.freeViewLimit : 5;
-  if (!subscribed && ((u.freeViews as number) ?? 0) > limit) return { ok: false, code: 'SUBSCRIPTION_REQUIRED' };
-  // Optional switch (config/app.scanNeedsSubscription): only paying users may scan, so only they ever cost an SMS.
-  if (!subscribed && cfg.scanNeedsSubscription === true) return { ok: false, code: 'SUBSCRIPTION_REQUIRED' };
+  if (!subscribed) {
+    if (cfg.scanNeedsSubscription !== false || ((u.freeViews as number) ?? 0) > limit) return { ok: false, code: 'SUBSCRIPTION_REQUIRED' };
+  }
+  // ... and they must have verified a phone (blueprint B8). The app asks for it right after payment.
+  if (!u.phone) return { ok: false, code: 'PHONE_REQUIRED' };
 
   // 3-4. a fresh, accurate, real GPS fix
   if (i.mocked) return { ok: false, code: 'MOCK_LOCATION' };

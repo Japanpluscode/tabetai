@@ -1084,4 +1084,42 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteNoPhoneBody =>
       'Your account and personal data will be removed. This cannot be undone.';
+
+  @override
+  String get continueGoogle => 'Continue with Google';
+
+  @override
+  String get continueApple => 'Continue with Apple';
+
+  @override
+  String get orDivider => 'or';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get signInEmail => 'Sign in with email';
+
+  @override
+  String get signInPhoneTitle => 'Sign in with phone number';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get resetSent =>
+      'If this email has an account, we sent a link to reset the password.';
+
+  @override
+  String get enterEmailFirst => 'Enter your email first.';
+
+  @override
+  String get errWrongLogin => 'Wrong email or password.';
+
+  @override
+  String get errAccountExistsOther =>
+      'This email is already used with another sign-in method. Use that method.';
+
+  @override
+  String get signUpOr => 'Or create your account with your details';
 }

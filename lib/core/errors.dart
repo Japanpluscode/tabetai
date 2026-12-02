@@ -69,6 +69,10 @@ String errorText(BuildContext context, Object e) {
       return l.errPhoneRequired;
     case 'PHONE_IN_USE':
       return l.errPhoneInUse;
+    case 'WRONG_LOGIN':
+      return l.errWrongLogin;
+    case 'ACCOUNT_EXISTS_OTHER':
+      return l.errAccountExistsOther;
     case 'NETWORK':
       return l.errNetwork;
     case 'WRONG_CODE':

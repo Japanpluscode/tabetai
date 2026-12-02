@@ -24,7 +24,7 @@ Sources: [Firebase pricing](https://firebase.google.com/pricing.md.txt), [Storag
 4. Do not turn on Firestore scheduled backups until you have real users.
 
 ## Reduce SMS cost (decisions are yours)
-- **SMS is only sent after payment** (the phone is verified once the user subscribes), plus to people who try to scan before paying. Set `scanNeedsSubscription: true` (below) to cut the second group too.
+- **SMS is only sent after payment** (the phone is verified once the user subscribes). Scanning is for paying users only, so nobody else ever needs an SMS.
 - Users sign in with SMS once; the session stays on the phone (no new SMS on every launch).
 - Already in the app: resend only after 30 seconds, limited tries. Add the region policy above.
 - Not changed: one account per phone number (blueprint B8) needs SMS. Cheaper options would change that rule, so ask me before going that way.
@@ -35,7 +35,7 @@ In Firestore, open `config/app` and edit. Takes effect within about 1 minute.
 {
   "geminiModel": "gemini-2.5-flash",
   "freeViewLimit": 5,
-  "scanNeedsSubscription": false,
+  "scanNeedsSubscription": true,
   "limits": {
     "visitsPerDay": 3,
     "startsPerHour": 10,
@@ -53,7 +53,7 @@ In Firestore, open `config/app` and edit. Takes effect within about 1 minute.
   }
 }
 ```
-- `scanNeedsSubscription: true` = only paying users can scan (so only they ever need an SMS).
+- `scanNeedsSubscription` (default true) = only paying users can scan. Set `false` to let the free views scan too.
 - Only the keys above are accepted, and each has a safe range. Out-of-range or misspelled values are ignored.
 - Remove a key to go back to the default.
 - Not changeable here on purpose: stamps needed (4) and coupon percent (25), because the app texts say so.

@@ -1053,4 +1053,41 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get deleteNoPhoneBody => 'アカウントと個人データが削除されます。この操作は元に戻せません。';
+
+  @override
+  String get continueGoogle => 'Googleで続ける';
+
+  @override
+  String get continueApple => 'Appleで続ける';
+
+  @override
+  String get orDivider => 'または';
+
+  @override
+  String get passwordLabel => 'パスワード';
+
+  @override
+  String get signInEmail => 'メールでログイン';
+
+  @override
+  String get signInPhoneTitle => '電話番号でログイン';
+
+  @override
+  String get forgotPassword => 'パスワードをお忘れですか？';
+
+  @override
+  String get resetSent => 'このメールアドレスのアカウントがある場合、パスワード再設定のリンクを送信しました。';
+
+  @override
+  String get enterEmailFirst => '先にメールアドレスを入力してください。';
+
+  @override
+  String get errWrongLogin => 'メールアドレスまたはパスワードが違います。';
+
+  @override
+  String get errAccountExistsOther =>
+      'このメールアドレスは別のログイン方法で使用されています。その方法でログインしてください。';
+
+  @override
+  String get signUpOr => 'またはご自身の情報でアカウントを作成';
 }
