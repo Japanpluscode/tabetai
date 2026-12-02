@@ -7,11 +7,31 @@ class Repo {
   final _db = FirebaseFirestore.instance;
   String get uid => FirebaseAuth.instance.currentUser!.uid;
 
-  /// null when signed out; otherwise whether the profile document exists.
-  Stream<bool?> profileExists() => FirebaseAuth.instance.authStateChanges().asyncExpand(
-      (u) => u == null ? Stream<bool?>.value(null) : _db.collection('users').doc(u.uid).snapshots().map<bool?>((s) => s.exists));
+  /// Keeps a Firestore listener alive: if it fails (rules not ready yet, network), report [onError] and try again.
+  /// Without this, one failed listener would stay broken until the app is restarted.
+  Stream<T> _resilient<T>(String uid, Stream<T> Function() make, T onError) async* {
+    while (FirebaseAuth.instance.currentUser?.uid == uid) {
+      try {
+        await for (final v in make()) {
+          yield v;
+        }
+        return;
+      } catch (_) {
+        yield onError;
+        await Future<void>.delayed(const Duration(seconds: 3));
+      }
+    }
+  }
 
-  Stream<AppUser> user() => _db.collection('users').doc(uid).snapshots().map(AppUser.fromDoc);
+  /// null when signed out or not known yet; otherwise whether the profile document exists.
+  Stream<bool?> profileExists() => FirebaseAuth.instance.authStateChanges().asyncExpand((u) => u == null
+      ? Stream<bool?>.value(null)
+      : _resilient<bool?>(u.uid, () => _db.collection('users').doc(u.uid).snapshots().map<bool?>((s) => s.exists), null));
+
+  Stream<AppUser> user() {
+    final id = uid;
+    return _resilient<AppUser?>(id, () => _db.collection('users').doc(id).snapshots().map(AppUser.fromDoc), null).where((u) => u != null).cast<AppUser>();
+  }
 
   Stream<List<Restaurant>> restaurants() => _db
       .collection('restaurants')
