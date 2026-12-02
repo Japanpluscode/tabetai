@@ -17,9 +17,9 @@ class SupportPage extends StatelessWidget {
       appBar: AppBar(title: Text(l.support)),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         AppCard(onTap: () => context.push('/report'), child: Row(children: [const Icon(Icons.flag_outlined, color: T.orange), const SizedBox(width: 12), Expanded(child: Text(l.reportProblem, style: const TextStyle(fontWeight: FontWeight.w700))), const Icon(Icons.chevron_right)])),
-        AppCard(child: Text(l.faq, style: const TextStyle(fontWeight: FontWeight.w800))),
-        AppCard(child: Text(l.terms)),
-        AppCard(child: Text(l.privacyPolicy)),
+        AppCard(onTap: () => context.push('/faq'), child: Row(children: [const Icon(Icons.help_outline, color: T.orange), const SizedBox(width: 12), Expanded(child: Text(l.faq, style: const TextStyle(fontWeight: FontWeight.w700))), const Icon(Icons.chevron_right)])),
+        AppCard(onTap: () => context.push('/terms'), child: Row(children: [Expanded(child: Text(l.terms)), const Icon(Icons.chevron_right)])),
+        AppCard(onTap: () => context.push('/privacy'), child: Row(children: [Expanded(child: Text(l.privacyPolicy)), const Icon(Icons.chevron_right)])),
       ]),
     );
   }

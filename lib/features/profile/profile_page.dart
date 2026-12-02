@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import '../../core/avatars.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -22,7 +23,7 @@ class ProfilePage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.profile)),
       body: ListView(padding: const EdgeInsets.all(16), children: [
-        Center(child: CircleAvatar(radius: 40, backgroundColor: T.orange.withOpacity(.15), child: Text((user?.name ?? '?').characters.firstOrNull ?? '?', style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w900, color: T.orange)))),
+        Center(child: CircleAvatar(radius: 40, backgroundColor: T.orange.withValues(alpha: .15), child: Text(avatarEmoji(user?.avatar ?? '') ?? ((user?.name ?? '?').characters.firstOrNull ?? '?'), style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w900, color: T.orange)))),
         const SizedBox(height: 8),
         Center(child: Text(user?.name ?? '', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20))),
         Center(child: Text(user?.phone ?? '', style: const TextStyle(color: T.mute))),
@@ -43,6 +44,7 @@ class ProfilePage extends ConsumerWidget {
             Expanded(child: OutlinedButton(onPressed: () => InAppPurchase.instance.restorePurchases(), child: Text(l.restore))),
           ]),
         ])),
+        row(Icons.edit_outlined, l.editProfile, () => context.push('/profile/edit')),
         row(Icons.receipt_long, l.receipts, () => context.push('/receipts')),
         row(Icons.confirmation_number_outlined, l.coupons, () => context.push('/coupons')),
         row(Icons.emoji_events_outlined, l.badgesTitle, () => context.push('/badges')),

@@ -13,6 +13,7 @@ import '../features/home/shell.dart';
 import '../features/notifications/notifications_page.dart';
 import '../features/onboarding/onboarding_page.dart';
 import '../features/owner/owner_pages.dart';
+import '../features/profile/edit_profile_page.dart';
 import '../features/profile/profile_page.dart';
 import '../features/receipts/receipts_pages.dart';
 import '../features/restaurants/restaurants_page.dart';
@@ -21,6 +22,7 @@ import '../features/scan/cashier_page.dart';
 import '../features/scan/scan_flow.dart';
 import '../features/settings/settings_page.dart';
 import '../features/stamps/stamps_page.dart';
+import '../features/support/legal_pages.dart';
 import '../features/support/support_pages.dart';
 
 class _AuthRefresh extends ChangeNotifier {
@@ -93,6 +95,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/badges', builder: (_, s) => BadgesPage(fromMenu: s.uri.queryParameters['menu'] == '1')),
       GoRoute(path: '/notifications', builder: (_, __) => const NotificationsPage()),
       GoRoute(path: '/settings', builder: (_, __) => const SettingsPage()),
+      GoRoute(path: '/profile/edit', builder: (_, __) => const EditProfilePage()),
+      GoRoute(path: '/terms', builder: (_, __) => const LegalPage(privacy: false)),
+      GoRoute(path: '/privacy', builder: (_, __) => const LegalPage(privacy: true)),
+      GoRoute(path: '/faq', builder: (_, __) => const FaqPage()),
       GoRoute(path: '/support', builder: (_, __) => const SupportPage()),
       GoRoute(path: '/report', builder: (_, s) => ReportPage(visitId: s.uri.queryParameters['visit'])),
       GoRoute(path: '/owner', builder: (_, __) => const OwnerDashboard()),

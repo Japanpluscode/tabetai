@@ -567,4 +567,195 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get minPurchaseSetting => '最低利用額';
+
+  @override
+  String get deleteWarn => 'アカウントと個人データが削除されます。この操作は元に戻せません。';
+
+  @override
+  String get deleteSubNote =>
+      'アカウントを削除しても、ストアの定期購読は解約されません。App StoreまたはGoogle Playの設定で管理してください。';
+
+  @override
+  String get deleteSendCode => 'SMSコードを送信';
+
+  @override
+  String get deleteEnterCode => '確認のため、送信された6桁のコードを入力してください。';
+
+  @override
+  String get deleteConfirmBtn => 'アカウントを削除する';
+
+  @override
+  String get avatarTitle => 'アバターを選択';
+
+  @override
+  String get profileSaved => '保存しました';
+
+  @override
+  String get nameRequired => '名前を入力してください';
+
+  @override
+  String get emailInvalid => '有効なメールアドレスを入力してください';
+
+  @override
+  String get phoneReadOnly => '電話番号は変更できません';
+
+  @override
+  String get legalPending => 'この文書は公開前に掲載されます。';
+
+  @override
+  String get faqQ1 => '割引はどう使いますか？';
+
+  @override
+  String get faqA1 =>
+      '各店舗は週2日、決まった割引を提供します。お店のQRをスキャンし、お会計を撮影して、結果をレジでお見せください。';
+
+  @override
+  String get faqQ2 => '最低利用額とは？';
+
+  @override
+  String get faqA2 =>
+      '各店舗が500円または1,000円の最低利用額を設定します。未満の場合、割引とスタンプはなく、同じ日にやり直せます。';
+
+  @override
+  String get faqQ3 => 'スタンプとクーポンは？';
+
+  @override
+  String get faqA3 => '割引利用1回につきスタンプ1個。同じ店舗で1か月に4個集めると、30日間有効の25%クーポンがもらえます。';
+
+  @override
+  String get faqQ4 => 'ギャラリーの写真は使えますか？';
+
+  @override
+  String get faqA4 => 'いいえ。お会計はカメラでその場で撮影してください。';
+
+  @override
+  String get faqQ5 => 'スキャンできないのはなぜ？';
+
+  @override
+  String get faqA5 => 'お店から100m以内で、割引日かつ営業中である必要があります。';
+
+  @override
+  String get faqQ6 => '訪問を評価するには？';
+
+  @override
+  String get faqA6 => '14日以内にレシートを開いて「評価する」をタップしてください。';
+
+  @override
+  String get ownerTitle => 'レストラン';
+
+  @override
+  String get ownerOverview => '概要';
+
+  @override
+  String get ownerMenu => 'メニュー';
+
+  @override
+  String get ownerDiscount => '割引';
+
+  @override
+  String get ownerTx => '取引';
+
+  @override
+  String get ownerReviews => 'レビュー';
+
+  @override
+  String get visitsToday => '本日の来店';
+
+  @override
+  String get discountGiven => '割引総額';
+
+  @override
+  String get flaggedLabel => '要確認';
+
+  @override
+  String get visitsLatest => '来店(直近200件)';
+
+  @override
+  String get showQr => 'QRを表示';
+
+  @override
+  String get qrTitle => '店舗QR';
+
+  @override
+  String get qrHint => 'このQRは1分ごとに更新されます。お客様のためにこの画面を開いたままにしてください。';
+
+  @override
+  String get addDish => '料理を追加';
+
+  @override
+  String get editDish => '料理を編集';
+
+  @override
+  String get dishName => '料理名';
+
+  @override
+  String get dishPrice => '価格(円)';
+
+  @override
+  String get dishHidden => '非表示';
+
+  @override
+  String get dishLimitTitle => '無料プランの上限です';
+
+  @override
+  String get dishLimitBody => '無料プランでは料理は6品までです。プレミアムで無制限になります。';
+
+  @override
+  String get discountDaysLabel => '割引日(2日を選択)';
+
+  @override
+  String get percentLabel => '割引率';
+
+  @override
+  String get scheduleChange => '変更を予約';
+
+  @override
+  String get pendingChangeLabel => '予約中の変更';
+
+  @override
+  String get changeRule => '変更は2か月に1回で、毎月1日に反映されます。';
+
+  @override
+  String get editAmount => '金額を修正';
+
+  @override
+  String get cancelVisit => '来店を取消';
+
+  @override
+  String get newAmount => '正しい会計額(円)';
+
+  @override
+  String get reasonLabel => '理由(必須)';
+
+  @override
+  String get actionDone => '完了しました。お客様に通知しました。';
+
+  @override
+  String get noItems => 'まだありません';
+
+  @override
+  String get ownerNoRestaurant => 'このアカウントの店舗が見つかりません。';
+
+  @override
+  String get forceUpdateTitle => 'アップデートが必要です';
+
+  @override
+  String get forceUpdateBody => '引き続きご利用いただくにはアップデートしてください。';
+
+  @override
+  String get forceUpdateBtn => 'ストアを開く';
+
+  @override
+  String get offlineBanner => 'オフラインです';
+
+  @override
+  String changeScheduled(String date) {
+    return '変更を予約しました。$dateに反映されます。';
+  }
+
+  @override
+  String get minPurchaseLabel => '最低利用額(500円または1,000円)';
+
+  @override
+  String get statusLabel => '状態';
 }

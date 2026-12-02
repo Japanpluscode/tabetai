@@ -80,10 +80,11 @@ class Repo {
       _db.collection('users').doc(uid).collection('notifications').doc(id).delete();
 
   /// Only these fields may be written by the client (see security rules).
-  Future<void> updateProfile({String? name, String? email, String? lang, Map<String, dynamic>? notifPrefs}) {
+  Future<void> updateProfile({String? name, String? email, String? avatar, String? lang, Map<String, dynamic>? notifPrefs}) {
     final m = <String, dynamic>{};
     if (name != null) m['name'] = name;
     if (email != null) m['email'] = email;
+    if (avatar != null) m['avatar'] = avatar;
     if (lang != null) m['lang'] = lang;
     if (notifPrefs != null) m['notifPrefs'] = notifPrefs;
     return _db.collection('users').doc(uid).update(m);

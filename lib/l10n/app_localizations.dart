@@ -1165,6 +1165,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Minimum purchase'**
   String get minPurchaseSetting;
+
+  /// No description provided for @deleteWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and personal data will be removed. This cannot be undone.'**
+  String get deleteWarn;
+
+  /// No description provided for @deleteSubNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account does not cancel your store subscription. Manage it in your App Store or Google Play settings.'**
+  String get deleteSubNote;
+
+  /// No description provided for @deleteSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send SMS code'**
+  String get deleteSendCode;
+
+  /// No description provided for @deleteEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code we sent to confirm.'**
+  String get deleteEnterCode;
+
+  /// No description provided for @deleteConfirmBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteConfirmBtn;
+
+  /// No description provided for @avatarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an avatar'**
+  String get avatarTitle;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get profileSaved;
+
+  /// No description provided for @nameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get nameRequired;
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get emailInvalid;
+
+  /// No description provided for @phoneReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number cannot be changed'**
+  String get phoneReadOnly;
+
+  /// No description provided for @legalPending.
+  ///
+  /// In en, this message translates to:
+  /// **'This text will be published before launch.'**
+  String get legalPending;
+
+  /// No description provided for @faqQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'How does the discount work?'**
+  String get faqQ1;
+
+  /// No description provided for @faqA1.
+  ///
+  /// In en, this message translates to:
+  /// **'Each restaurant gives a fixed discount on 2 days of the week. Scan the restaurant QR, photograph your bill and show the result to the cashier.'**
+  String get faqA1;
+
+  /// No description provided for @faqQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the minimum purchase?'**
+  String get faqQ2;
+
+  /// No description provided for @faqA2.
+  ///
+  /// In en, this message translates to:
+  /// **'Each restaurant sets a minimum of ¥500 or ¥1,000. Below it there is no discount and no stamp, and you can try again the same day.'**
+  String get faqA2;
+
+  /// No description provided for @faqQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'How do stamps and coupons work?'**
+  String get faqQ3;
+
+  /// No description provided for @faqA3.
+  ///
+  /// In en, this message translates to:
+  /// **'You get 1 stamp per discount visit. 4 stamps at one restaurant in a month give you a 25% coupon valid for 30 days.'**
+  String get faqA3;
+
+  /// No description provided for @faqQ4.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I use a photo from my gallery?'**
+  String get faqQ4;
+
+  /// No description provided for @faqA4.
+  ///
+  /// In en, this message translates to:
+  /// **'No. The bill must be photographed live with the camera.'**
+  String get faqA4;
+
+  /// No description provided for @faqQ5.
+  ///
+  /// In en, this message translates to:
+  /// **'Why can I not scan?'**
+  String get faqQ5;
+
+  /// No description provided for @faqA5.
+  ///
+  /// In en, this message translates to:
+  /// **'You must be within 100 m of the restaurant, on one of its discount days, while it is open.'**
+  String get faqA5;
+
+  /// No description provided for @faqQ6.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I rate a visit?'**
+  String get faqQ6;
+
+  /// No description provided for @faqA6.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the receipt and tap Rate within 14 days.'**
+  String get faqA6;
+
+  /// No description provided for @ownerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant'**
+  String get ownerTitle;
+
+  /// No description provided for @ownerOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get ownerOverview;
+
+  /// No description provided for @ownerMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get ownerMenu;
+
+  /// No description provided for @ownerDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get ownerDiscount;
+
+  /// No description provided for @ownerTx.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get ownerTx;
+
+  /// No description provided for @ownerReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get ownerReviews;
+
+  /// No description provided for @visitsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits today'**
+  String get visitsToday;
+
+  /// No description provided for @discountGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount given'**
+  String get discountGiven;
+
+  /// No description provided for @flaggedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Flagged'**
+  String get flaggedLabel;
+
+  /// No description provided for @visitsLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits (latest 200)'**
+  String get visitsLatest;
+
+  /// No description provided for @showQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Show QR'**
+  String get showQr;
+
+  /// No description provided for @qrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant QR'**
+  String get qrTitle;
+
+  /// No description provided for @qrHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This QR changes every minute. Keep this screen open for customers.'**
+  String get qrHint;
+
+  /// No description provided for @addDish.
+  ///
+  /// In en, this message translates to:
+  /// **'Add dish'**
+  String get addDish;
+
+  /// No description provided for @editDish.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit dish'**
+  String get editDish;
+
+  /// No description provided for @dishName.
+  ///
+  /// In en, this message translates to:
+  /// **'Dish name'**
+  String get dishName;
+
+  /// No description provided for @dishPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price (¥)'**
+  String get dishPrice;
+
+  /// No description provided for @dishHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get dishHidden;
+
+  /// No description provided for @dishLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free plan limit reached'**
+  String get dishLimitTitle;
+
+  /// No description provided for @dishLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The free plan allows up to 6 dishes. Upgrade to Premium for unlimited dishes.'**
+  String get dishLimitBody;
+
+  /// No description provided for @discountDaysLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount days (choose exactly 2)'**
+  String get discountDaysLabel;
+
+  /// No description provided for @percentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount percentage'**
+  String get percentLabel;
+
+  /// No description provided for @scheduleChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule change'**
+  String get scheduleChange;
+
+  /// No description provided for @pendingChangeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending change'**
+  String get pendingChangeLabel;
+
+  /// No description provided for @changeRule.
+  ///
+  /// In en, this message translates to:
+  /// **'A change is allowed once every 2 months and starts on the 1st of a month.'**
+  String get changeRule;
+
+  /// No description provided for @editAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit amount'**
+  String get editAmount;
+
+  /// No description provided for @cancelVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel visit'**
+  String get cancelVisit;
+
+  /// No description provided for @newAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct bill total (¥)'**
+  String get newAmount;
+
+  /// No description provided for @reasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (required)'**
+  String get reasonLabel;
+
+  /// No description provided for @actionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. The customer was notified.'**
+  String get actionDone;
+
+  /// No description provided for @noItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get noItems;
+
+  /// No description provided for @ownerNoRestaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'No restaurant found for this account.'**
+  String get ownerNoRestaurant;
+
+  /// No description provided for @forceUpdateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update required'**
+  String get forceUpdateTitle;
+
+  /// No description provided for @forceUpdateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please update Tabetai to keep using it.'**
+  String get forceUpdateBody;
+
+  /// No description provided for @forceUpdateBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Open store'**
+  String get forceUpdateBtn;
+
+  /// No description provided for @offlineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline'**
+  String get offlineBanner;
+
+  /// No description provided for @changeScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Change scheduled. It starts on {date}.'**
+  String changeScheduled(String date);
+
+  /// No description provided for @minPurchaseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum purchase (¥500 or ¥1,000)'**
+  String get minPurchaseLabel;
+
+  /// No description provided for @statusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get statusLabel;
 }
 
 class _AppLocalizationsDelegate

@@ -10,6 +10,7 @@ class AuthService {
 
   Stream<User?> get changes => _auth.authStateChanges();
   User? get current => _auth.currentUser;
+  String? get currentPhone => _auth.currentUser?.phoneNumber;
 
   /// Japan numbers: user types 090..., we convert to +8190...
   static String normalizeJp(String raw) {
@@ -49,6 +50,18 @@ class AuthService {
     }
     final r = await FirebaseFunctions.instanceFor(region: K.region).httpsCallable('hasProfile').call<Map<dynamic, dynamic>>();
     return r.data['exists'] == true;
+  }
+
+  /// Re-checks the signed-in user with a fresh SMS code (needed before account deletion).
+  Future<void> reauthenticate(String code) async {
+    final id = _verificationId;
+    final user = _auth.currentUser;
+    if (id == null || user == null) throw AppError('GENERIC');
+    try {
+      await user.reauthenticateWithCredential(PhoneAuthProvider.credential(verificationId: id, smsCode: code));
+    } on FirebaseAuthException catch (e) {
+      throw AppError(e.code == 'invalid-verification-code' ? 'WRONG_CODE' : 'GENERIC');
+    }
   }
 
   Future<void> register(String name, String email, String lang) async {

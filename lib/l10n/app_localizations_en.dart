@@ -578,4 +578,201 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get minPurchaseSetting => 'Minimum purchase';
+
+  @override
+  String get deleteWarn =>
+      'Your account and personal data will be removed. This cannot be undone.';
+
+  @override
+  String get deleteSubNote =>
+      'Deleting your account does not cancel your store subscription. Manage it in your App Store or Google Play settings.';
+
+  @override
+  String get deleteSendCode => 'Send SMS code';
+
+  @override
+  String get deleteEnterCode => 'Enter the 6-digit code we sent to confirm.';
+
+  @override
+  String get deleteConfirmBtn => 'Delete my account';
+
+  @override
+  String get avatarTitle => 'Choose an avatar';
+
+  @override
+  String get profileSaved => 'Saved';
+
+  @override
+  String get nameRequired => 'Name is required';
+
+  @override
+  String get emailInvalid => 'Enter a valid email';
+
+  @override
+  String get phoneReadOnly => 'Phone number cannot be changed';
+
+  @override
+  String get legalPending => 'This text will be published before launch.';
+
+  @override
+  String get faqQ1 => 'How does the discount work?';
+
+  @override
+  String get faqA1 =>
+      'Each restaurant gives a fixed discount on 2 days of the week. Scan the restaurant QR, photograph your bill and show the result to the cashier.';
+
+  @override
+  String get faqQ2 => 'What is the minimum purchase?';
+
+  @override
+  String get faqA2 =>
+      'Each restaurant sets a minimum of ¥500 or ¥1,000. Below it there is no discount and no stamp, and you can try again the same day.';
+
+  @override
+  String get faqQ3 => 'How do stamps and coupons work?';
+
+  @override
+  String get faqA3 =>
+      'You get 1 stamp per discount visit. 4 stamps at one restaurant in a month give you a 25% coupon valid for 30 days.';
+
+  @override
+  String get faqQ4 => 'Can I use a photo from my gallery?';
+
+  @override
+  String get faqA4 => 'No. The bill must be photographed live with the camera.';
+
+  @override
+  String get faqQ5 => 'Why can I not scan?';
+
+  @override
+  String get faqA5 =>
+      'You must be within 100 m of the restaurant, on one of its discount days, while it is open.';
+
+  @override
+  String get faqQ6 => 'How do I rate a visit?';
+
+  @override
+  String get faqA6 => 'Open the receipt and tap Rate within 14 days.';
+
+  @override
+  String get ownerTitle => 'Restaurant';
+
+  @override
+  String get ownerOverview => 'Overview';
+
+  @override
+  String get ownerMenu => 'Menu';
+
+  @override
+  String get ownerDiscount => 'Discount';
+
+  @override
+  String get ownerTx => 'Transactions';
+
+  @override
+  String get ownerReviews => 'Reviews';
+
+  @override
+  String get visitsToday => 'Visits today';
+
+  @override
+  String get discountGiven => 'Discount given';
+
+  @override
+  String get flaggedLabel => 'Flagged';
+
+  @override
+  String get visitsLatest => 'Visits (latest 200)';
+
+  @override
+  String get showQr => 'Show QR';
+
+  @override
+  String get qrTitle => 'Restaurant QR';
+
+  @override
+  String get qrHint =>
+      'This QR changes every minute. Keep this screen open for customers.';
+
+  @override
+  String get addDish => 'Add dish';
+
+  @override
+  String get editDish => 'Edit dish';
+
+  @override
+  String get dishName => 'Dish name';
+
+  @override
+  String get dishPrice => 'Price (¥)';
+
+  @override
+  String get dishHidden => 'Hidden';
+
+  @override
+  String get dishLimitTitle => 'Free plan limit reached';
+
+  @override
+  String get dishLimitBody =>
+      'The free plan allows up to 6 dishes. Upgrade to Premium for unlimited dishes.';
+
+  @override
+  String get discountDaysLabel => 'Discount days (choose exactly 2)';
+
+  @override
+  String get percentLabel => 'Discount percentage';
+
+  @override
+  String get scheduleChange => 'Schedule change';
+
+  @override
+  String get pendingChangeLabel => 'Pending change';
+
+  @override
+  String get changeRule =>
+      'A change is allowed once every 2 months and starts on the 1st of a month.';
+
+  @override
+  String get editAmount => 'Edit amount';
+
+  @override
+  String get cancelVisit => 'Cancel visit';
+
+  @override
+  String get newAmount => 'Correct bill total (¥)';
+
+  @override
+  String get reasonLabel => 'Reason (required)';
+
+  @override
+  String get actionDone => 'Done. The customer was notified.';
+
+  @override
+  String get noItems => 'Nothing here yet';
+
+  @override
+  String get ownerNoRestaurant => 'No restaurant found for this account.';
+
+  @override
+  String get forceUpdateTitle => 'Update required';
+
+  @override
+  String get forceUpdateBody => 'Please update Tabetai to keep using it.';
+
+  @override
+  String get forceUpdateBtn => 'Open store';
+
+  @override
+  String get offlineBanner => 'You\'re offline';
+
+  @override
+  String changeScheduled(String date) {
+    return 'Change scheduled. It starts on $date.';
+  }
+
+  @override
+  String get minPurchaseLabel => 'Minimum purchase (¥500 or ¥1,000)';
+
+  @override
+  String get statusLabel => 'Status';
 }

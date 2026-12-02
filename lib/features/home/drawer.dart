@@ -26,6 +26,8 @@ class AppDrawer extends StatelessWidget {
           row(Icons.notifications_none, l.notifications, '/notifications'),
           row(Icons.settings_outlined, l.settings, '/settings'),
           row(Icons.support_agent, l.support, '/support'),
+          row(Icons.description_outlined, l.terms, '/terms'),
+          row(Icons.privacy_tip_outlined, l.privacyPolicy, '/privacy'),
         ]),
       ),
     );
