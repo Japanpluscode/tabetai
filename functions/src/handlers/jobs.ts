@@ -1,6 +1,6 @@
 import { Timestamp } from 'firebase-admin/firestore';
 import { notify, NotifType } from '../lib/notify';
-import { DAY, jstFirstOfMonth, jstMonthKey, jstWeekday, jstDayStart } from '../lib/time';
+import { DAY, jstDateKey, jstDayOfMonth, jstFirstOfMonth, jstMinutesOfDay, jstMonthKey, jstWeekday, jstDayStart } from '../lib/time';
 import { Deps } from './deps';
 import { LIMITS } from './deps';
 
@@ -164,3 +164,56 @@ export async function deleteOldBillPhotos(deps: Deps): Promise<number> {
 }
 
 export { jstFirstOfMonth, jstDayStart };
+
+
+/** A job that runs once per period inside the single 5-minute scheduler tick. */
+export interface DueTask {
+  name: string;
+  /** Period key (e.g. the date) when the task is due now and not yet run for that period; null when not due. */
+  key: (now: Date) => string | null;
+  run: (deps: Deps) => Promise<unknown>;
+}
+
+const atOrAfter = (now: Date, h: number, m: number) => jstMinutesOfDay(now) >= h * 60 + m;
+const inWindow = (now: Date, fromH: number, toH: number) => jstMinutesOfDay(now) >= fromH * 60 && jstMinutesOfDay(now) < toH * 60;
+
+/** The old six scheduler jobs, now one tick (Cloud Scheduler bills after 3 jobs per account). */
+export const dueTasks: DueTask[] = [
+  { name: 'coupons', key: (n) => (atOrAfter(n, 0, 5) ? jstDateKey(n) : null), run: couponJobs },
+  { name: 'pendingChanges', key: (n) => (jstDayOfMonth(n) === 1 && atOrAfter(n, 0, 5) ? jstMonthKey(n) : null), run: applyPendingChanges },
+  // 10:00-20:59 only: no reminder pushes in quiet hours (21:00-08:00), even if a tick was late.
+  { name: 'reminders', key: (n) => (inWindow(n, 10, 21) ? jstDateKey(n) : null), run: async (d) => { await reminderJobs(d); await discountChangeNotices(d); } },
+  { name: 'stampReminders', key: (n) => (jstDayOfMonth(n) === 28 && inWindow(n, 10, 21) ? jstMonthKey(n) : null), run: stampReminders },
+  { name: 'photoCleanup', key: (n) => (jstWeekday(n) === 1 && atOrAfter(n, 3, 0) ? jstDateKey(n) : null), run: deleteOldBillPhotos },
+];
+
+/**
+ * Runs every 5 minutes. Always expires old visits; runs each due task at most once per period.
+ * One small state document tracks the last period of each task (1 read per tick).
+ * A failed task is released so the next tick retries it.
+ */
+export async function runDue(deps: Deps, tasks: DueTask[] = dueTasks): Promise<string[]> {
+  const now = deps.now();
+  const ran: string[] = [];
+  await expireStartedVisits(deps);
+  const ref = deps.db.doc('jobRuns/state');
+  for (const t of tasks) {
+    const key = t.key(now);
+    if (!key) continue;
+    const claimed = await deps.db.runTransaction(async (tx) => {
+      const cur = ((await tx.get(ref)).data() ?? {}) as Record<string, string>;
+      if (cur[t.name] === key) return false;
+      tx.set(ref, { [t.name]: key }, { merge: true });
+      return true;
+    });
+    if (!claimed) continue;
+    try {
+      await t.run(deps);
+      ran.push(t.name);
+    } catch (e) {
+      await ref.set({ [t.name]: '' }, { merge: true }); // release: try again on the next tick
+      console.error(`job ${t.name} failed`, e);
+    }
+  }
+  return ran;
+}

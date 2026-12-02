@@ -3,7 +3,7 @@ import { distanceM, round4 } from '../lib/geo';
 import { AppError, ErrorCode } from '../lib/errors';
 import { verifyQrToken } from '../lib/qr';
 import { MIN, jstDayStart, jstMinutesOfDay, jstWeekday, jstMonthKey, DAY } from '../lib/time';
-import { MAX_BILL, MIN_BILL, discountFor } from '../lib/money';
+import { discountFor } from '../lib/money';
 import { notify } from '../lib/notify';
 import { sha256 } from '../lib/bill';
 import { Deps, LIMITS } from './deps';
@@ -180,7 +180,7 @@ export async function submitBill(deps: Deps, uid: string, i: BillInput) {
   if (v.status === 'approved' || v.status === 'edited' || v.status === 'held') return resultOf(deps, i.visitId, v);
   if (v.status !== 'started' || (v.expiresAt as Timestamp).toDate() <= now) throw new AppError('VISIT_EXPIRED');
   if (i.billPath !== `visits/${i.visitId}/bill.jpg`) throw new AppError('INVALID_ARGUMENT');
-  if (!Number.isInteger(i.amount) || i.amount < MIN_BILL) throw new AppError('AMOUNT_INVALID');
+  if (!Number.isInteger(i.amount) || i.amount < LIMITS.minBill) throw new AppError('AMOUNT_INVALID');
 
   let image: Buffer;
   try {
@@ -235,8 +235,8 @@ export async function submitBill(deps: Deps, uid: string, i: BillInput) {
 
   // Apply.
   const { discountAmount, payable } = discountFor(i.amount, v.percent as number);
-  const held = i.amount > MAX_BILL || flags.includes('impossible_travel');
-  if (i.amount > MAX_BILL) flags.push('over_limit');
+  const held = i.amount > LIMITS.maxBill || flags.includes('impossible_travel');
+  if (i.amount > LIMITS.maxBill) flags.push('over_limit');
   const status = held ? 'held' : 'approved';
 
   const out = await db.runTransaction(async (tx) => {

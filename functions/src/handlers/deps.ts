@@ -19,7 +19,8 @@ export interface Deps {
   deleteAuthUser: (uid: string) => Promise<void>;
 }
 
-export const LIMITS = {
+/** Defaults. Some can be changed live from Firestore `config/app` (see lib/config.ts); the rest are fixed. */
+export const DEFAULT_LIMITS = {
   geofenceDefaultM: 100,
   maxAccuracyM: 50,
   maxFixAgeMs: 60_000,
@@ -36,4 +37,8 @@ export const LIMITS = {
   exifMaxAgeMs: 5 * 60_000,
   ocrMismatch: 0.05,
   maxRetakes: 2,
-} as const;
+  minBill: 300,
+  maxBill: 200_000,
+};
+export type Limits = typeof DEFAULT_LIMITS;
+export const LIMITS: Limits = { ...DEFAULT_LIMITS };

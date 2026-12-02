@@ -1,9 +1,9 @@
 import { FieldValue, Firestore, Timestamp, Transaction } from 'firebase-admin/firestore';
 import { AppError } from '../lib/errors';
-import { MAX_BILL, MIN_BILL, discountFor } from '../lib/money';
+import { discountFor } from '../lib/money';
 import { notify } from '../lib/notify';
 import { jstDateToInstant, jstFirstOfMonth, jstMonthKey } from '../lib/time';
-import { Deps } from './deps';
+import { Deps, LIMITS } from './deps';
 
 export const PERCENTS = [15, 18, 20, 22, 25];
 export const MIN_PURCHASES = [500, 1000];
@@ -52,7 +52,7 @@ async function readStampParts(tx: Transaction, deps: Deps, v: Record<string, any
 /** Restaurant corrects a wrong amount. Below the minimum, the discount and the stamp are removed (B13). */
 export async function editVisitAmount(deps: Deps, uid: string, i: { visitId: string; newAmount: number; reason: string }) {
   const reason = cleanReason(i.reason);
-  if (!Number.isInteger(i.newAmount) || i.newAmount < MIN_BILL || i.newAmount > MAX_BILL) throw new AppError('AMOUNT_INVALID');
+  if (!Number.isInteger(i.newAmount) || i.newAmount < LIMITS.minBill || i.newAmount > LIMITS.maxBill) throw new AppError('AMOUNT_INVALID');
   const { ref, v } = await loadVisit(deps, uid, i.visitId);
   if (i.newAmount === v.billTotal) throw new AppError('INVALID_ARGUMENT');
   const now = deps.now();

@@ -10,6 +10,9 @@
 - [ ] App Check: for debug runs on Android, register the debug token shown in the log (Firebase console > App Check).
 - [ ] Run on a real Android phone from Android Studio. **Send me any build error.**
 
+- [ ] Console savings (5 minutes): budget alert, SMS region policy = Japan only, see `docs/COST_AND_SETTINGS.md`.
+- [ ] Storage bucket location: Tokyo `asia-northeast1` (as you chose).
+
 ## 2. Needed before launch
 - [ ] Logo (app icon + splash) and your images.
 - [ ] Final subscription prices and store accounts (Google Play, Apple). Create the two subscription products and tell me their IDs (now placeholders `tabetai_monthly`, `tabetai_yearly`).
@@ -25,7 +28,7 @@
 - [ ] Make yourself admin: `GOOGLE_CLOUD_PROJECT=<project-id> node tools/set-admin.mjs <your-uid>` (sign out and in after).
 - [ ] There is no admin screen. Admin actions exist as functions: `adminApproveRestaurant`, `adminRejectRestaurant`, `adminSetRestaurantSuspended`, `adminHideRating`, `adminResolveReport`, `adminReviewHeldVisit`. Tell me if you want an admin screen in the app or a small web page.
 - [ ] New restaurants stay hidden until approved. The business license photo is at Storage `restaurant-private/<restaurantId>/license.jpg` (readable only in the console).
-- [ ] Create `config/app` in Firestore: `{ freeViewLimit: 5 }` (optional, 5 is the default).
+- [ ] Create `config/app` in Firestore (optional; defaults apply without it). See `docs/COST_AND_SETTINGS.md` for every setting, including `geminiModel`.
 
 ## 4. Decisions I need from you
 - [ ] When a restaurant edits or cancels a visit where a **coupon** was used: should the customer get the coupon back? (now: no, it stays used)
