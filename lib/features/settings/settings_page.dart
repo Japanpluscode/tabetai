@@ -1,9 +1,9 @@
-import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../core/constants.dart';
+import '../../core/errors.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../services/export_service.dart';
 import '../../services/notification_service.dart';
 import '../../services/providers.dart';
 import '../auth/auth_pages.dart';
@@ -41,7 +41,17 @@ class SettingsPage extends ConsumerWidget {
         group(l.prefs),
         ListTile(title: Text(l.language), subtitle: Text(locale.languageCode == 'ja' ? l.languageJa : l.languageEn)),
         group(l.privacy),
-        ListTile(title: Text(l.downloadData), onTap: () => FirebaseFunctions.instanceFor(region: K.region).httpsCallable('exportMyData').call()),
+        ListTile(
+          title: Text(l.downloadData),
+          onTap: () async {
+            final messenger = ScaffoldMessenger.of(context);
+            try {
+              await ExportService().exportMyData();
+            } catch (e) {
+              if (context.mounted) messenger.showSnackBar(SnackBar(content: Text(errorText(context, e))));
+            }
+          },
+        ),
         ListTile(title: Text(l.deleteAccount, style: const TextStyle(color: T.red)), onTap: () => showDeleteAccountDialog(context)),
         group(l.about),
         const ListTile(title: Text('Tabetai 1.0.0')),

@@ -817,4 +817,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errCouponInvalid => 'This coupon cannot be used here.';
+
+  @override
+  String get errRatingClosed => 'The rating period (14 days) has ended.';
+
+  @override
+  String get errAlreadyRated => 'You already rated this visit.';
+
+  @override
+  String get errReauth => 'Please confirm your phone number again.';
 }

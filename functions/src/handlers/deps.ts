@@ -2,6 +2,7 @@ import { Firestore } from 'firebase-admin/firestore';
 import { BillStore } from '../lib/bill';
 import { BillReader } from '../lib/ocr';
 import { Pusher } from '../lib/notify';
+import { StoreVerifier } from './billing';
 
 /** Everything a handler needs from the outside world. Tests pass fakes. */
 export interface Deps {
@@ -13,6 +14,9 @@ export interface Deps {
   pusher: Pusher;
   /** Real capture instant of the photo, or null when unknown. */
   exif: (image: Buffer) => Promise<Date | null>;
+  verifier: StoreVerifier;
+  /** Removes the sign-in account (frees the phone number). */
+  deleteAuthUser: (uid: string) => Promise<void>;
 }
 
 export const LIMITS = {

@@ -265,5 +265,8 @@
   "errBillInvalid": "この写真は使用できません。お会計をもう一度撮影してください。",
   "errBillUnreadable": "お会計を読み取れませんでした。撮り直してください。",
   "errAmountInvalid": "有効な金額を入力してください(300円以上)。",
-  "errCouponInvalid": "このクーポンは利用できません。"
+  "errCouponInvalid": "このクーポンは利用できません。",
+  "errRatingClosed": "評価期間(14日間)が終了しました。",
+  "errAlreadyRated": "この来店はすでに評価済みです。",
+  "errReauth": "もう一度電話番号を確認してください。"
 }

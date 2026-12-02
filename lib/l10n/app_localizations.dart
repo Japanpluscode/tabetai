@@ -1609,6 +1609,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This coupon cannot be used here.'**
   String get errCouponInvalid;
+
+  /// No description provided for @errRatingClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The rating period (14 days) has ended.'**
+  String get errRatingClosed;
+
+  /// No description provided for @errAlreadyRated.
+  ///
+  /// In en, this message translates to:
+  /// **'You already rated this visit.'**
+  String get errAlreadyRated;
+
+  /// No description provided for @errReauth.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your phone number again.'**
+  String get errReauth;
 }
 
 class _AppLocalizationsDelegate

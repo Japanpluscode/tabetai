@@ -1,0 +1,195 @@
+import { test, beforeEach, describe } from 'node:test';
+import assert from 'node:assert/strict';
+import { Timestamp } from 'firebase-admin/firestore';
+import * as account from '../src/handlers/account';
+import * as billing from '../src/handlers/billing';
+import * as owner from '../src/handlers/owner';
+import { Env, bill, clearAll, code, db, makeEnv, seedRestaurant, seedUser, start, ts } from './helpers';
+
+let env: Env;
+beforeEach(async () => {
+  await clearAll();
+  env = makeEnv();
+  await seedUser('u1');
+  await seedUser('owner1');
+  await seedRestaurant('r1');
+});
+let n = 0;
+async function approved(amount = 2000) {
+  env.clock.advance(86_400_000);
+  env.reader.total(amount);
+  await db.doc('restaurants/r1').update({ discountDays: [0, 1, 2, 3, 4, 5, 6] });
+  const v = await start(env);
+  await bill(env, v.visitId, amount, `a${n++}`);
+  return v.visitId;
+}
+
+describe('submitRating (B9)', () => {
+  test('rates once, updates the restaurant average, tells the owner', async () => {
+    const id = await approved();
+    await db.doc('restaurants/r1').update({ ratingAvg: 4, ratingCount: 1 });
+    await account.submitRating(env.deps, 'u1', { visitId: id, stars: 5, comment: ' great ' });
+    const r = (await db.doc(`ratings/${id}`).get()).data()!;
+    assert.equal(r.stars, 5);
+    assert.equal(r.comment, 'great');
+    assert.equal(r.hidden, false);
+    const rest = (await db.doc('restaurants/r1').get()).data()!;
+    assert.equal(rest.ratingCount, 2);
+    assert.equal(rest.ratingAvg, 4.5);
+    assert.ok((await db.doc(`visits/${id}`).get()).get('ratedAt'));
+    assert.ok((await db.collection('users/owner1/notifications').get()).docs.some((d) => d.get('type') === 'R3'));
+  });
+  test('T18 rating twice is refused', async () => {
+    const id = await approved();
+    await account.submitRating(env.deps, 'u1', { visitId: id, stars: 4 });
+    assert.equal((await code(account.submitRating(env.deps, 'u1', { visitId: id, stars: 1 }))).code, 'ALREADY_RATED');
+    assert.equal((await db.doc('restaurants/r1').get()).get('ratingCount'), 1);
+  });
+  test('T17 after 14 days is refused; day 13 is fine', async () => {
+    const id = await approved();
+    const created = ((await db.doc(`visits/${id}`).get()).get('createdAt') as Timestamp).toMillis();
+    env.clock.t = new Date(created + 13 * 86_400_000);
+    await account.submitRating(env.deps, 'u1', { visitId: id, stars: 3 });
+    const id2 = await approved();
+    const created2 = ((await db.doc(`visits/${id2}`).get()).get('createdAt') as Timestamp).toMillis();
+    env.clock.t = new Date(created2 + 15 * 86_400_000);
+    assert.equal((await code(account.submitRating(env.deps, 'u1', { visitId: id2, stars: 3 }))).code, 'RATING_CLOSED');
+  });
+  test('validation, ownership, only real visits', async () => {
+    const id = await approved();
+    for (const stars of [0, 6, 2.5]) assert.equal((await code(account.submitRating(env.deps, 'u1', { visitId: id, stars }))).code, 'INVALID_ARGUMENT');
+    assert.equal((await code(account.submitRating(env.deps, 'u1', { visitId: id, stars: 3, comment: 'x'.repeat(301) }))).code, 'INVALID_ARGUMENT');
+    assert.equal((await code(account.submitRating(env.deps, 'u2', { visitId: id, stars: 3 }))).code, 'NOT_FOUND');
+    await owner.cancelVisit(env.deps, 'owner1', { visitId: id, reason: 'x' });
+    assert.equal((await code(account.submitRating(env.deps, 'u1', { visitId: id, stars: 3 }))).code, 'INVALID_ARGUMENT');
+  });
+});
+
+describe('submitReport', () => {
+  test('numbers reports in order and tells the restaurant when a visit is involved', async () => {
+    const id = await approved();
+    const a = await account.submitReport(env.deps, 'u1', { visitId: id, category: 'wrong_amount', text: 'charged twice' });
+    const b = await account.submitReport(env.deps, 'u1', { category: 'other', text: 'hello' });
+    assert.equal(a.refNumber, 'R000001');
+    assert.equal(b.refNumber, 'R000002');
+    const rep = (await db.collection('reports').where('refNumber', '==', 'R000001').get()).docs[0].data();
+    assert.equal(rep.rid, 'r1');
+    assert.equal(rep.status, 'open');
+    assert.equal((await db.collection('users/owner1/notifications').get()).docs.filter((d) => d.get('type') === 'R6').length, 1);
+  });
+  test('validation and ownership', async () => {
+    const id = await approved();
+    const r = (o: object) => code(account.submitReport(env.deps, 'u1', { category: 'bill', text: 'x', ...o } as any));
+    assert.equal((await r({ category: 'nope' })).code, 'INVALID_ARGUMENT');
+    assert.equal((await r({ text: '  ' })).code, 'INVALID_ARGUMENT');
+    assert.equal((await r({ text: 'x'.repeat(501) })).code, 'INVALID_ARGUMENT');
+    assert.equal((await r({ photoPath: 'reports/someone-else/a.jpg' })).code, 'INVALID_ARGUMENT');
+    assert.equal((await code(account.submitReport(env.deps, 'u2', { visitId: id, category: 'bill', text: 'x' }))).code, 'NOT_FOUND');
+  });
+});
+
+describe('exportMyData', () => {
+  test('returns the user\'s own data with ISO dates, never push tokens or other users', async () => {
+    const id = await approved();
+    await seedUser('u2');
+    await db.doc('users/u1/devices/d1').set({ fcmToken: 'SECRET-TOKEN' });
+    await db.doc('stamps/other').set({ uid: 'u2', rid: 'r1', count: 1 });
+    const out = await account.exportMyData(env.deps, 'u1') as any;
+    assert.equal(out.visits.length, 1);
+    assert.equal(out.visits[0].id, id);
+    assert.equal(typeof out.visits[0].createdAt, 'string');
+    assert.equal(out.profile.name, 'Hana');
+    assert.equal(out.stamps.length, 1);
+    assert.ok(!JSON.stringify(out).includes('SECRET-TOKEN'));
+    assert.ok(!JSON.stringify(out).includes('"uid":"u2"'));
+    JSON.stringify(out);
+  });
+});
+
+describe('deleteAccount (blueprint 13)', () => {
+  test('needs a sign-in from the last 5 minutes', async () => {
+    const now = env.clock.t.getTime() / 1000;
+    assert.equal((await code(account.deleteAccount(env.deps, 'u1', undefined))).code, 'REAUTH_REQUIRED');
+    assert.equal((await code(account.deleteAccount(env.deps, 'u1', now - 301))).code, 'REAUTH_REQUIRED');
+    assert.equal((await db.doc('users/u1').get()).get('name'), 'Hana');
+    assert.deepEqual(env.authDeleted, []);
+  });
+  test('anonymizes: personal data and photos gone, visits kept without personal data', async () => {
+    const id = await approved();
+    await account.submitRating(env.deps, 'u1', { visitId: id, stars: 4, comment: 'tasty' });
+    await db.doc('users/u1/devices/d1').set({ fcmToken: 't' });
+    await db.doc('coupons/c1').set({ uid: 'u1', rid: 'r1', status: 'available' });
+    await account.deleteAccount(env.deps, 'u1', env.clock.t.getTime() / 1000 - 10);
+    const u = (await db.doc('users/u1').get()).data()!;
+    assert.equal(u.name, '');
+    assert.equal(u.phone, '');
+    assert.equal(u.email, '');
+    assert.equal(u.deleted, true);
+    assert.equal((await db.collection('users/u1/devices').get()).size, 0);
+    assert.equal((await db.collection('users/u1/notifications').get()).size, 0);
+    assert.equal((await db.collection('stamps').where('uid', '==', 'u1').get()).size, 0);
+    assert.equal((await db.collection('coupons').where('uid', '==', 'u1').get()).size, 0);
+    const v = (await db.doc(`visits/${id}`).get()).data()!;
+    assert.equal(v.billPath, null);
+    assert.equal(v.lat, null);
+    assert.equal(v.deviceId, null);
+    assert.equal(v.billTotal, 2000, 'amounts stay for the restaurant\'s accounting');
+    assert.ok(env.bills.deleted.includes(`visits/${id}/bill.jpg`));
+    assert.equal((await db.doc(`ratings/${id}`).get()).get('comment'), '');
+    assert.deepEqual(env.authDeleted, ['u1']);
+  });
+  test('unknown user', async () => {
+    assert.equal((await code(account.deleteAccount(env.deps, 'ghost', env.clock.t.getTime() / 1000))).code, 'NOT_REGISTERED');
+  });
+});
+
+describe('subscriptions (P7, P9)', () => {
+  const purchase = { store: 'app_store', productId: 'tabetai_monthly', receipt: 'r' };
+  const verified = () => ({ status: 'active' as const, plan: 'monthly' as const, expiresAt: new Date('2027-01-02T00:00:00Z'), originalTransactionId: 'tx1' });
+
+  test('unconfigured stores refuse everything (no accidental access)', async () => {
+    assert.equal((await code(billing.verifyPurchase(env.deps, 'u1', purchase))).code, 'NOT_CONFIGURED');
+    assert.deepEqual((await db.doc('users/u1').get()).get('subscription'), { status: 'active' });
+    await seedUser('u3', { subscription: { status: 'none' } });
+    await code(billing.verifyPurchase(env.deps, 'u3', purchase));
+    assert.equal((await db.doc('users/u3').get()).get('subscription.status'), 'none');
+  });
+  test('a verified purchase writes the subscription field', async () => {
+    await seedUser('u3', { subscription: { status: 'none' } });
+    env.verifier.result = verified();
+    const r = await billing.verifyPurchase(env.deps, 'u3', purchase);
+    assert.equal(r.status, 'active');
+    const s = (await db.doc('users/u3').get()).get('subscription');
+    assert.equal(s.status, 'active');
+    assert.equal(s.plan, 'monthly');
+    assert.equal(s.store, 'app_store');
+    assert.equal((s.expiresAt as Timestamp).toDate().toISOString(), '2027-01-02T00:00:00.000Z');
+    assert.equal((await db.doc('subscriptions/tx1').get()).get('uid'), 'u3');
+  });
+  test('one store subscription cannot be shared between accounts', async () => {
+    await seedUser('u3', { subscription: { status: 'none' } });
+    env.verifier.result = verified();
+    await billing.verifyPurchase(env.deps, 'u3', purchase);
+    assert.equal((await code(billing.verifyPurchase(env.deps, 'u1', purchase))).code, 'FORBIDDEN');
+    await billing.verifyPurchase(env.deps, 'u3', purchase); // same user again (restore) is fine
+  });
+  test('bad input', async () => {
+    assert.equal((await code(billing.verifyPurchase(env.deps, 'u1', { store: 'x', productId: 'p', receipt: '' }))).code, 'INVALID_ARGUMENT');
+  });
+  test('store notifications: grace tells the user, expired ends access', async () => {
+    await seedUser('u3', { subscription: { status: 'none' } });
+    env.verifier.result = verified();
+    await billing.verifyPurchase(env.deps, 'u3', purchase);
+    const later = new Date('2027-01-10T00:00:00Z');
+    assert.deepEqual(await billing.applyStoreEvent(env.deps, { originalTransactionId: 'tx1', status: 'grace', expiresAt: later }), { applied: true });
+    assert.equal((await db.doc('users/u3').get()).get('subscription.status'), 'grace');
+    assert.equal((await db.doc('users/u3').get()).get('subscription.plan'), 'monthly', 'other fields kept');
+    await billing.applyStoreEvent(env.deps, { originalTransactionId: 'tx1', status: 'expired', expiresAt: later });
+    assert.equal((await db.doc('users/u3').get()).get('subscription.status'), 'expired');
+    const types = (await db.collection('users/u3/notifications').get()).docs.map((d) => d.get('type')).sort();
+    assert.deepEqual(types.filter((t) => t !== 'N19'), ['N15', 'N16']);
+    assert.deepEqual(await billing.applyStoreEvent(env.deps, { originalTransactionId: 'unknown', status: 'expired', expiresAt: later }), { applied: false });
+  });
+});
+
+test('timestamp helper used', () => assert.ok(ts(new Date())));

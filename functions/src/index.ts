@@ -1,4 +1,6 @@
 import { initializeApp } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
+import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { getFirestore } from 'firebase-admin/firestore';
 import { CallableRequest, HttpsError, onCall } from 'firebase-functions/v2/https';
 import { defineSecret, defineString } from 'firebase-functions/params';
@@ -8,6 +10,10 @@ import { GeminiBillReader } from './lib/ocr';
 import { Deps } from './handlers/deps';
 import * as scan from './handlers/scan';
 import * as user from './handlers/user';
+import * as owner from './handlers/owner';
+import * as account from './handlers/account';
+import * as billing from './handlers/billing';
+import * as jobs from './handlers/jobs';
 
 initializeApp();
 
@@ -28,6 +34,9 @@ function deps(): Deps {
     bills: adminBillStore,
     pusher: fcmPusher(db),
     exif: exifCaptureTime,
+    // Replace with the real Apple / Google verifier once the store accounts exist (TODO_FOR_YOU.md).
+    verifier: billing.unconfiguredVerifier,
+    deleteAuthUser: (uid) => getAuth().deleteUser(uid),
   };
 }
 
@@ -47,3 +56,24 @@ export const checkScanEligibility = onCall(opts, (req) => scan.checkScanEligibil
 export const startVisit = onCall(opts, (req) => scan.startVisit(deps(), uidOf(req), data(req) as scan.StartInput));
 export const submitBill = onCall(opts, (req) => scan.submitBill(deps(), uidOf(req), data(req) as scan.BillInput));
 export const cancelStartedVisit = onCall(opts, (req) => scan.cancelStartedVisit(deps(), uidOf(req), String(data(req).visitId ?? '')));
+
+export const editVisitAmount = onCall(opts, (req) => owner.editVisitAmount(deps(), uidOf(req), data(req) as any));
+export const cancelVisit = onCall(opts, (req) => owner.cancelVisit(deps(), uidOf(req), data(req) as any));
+export const scheduleDiscountChange = onCall(opts, (req) => owner.scheduleDiscountChange(deps(), uidOf(req), data(req) as any));
+export const submitRating = onCall(opts, (req) => account.submitRating(deps(), uidOf(req), data(req) as any));
+export const submitReport = onCall(opts, (req) => account.submitReport(deps(), uidOf(req), data(req) as any));
+export const exportMyData = onCall(opts, (req) => account.exportMyData(deps(), uidOf(req)));
+export const deleteAccount = onCall(opts, (req) => account.deleteAccount(deps(), uidOf(req), req.auth?.token.auth_time));
+export const verifyPurchase = onCall(opts, (req) => billing.verifyPurchase(deps(), uidOf(req), data(req) as any));
+
+/** Scheduled jobs (Japan time). */
+const job = (schedule: string) => ({ schedule, timeZone: 'Asia/Tokyo', region: 'asia-northeast1', secrets: [QR_SECRET, GEMINI_API_KEY] });
+export const jobExpireVisits = onSchedule(job('every 5 minutes'), async () => { await jobs.expireStartedVisits(deps()); });
+export const jobDaily0005 = onSchedule(job('5 0 * * *'), async () => { await jobs.couponJobs(deps()); });
+export const jobMonthly = onSchedule(job('5 0 1 * *'), async () => { await jobs.applyPendingChanges(deps()); });
+export const jobDaily1000 = onSchedule(job('0 10 * * *'), async () => {
+  await jobs.reminderJobs(deps());
+  await jobs.discountChangeNotices(deps());
+});
+export const jobStamps28 = onSchedule(job('0 10 28 * *'), async () => { await jobs.stampReminders(deps()); });
+export const jobWeekly = onSchedule(job('0 3 * * 1'), async () => { await jobs.deleteOldBillPhotos(deps()); });

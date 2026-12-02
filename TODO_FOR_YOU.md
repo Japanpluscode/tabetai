@@ -18,6 +18,7 @@ Status: [ ] open  [x] done
 - [ ] Confirm the Gemini model name (default `gemini-2.5-flash`; change with the `GEMINI_MODEL` param).
 - [ ] `firebase deploy --only functions,firestore:rules,firestore:indexes,storage`.
 - [ ] Create `config/app` in Firestore: `{ freeViewLimit: 5 }` (optional, 5 is the default).
+- [ ] Create the Firestore database in region asia-northeast1 (Native mode) before deploying.
 - [ ] Create a test restaurant document by hand (or wait for owner onboarding): fields in blueprint section 9; `hours` format: `{"0":[{"open":"11:00","close":"22:00"}], ...}` keyed by weekday (0 = Sunday); empty `hours` = always open.
 
 ## Later
@@ -39,7 +40,11 @@ Status: [ ] open  [x] done
 
 ## Notes
 - Server rules I assumed (scan): unpaid users may scan until their free views run out (more than 5 views and no subscription = SUBSCRIPTION_REQUIRED). EXIF capture time is read as Japan time. Bill photos are deleted from Storage after a retake result so the customer can upload again (storage rules allow create only). Over-¥200,000 and impossible-travel visits are `held`: no stamp, no coupon use, until an admin tool exists (not built).
-- Not built yet in functions (next part): editVisitAmount, cancelVisit, scheduleDiscountChange, submitRating, submitReport, verifyPurchase + store webhook, deleteAccount, exportMyData, scheduled jobs, bill photo retention. IP rate limit (F15) needs the IP and is skipped.
+- Functions now built: all callables in blueprint section 10 and all scheduled jobs. Skipped: IP rate limit (F15, needs the IP), audit-log cleanup after 3 years, owner reply/report on reviews (no contract), admin tools (held visits, fraud reports, restaurant approval).
+- `verifyPurchase` refuses everything (`NOT_CONFIGURED`) until the store verifier is written: it needs your Apple (App Store Server API key) and Google (service account) credentials plus the final product IDs. The store webhook endpoints (App Store Notifications v2, Google RTDN) are not exposed yet for the same reason; the update logic exists and is tested (`applyStoreEvent`).
+- Open question: when a restaurant edits a coupon visit below the minimum, or cancels a coupon visit, the coupon stays "used" (blueprint is silent). Tell me if it should be given back.
+- Edit above the minimum after a below-minimum edit does not give the stamp back (kept simple).
+- Rating note: restaurants' average is a running average rounded to 2 decimals.
 - Android build was NOT run here (no Android SDK in this environment): first `flutter run` on your machine may need small Gradle fixes. Tell me the error and I will fix it.
 - Server rules I assumed (tell me if you disagree): `deleteAccount` requires a recent sign-in (the app re-checks the SMS code first); `scheduleDiscountChange` also takes `minPurchase` and returns `effectiveOn` as `YYYY-MM-DD`, and refuses with code `CHANGE_TOO_SOON` + `nextAllowed`; `rotateQrSlot` is a callable function (not a GET).
 - Gap in the blueprint: the 6-dish free limit can't be enforced by Firestore rules (dish writes are direct). Decide: keep as is, or move dish writes behind a Cloud Function.

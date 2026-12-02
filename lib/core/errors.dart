@@ -53,6 +53,12 @@ String errorText(BuildContext context, Object e) {
       return l.errAmountInvalid;
     case 'COUPON_INVALID':
       return l.errCouponInvalid;
+    case 'RATING_CLOSED':
+      return l.errRatingClosed;
+    case 'ALREADY_RATED':
+      return l.errAlreadyRated;
+    case 'REAUTH_REQUIRED':
+      return l.errReauth;
     case 'NETWORK':
       return l.errNetwork;
     case 'WRONG_CODE':

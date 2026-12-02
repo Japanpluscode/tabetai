@@ -63,6 +63,12 @@ for k, en, ja in [
  ('errCouponInvalid','This coupon cannot be used here.','このクーポンは利用できません。'),
 ]:
     add(k, en, ja)
+for k, en, ja in [
+ ('errRatingClosed','The rating period (14 days) has ended.','評価期間(14日間)が終了しました。'),
+ ('errAlreadyRated','You already rated this visit.','この来店はすでに評価済みです。'),
+ ('errReauth','Please confirm your phone number again.','もう一度電話番号を確認してください。'),
+]:
+    add(k, en, ja)
 add('statusLabel', 'Status', '状態')
 
 for lang, idx in (('en', 0), ('ja', 1)):

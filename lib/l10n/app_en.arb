@@ -365,5 +365,8 @@
   "errBillInvalid": "We could not accept this photo. Please take a new photo of your bill.",
   "errBillUnreadable": "We could not read the bill. Please retake the photo.",
   "errAmountInvalid": "Enter a valid bill amount (¥300 or more).",
-  "errCouponInvalid": "This coupon cannot be used here."
+  "errCouponInvalid": "This coupon cannot be used here.",
+  "errRatingClosed": "The rating period (14 days) has ended.",
+  "errAlreadyRated": "You already rated this visit.",
+  "errReauth": "Please confirm your phone number again."
 }

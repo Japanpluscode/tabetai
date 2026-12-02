@@ -245,7 +245,7 @@ export async function submitBill(deps: Deps, uid: string, i: BillInput) {
     const hashRef = db.doc(`billHashes/${hash}`);
     if ((await tx.get(hashRef)).exists) throw new AppError('BILL_DUPLICATE');
 
-    let stampCount = 0, couponCreated = false, couponExpires: Date | null = null;
+    let stampCount = 0, couponCreated = false, couponExpires: Date | null = null, createdCouponId: string | null = null;
     const month = jstMonthKey(now);
     const stampRef = db.doc(`stamps/${uid}_${v.rid}_${month}`);
     const stampSnap = v.kind === 'discount' && !held ? await tx.get(stampRef) : null;
@@ -263,10 +263,13 @@ export async function submitBill(deps: Deps, uid: string, i: BillInput) {
       if (stampCount === LIMITS.stampsForCoupon) {
         couponCreated = true;
         couponExpires = new Date(now.getTime() + LIMITS.couponDays * DAY);
-        tx.set(db.collection('coupons').doc(), { uid, rid: v.rid, restaurantName: v.restaurantName, percent: LIMITS.couponPercent, createdAt: Timestamp.fromDate(now), expiresAt: Timestamp.fromDate(couponExpires), status: 'available', usedVisitId: null });
+        const cref = db.collection('coupons').doc();
+        createdCouponId = cref.id;
+        tx.set(cref, { uid, rid: v.rid, restaurantName: v.restaurantName, percent: LIMITS.couponPercent, createdAt: Timestamp.fromDate(now), expiresAt: Timestamp.fromDate(couponExpires), status: 'available', usedVisitId: null });
       }
     }
     if (couponRef) tx.update(couponRef, { status: 'used', usedVisitId: i.visitId });
+    tx.update(vref, { stamped: stampCount > 0, createdCouponId });
     return { stampCount, couponCreated, couponExpires };
   });
 
@@ -307,7 +310,7 @@ async function belowMin(deps: Deps, uid: string, visitId: string, retakes: numbe
 }
 
 async function resultOf(deps: Deps, visitId: string, v: Record<string, any>) {
-  const month = jstMonthKey((v.createdAt as Timestamp).toDate());
+  const month = jstMonthKey(((v.approvedAt ?? v.createdAt) as Timestamp).toDate());
   const st = await deps.db.doc(`stamps/${v.uid}_${v.rid}_${month}`).get();
   const flags = (v.flags as string[]) ?? [];
   return {

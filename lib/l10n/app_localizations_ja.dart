@@ -796,4 +796,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get errCouponInvalid => 'このクーポンは利用できません。';
+
+  @override
+  String get errRatingClosed => '評価期間(14日間)が終了しました。';
+
+  @override
+  String get errAlreadyRated => 'この来店はすでに評価済みです。';
+
+  @override
+  String get errReauth => 'もう一度電話番号を確認してください。';
 }

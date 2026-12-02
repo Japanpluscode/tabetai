@@ -1,0 +1,59 @@
+import { Timestamp } from 'firebase-admin/firestore';
+import { HttpsError } from 'firebase-functions/v2/https';
+import { AppError } from '../lib/errors';
+import { notify } from '../lib/notify';
+import { Deps } from './deps';
+
+export type SubStatus = 'active' | 'grace' | 'expired' | 'cancelled_active_until_period_end';
+
+export interface VerifiedPurchase {
+  status: SubStatus;
+  plan: 'monthly' | 'yearly';
+  expiresAt: Date;
+  /** Stable id of the subscription at the store; links later store notifications to the user. */
+  originalTransactionId: string;
+}
+
+/** Checks a receipt with Apple or Google. The real implementation needs store credentials (see TODO_FOR_YOU.md). */
+export interface StoreVerifier {
+  verify(input: { store: string; productId: string; receipt: string }): Promise<VerifiedPurchase>;
+}
+
+/** Default until the stores are configured: refuses everything, so nobody gets access by accident. */
+export const unconfiguredVerifier: StoreVerifier = {
+  async verify() {
+    throw new HttpsError('failed-precondition', 'NOT_CONFIGURED', { code: 'NOT_CONFIGURED' });
+  },
+};
+
+export async function verifyPurchase(deps: Deps, uid: string, i: { store: string; productId: string; receipt: string }) {
+  if (typeof i.receipt !== 'string' || !i.receipt || typeof i.productId !== 'string') throw new AppError('INVALID_ARGUMENT');
+  const p = await deps.verifier.verify({ store: String(i.store), productId: i.productId, receipt: i.receipt });
+  const { db } = deps;
+  await db.runTransaction(async (tx) => {
+    const link = db.doc(`subscriptions/${p.originalTransactionId}`);
+    const cur = await tx.get(link);
+    // One store subscription belongs to one account only.
+    if (cur.exists && cur.get('uid') !== uid) throw new AppError('FORBIDDEN');
+    tx.set(link, { uid, store: i.store, updatedAt: Timestamp.fromDate(deps.now()) }, { merge: true });
+    tx.set(db.doc(`users/${uid}`), {
+      subscription: { status: p.status, plan: p.plan, expiresAt: Timestamp.fromDate(p.expiresAt), store: i.store, originalTransactionId: p.originalTransactionId },
+    }, { merge: true });
+  });
+  return { status: p.status, plan: p.plan, expiresAt: p.expiresAt.getTime() };
+}
+
+/** Store server notification (App Store v2 / Google RTDN), already authenticated by the caller. */
+export async function applyStoreEvent(
+  deps: Deps, e: { originalTransactionId: string; status: SubStatus; expiresAt: Date },
+): Promise<{ applied: boolean }> {
+  const { db } = deps;
+  const link = await db.doc(`subscriptions/${e.originalTransactionId}`).get();
+  if (!link.exists) return { applied: false };
+  const uid = link.get('uid') as string;
+  const now = deps.now();
+  await db.doc(`users/${uid}`).set({ subscription: { status: e.status, expiresAt: Timestamp.fromDate(e.expiresAt) } }, { merge: true });
+  if (e.status === 'grace') await notify(db, deps.pusher, uid, 'N15', {}, '/profile', now);
+  if (e.status === 'expired') await notify(db, deps.pusher, uid, 'N16', {}, '/profile', now, false);
+  return { applied: true };
+}

@@ -6,6 +6,7 @@ import { Pusher } from '../src/lib/notify';
 import { Deps } from '../src/handlers/deps';
 import { makeQrToken } from '../src/lib/qr';
 import * as scan from '../src/handlers/scan';
+import { StoreVerifier, VerifiedPurchase, unconfiguredVerifier } from '../src/handlers/billing';
 
 export const SECRET = 'test-secret';
 export const PROJECT = 'demo-tabetai';
@@ -59,7 +60,12 @@ export class FakePusher implements Pusher {
   async send(uid: string, m: { title: string; body: string; link: string; lang: 'en' | 'ja'; channel: string }) { this.sent.push({ uid, ...m }); }
 }
 
-export interface Env { deps: Deps; clock: Clock; reader: FakeReader; bills: FakeBills; pusher: FakePusher; exifAt: { t: Date | null | 'now' } }
+export class FakeVerifier implements StoreVerifier {
+  result: VerifiedPurchase | null = null;
+  async verify() { return this.result ? this.result : unconfiguredVerifier.verify({} as any); }
+}
+
+export interface Env { verifier: FakeVerifier; authDeleted: string[]; deps: Deps; clock: Clock; reader: FakeReader; bills: FakeBills; pusher: FakePusher; exifAt: { t: Date | null | 'now' } }
 
 export function makeEnv(): Env {
   const clock = new Clock();
@@ -67,12 +73,15 @@ export function makeEnv(): Env {
   const bills = new FakeBills();
   const pusher = new FakePusher();
   const exifAt: Env['exifAt'] = { t: 'now' };
+  const verifier = new FakeVerifier();
+  const authDeleted: string[] = [];
   const deps: Deps = {
     db, now: clock.now, qrSecret: SECRET, reader, bills, pusher,
     exif: async () => (exifAt.t === 'now' ? clock.now() : exifAt.t),
+    verifier, deleteAuthUser: async (uid) => { authDeleted.push(uid); },
   };
   reader.total(2000);
-  return { deps, clock, reader, bills, pusher, exifAt };
+  return { deps, clock, reader, bills, pusher, exifAt, verifier, authDeleted };
 }
 
 export const ts = (d: Date) => Timestamp.fromDate(d);
