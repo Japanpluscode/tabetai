@@ -3637,6 +3637,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Corrected'**
   String get mrCorrected;
+
+  /// No description provided for @favTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Favourites'**
+  String get favTitle;
+
+  /// No description provided for @favEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No favourites yet'**
+  String get favEmpty;
+
+  /// No description provided for @favEmptySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the heart on a restaurant to save it here.'**
+  String get favEmptySub;
+
+  /// No description provided for @myLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'My location'**
+  String get myLocation;
+
+  /// No description provided for @rateAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoying Tabetai?'**
+  String get rateAppTitle;
+
+  /// No description provided for @rateAppSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a star to rate us.'**
+  String get rateAppSub;
+
+  /// No description provided for @rateAppSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate on the store'**
+  String get rateAppSend;
+
+  /// No description provided for @rateAppLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get rateAppLater;
 }
 
 class _AppLocalizationsDelegate

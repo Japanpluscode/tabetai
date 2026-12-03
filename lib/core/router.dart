@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../features/favourites/favourites_page.dart';
+import '../features/settings/location_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../services/providers.dart';
@@ -140,6 +142,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/coupon/:id', builder: (_, s) => CouponDetailPage(id: s.pathParameters['id']!)),
       GoRoute(path: '/badges', builder: (_, s) => BadgesPage(fromMenu: s.uri.queryParameters['menu'] == '1')),
       GoRoute(path: '/notifications', builder: (_, __) => const NotificationsPage()),
+      GoRoute(path: '/favourites', builder: (_, __) => const FavouritesPage()),
+      GoRoute(path: '/location', builder: (_, __) => const LocationPage()),
       GoRoute(path: '/settings', builder: (_, __) => const SettingsPage()),
       GoRoute(path: '/profile/edit', builder: (_, __) => const EditProfilePage()),
       GoRoute(path: '/terms', builder: (_, __) => const LegalPage(privacy: false)),

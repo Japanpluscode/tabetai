@@ -1859,4 +1859,28 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mrCorrected => '修正';
+
+  @override
+  String get favTitle => 'お気に入り';
+
+  @override
+  String get favEmpty => 'お気に入りはまだありません';
+
+  @override
+  String get favEmptySub => 'お店のハートをタップして保存しましょう。';
+
+  @override
+  String get myLocation => '現在地';
+
+  @override
+  String get rateAppTitle => 'Tabetaiを気に入りましたか？';
+
+  @override
+  String get rateAppSub => '星をタップして評価してください。';
+
+  @override
+  String get rateAppSend => 'ストアで評価する';
+
+  @override
+  String get rateAppLater => 'あとで';
 }

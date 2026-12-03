@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
@@ -92,15 +93,11 @@ class AppDrawer extends ConsumerWidget {
             row(Ic.home, l.menuHome, () => context.go('/home')),
             row(Ic.stamps, l.menuStamps, () => context.go('/stamps')),
             row(Ic.receipt, l.menuReceipts, () => context.push('/receipts?menu=1'), badge: unrated),
-            row(Ic.heart, l.menuFavourites, () {
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.menuSoon)));
-            }),
+            row(Ic.heart, l.menuFavourites, () => context.push('/favourites')),
             row(Ic.trophy, l.badgesTitle, () => context.push('/badges?menu=1')),
             row(Ic.report, l.menuReport, () => context.push('/monthly'), hi: true, tag: l.menuNew),
             row(Ic.gear, l.settings, () => context.push('/settings'), gap: true),
-            row(Ic.star, l.menuRate, () {
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.menuSoon)));
-            }),
+            row(Ic.star, l.menuRate, () => showRateAppDialog(context)),
             row(Ic.share, l.menuShare, () => Share.share('Tabetai - eat more, pay less')),
           ]),
         ),
@@ -125,4 +122,40 @@ void backOrMenu(BuildContext context, bool fromMenu) {
   if (fromMenu) {
     WidgetsBinding.instance.addPostFrameCallback((_) => shellKey.currentState?.openDrawer());
   }
+}
+
+Future<void> showRateAppDialog(BuildContext context) {
+  final l = AppLocalizations.of(context)!;
+  var stars = 0;
+  return showDialog<void>(
+    context: context,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, set) => AlertDialog(
+        title: Text(l.rateAppTitle),
+        content: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text(l.rateAppSub, style: const TextStyle(color: T.muted)),
+          const SizedBox(height: 12),
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            for (var i = 1; i <= 5; i++)
+              IconButton(
+                onPressed: () => set(() => stars = i),
+                icon: Icon(i <= stars ? Icons.star_rounded : Icons.star_border_rounded, color: T.gold, size: 36),
+              ),
+          ]),
+        ]),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.rateAppLater)),
+          ElevatedButton(
+            onPressed: stars == 0
+                ? null
+                : () async {
+                    Navigator.pop(ctx);
+                    await launchUrl(Uri.parse('https://play.google.com/store/apps/details?id=com.tabetaiapp.app'), mode: LaunchMode.externalApplication);
+                  },
+            child: Text(l.rateAppSend),
+          ),
+        ],
+      ),
+    ),
+  );
 }

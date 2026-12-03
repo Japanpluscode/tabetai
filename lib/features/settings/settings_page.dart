@@ -82,6 +82,7 @@ class SettingsPage extends ConsumerWidget {
           ]),
           group(l.stPrefs),
           card([
+            item(l.myLocation, onTap: () => context.push('/location')),
             item(l.language,
                 trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                   seg(l.languageEn, locale.languageCode == 'en', () => _setLang(ref, 'en')),

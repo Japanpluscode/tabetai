@@ -679,5 +679,13 @@
         "type": "int"
       }
     }
-  }
+  },
+  "favTitle": "お気に入り",
+  "favEmpty": "お気に入りはまだありません",
+  "favEmptySub": "お店のハートをタップして保存しましょう。",
+  "myLocation": "現在地",
+  "rateAppTitle": "Tabetaiを気に入りましたか？",
+  "rateAppSub": "星をタップして評価してください。",
+  "rateAppSend": "ストアで評価する",
+  "rateAppLater": "あとで"
 }

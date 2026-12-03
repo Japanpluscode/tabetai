@@ -10,6 +10,7 @@ import '../stamps/stamps_page.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
+import '../../services/local_prefs.dart';
 import '../../services/providers.dart';
 import '../restaurants/restaurant_card.dart';
 
@@ -84,6 +85,23 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
                       child: const Icn(Ic.back, color: Colors.white, size: 20, stroke: 2),
                     ),
                   ),
+                ),
+                Positioned(
+                  right: 16,
+                  top: MediaQuery.of(context).padding.top + 8,
+                  child: Consumer(builder: (context, ref, _) {
+                    final fav = ref.watch(favouritesProvider).contains(r.id);
+                    return InkWell(
+                      onTap: () => ref.read(favouritesProvider.notifier).toggle(r.id),
+                      child: Container(
+                        width: 38,
+                        height: 38,
+                        decoration: BoxDecoration(color: Colors.black.withValues(alpha: .35), borderRadius: BorderRadius.circular(12)),
+                        alignment: Alignment.center,
+                        child: Icon(fav ? Icons.favorite : Icons.favorite_border, color: fav ? T.pink : Colors.white, size: 22),
+                      ),
+                    );
+                  }),
                 ),
               ]),
             ),

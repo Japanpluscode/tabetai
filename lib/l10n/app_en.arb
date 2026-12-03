@@ -779,5 +779,13 @@
         "type": "int"
       }
     }
-  }
+  },
+  "favTitle": "My Favourites",
+  "favEmpty": "No favourites yet",
+  "favEmptySub": "Tap the heart on a restaurant to save it here.",
+  "myLocation": "My location",
+  "rateAppTitle": "Enjoying Tabetai?",
+  "rateAppSub": "Tap a star to rate us.",
+  "rateAppSend": "Rate on the store",
+  "rateAppLater": "Not now"
 }

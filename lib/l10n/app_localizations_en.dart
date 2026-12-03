@@ -1951,4 +1951,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mrCorrected => 'Corrected';
+
+  @override
+  String get favTitle => 'My Favourites';
+
+  @override
+  String get favEmpty => 'No favourites yet';
+
+  @override
+  String get favEmptySub => 'Tap the heart on a restaurant to save it here.';
+
+  @override
+  String get myLocation => 'My location';
+
+  @override
+  String get rateAppTitle => 'Enjoying Tabetai?';
+
+  @override
+  String get rateAppSub => 'Tap a star to rate us.';
+
+  @override
+  String get rateAppSend => 'Rate on the store';
+
+  @override
+  String get rateAppLater => 'Not now';
 }
