@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_map/flutter_map.dart';
+import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:latlong2/latlong.dart';
 import '../../core/icons.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
@@ -67,13 +66,6 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
     final cats = {for (final r in rests) if (r.category.isNotEmpty) r.category}.toList()..sort();
     final miles = ref.watch(localSettingsProvider).miles;
     String dist(double m) => miles ? '${(m / 1609.34).toStringAsFixed(1)} mi' : '${(m / 1000).toStringAsFixed(1)} km';
-    Widget dot(Color c, {bool halo = false, double size = 14}) => Container(
-          width: halo ? size + 14 : size,
-          height: halo ? size + 14 : size,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(color: halo ? c.withValues(alpha: .25) : null, shape: BoxShape.circle),
-          child: Container(width: size, height: size, decoration: BoxDecoration(color: c, shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 2))),
-        );
     Widget legend(Widget mark, String t) => Row(mainAxisSize: MainAxisSize.min, children: [
           mark,
           const SizedBox(width: 6),
@@ -272,33 +264,57 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
             child: Column(children: [
               SizedBox(
                 height: 200,
-                child: FlutterMap(
-                  options: MapOptions(
-                    initialCenter: LatLng(_lat ?? (shown.isNotEmpty ? shown.first.$1.lat : 35.6812), _lng ?? (shown.isNotEmpty ? shown.first.$1.lng : 139.7671)),
-                    initialZoom: 13.5,
-                  ),
-                  children: [
-                    TileLayer(urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', userAgentPackageName: 'com.tabetaiapp.app'),
-                    MarkerLayer(markers: [
-                      for (final e in shown)
-                        Marker(
-                          point: LatLng(e.$1.lat, e.$1.lng),
-                          width: 36,
-                          height: 36,
+                child: LayoutBuilder(builder: (context, c) {
+                  final size = Size(c.maxWidth, 200);
+                  final cLat = _lat ?? (shown.isEmpty ? 35.6812 : shown.map((e) => e.$1.lat).reduce((a, b) => a + b) / shown.length);
+                  final cLng = _lng ?? (shown.isEmpty ? 139.7671 : shown.map((e) => e.$1.lng).reduce((a, b) => a + b) / shown.length);
+                  final pxPerM = (size.height / 2 - 18) / (_km * 1000);
+                  Offset pos(double lat, double lng) {
+                    final dx = (lng - cLng) * 111320 * math.cos(cLat * math.pi / 180);
+                    final dy = (lat - cLat) * 110540;
+                    return Offset(size.width / 2 + dx * pxPerM, size.height / 2 - dy * pxPerM);
+                  }
+
+                  return Stack(children: [
+                    Positioned.fill(child: CustomPaint(painter: _MapPainter())),
+                    for (final e in shown)
+                      Builder(builder: (_) {
+                        final o = pos(e.$1.lat, e.$1.lng);
+                        final hot = e.$1.isDiscountDay(now);
+                        final d = hot ? 14.0 : 10.0;
+                        final box = d + (hot ? 16 : 0);
+                        return Positioned(
+                          left: o.dx - 20,
+                          top: o.dy - 20,
+                          width: 40,
+                          height: 40,
                           child: GestureDetector(
+                            key: Key('pin_${e.$1.id}'),
+                            behavior: HitTestBehavior.opaque,
                             onTap: () => context.push('/restaurant/${e.$1.id}'),
-                            child: e.$1.isDiscountDay(now) ? dot(T.pink, halo: true) : dot(const Color(0xFFC5A3B8), size: 12),
+                            child: Center(
+                              child: Container(
+                                width: box,
+                                height: box,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(color: hot ? T.pink.withValues(alpha: .22) : null, shape: BoxShape.circle),
+                                child: Container(
+                                  width: d,
+                                  height: d,
+                                  decoration: BoxDecoration(color: hot ? T.pink : const Color(0xFFC5A3B8), shape: BoxShape.circle, border: hot ? Border.all(color: Colors.white, width: 2) : null),
+                                ),
+                              ),
+                            ),
                           ),
-                        ),
-                      if (_lat != null)
-                        Marker(
-                            point: LatLng(_lat!, _lng!),
-                            width: 18,
-                            height: 18,
-                            child: Container(decoration: BoxDecoration(color: T.pink, borderRadius: BorderRadius.circular(4), border: Border.all(color: Colors.white, width: 2)))),
-                    ]),
-                  ],
-                ),
+                        );
+                      }),
+                    Positioned(
+                      left: size.width / 2 - 7,
+                      top: size.height / 2 - 7,
+                      child: Container(width: 14, height: 14, decoration: BoxDecoration(color: T.pink, borderRadius: BorderRadius.circular(3), border: Border.all(color: Colors.white, width: 2))),
+                    ),
+                  ]);
+                }),
               ),
               Container(
                 color: Colors.white,
@@ -337,4 +353,42 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
       ),
     );
   }
+}
+
+/// Soft pink street map: blocks, roads and a dashed search ring.
+class _MapPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRect(Offset.zero & size, Paint()..color = const Color(0xFFF8EDF3));
+    final rnd = math.Random(11);
+    final block = Paint()..color = const Color(0xFFEFD9E5);
+    for (var i = 0; i < 16; i++) {
+      final w = 36 + rnd.nextDouble() * 40;
+      final h = 22 + rnd.nextDouble() * 28;
+      canvas.drawRRect(
+          RRect.fromRectAndRadius(Rect.fromLTWH(rnd.nextDouble() * (size.width - w), rnd.nextDouble() * (size.height - h), w, h), const Radius.circular(3)),
+          block);
+    }
+    final road = Paint()..color = const Color(0xFFFFFFFF)..strokeWidth = 5;
+    final thin = Paint()..color = const Color(0xFFFFFFFF)..strokeWidth = 2.5;
+    for (final x in [size.width * .22, size.width * .52, size.width * .8]) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), x == size.width * .52 ? road : thin);
+    }
+    for (final y in [size.height * .3, size.height * .72]) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), y == size.height * .3 ? road : thin);
+    }
+    final ring = Paint()
+      ..color = const Color(0x55E8197A)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2;
+    final c = Offset(size.width / 2, size.height / 2);
+    final r = size.height / 2 - 12;
+    const dashes = 48;
+    for (var i = 0; i < dashes; i += 2) {
+      canvas.drawArc(Rect.fromCircle(center: c, radius: r), i * 2 * math.pi / dashes, 2 * math.pi / dashes, false, ring);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
 }

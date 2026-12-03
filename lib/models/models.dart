@@ -50,9 +50,26 @@ class AppUser {
 }
 
 class Dish {
-  final String name;
+  final String name, description, category, photo; // category: main | starter | dessert | drinks
   final int price;
-  Dish(this.name, this.price);
+  Dish(this.name, this.price, {this.description = '', this.category = 'main', this.photo = ''});
+}
+
+/// Short tags a customer can pick when rating (also the breakdown bars on the restaurant page).
+const ratingTags = ['great_food', 'good_value', 'friendly_staff', 'fast_service', 'discount_easy'];
+
+/// A public review on the restaurant page.
+class Review {
+  final String id, uid, name, comment;
+  final int stars;
+  final List<String> tags;
+  final DateTime createdAt;
+  const Review(this.id, this.uid, this.name, this.stars, this.comment, this.tags, this.createdAt);
+  factory Review.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
+    final m = d.data() ?? {};
+    return Review(d.id, (m['uid'] ?? '') as String, (m['name'] ?? '') as String, ((m['stars'] ?? 0) as num).toInt(),
+        (m['comment'] ?? '') as String, [for (final t in (m['tags'] as List?) ?? const []) t as String], _dt(m['createdAt']));
+  }
 }
 
 class Restaurant {
@@ -67,6 +84,7 @@ class Restaurant {
   final Map<String, dynamic>? pendingChange; // {percent, days, effectiveOn, minPurchase?}
   final List<int> discountDays; // 0 = Sunday ... 6 = Saturday
   final Map<String, dynamic> hours;
+  final Map<String, int> tagCounts;
   Restaurant({
     required this.id,
     required this.nameJa,
@@ -90,6 +108,7 @@ class Restaurant {
     this.phone = '',
     this.photos = const [],
     this.pendingChange,
+    this.tagCounts = const {},
   });
   String name(String lang) => (lang == 'ja' || nameEn.isEmpty) ? nameJa : nameEn;
 
@@ -122,6 +141,7 @@ class Restaurant {
       phone: (m['phone'] ?? '') as String,
       photos: [for (final p in photos) p as String],
       pendingChange: m['pendingChange'] == null ? null : Map<String, dynamic>.from(m['pendingChange'] as Map),
+      tagCounts: {for (final e in ((m['tagCounts'] as Map?) ?? const {}).entries) e.key as String: (e.value as num).toInt()},
     );
   }
 }

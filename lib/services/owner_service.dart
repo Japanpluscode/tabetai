@@ -49,11 +49,13 @@ class OwnerService {
   CollectionReference<Map<String, dynamic>> _dishes(String rid) =>
       _db.collection('restaurants').doc(rid).collection('dishes');
 
-  Future<void> addDish(String rid, String name, int price, int order) =>
-      _dishes(rid).add({'name': name, 'price': price, 'hidden': false, 'order': order});
+  Future<void> addDish(String rid, String name, int price, int order, {String description = '', String category = 'main'}) =>
+      _dishes(rid).add({'name': name, 'price': price, 'hidden': false, 'order': order, 'description': description, 'category': category});
 
-  Future<void> updateDish(String rid, String id, {String? name, int? price, bool? hidden}) {
+  Future<void> updateDish(String rid, String id, {String? name, int? price, bool? hidden, String? description, String? category}) {
     final m = <String, dynamic>{};
+    if (description != null) m['description'] = description;
+    if (category != null) m['category'] = category;
     if (name != null) m['name'] = name;
     if (price != null) m['price'] = price;
     if (hidden != null) m['hidden'] = hidden;

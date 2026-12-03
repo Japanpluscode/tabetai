@@ -51,7 +51,10 @@ class Repo {
       .orderBy('order')
       .snapshots()
       .map((s) => s.docs
-          .map((d) => Dish((d.data()['name'] ?? '') as String, ((d.data()['price'] ?? 0) as num).toInt()))
+          .map((d) => Dish((d.data()['name'] ?? '') as String, ((d.data()['price'] ?? 0) as num).toInt(),
+              description: (d.data()['description'] ?? '') as String,
+              category: (d.data()['category'] ?? 'main') as String,
+              photo: (d.data()['photo'] ?? '') as String))
           .toList());
 
   Stream<List<Visit>> myVisits() => _db

@@ -831,5 +831,45 @@
   "nbTitle": "レストラン",
   "nbLegendDiscount": "本日割引",
   "nbLegendNone": "割引なし",
-  "nbLegendYou": "現在地"
+  "nbLegendYou": "現在地",
+  "dishDescription": "説明（任意）",
+  "menuMain": "メイン",
+  "menuStarter": "前菜",
+  "menuDessert": "デザート",
+  "menuDrinks": "ドリンク",
+  "noDishes": "まだ料理がありません",
+  "tagGreatFood": "料理が最高",
+  "tagGoodValue": "コスパが良い",
+  "tagFriendlyStaff": "スタッフが親切",
+  "tagFastService": "提供が早い",
+  "tagDiscountEasy": "割引がスムーズ",
+  "agoToday": "今日",
+  "agoDays": "{n}日前",
+  "@agoDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoWeeks": "{n}週間前",
+  "@agoWeeks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoMonths": "{n}か月前",
+  "@agoMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rateStood": "良かった点は？（任意）",
+  "detVerifiedVisit": "確認済みの来店",
+  "reviewYou": "あなた",
+  "noReviews": "まだレビューがありません"
 }

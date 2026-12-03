@@ -6,11 +6,13 @@ class OwnerDish {
   final String id, name;
   final int price, order;
   final bool hidden;
-  const OwnerDish(this.id, this.name, this.price, this.order, this.hidden);
+  final String description, category;
+  const OwnerDish(this.id, this.name, this.price, this.order, this.hidden, {this.description = '', this.category = 'main'});
   factory OwnerDish.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
     final m = d.data() ?? {};
     return OwnerDish(d.id, (m['name'] ?? '') as String, ((m['price'] ?? 0) as num).toInt(),
-        ((m['order'] ?? 0) as num).toInt(), (m['hidden'] ?? false) as bool);
+        ((m['order'] ?? 0) as num).toInt(), (m['hidden'] ?? false) as bool,
+        description: (m['description'] ?? '') as String, category: (m['category'] ?? 'main') as String);
   }
 }
 

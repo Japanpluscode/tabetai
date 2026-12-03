@@ -70,8 +70,8 @@ class ScanService {
   Future<void> cancelStarted(String visitId) =>
       _call('cancelStartedVisit', {'visitId': visitId}, (_) {});
 
-  Future<void> submitRating(String visitId, int stars, String comment) =>
-      _call('submitRating', {'visitId': visitId, 'stars': stars, 'comment': comment}, (_) {});
+  Future<void> submitRating(String visitId, int stars, String comment, {List<String> tags = const []}) =>
+      _call('submitRating', {'visitId': visitId, 'stars': stars, 'comment': comment, 'tags': tags}, (_) {});
 
   Future<String> submitReport(String? visitId, String category, String text) =>
       _call('submitReport', {'visitId': visitId, 'category': category, 'text': text},

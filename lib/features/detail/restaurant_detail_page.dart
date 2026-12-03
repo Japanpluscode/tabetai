@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/constants.dart';
 import '../../core/errors.dart';
 import '../../core/icons.dart';
+import '../../core/labels.dart';
 import '../../core/theme.dart';
 import '../stamps/stamps_page.dart';
 import '../../core/widgets.dart';
@@ -23,6 +24,7 @@ class RestaurantDetailPage extends ConsumerStatefulWidget {
 }
 
 class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
+  String _menuCat = 'main';
   @override
   void initState() {
     super.initState();
@@ -42,6 +44,8 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
     final lang = ref.watch(localeProvider).languageCode;
     final rAsync = ref.watch(restaurantProvider(widget.id));
     final dishes = ref.watch(dishesProvider(widget.id)).valueOrNull ?? const <Dish>[];
+    final reviews = ref.watch(reviewsProvider(widget.id)).valueOrNull ?? const <Review>[];
+    final myUid = ref.watch(userProvider).valueOrNull?.uid;
     final stamps = ref.watch(stampsProvider).valueOrNull ?? const <StampCard>[];
     final coupons = ref.watch(couponsProvider).valueOrNull ?? const <Coupon>[];
     return rAsync.when(
@@ -183,7 +187,23 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
               decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  Expanded(child: Text(r.name(lang), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15))),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: SizedBox(
+                      width: 44,
+                      height: 44,
+                      child: r.photo.isEmpty
+                          ? Container(color: T.pinkDim)
+                          : Image.network(r.photo, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: T.pinkDim)),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(r.name(lang), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                      if (r.category.isNotEmpty) Text(r.category, style: const TextStyle(fontSize: 12, color: T.muted)),
+                    ]),
+                  ),
                   Text('${my.clamp(0, K.stampsForCoupon)}/${K.stampsForCoupon}', style: const TextStyle(color: T.muted, fontWeight: FontWeight.w700)),
                 ]),
                 const SizedBox(height: 12),
@@ -233,24 +253,118 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
                   const SizedBox(height: 4),
                   Text(l.detRatingsCount(r.ratingCount), style: const TextStyle(fontSize: 11, color: T.muted)),
                 ]),
-              ]),
-            ),
-            if (dishes.isNotEmpty) ...[
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
-                child: Text(l.menu, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
-              ),
-              for (final d in dishes)
-                Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 20),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: T.border))),
-                  child: Row(children: [
-                    Expanded(child: Text(d.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15))),
-                    Text(yen(d.price), style: const TextStyle(fontWeight: FontWeight.w800, color: T.pink)),
+                const SizedBox(width: 18),
+                Expanded(
+                  child: Column(children: [
+                    for (final e in (r.tagCounts.entries.where((e) => e.value > 0).toList()..sort((a, b) => b.value.compareTo(a.value))).take(3))
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        child: Column(children: [
+                          Row(children: [
+                            Expanded(child: Text(ratingTagLabel(l, e.key), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700))),
+                            Text('${(e.value * 100 / (r.ratingCount == 0 ? 1 : r.ratingCount)).round().clamp(0, 100)}%',
+                                style: const TextStyle(fontSize: 12, color: T.muted, fontWeight: FontWeight.w600)),
+                          ]),
+                          const SizedBox(height: 4),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(3),
+                            child: LinearProgressIndicator(
+                                value: (e.value / (r.ratingCount == 0 ? 1 : r.ratingCount)).clamp(0.0, 1.0), minHeight: 5, color: T.pink, backgroundColor: T.track),
+                          ),
+                        ]),
+                      ),
                   ]),
                 ),
-            ],
+              ]),
+            ),
+            for (final rv in reviews)
+              Container(
+                margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(children: [
+                    Text(rv.uid == myUid ? l.reviewYou : (rv.name.isEmpty ? '—' : rv.name), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+                    const SizedBox(width: 8),
+                    for (var i = 1; i <= 5; i++) Icon(i <= rv.stars ? Icons.star_rounded : Icons.star_outline_rounded, size: 14, color: i <= rv.stars ? T.gold : T.muted2),
+                    const Spacer(),
+                    Text(timeAgo(l, rv.createdAt, DateTime.now()), style: const TextStyle(fontSize: 12, color: T.muted)),
+                  ]),
+                  if (rv.comment.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Text(rv.comment, style: const TextStyle(fontSize: 14, height: 1.35)),
+                  ],
+                  const SizedBox(height: 8),
+                  Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                    if (rv.tags.isNotEmpty)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(color: T.pinkL, borderRadius: BorderRadius.circular(12)),
+                        child: Text(ratingTagLabel(l, rv.tags.first), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: T.pink)),
+                      ),
+                    Row(mainAxisSize: MainAxisSize.min, children: [
+                      const Icon(Icons.check_rounded, size: 13, color: T.green),
+                      const SizedBox(width: 3),
+                      Text(l.detVerifiedVisit, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: T.green)),
+                    ]),
+                  ]),
+                ]),
+              ),
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Container(
+                decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: T.pinkM))),
+                child: Row(children: [
+                  for (final c in const ['main', 'starter', 'dessert', 'drinks'])
+                    Expanded(
+                      child: InkWell(
+                        key: Key('menuTab_$c'),
+                        onTap: () => setState(() => _menuCat = c),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(border: Border(bottom: BorderSide(color: _menuCat == c ? T.pink : Colors.transparent, width: 2))),
+                          child: Text(menuCategoryLabel(l, c),
+                              style: TextStyle(fontSize: 14, fontWeight: _menuCat == c ? FontWeight.w800 : FontWeight.w500, color: _menuCat == c ? T.pink : T.muted)),
+                        ),
+                      ),
+                    ),
+                ]),
+              ),
+            ),
+            if (dishes.where((d) => d.category == _menuCat).isEmpty)
+              Padding(padding: const EdgeInsets.all(28), child: Center(child: Text(l.noDishes, style: const TextStyle(color: T.muted))))
+            else
+              for (final d in dishes.where((d) => d.category == _menuCat))
+                Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 20),
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: T.border))),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(d.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                        if (d.description.isNotEmpty) ...[
+                          const SizedBox(height: 4),
+                          Text(d.description, style: const TextStyle(fontSize: 13, color: T.muted, height: 1.35)),
+                        ],
+                        const SizedBox(height: 8),
+                        Text(yen(d.price), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15, color: T.pink)),
+                      ]),
+                    ),
+                    const SizedBox(width: 14),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: SizedBox(
+                        width: 76,
+                        height: 76,
+                        child: d.photo.isEmpty
+                            ? Container(color: T.pinkDim)
+                            : Image.network(d.photo, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: T.pinkDim)),
+                      ),
+                    ),
+                  ]),
+                ),
             if (!blocked)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),

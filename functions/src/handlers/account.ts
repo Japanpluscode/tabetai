@@ -1,12 +1,16 @@
-import { Firestore, Timestamp } from 'firebase-admin/firestore';
+import { FieldValue, Firestore, Timestamp } from 'firebase-admin/firestore';
 import { AppError } from '../lib/errors';
 import { notify } from '../lib/notify';
 import { DAY } from '../lib/time';
 import { Deps } from './deps';
 
-export async function submitRating(deps: Deps, uid: string, i: { visitId: string; stars: number; comment?: string }) {
+const RATING_TAGS = ['great_food', 'good_value', 'friendly_staff', 'fast_service', 'discount_easy'];
+
+export async function submitRating(deps: Deps, uid: string, i: { visitId: string; stars: number; comment?: string; tags?: string[] }) {
   const comment = (typeof i.comment === 'string' ? i.comment : '').trim();
   if (!Number.isInteger(i.stars) || i.stars < 1 || i.stars > 5 || comment.length > 300) throw new AppError('INVALID_ARGUMENT');
+  const tags = Array.isArray(i.tags) ? [...new Set(i.tags)] : [];
+  if (tags.length > 5 || tags.some((t) => !RATING_TAGS.includes(t))) throw new AppError('INVALID_ARGUMENT');
   const { db } = deps;
   const now = deps.now();
   const vref = db.doc(`visits/${i.visitId}`);
@@ -20,11 +24,15 @@ export async function submitRating(deps: Deps, uid: string, i: { visitId: string
     rid = v.get('rid') as string;
     const rref = db.doc(`restaurants/${rid}`);
     const r = await tx.get(rref);
+    const u = await tx.get(db.doc(`users/${uid}`));
+    const name = String(u.get('name') ?? '').trim().split(/\s+/)[0].slice(0, 20); // first name only
     const count = ((r.get('ratingCount') as number) ?? 0) + 1;
     const avg = Math.round((((r.get('ratingAvg') as number) ?? 0) * (count - 1) + i.stars) / count * 100) / 100;
-    tx.update(rref, { ratingCount: count, ratingAvg: avg });
+    const tagInc: Record<string, unknown> = {};
+    for (const t of tags) tagInc[`tagCounts.${t}`] = FieldValue.increment(1);
+    tx.update(rref, { ratingCount: count, ratingAvg: avg, ...tagInc });
     tx.update(vref, { ratedAt: Timestamp.fromDate(now) });
-    tx.set(db.doc(`ratings/${i.visitId}`), { uid, rid, stars: i.stars, comment, createdAt: Timestamp.fromDate(now), hidden: false });
+    tx.set(db.doc(`ratings/${i.visitId}`), { uid, rid, name, stars: i.stars, comment, tags, createdAt: Timestamp.fromDate(now), hidden: false });
   });
   const owner = (await db.doc(`restaurants/${rid}`).get()).get('ownerUid') as string | undefined;
   if (owner) await notify(db, deps.pusher, owner, 'R3', { stars: i.stars }, '/owner', now).catch(() => {});

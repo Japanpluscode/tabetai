@@ -2231,4 +2231,67 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get nbLegendYou => '現在地';
+
+  @override
+  String get dishDescription => '説明（任意）';
+
+  @override
+  String get menuMain => 'メイン';
+
+  @override
+  String get menuStarter => '前菜';
+
+  @override
+  String get menuDessert => 'デザート';
+
+  @override
+  String get menuDrinks => 'ドリンク';
+
+  @override
+  String get noDishes => 'まだ料理がありません';
+
+  @override
+  String get tagGreatFood => '料理が最高';
+
+  @override
+  String get tagGoodValue => 'コスパが良い';
+
+  @override
+  String get tagFriendlyStaff => 'スタッフが親切';
+
+  @override
+  String get tagFastService => '提供が早い';
+
+  @override
+  String get tagDiscountEasy => '割引がスムーズ';
+
+  @override
+  String get agoToday => '今日';
+
+  @override
+  String agoDays(int n) {
+    return '$n日前';
+  }
+
+  @override
+  String agoWeeks(int n) {
+    return '$n週間前';
+  }
+
+  @override
+  String agoMonths(int n) {
+    return '$nか月前';
+  }
+
+  @override
+  String get rateStood => '良かった点は？（任意）';
+
+  @override
+  String get detVerifiedVisit => '確認済みの来店';
+
+  @override
+  String get reviewYou => 'あなた';
+
+  @override
+  String get noReviews => 'まだレビューがありません';
 }

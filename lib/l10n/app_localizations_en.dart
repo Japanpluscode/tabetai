@@ -2341,4 +2341,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nbLegendYou => 'You';
+
+  @override
+  String get dishDescription => 'Description (optional)';
+
+  @override
+  String get menuMain => 'Main';
+
+  @override
+  String get menuStarter => 'Starter';
+
+  @override
+  String get menuDessert => 'Dessert';
+
+  @override
+  String get menuDrinks => 'Drinks';
+
+  @override
+  String get noDishes => 'No dishes yet';
+
+  @override
+  String get tagGreatFood => 'Great food';
+
+  @override
+  String get tagGoodValue => 'Good value';
+
+  @override
+  String get tagFriendlyStaff => 'Friendly staff';
+
+  @override
+  String get tagFastService => 'Fast service';
+
+  @override
+  String get tagDiscountEasy => 'Discount honoured easily';
+
+  @override
+  String get agoToday => 'Today';
+
+  @override
+  String agoDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agoWeeks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n weeks ago',
+      one: '1 week ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agoMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n months ago',
+      one: '1 month ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rateStood => 'WHAT STOOD OUT? (OPTIONAL)';
+
+  @override
+  String get detVerifiedVisit => 'Verified visit';
+
+  @override
+  String get reviewYou => 'You';
+
+  @override
+  String get noReviews => 'No reviews yet';
 }

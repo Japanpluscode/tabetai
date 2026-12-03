@@ -931,5 +931,45 @@
   "nbTitle": "Restaurants",
   "nbLegendDiscount": "Discount today",
   "nbLegendNone": "No discount",
-  "nbLegendYou": "You"
+  "nbLegendYou": "You",
+  "dishDescription": "Description (optional)",
+  "menuMain": "Main",
+  "menuStarter": "Starter",
+  "menuDessert": "Dessert",
+  "menuDrinks": "Drinks",
+  "noDishes": "No dishes yet",
+  "tagGreatFood": "Great food",
+  "tagGoodValue": "Good value",
+  "tagFriendlyStaff": "Friendly staff",
+  "tagFastService": "Fast service",
+  "tagDiscountEasy": "Discount honoured easily",
+  "agoToday": "Today",
+  "agoDays": "{n, plural, =1{1 day ago} other{{n} days ago}}",
+  "@agoDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoWeeks": "{n, plural, =1{1 week ago} other{{n} weeks ago}}",
+  "@agoWeeks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoMonths": "{n, plural, =1{1 month ago} other{{n} months ago}}",
+  "@agoMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rateStood": "WHAT STOOD OUT? (OPTIONAL)",
+  "detVerifiedVisit": "Verified visit",
+  "reviewYou": "You",
+  "noReviews": "No reviews yet"
 }

@@ -169,10 +169,10 @@ class FakeOwner extends Fake implements OwnerService {
   }
 
   @override
-  Future<void> addDish(String rid, String name, int price, int order) async => calls.add('add:$name:$price:$order');
+  Future<void> addDish(String rid, String name, int price, int order, {String description = '', String category = 'main'}) async => calls.add('add:$name:$price:$order');
 
   @override
-  Future<void> updateDish(String rid, String id, {String? name, int? price, bool? hidden}) async =>
+  Future<void> updateDish(String rid, String id, {String? name, int? price, bool? hidden, String? description, String? category}) async =>
       calls.add('update:$id:$name:$price:$hidden');
 
   Map<String, dynamic>? registered;

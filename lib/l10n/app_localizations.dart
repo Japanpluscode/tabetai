@@ -4363,6 +4363,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You'**
   String get nbLegendYou;
+
+  /// No description provided for @dishDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get dishDescription;
+
+  /// No description provided for @menuMain.
+  ///
+  /// In en, this message translates to:
+  /// **'Main'**
+  String get menuMain;
+
+  /// No description provided for @menuStarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Starter'**
+  String get menuStarter;
+
+  /// No description provided for @menuDessert.
+  ///
+  /// In en, this message translates to:
+  /// **'Dessert'**
+  String get menuDessert;
+
+  /// No description provided for @menuDrinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Drinks'**
+  String get menuDrinks;
+
+  /// No description provided for @noDishes.
+  ///
+  /// In en, this message translates to:
+  /// **'No dishes yet'**
+  String get noDishes;
+
+  /// No description provided for @tagGreatFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Great food'**
+  String get tagGreatFood;
+
+  /// No description provided for @tagGoodValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Good value'**
+  String get tagGoodValue;
+
+  /// No description provided for @tagFriendlyStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendly staff'**
+  String get tagFriendlyStaff;
+
+  /// No description provided for @tagFastService.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast service'**
+  String get tagFastService;
+
+  /// No description provided for @tagDiscountEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount honoured easily'**
+  String get tagDiscountEasy;
+
+  /// No description provided for @agoToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get agoToday;
+
+  /// No description provided for @agoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day ago} other{{n} days ago}}'**
+  String agoDays(int n);
+
+  /// No description provided for @agoWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 week ago} other{{n} weeks ago}}'**
+  String agoWeeks(int n);
+
+  /// No description provided for @agoMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 month ago} other{{n} months ago}}'**
+  String agoMonths(int n);
+
+  /// No description provided for @rateStood.
+  ///
+  /// In en, this message translates to:
+  /// **'WHAT STOOD OUT? (OPTIONAL)'**
+  String get rateStood;
+
+  /// No description provided for @detVerifiedVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified visit'**
+  String get detVerifiedVisit;
+
+  /// No description provided for @reviewYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get reviewYou;
+
+  /// No description provided for @noReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet'**
+  String get noReviews;
 }
 
 class _AppLocalizationsDelegate

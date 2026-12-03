@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../core/errors.dart';
+import '../../core/labels.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -217,6 +218,7 @@ class ReceiptDetailPage extends ConsumerWidget {
 Future<void> showRateModal(BuildContext context, WidgetRef ref, String visitId) async {
   final l = AppLocalizations.of(context)!;
   int stars = 0;
+  final tags = <String>{};
   final c = TextEditingController();
   bool busy = false;
   await showModalBottomSheet<void>(
@@ -232,6 +234,25 @@ Future<void> showRateModal(BuildContext context, WidgetRef ref, String visitId) 
             for (var i = 1; i <= 5; i++)
               IconButton(iconSize: 36, onPressed: () => set(() => stars = i), icon: Icon(i <= stars ? Icons.star_rounded : Icons.star_border_rounded, color: Colors.amber)),
           ]),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Text(l.rateStood, style: const TextStyle(fontSize: 11, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: .6)),
+          ),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            for (final t in ratingTags)
+              FilterChip(
+                key: Key('tag_$t'),
+                label: Text(ratingTagLabel(l, t), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: tags.contains(t) ? Colors.white : T.ink)),
+                selected: tags.contains(t),
+                showCheckmark: false,
+                selectedColor: T.pink,
+                backgroundColor: T.pinkL,
+                side: const BorderSide(color: T.pinkM),
+                onSelected: (v) => set(() => v ? tags.add(t) : tags.remove(t)),
+              ),
+          ]),
+          const SizedBox(height: 12),
           TextField(controller: c, maxLength: 300, maxLines: 3, decoration: InputDecoration(hintText: l.rateComment, border: const OutlineInputBorder())),
           ElevatedButton(
             onPressed: stars == 0 || busy
@@ -239,7 +260,7 @@ Future<void> showRateModal(BuildContext context, WidgetRef ref, String visitId) 
                 : () async {
                     set(() => busy = true);
                     try {
-                      await ref.read(scanServiceProvider).submitRating(visitId, stars, c.text.trim());
+                      await ref.read(scanServiceProvider).submitRating(visitId, stars, c.text.trim(), tags: tags.toList());
                       if (ctx.mounted) Navigator.pop(ctx);
                       if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.thanks)));
                     } catch (e) {

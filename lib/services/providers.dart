@@ -108,6 +108,14 @@ final ownerReviewsProvider = StreamProvider.family<List<OwnerReview>, String>((_
     .snapshots()
     .map((s) => s.docs.map(OwnerReview.fromDoc).toList()));
 
+final reviewsProvider = StreamProvider.family<List<Review>, String>((_, rid) => FirebaseFirestore.instance
+    .collection('ratings')
+    .where('rid', isEqualTo: rid)
+    .orderBy('createdAt', descending: true)
+    .limit(30)
+    .snapshots()
+    .map((s) => s.docs.where((d) => d.data()['hidden'] != true).map(Review.fromDoc).take(10).toList()));
+
 final photoPickerProvider = Provider<PhotoPicker>((_) => PhotoPicker());
 
 /// Current position for pinning the restaurant. Overridden in tests.

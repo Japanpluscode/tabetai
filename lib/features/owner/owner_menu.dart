@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/labels.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/errors.dart';
 import '../../core/theme.dart';
@@ -120,6 +121,8 @@ class DishForm extends ConsumerStatefulWidget {
 class _DishFormState extends ConsumerState<DishForm> {
   late final _name = TextEditingController(text: widget.dish?.name ?? '');
   late final _price = TextEditingController(text: widget.dish == null ? '' : '${widget.dish!.price}');
+  late final _desc = TextEditingController(text: widget.dish?.description ?? '');
+  late String _cat = widget.dish?.category ?? 'main';
   late bool _hidden = widget.dish?.hidden ?? false;
   final _form = GlobalKey<FormState>();
   bool _busy = false;
@@ -128,6 +131,7 @@ class _DishFormState extends ConsumerState<DishForm> {
   void dispose() {
     _name.dispose();
     _price.dispose();
+    _desc.dispose();
     super.dispose();
   }
 
@@ -139,9 +143,9 @@ class _DishFormState extends ConsumerState<DishForm> {
     final price = int.parse(_price.text.trim());
     try {
       if (widget.dish == null) {
-        await svc.addDish(widget.rid, name, price, widget.order);
+        await svc.addDish(widget.rid, name, price, widget.order, description: _desc.text.trim(), category: _cat);
       } else {
-        await svc.updateDish(widget.rid, widget.dish!.id, name: name, price: price, hidden: _hidden);
+        await svc.updateDish(widget.rid, widget.dish!.id, name: name, price: price, hidden: _hidden, description: _desc.text.trim(), category: _cat);
       }
       if (mounted) Navigator.pop(context);
     } catch (e) {
@@ -179,6 +183,23 @@ class _DishFormState extends ConsumerState<DishForm> {
               return n == null || n <= 0 ? l.errGeneric : null;
             },
           ),
+          const SizedBox(height: 12),
+          TextFormField(
+            key: const Key('dishDesc'),
+            controller: _desc,
+            maxLength: 120,
+            decoration: InputDecoration(labelText: l.dishDescription, border: const OutlineInputBorder()),
+          ),
+          Wrap(spacing: 8, children: [
+            for (final c in const ['main', 'starter', 'dessert', 'drinks'])
+              ChoiceChip(
+                key: Key('dishCat_$c'),
+                label: Text(menuCategoryLabel(l, c)),
+                selected: _cat == c,
+                selectedColor: T.pinkL,
+                onSelected: (_) => setState(() => _cat = c),
+              ),
+          ]),
           if (widget.dish != null) SwitchListTile(key: const Key('dishHidden'), title: Text(l.dishHidden), value: _hidden, activeThumbColor: T.orange, onChanged: (v) => setState(() => _hidden = v)),
           const SizedBox(height: 8),
           ElevatedButton(key: const Key('saveDish'), onPressed: _busy ? null : _save, child: Text(l.save)),
