@@ -1347,4 +1347,42 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String detNext(Object day) {
+    return 'Next: $day';
+  }
+
+  @override
+  String get detGoThere => 'Go There';
+
+  @override
+  String get detRatings => 'Ratings & reviews';
+
+  @override
+  String get detVerified => 'Verified visits only';
+
+  @override
+  String detRatingsCount(Object n) {
+    return '$n ratings';
+  }
+
+  @override
+  String get detTodayBanner => 'Discount today!';
+
+  @override
+  String get detDiscountDays => 'DISCOUNT DAYS';
+
+  @override
+  String get nbDistance => 'Distance';
+
+  @override
+  String nbCount(Object n) {
+    return 'Restaurants ($n)';
+  }
+
+  @override
+  String nbKm(Object km) {
+    return '$km km';
+  }
 }

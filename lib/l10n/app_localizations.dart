@@ -2557,6 +2557,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n, plural, =1{1 restaurant with discount today} other{{n} restaurants with discount today}}'**
   String rstTodayCount(num n);
+
+  /// No description provided for @detNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {day}'**
+  String detNext(Object day);
+
+  /// No description provided for @detGoThere.
+  ///
+  /// In en, this message translates to:
+  /// **'Go There'**
+  String get detGoThere;
+
+  /// No description provided for @detRatings.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings & reviews'**
+  String get detRatings;
+
+  /// No description provided for @detVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified visits only'**
+  String get detVerified;
+
+  /// No description provided for @detRatingsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} ratings'**
+  String detRatingsCount(Object n);
+
+  /// No description provided for @detTodayBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount today!'**
+  String get detTodayBanner;
+
+  /// No description provided for @detDiscountDays.
+  ///
+  /// In en, this message translates to:
+  /// **'DISCOUNT DAYS'**
+  String get detDiscountDays;
+
+  /// No description provided for @nbDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get nbDistance;
+
+  /// No description provided for @nbCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurants ({n})'**
+  String nbCount(Object n);
+
+  /// No description provided for @nbKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String nbKm(Object km);
 }
 
 class _AppLocalizationsDelegate

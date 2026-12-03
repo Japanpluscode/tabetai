@@ -1287,4 +1287,42 @@ class AppLocalizationsJa extends AppLocalizations {
   String rstTodayCount(num n) {
     return '今日割引のお店 $n件';
   }
+
+  @override
+  String detNext(Object day) {
+    return '次回: $day';
+  }
+
+  @override
+  String get detGoThere => '行く';
+
+  @override
+  String get detRatings => '評価とレビュー';
+
+  @override
+  String get detVerified => '実際に来店した人のみ';
+
+  @override
+  String detRatingsCount(Object n) {
+    return '$n件の評価';
+  }
+
+  @override
+  String get detTodayBanner => '今日は割引日です！';
+
+  @override
+  String get detDiscountDays => '割引日';
+
+  @override
+  String get nbDistance => '距離';
+
+  @override
+  String nbCount(Object n) {
+    return 'レストラン（$n）';
+  }
+
+  @override
+  String nbKm(Object km) {
+    return '$km km';
+  }
 }

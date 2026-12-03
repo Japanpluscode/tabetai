@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/constants.dart';
 import '../../core/errors.dart';
+import '../../core/icons.dart';
 import '../../core/theme.dart';
+import '../stamps/stamps_page.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
@@ -49,90 +51,193 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
         final my = stamps.where((s) => s.rid == r.id).fold<int>(0, (a, s) => a + s.count);
         final coupon = coupons.where((c) => c.rid == r.id && c.isAvailable).toList();
         final blocked = r.status != 'approved';
+        final nowDow = jstNow().weekday % 7;
+        int? nextDay;
+        for (var i = 1; i <= 7; i++) {
+          if (r.discountDays.contains((nowDow + i) % 7)) {
+            nextDay = (nowDow + i) % 7;
+            break;
+          }
+        }
         return Scaffold(
-          body: CustomScrollView(slivers: [
-            SliverAppBar(
-              pinned: true,
-              expandedHeight: 220,
-              flexibleSpace: FlexibleSpaceBar(
-                title: Text(r.name(lang), style: const TextStyle(shadows: [Shadow(blurRadius: 6, color: Colors.black54)])),
-                background: r.photo.isEmpty ? Container(color: T.orange.withOpacity(.2)) : Image.network(r.photo, fit: BoxFit.cover),
-              ),
+          backgroundColor: T.bg,
+          body: ListView(padding: EdgeInsets.zero, children: [
+            SizedBox(
+              height: 200,
+              child: Stack(fit: StackFit.expand, children: [
+                r.photo.isEmpty
+                    ? Container(color: T.pinkDim)
+                    : Image.network(r.photo, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: T.pinkDim)),
+                Container(
+                    decoration: const BoxDecoration(
+                        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x66000000), Color(0x00000000), Color(0x66000000)]))),
+                Positioned(
+                  left: 16,
+                  top: MediaQuery.of(context).padding.top + 8,
+                  child: InkWell(
+                    onTap: () => context.canPop() ? context.pop() : context.go('/home'),
+                    child: Container(
+                      width: 38,
+                      height: 38,
+                      decoration: BoxDecoration(color: Colors.black.withValues(alpha: .35), borderRadius: BorderRadius.circular(12)),
+                      alignment: Alignment.center,
+                      child: const Icn(Ic.back, color: Colors.white, size: 20, stroke: 2),
+                    ),
+                  ),
+                ),
+              ]),
             ),
-            SliverPadding(
-              padding: const EdgeInsets.all(16),
-              sliver: SliverList(delegate: SliverChildListDelegate([
-                Row(children: [
-                  Pill(l.discountPercent(r.percent), color: today ? T.green : T.orange),
-                  const SizedBox(width: 8),
-                  Pill(l.minPurchase(yen(r.minPurchase)), color: T.mute),
-                  const SizedBox(width: 8),
-                  const Icon(Icons.star_rounded, color: Colors.amber, size: 18),
-                  Text(' ${r.ratingAvg.toStringAsFixed(1)} (${r.ratingCount})'),
-                ]),
-                const SizedBox(height: 12),
-                AppCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(l.discountDays, style: const TextStyle(fontWeight: FontWeight.w800)),
-                  const SizedBox(height: 8),
-                  Row(children: [
-                    for (var d = 0; d < 7; d++)
-                      Expanded(
-                        child: Container(
-                          margin: const EdgeInsets.all(2),
-                          padding: const EdgeInsets.symmetric(vertical: 8),
-                          decoration: BoxDecoration(
-                            color: r.discountDays.contains(d) ? (d == jstNow().weekday % 7 ? T.green : T.orange) : T.bg,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Center(child: Text(dayNames(l, [d]), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: r.discountDays.contains(d) ? Colors.white : T.mute))),
-                        ),
-                      ),
-                  ]),
-                ])),
-                AppCard(child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Icon(Icons.shopping_bag_outlined, color: T.orange),
-                  const SizedBox(width: 12),
-                  Expanded(child: Text(l.minPurchaseLong(yen(r.minPurchase)), style: const TextStyle(fontWeight: FontWeight.w600))),
-                ])),
-                AppCard(
-                  onTap: () => launchUrl(Uri.parse('https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}'), mode: LaunchMode.externalApplication),
-                  child: Row(children: [
-                    const Icon(Icons.place, color: T.orange),
-                    const SizedBox(width: 12),
-                    Expanded(child: Text(r.address)),
-                    Text(l.openInMaps, style: const TextStyle(color: T.orange, fontWeight: FontWeight.w700)),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(r.nameJa, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, letterSpacing: -.5)),
+                    const SizedBox(height: 2),
+                    Text([if (r.nameEn.isNotEmpty) r.nameEn, if (r.category.isNotEmpty) r.category].join(' · '),
+                        style: const TextStyle(fontSize: 14, color: T.muted)),
                   ]),
                 ),
-                AppCard(child: Row(children: [
-                  const Icon(Icons.local_activity, color: T.orange),
-                  const SizedBox(width: 12),
-                  Text(l.yourStamps(my.clamp(0, K.stampsForCoupon)), style: const TextStyle(fontWeight: FontWeight.w700)),
-                ])),
-                if (coupon.isNotEmpty)
-                  AppCard(
-                    onTap: () => context.push('/coupon/${coupon.first.id}'),
-                    child: Row(children: [
-                      const Icon(Icons.confirmation_number, color: T.green),
-                      const SizedBox(width: 12),
-                      Expanded(child: Text('${coupon.first.percent}% · ${l.couponRules}', style: const TextStyle(fontSize: 12))),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(color: T.card2, borderRadius: BorderRadius.circular(14), border: Border.all(color: T.border)),
+                  child: Text('${r.percent}% ${l.rstOff}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: T.muted)),
+                ),
+              ]),
+            ),
+            Container(
+              margin: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [
+                  Expanded(child: Text(l.detDiscountDays, style: const TextStyle(fontSize: 11, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: .8))),
+                  if (today)
+                    Text(l.detTodayBanner, style: const TextStyle(fontSize: 12, color: T.green, fontWeight: FontWeight.w800))
+                  else if (nextDay != null)
+                    Text(l.detNext(dayNames(l, [nextDay])), style: const TextStyle(fontSize: 12, color: T.muted)),
+                ]),
+                const SizedBox(height: 10),
+                Row(children: [
+                  Expanded(
+                    child: Wrap(spacing: 8, runSpacing: 6, children: [
+                      for (final d in r.discountDays)
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          decoration: BoxDecoration(
+                              color: d == nowDow ? T.pink : T.pinkL, borderRadius: BorderRadius.circular(12), border: Border.all(color: T.border)),
+                          child: Text(dayNames(l, [d]), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: d == nowDow ? Colors.white : T.ink)),
+                        ),
                     ]),
                   ),
-                if (dishes.isNotEmpty) ...[
-                  Text(l.menu, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
-                  const SizedBox(height: 8),
-                  AppCard(child: Column(children: [
-                    for (final d in dishes)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 6),
-                        child: Row(children: [Expanded(child: Text(d.name)), Text(yen(d.price), style: const TextStyle(fontWeight: FontWeight.w700))]),
-                      ),
-                  ])),
-                ],
+                  InkWell(
+                    onTap: () => launchUrl(Uri.parse('https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}'), mode: LaunchMode.externalApplication),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      decoration: BoxDecoration(color: T.pinkL, borderRadius: BorderRadius.circular(12), border: Border.all(color: T.pinkM)),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        const Icn(Ic.pin, size: 14, color: T.pink),
+                        const SizedBox(width: 6),
+                        Text(l.detGoThere, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: T.pink)),
+                      ]),
+                    ),
+                  ),
+                ]),
                 const SizedBox(height: 12),
-                if (!blocked) ElevatedButton(onPressed: () => context.push('/scan?rid=${r.id}'), child: Text(l.scanHere)),
-                const SizedBox(height: 32),
-              ])),
+                Row(children: [
+                  const Icon(Icons.shopping_bag_outlined, size: 16, color: T.pink),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(l.minPurchaseLong(yen(r.minPurchase)), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600))),
+                ]),
+                if (r.address.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Row(children: [
+                    const Icon(Icons.place_outlined, size: 16, color: T.pink),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(r.address, style: const TextStyle(fontSize: 12, color: T.muted))),
+                  ]),
+                ],
+              ]),
             ),
+            Container(
+              margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [
+                  Expanded(child: Text(r.name(lang), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15))),
+                  Text('${my.clamp(0, K.stampsForCoupon)}/${K.stampsForCoupon}', style: const TextStyle(color: T.muted, fontWeight: FontWeight.w700)),
+                ]),
+                const SizedBox(height: 12),
+                StampSlots(my.clamp(0, K.stampsForCoupon)),
+                const SizedBox(height: 10),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(3),
+                  child: LinearProgressIndicator(value: my.clamp(0, K.stampsForCoupon) / K.stampsForCoupon, minHeight: 4, color: T.pink, backgroundColor: T.track),
+                ),
+                const SizedBox(height: 6),
+                Text(my >= K.stampsForCoupon ? l.stampsUnlocked : l.stampsMoreVisit(K.stampsForCoupon - my),
+                    style: const TextStyle(fontSize: 11, color: T.muted)),
+                if (coupon.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  InkWell(
+                    onTap: () => context.push('/coupon/${coupon.first.id}'),
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(gradient: const LinearGradient(colors: [T.pink, T.pinkLight]), borderRadius: BorderRadius.circular(14)),
+                      child: Text('${coupon.first.percent}% · ${l.couponRules}', style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700)),
+                    ),
+                  ),
+                ],
+              ]),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 10),
+              child: Row(children: [
+                Expanded(child: Text(l.detRatings, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900))),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(color: const Color(0xFFE4F6EC), borderRadius: BorderRadius.circular(12)),
+                  child: Text('✓ ${l.detVerified}', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: T.green)),
+                ),
+              ]),
+            ),
+            Container(
+              margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+              child: Row(children: [
+                Column(children: [
+                  Text(r.ratingCount == 0 ? '–' : r.ratingAvg.toStringAsFixed(1), style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w900, height: 1)),
+                  const SizedBox(height: 6),
+                  Row(children: [for (var i = 1; i <= 5; i++) Icon(Icons.star_rounded, size: 16, color: i <= r.ratingAvg.round() ? T.gold : T.track)]),
+                  const SizedBox(height: 4),
+                  Text(l.detRatingsCount(r.ratingCount), style: const TextStyle(fontSize: 11, color: T.muted)),
+                ]),
+              ]),
+            ),
+            if (dishes.isNotEmpty) ...[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
+                child: Text(l.menu, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+              ),
+              for (final d in dishes)
+                Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 20),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: T.border))),
+                  child: Row(children: [
+                    Expanded(child: Text(d.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15))),
+                    Text(yen(d.price), style: const TextStyle(fontWeight: FontWeight.w800, color: T.pink)),
+                  ]),
+                ),
+            ],
+            if (!blocked)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
+                child: ElevatedButton(onPressed: () => context.push('/scan?rid=${r.id}'), child: Text(l.scanHere)),
+              ),
           ]),
         );
       },

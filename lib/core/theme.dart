@@ -6,6 +6,7 @@ class T {
   static const pinkLight = Color(0xFFF050A0);
   static const pinkDim = Color(0x1AE8197A);
   static const pinkL = Color(0xFFFDE8F2);
+  static const pinkM = Color(0xFFF6B5D3);
   static const bg = Color(0xFFF7F0F5);
   static const card = Colors.white;
   static const card2 = Color(0xFFF2E8F0);

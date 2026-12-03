@@ -437,5 +437,15 @@
   "rstOpenToday": "本日割引",
   "rstOff": "OFF",
   "rstSearch": "お店・ジャンルを検索",
-  "rstTodayCount": "今日割引のお店 {n}件"
+  "rstTodayCount": "今日割引のお店 {n}件",
+  "detNext": "次回: {day}",
+  "detGoThere": "行く",
+  "detRatings": "評価とレビュー",
+  "detVerified": "実際に来店した人のみ",
+  "detRatingsCount": "{n}件の評価",
+  "detTodayBanner": "今日は割引日です！",
+  "detDiscountDays": "割引日",
+  "nbDistance": "距離",
+  "nbCount": "レストラン（{n}）",
+  "nbKm": "{km} km"
 }

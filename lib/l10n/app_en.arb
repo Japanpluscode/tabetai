@@ -537,5 +537,15 @@
   "rstOpenToday": "Open today",
   "rstOff": "OFF",
   "rstSearch": "Search restaurants or cuisine",
-  "rstTodayCount": "{n, plural, =1{1 restaurant with discount today} other{{n} restaurants with discount today}}"
+  "rstTodayCount": "{n, plural, =1{1 restaurant with discount today} other{{n} restaurants with discount today}}",
+  "detNext": "Next: {day}",
+  "detGoThere": "Go There",
+  "detRatings": "Ratings & reviews",
+  "detVerified": "Verified visits only",
+  "detRatingsCount": "{n} ratings",
+  "detTodayBanner": "Discount today!",
+  "detDiscountDays": "DISCOUNT DAYS",
+  "nbDistance": "Distance",
+  "nbCount": "Restaurants ({n})",
+  "nbKm": "{km} km"
 }
