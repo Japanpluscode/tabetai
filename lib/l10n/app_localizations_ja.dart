@@ -1883,4 +1883,54 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rateAppLater => 'あとで';
+
+  @override
+  String regStepOf(int n) {
+    return 'ステップ $n / 7';
+  }
+
+  @override
+  String get regNext => '次へ';
+
+  @override
+  String get stAccount7 => 'アカウント';
+
+  @override
+  String get stRestaurant7 => 'お店の情報';
+
+  @override
+  String get stLocation7 => '場所';
+
+  @override
+  String get stHoursDisc7 => '営業時間と割引';
+
+  @override
+  String get stPhotos7 => '写真';
+
+  @override
+  String get stOwnership7 => 'オーナー確認';
+
+  @override
+  String get stReview7 => '確認して送信';
+
+  @override
+  String get regAccountSub => 'このアカウントで申し込みます。';
+
+  @override
+  String get ownershipHint => '営業許可証など、お店を運営している証明の写真をアップロードしてください。';
+
+  @override
+  String get ownershipConfirm => '私はオーナーまたは正式な代理人です。';
+
+  @override
+  String get agreeAll => '内容は正確で、利用規約・プライバシーポリシー・パートナー契約（割引の提供を含む）に同意します。';
+
+  @override
+  String get agreeNeeded => '同意してください。';
+
+  @override
+  String get ownershipNeeded => 'オーナーまたは代理人であることを確認してください。';
+
+  @override
+  String get editLink => '編集';
 }

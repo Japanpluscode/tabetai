@@ -30,21 +30,65 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
     super.dispose();
   }
 
-  String? _problem(AppLocalizations l) {
-    if (_d.lat == null) return l.locationNeeded;
-    if (!hasOpenDay(_d.hours)) return l.secHours;
-    if (_d.days.length != 2) return l.twoDaysNeeded;
-    if (_d.license == null) return l.licenseNeeded;
+  int _step = 0;
+  bool _confirmOwner = false;
+  bool _agree = false;
+
+  String? _stepProblem(AppLocalizations l, int step) {
+    switch (step) {
+      case 1:
+        return _form.currentState?.validate() == false ? l.nameRequired : null;
+      case 2:
+        return _d.lat == null ? l.locationNeeded : null;
+      case 3:
+        if (!hasOpenDay(_d.hours)) return l.secHours;
+        if (_d.days.length != 2) return l.twoDaysNeeded;
+        return null;
+      case 5:
+        if (_d.license == null) return l.licenseNeeded;
+        if (!_confirmOwner) return l.ownershipNeeded;
+        return null;
+      case 6:
+        return _agree ? null : l.agreeNeeded;
+    }
     return null;
+  }
+
+  void _next() {
+    final l = AppLocalizations.of(context)!;
+    final p = _stepProblem(l, _step);
+    setState(() => _error = p);
+    if (p != null) return;
+    if (_step < 6) setState(() => _step++);
+  }
+
+  void _back() {
+    if (_step == 0) {
+      context.canPop() ? context.pop() : context.go('/owner');
+    } else {
+      setState(() {
+        _step--;
+        _error = null;
+      });
+    }
   }
 
   Future<void> _submit() async {
     final l = AppLocalizations.of(context)!;
-    final okForm = _form.currentState!.validate();
-    final p = _problem(l);
-    setState(() => _error = p);
-    if (!okForm || p != null) return;
-    setState(() => _busy = true);
+    for (final s in [1, 2, 3, 5, 6]) {
+      final p = _stepProblem(l, s);
+      if (p != null) {
+        setState(() {
+          _error = p;
+          if (s != 6) _step = s;
+        });
+        return;
+      }
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
     final svc = ref.read(ownerServiceProvider);
     try {
       _rid ??= await svc.registerRestaurant(_d.toRegisterData());
@@ -67,16 +111,31 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
     }
   }
 
+  Widget _summary(String title, int step, List<String> lines) => Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(title, style: const TextStyle(fontWeight: FontWeight.w900)),
+              const SizedBox(height: 4),
+              for (final t in lines) Text(t, style: const TextStyle(color: T.muted, fontSize: 13)),
+            ]),
+          ),
+          TextButton(key: Key('edit_$step'), onPressed: () => setState(() => _step = step), child: Text(AppLocalizations.of(context)!.editLink)),
+        ]),
+      );
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     void ch() => setState(() {});
-    return Scaffold(
-      backgroundColor: T.bg,
-      appBar: AppBar(title: Text(l.regTitle, style: const TextStyle(fontWeight: FontWeight.w900))),
-      body: Form(
-        key: _form,
-        child: ListView(padding: const EdgeInsets.all(16), children: [
+    final names = [l.stAccount7, l.stRestaurant7, l.stLocation7, l.stHoursDisc7, l.stPhotos7, l.stOwnership7, l.stReview7];
+    final user = ref.watch(userProvider).valueOrNull;
+    final dayNames = [l.days_0, l.days_1, l.days_2, l.days_3, l.days_4, l.days_5, l.days_6];
+    final body = switch (_step) {
+      0 => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
@@ -98,14 +157,77 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
           ),
           const SizedBox(height: 14),
           Text(l.regIntro, style: const TextStyle(color: T.muted)),
-          InfoSection(d: _d, onChanged: ch),
-          LocationSection(d: _d, onChanged: ch),
-          HoursSection(d: _d, onChanged: ch),
-          DiscountSection(d: _d, onChanged: ch),
-          PhotosSection(d: _d, onChanged: ch, withLicense: true),
+          sectionTitle(l.stAccount7),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(user?.name ?? '', style: const TextStyle(fontWeight: FontWeight.w800)),
+              Text(user?.email ?? '', style: const TextStyle(color: T.muted)),
+              const SizedBox(height: 6),
+              Text(l.regAccountSub, style: const TextStyle(color: T.muted, fontSize: 12)),
+            ]),
+          ),
+        ]),
+      1 => InfoSection(d: _d, onChanged: ch),
+      2 => LocationSection(d: _d, onChanged: ch),
+      3 => Column(children: [HoursSection(d: _d, onChanged: ch), DiscountSection(d: _d, onChanged: ch)]),
+      4 => PhotosSection(d: _d, onChanged: ch),
+      5 => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          LicenseSection(d: _d, onChanged: ch),
+          const SizedBox(height: 8),
+          Text(l.ownershipHint, style: const TextStyle(color: T.muted, fontSize: 12)),
+          CheckboxListTile(
+            key: const Key('confirmOwner'),
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            value: _confirmOwner,
+            onChanged: (v) => setState(() => _confirmOwner = v ?? false),
+            title: Text(l.ownershipConfirm, style: const TextStyle(fontSize: 14)),
+          ),
+        ]),
+      _ => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          sectionTitle(l.stReview7),
+          _summary(l.stRestaurant7, 1, [_d.nameJa.text, _d.nameEn.text, _d.address.text]),
+          _summary(l.stLocation7, 2, [if (_d.lat != null) '${_d.lat!.toStringAsFixed(5)}, ${_d.lng!.toStringAsFixed(5)}']),
+          _summary(l.stHoursDisc7, 3, ['${_d.percent}% · ${(_d.days.toList()..sort()).map((i) => dayNames[i]).join(', ')}']),
+          _summary(l.stPhotos7, 4, ['${_d.photoCount}']),
+          _summary(l.stOwnership7, 5, [if (_d.license != null) l.licenseAdded]),
+          CheckboxListTile(
+            key: const Key('agree'),
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            value: _agree,
+            onChanged: (v) => setState(() => _agree = v ?? false),
+            title: Text(l.agreeAll, style: const TextStyle(fontSize: 13)),
+          ),
+        ]),
+    };
+    return Scaffold(
+      backgroundColor: T.bg,
+      appBar: AppBar(
+        leading: BackButton(onPressed: _back),
+        title: Text(l.regTitle, style: const TextStyle(fontWeight: FontWeight.w900)),
+      ),
+      body: Form(
+        key: _form,
+        child: ListView(padding: const EdgeInsets.all(16), children: [
+          Row(children: [
+            Expanded(child: Text(names[_step], style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20))),
+            Text(l.regStepOf(_step + 1), style: const TextStyle(color: T.muted, fontWeight: FontWeight.w700)),
+          ]),
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(value: (_step + 1) / 7, minHeight: 6, color: T.pink, backgroundColor: T.track),
+          ),
+          body,
           if (_error != null) Padding(padding: const EdgeInsets.only(top: 16), child: Text(_error!, key: const Key('regError'), style: const TextStyle(color: Colors.red))),
           const SizedBox(height: 16),
-          ElevatedButton(key: const Key('submitApplication'), onPressed: _busy ? null : _submit, child: Text(l.submitApplication)),
+          if (_step < 6)
+            ElevatedButton(key: const Key('regNext'), onPressed: _next, child: Text(l.regNext))
+          else
+            ElevatedButton(key: const Key('submitApplication'), onPressed: _busy ? null : _submit, child: Text(l.submitApplication)),
           const SizedBox(height: 32),
         ]),
       ),

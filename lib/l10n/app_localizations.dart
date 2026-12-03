@@ -3685,6 +3685,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get rateAppLater;
+
+  /// No description provided for @regStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of 7'**
+  String regStepOf(int n);
+
+  /// No description provided for @regNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get regNext;
+
+  /// No description provided for @stAccount7.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get stAccount7;
+
+  /// No description provided for @stRestaurant7.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant'**
+  String get stRestaurant7;
+
+  /// No description provided for @stLocation7.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get stLocation7;
+
+  /// No description provided for @stHoursDisc7.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours and discount'**
+  String get stHoursDisc7;
+
+  /// No description provided for @stPhotos7.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get stPhotos7;
+
+  /// No description provided for @stOwnership7.
+  ///
+  /// In en, this message translates to:
+  /// **'Ownership'**
+  String get stOwnership7;
+
+  /// No description provided for @stReview7.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and submit'**
+  String get stReview7;
+
+  /// No description provided for @regAccountSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You apply with this account.'**
+  String get regAccountSub;
+
+  /// No description provided for @ownershipHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a photo of your business licence or proof that you run this restaurant.'**
+  String get ownershipHint;
+
+  /// No description provided for @ownershipConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'I am the owner or an authorised representative.'**
+  String get ownershipConfirm;
+
+  /// No description provided for @agreeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is accurate, and I accept the Terms, the Privacy Policy and the Partner agreement, including honouring the discount.'**
+  String get agreeAll;
+
+  /// No description provided for @agreeNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the agreement.'**
+  String get agreeNeeded;
+
+  /// No description provided for @ownershipNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm you are the owner or representative.'**
+  String get ownershipNeeded;
+
+  /// No description provided for @editLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get editLink;
 }
 
 class _AppLocalizationsDelegate

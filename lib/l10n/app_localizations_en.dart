@@ -1975,4 +1975,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rateAppLater => 'Not now';
+
+  @override
+  String regStepOf(int n) {
+    return 'Step $n of 7';
+  }
+
+  @override
+  String get regNext => 'Continue';
+
+  @override
+  String get stAccount7 => 'Account';
+
+  @override
+  String get stRestaurant7 => 'Restaurant';
+
+  @override
+  String get stLocation7 => 'Location';
+
+  @override
+  String get stHoursDisc7 => 'Hours and discount';
+
+  @override
+  String get stPhotos7 => 'Photos';
+
+  @override
+  String get stOwnership7 => 'Ownership';
+
+  @override
+  String get stReview7 => 'Review and submit';
+
+  @override
+  String get regAccountSub => 'You apply with this account.';
+
+  @override
+  String get ownershipHint =>
+      'Upload a photo of your business licence or proof that you run this restaurant.';
+
+  @override
+  String get ownershipConfirm =>
+      'I am the owner or an authorised representative.';
+
+  @override
+  String get agreeAll =>
+      'Everything is accurate, and I accept the Terms, the Privacy Policy and the Partner agreement, including honouring the discount.';
+
+  @override
+  String get agreeNeeded => 'Please accept the agreement.';
+
+  @override
+  String get ownershipNeeded =>
+      'Please confirm you are the owner or representative.';
+
+  @override
+  String get editLink => 'Edit';
 }

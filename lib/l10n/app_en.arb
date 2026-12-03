@@ -787,5 +787,22 @@
   "rateAppTitle": "Enjoying Tabetai?",
   "rateAppSub": "Tap a star to rate us.",
   "rateAppSend": "Rate on the store",
-  "rateAppLater": "Not now"
+  "rateAppLater": "Not now",
+  "regStepOf": "Step {n} of 7",
+  "@regStepOf": {"placeholders": {"n": {"type": "int"}}},
+  "regNext": "Continue",
+  "stAccount7": "Account",
+  "stRestaurant7": "Restaurant",
+  "stLocation7": "Location",
+  "stHoursDisc7": "Hours and discount",
+  "stPhotos7": "Photos",
+  "stOwnership7": "Ownership",
+  "stReview7": "Review and submit",
+  "regAccountSub": "You apply with this account.",
+  "ownershipHint": "Upload a photo of your business licence or proof that you run this restaurant.",
+  "ownershipConfirm": "I am the owner or an authorised representative.",
+  "agreeAll": "Everything is accurate, and I accept the Terms, the Privacy Policy and the Partner agreement, including honouring the discount.",
+  "agreeNeeded": "Please accept the agreement.",
+  "ownershipNeeded": "Please confirm you are the owner or representative.",
+  "editLink": "Edit"
 }

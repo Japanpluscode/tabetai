@@ -33,18 +33,38 @@ void main() {
     await t.pump();
   }
 
-  Future<void> fillValid(WidgetTester t) async {
+  /// Fills the 7-step application up to (and showing) step [upTo] (0-based).
+  Future<void> fillValid(WidgetTester t, {int upTo = 6}) async {
+    Future<void> next() async {
+      await tapKey(t, 'regNext');
+      await t.pumpAndSettle();
+    }
+
+    if (upTo == 0) return;
+    await next();
     await t.enterText(find.byKey(const Key('nameJa')), 'すし店');
     await t.enterText(find.byKey(const Key('nameEn')), 'Sushi Shop');
     await t.enterText(find.byKey(const Key('address')), 'Tokyo 1-1');
+    if (upTo == 1) return;
+    await next();
     await tapKey(t, 'useLocation');
     await t.pumpAndSettle();
+    if (upTo == 2) return;
+    await next();
     await tapKey(t, 'pct_22');
     await tapKey(t, 'day_1');
     await tapKey(t, 'day_4');
     await tapKey(t, 'min_500');
+    if (upTo == 3) return;
+    await next();
     await tapKey(t, 'addPhoto');
+    if (upTo == 4) return;
+    await next();
     await tapKey(t, 'addLicense');
+    await tapKey(t, 'confirmOwner');
+    if (upTo == 5) return;
+    await next();
+    await tapKey(t, 'agree');
   }
 
   group('register restaurant', () {
@@ -67,43 +87,62 @@ void main() {
       expect(find.text('OWNER HOME'), findsOneWidget);
     });
 
-    testWidgets('refuses to send until location, 2 days and the license are set', (t) async {
+    testWidgets('each step blocks until its requirements are met', (t) async {
       await pumpRouted(t, const RegisterRestaurantPage(), overrides: base());
+      await tapKey(t, 'regNext');
       await t.enterText(find.byKey(const Key('nameJa')), 'x');
       await t.enterText(find.byKey(const Key('address')), 'y');
-      await tapKey(t, 'submitApplication');
+      await tapKey(t, 'regNext');
+      await t.pumpAndSettle();
+      await tapKey(t, 'regNext');
       expect(find.text('Set the location first'), findsOneWidget);
       await tapKey(t, 'useLocation');
       await t.pumpAndSettle();
-      await tapKey(t, 'submitApplication');
+      await tapKey(t, 'regNext');
+      await t.pumpAndSettle();
+      await tapKey(t, 'regNext');
       expect(find.text('Choose exactly 2 discount days'), findsOneWidget);
       await tapKey(t, 'day_1');
       await tapKey(t, 'day_2');
       await tapKey(t, 'day_3');
-      await tapKey(t, 'submitApplication');
+      await tapKey(t, 'regNext');
       expect(find.text('Choose exactly 2 discount days'), findsOneWidget, reason: '3 days');
       await tapKey(t, 'day_3');
-      await tapKey(t, 'submitApplication');
+      await tapKey(t, 'regNext');
+      await t.pumpAndSettle();
+      await tapKey(t, 'regNext');
+      await t.pumpAndSettle();
+      await tapKey(t, 'regNext');
       expect(find.text('Add the license photo'), findsOneWidget);
+      await tapKey(t, 'addLicense');
+      await tapKey(t, 'regNext');
+      expect(find.text('Please confirm you are the owner or representative.'), findsOneWidget);
+      await tapKey(t, 'confirmOwner');
+      await tapKey(t, 'regNext');
+      await t.pumpAndSettle();
+      await tapKey(t, 'submitApplication');
+      expect(find.text('Please accept the agreement.'), findsOneWidget);
       expect(owner.registered, isNull);
     });
 
     testWidgets('names and address are required', (t) async {
       await pumpRouted(t, const RegisterRestaurantPage(), overrides: base());
-      await tapKey(t, 'submitApplication');
+      await tapKey(t, 'regNext');
+      await tapKey(t, 'regNext');
       expect(find.text('Name is required'), findsWidgets);
       expect(owner.registered, isNull);
     });
 
     testWidgets('all days closed is refused (the server would read it as always open)', (t) async {
       await pumpRouted(t, const RegisterRestaurantPage(), overrides: base());
-      await fillValid(t);
+      await fillValid(t, upTo: 3);
       for (var i = 0; i < 7; i++) {
         await tapKey(t, 'open_$i');
       }
-      await tapKey(t, 'submitApplication');
+      await tapKey(t, 'regNext');
       expect(owner.registered, isNull);
       expect(find.text('Opening hours'), findsWidgets);
+      expect(find.byKey(const Key('regNext')), findsOneWidget);
     });
 
     testWidgets('a failed upload can be retried without registering twice', (t) async {
@@ -123,6 +162,9 @@ void main() {
 
     testWidgets('location failure is shown', (t) async {
       await pumpRouted(t, const RegisterRestaurantPage(), overrides: base(fix: () async => throw AppError('GENERIC')));
+      await fillValid(t, upTo: 1);
+      await tapKey(t, 'regNext');
+      await t.pumpAndSettle();
       await tapKey(t, 'useLocation');
       await t.pumpAndSettle();
       expect(find.text('Something went wrong.'), findsOneWidget);
@@ -138,9 +180,18 @@ void main() {
       expect(find.text('This is already registered.'), findsOneWidget);
     });
 
+    testWidgets('the review step can jump back to edit a step', (t) async {
+      await pumpRouted(t, const RegisterRestaurantPage(), overrides: base());
+      await fillValid(t);
+      await tapKey(t, 'edit_2');
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('useLocation')), findsOneWidget);
+    });
+
     testWidgets('at most 6 photos', (t) async {
       await pumpRouted(t, const RegisterRestaurantPage(), overrides: base());
-      for (var i = 0; i < 6; i++) {
+      await fillValid(t, upTo: 4);
+      for (var i = 0; i < 5; i++) {
         await tapKey(t, 'addPhoto');
       }
       expect(find.byKey(const Key('addPhoto')), findsNothing);

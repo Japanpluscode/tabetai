@@ -282,23 +282,35 @@ class PhotosSection extends ConsumerWidget {
             child: Container(width: 80, height: 80, decoration: BoxDecoration(border: Border.all(color: T.mute), borderRadius: BorderRadius.circular(12)), child: const Icon(Icons.add_a_photo_outlined)),
           ),
       ]),
-      if (withLicense) ...[
-        sectionTitle(l.secLicense),
-        Text(l.licenseHint, style: const TextStyle(color: T.mute, fontSize: 12)),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          key: const Key('addLicense'),
-          icon: Icon(d.license == null ? Icons.upload_file : Icons.check_circle, color: d.license == null ? null : T.green),
-          label: Text(d.license == null ? l.addPhoto : l.licenseAdded),
-          onPressed: () async {
-            final f = await picker.pick();
-            if (f != null) {
-              d.license = f;
-              onChanged();
-            }
-          },
-        ),
-      ],
+      if (withLicense) LicenseSection(d: d, onChanged: onChanged),
+    ]);
+  }
+}
+
+class LicenseSection extends ConsumerWidget {
+  final RestaurantDraft d;
+  final VoidCallback onChanged;
+  const LicenseSection({super.key, required this.d, required this.onChanged});
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
+    final picker = ref.read(photoPickerProvider);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      sectionTitle(l.secLicense),
+      Text(l.licenseHint, style: const TextStyle(color: T.mute, fontSize: 12)),
+      const SizedBox(height: 8),
+      OutlinedButton.icon(
+        key: const Key('addLicense'),
+        icon: Icon(d.license == null ? Icons.upload_file : Icons.check_circle, color: d.license == null ? null : T.green),
+        label: Text(d.license == null ? l.addPhoto : l.licenseAdded),
+        onPressed: () async {
+          final f = await picker.pick();
+          if (f != null) {
+            d.license = f;
+            onChanged();
+          }
+        },
+      ),
     ]);
   }
 }

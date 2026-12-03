@@ -687,5 +687,22 @@
   "rateAppTitle": "Tabetaiを気に入りましたか？",
   "rateAppSub": "星をタップして評価してください。",
   "rateAppSend": "ストアで評価する",
-  "rateAppLater": "あとで"
+  "rateAppLater": "あとで",
+  "regStepOf": "ステップ {n} / 7",
+  "@regStepOf": {"placeholders": {"n": {"type": "int"}}},
+  "regNext": "次へ",
+  "stAccount7": "アカウント",
+  "stRestaurant7": "お店の情報",
+  "stLocation7": "場所",
+  "stHoursDisc7": "営業時間と割引",
+  "stPhotos7": "写真",
+  "stOwnership7": "オーナー確認",
+  "stReview7": "確認して送信",
+  "regAccountSub": "このアカウントで申し込みます。",
+  "ownershipHint": "営業許可証など、お店を運営している証明の写真をアップロードしてください。",
+  "ownershipConfirm": "私はオーナーまたは正式な代理人です。",
+  "agreeAll": "内容は正確で、利用規約・プライバシーポリシー・パートナー契約（割引の提供を含む）に同意します。",
+  "agreeNeeded": "同意してください。",
+  "ownershipNeeded": "オーナーまたは代理人であることを確認してください。",
+  "editLink": "編集"
 }
