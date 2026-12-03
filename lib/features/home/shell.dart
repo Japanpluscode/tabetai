@@ -27,7 +27,9 @@ class MainShell extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Icon(icon, color: _index == i ? T.orange : T.mute),
-                Text(label, style: TextStyle(fontSize: 11, color: _index == i ? T.orange : T.mute)),
+                Text(label,
+                    style: TextStyle(
+                        fontSize: 11, color: _index == i ? T.orange : T.mute)),
               ]),
             ),
           ),
@@ -39,26 +41,31 @@ class MainShell extends StatelessWidget {
       bottomNavigationBar: Container(
         color: Colors.white,
         child: SafeArea(
-          child: Row(children: [
-            item(0, Icons.home_rounded, l.tabHome, '/home'),
-            item(1, Icons.restaurant_rounded, l.tabRestaurants, '/restaurants'),
-            Expanded(
-              child: Center(
-                child: Transform.translate(
-                  offset: const Offset(0, -10),
-                  child: FloatingActionButton(
-                    heroTag: 'scan',
-                    backgroundColor: T.orange,
-                    foregroundColor: Colors.white,
-                    onPressed: () => context.push('/scan'),
-                    child: const Icon(Icons.qr_code_scanner_rounded),
+          // The bar is only as tall as its tallest item (also with large text sizes): without this the
+          // Center holding the Scan button grows to the whole screen and leaves the page no room.
+          child: IntrinsicHeight(
+            child: Row(children: [
+              item(0, Icons.home_rounded, l.tabHome, '/home'),
+              item(1, Icons.restaurant_rounded, l.tabRestaurants,
+                  '/restaurants'),
+              Expanded(
+                child: Center(
+                  child: Transform.translate(
+                    offset: const Offset(0, -10),
+                    child: FloatingActionButton(
+                      heroTag: 'scan',
+                      backgroundColor: T.orange,
+                      foregroundColor: Colors.white,
+                      onPressed: () => context.push('/scan'),
+                      child: const Icon(Icons.qr_code_scanner_rounded),
+                    ),
                   ),
                 ),
               ),
-            ),
-            item(3, Icons.local_activity_rounded, l.tabStamps, '/stamps'),
-            item(4, Icons.person_rounded, l.tabProfile, '/profile'),
-          ]),
+              item(3, Icons.local_activity_rounded, l.tabStamps, '/stamps'),
+              item(4, Icons.person_rounded, l.tabProfile, '/profile'),
+            ]),
+          ),
         ),
       ),
     );
