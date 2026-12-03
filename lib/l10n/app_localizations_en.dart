@@ -1737,4 +1737,104 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stepAccount => 'ACCOUNT';
+
+  @override
+  String get rdDashboard => 'Restaurant dashboard';
+
+  @override
+  String get rdFree => 'Free plan';
+
+  @override
+  String get rdPremium => 'Premium';
+
+  @override
+  String rdAttention(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n transactions need attention',
+      one: '1 transaction needs attention',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rdAttentionSub => 'Check them and fix anything that is wrong';
+
+  @override
+  String get rdToday => 'Today';
+
+  @override
+  String get rd7 => '7 days';
+
+  @override
+  String get rd30 => '30 days';
+
+  @override
+  String get rdCustomers => 'Tabetai customers';
+
+  @override
+  String get rdRevenue => 'Revenue via Tabetai';
+
+  @override
+  String get rdAfterDisc => 'After discounts';
+
+  @override
+  String get rdDiscGiven => 'Discount given';
+
+  @override
+  String get rdCostOffer => 'Cost of the offer';
+
+  @override
+  String get rdAvgBill => 'Average bill';
+
+  @override
+  String get rdPerCustomer => 'Per customer';
+
+  @override
+  String get rdVisitsPerDay => 'Visits per day';
+
+  @override
+  String rdVisitsN(int n) {
+    return '$n visits';
+  }
+
+  @override
+  String get rdDiscDay => 'Discount day';
+
+  @override
+  String get rdOtherDay => 'Other day';
+
+  @override
+  String get rdStampsCoupons => 'Stamps & coupons';
+
+  @override
+  String get rdCouponsUsed => 'Coupons used';
+
+  @override
+  String get rdVisitsCol => 'Visits';
+
+  @override
+  String get rdLogout => 'Log out';
+
+  @override
+  String get rdFooter => 'Tabetai for Restaurants · v1.0.0';
+
+  @override
+  String get rdProfile => 'Restaurant profile';
+
+  @override
+  String get rdQr => 'Restaurant QR code';
+
+  @override
+  String get rdStaff => 'Staff & access';
+
+  @override
+  String get rdPlan => 'Plan & billing';
+
+  @override
+  String get rdHelp => 'Help center';
+
+  @override
+  String get rdContact => 'Contact us / Report a problem';
 }

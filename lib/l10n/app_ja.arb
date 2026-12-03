@@ -582,5 +582,49 @@
       }
     }
   },
-  "stepAccount": "アカウント"
+  "stepAccount": "アカウント",
+  "rdDashboard": "店舗ダッシュボード",
+  "rdFree": "無料プラン",
+  "rdPremium": "プレミアム",
+  "rdAttention": "確認が必要な取引が{n}件あります",
+  "rdAttentionSub": "内容を確認し、誤りがあれば修正してください",
+  "rdToday": "今日",
+  "rd7": "7日間",
+  "rd30": "30日間",
+  "rdCustomers": "Tabetai来店客数",
+  "rdRevenue": "Tabetai経由の売上",
+  "rdAfterDisc": "割引後",
+  "rdDiscGiven": "割引額",
+  "rdCostOffer": "オファーの費用",
+  "rdAvgBill": "平均会計",
+  "rdPerCustomer": "1人あたり",
+  "rdVisitsPerDay": "曜日別の来店数",
+  "rdVisitsN": "{n}件",
+  "rdDiscDay": "割引日",
+  "rdOtherDay": "その他の日",
+  "rdStampsCoupons": "スタンプとクーポン",
+  "rdCouponsUsed": "使用クーポン",
+  "rdVisitsCol": "来店",
+  "rdLogout": "ログアウト",
+  "rdFooter": "Tabetai for Restaurants · v1.0.0",
+  "rdProfile": "店舗プロフィール",
+  "rdQr": "店舗QRコード",
+  "rdStaff": "スタッフとアクセス",
+  "rdPlan": "プランと請求",
+  "rdHelp": "ヘルプセンター",
+  "rdContact": "お問い合わせ / 問題を報告",
+  "@rdAttention": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@rdVisitsN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

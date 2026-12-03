@@ -682,5 +682,49 @@
       }
     }
   },
-  "stepAccount": "ACCOUNT"
+  "stepAccount": "ACCOUNT",
+  "rdDashboard": "Restaurant dashboard",
+  "rdFree": "Free plan",
+  "rdPremium": "Premium",
+  "rdAttention": "{n, plural, =1{1 transaction needs attention} other{{n} transactions need attention}}",
+  "rdAttentionSub": "Check them and fix anything that is wrong",
+  "rdToday": "Today",
+  "rd7": "7 days",
+  "rd30": "30 days",
+  "rdCustomers": "Tabetai customers",
+  "rdRevenue": "Revenue via Tabetai",
+  "rdAfterDisc": "After discounts",
+  "rdDiscGiven": "Discount given",
+  "rdCostOffer": "Cost of the offer",
+  "rdAvgBill": "Average bill",
+  "rdPerCustomer": "Per customer",
+  "rdVisitsPerDay": "Visits per day",
+  "rdVisitsN": "{n} visits",
+  "rdDiscDay": "Discount day",
+  "rdOtherDay": "Other day",
+  "rdStampsCoupons": "Stamps & coupons",
+  "rdCouponsUsed": "Coupons used",
+  "rdVisitsCol": "Visits",
+  "rdLogout": "Log out",
+  "rdFooter": "Tabetai for Restaurants · v1.0.0",
+  "rdProfile": "Restaurant profile",
+  "rdQr": "Restaurant QR code",
+  "rdStaff": "Staff & access",
+  "rdPlan": "Plan & billing",
+  "rdHelp": "Help center",
+  "rdContact": "Contact us / Report a problem",
+  "@rdAttention": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@rdVisitsN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -1653,4 +1653,98 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get stepAccount => 'アカウント';
+
+  @override
+  String get rdDashboard => '店舗ダッシュボード';
+
+  @override
+  String get rdFree => '無料プラン';
+
+  @override
+  String get rdPremium => 'プレミアム';
+
+  @override
+  String rdAttention(int n) {
+    return '確認が必要な取引が$n件あります';
+  }
+
+  @override
+  String get rdAttentionSub => '内容を確認し、誤りがあれば修正してください';
+
+  @override
+  String get rdToday => '今日';
+
+  @override
+  String get rd7 => '7日間';
+
+  @override
+  String get rd30 => '30日間';
+
+  @override
+  String get rdCustomers => 'Tabetai来店客数';
+
+  @override
+  String get rdRevenue => 'Tabetai経由の売上';
+
+  @override
+  String get rdAfterDisc => '割引後';
+
+  @override
+  String get rdDiscGiven => '割引額';
+
+  @override
+  String get rdCostOffer => 'オファーの費用';
+
+  @override
+  String get rdAvgBill => '平均会計';
+
+  @override
+  String get rdPerCustomer => '1人あたり';
+
+  @override
+  String get rdVisitsPerDay => '曜日別の来店数';
+
+  @override
+  String rdVisitsN(int n) {
+    return '$n件';
+  }
+
+  @override
+  String get rdDiscDay => '割引日';
+
+  @override
+  String get rdOtherDay => 'その他の日';
+
+  @override
+  String get rdStampsCoupons => 'スタンプとクーポン';
+
+  @override
+  String get rdCouponsUsed => '使用クーポン';
+
+  @override
+  String get rdVisitsCol => '来店';
+
+  @override
+  String get rdLogout => 'ログアウト';
+
+  @override
+  String get rdFooter => 'Tabetai for Restaurants · v1.0.0';
+
+  @override
+  String get rdProfile => '店舗プロフィール';
+
+  @override
+  String get rdQr => '店舗QRコード';
+
+  @override
+  String get rdStaff => 'スタッフとアクセス';
+
+  @override
+  String get rdPlan => 'プランと請求';
+
+  @override
+  String get rdHelp => 'ヘルプセンター';
+
+  @override
+  String get rdContact => 'お問い合わせ / 問題を報告';
 }

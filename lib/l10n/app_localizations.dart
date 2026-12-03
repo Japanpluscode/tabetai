@@ -3241,6 +3241,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'ACCOUNT'**
   String get stepAccount;
+
+  /// No description provided for @rdDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant dashboard'**
+  String get rdDashboard;
+
+  /// No description provided for @rdFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free plan'**
+  String get rdFree;
+
+  /// No description provided for @rdPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get rdPremium;
+
+  /// No description provided for @rdAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 transaction needs attention} other{{n} transactions need attention}}'**
+  String rdAttention(int n);
+
+  /// No description provided for @rdAttentionSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Check them and fix anything that is wrong'**
+  String get rdAttentionSub;
+
+  /// No description provided for @rdToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get rdToday;
+
+  /// No description provided for @rd7.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get rd7;
+
+  /// No description provided for @rd30.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get rd30;
+
+  /// No description provided for @rdCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabetai customers'**
+  String get rdCustomers;
+
+  /// No description provided for @rdRevenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Revenue via Tabetai'**
+  String get rdRevenue;
+
+  /// No description provided for @rdAfterDisc.
+  ///
+  /// In en, this message translates to:
+  /// **'After discounts'**
+  String get rdAfterDisc;
+
+  /// No description provided for @rdDiscGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount given'**
+  String get rdDiscGiven;
+
+  /// No description provided for @rdCostOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost of the offer'**
+  String get rdCostOffer;
+
+  /// No description provided for @rdAvgBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Average bill'**
+  String get rdAvgBill;
+
+  /// No description provided for @rdPerCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Per customer'**
+  String get rdPerCustomer;
+
+  /// No description provided for @rdVisitsPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits per day'**
+  String get rdVisitsPerDay;
+
+  /// No description provided for @rdVisitsN.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} visits'**
+  String rdVisitsN(int n);
+
+  /// No description provided for @rdDiscDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount day'**
+  String get rdDiscDay;
+
+  /// No description provided for @rdOtherDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Other day'**
+  String get rdOtherDay;
+
+  /// No description provided for @rdStampsCoupons.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamps & coupons'**
+  String get rdStampsCoupons;
+
+  /// No description provided for @rdCouponsUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupons used'**
+  String get rdCouponsUsed;
+
+  /// No description provided for @rdVisitsCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits'**
+  String get rdVisitsCol;
+
+  /// No description provided for @rdLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get rdLogout;
+
+  /// No description provided for @rdFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabetai for Restaurants · v1.0.0'**
+  String get rdFooter;
+
+  /// No description provided for @rdProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant profile'**
+  String get rdProfile;
+
+  /// No description provided for @rdQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant QR code'**
+  String get rdQr;
+
+  /// No description provided for @rdStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff & access'**
+  String get rdStaff;
+
+  /// No description provided for @rdPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan & billing'**
+  String get rdPlan;
+
+  /// No description provided for @rdHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help center'**
+  String get rdHelp;
+
+  /// No description provided for @rdContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact us / Report a problem'**
+  String get rdContact;
 }
 
 class _AppLocalizationsDelegate
