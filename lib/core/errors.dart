@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/widgets.dart';
 import '../l10n/app_localizations.dart';
 import '../models/models.dart';
@@ -111,4 +112,15 @@ String dayNames(AppLocalizations l, List<int> days) {
     }
   }
   return names.join(' / ');
+}
+
+/// For screens that load data: a real network problem says so; anything else shows its short code.
+String loadErrorText(BuildContext context, Object e) {
+  final l = AppLocalizations.of(context)!;
+  if (e is AppError) return errorText(context, e);
+  if (e is FirebaseException) {
+    if (e.code == 'unavailable' || e.code == 'network-request-failed') return l.errNetwork;
+    return l.errLoad(e.code);
+  }
+  return l.errLoad('error');
 }

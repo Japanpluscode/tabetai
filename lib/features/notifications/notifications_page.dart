@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/errors.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -18,7 +19,7 @@ class NotificationsPage extends ConsumerWidget {
       ]),
       body: list.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => ErrorRetry(message: l.errNetwork, retry: l.retry, onRetry: () => ref.invalidate(notificationsProvider)),
+        error: (e, _) => ErrorRetry(message: loadErrorText(context, e), retry: l.retry, onRetry: () => ref.invalidate(notificationsProvider)),
         data: (items) => items.isEmpty
             ? EmptyState(icon: Icons.notifications_none, text: l.noNotifications)
             : ListView(children: [

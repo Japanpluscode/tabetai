@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants.dart';
+import '../../core/errors.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -19,7 +20,7 @@ class StampsPage extends ConsumerWidget {
       appBar: AppBar(title: Text(l.stampsTitle)),
       body: cards.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => ErrorRetry(message: l.errNetwork, retry: l.retry, onRetry: () => ref.invalidate(stampsProvider)),
+        error: (e, _) => ErrorRetry(message: loadErrorText(context, e), retry: l.retry, onRetry: () => ref.invalidate(stampsProvider)),
         data: (list) => list.isEmpty
             ? EmptyState(icon: Icons.local_activity, text: l.noStamps, action: l.findRestaurant, onAction: () => context.go('/restaurants'))
             : ListView(padding: const EdgeInsets.all(16), children: [

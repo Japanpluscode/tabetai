@@ -482,5 +482,41 @@
   "qrRegenerate": "Create a new QR code",
   "qrRegenerateWarn": "The old printed QR code will stop working. Use this only if the code was copied or misused. Then print the new poster.",
   "qrRegenerated": "New QR code created. Print the new poster.",
-  "qrPrintTip": "Print this and put it at your counter. Customers must be at your restaurant to use it."
+  "qrPrintTip": "Print this and put it at your counter. Customers must be at your restaurant to use it.",
+  "tabNearby": "Nearby",
+  "menuTitle": "MENU",
+  "menuActivate": "Activate Tabetai",
+  "menuActivateSub": "Unlock discounts and stamps",
+  "menuPlan": "Tabetai plan",
+  "menuPlanActive": "Active",
+  "menuUpgrade": "UPGRADE",
+  "menuActive": "ACTIVE",
+  "menuHome": "Home",
+  "menuStamps": "My Stamps",
+  "menuReceipts": "My Receipts",
+  "menuFavourites": "My Favourites",
+  "menuReport": "Monthly Report",
+  "menuNew": "NEW",
+  "menuRate": "Rate the App",
+  "menuShare": "Share the App",
+  "menuSoon": "Coming soon",
+  "homeMorning": "GOOD MORNING",
+  "homeAfternoon": "GOOD AFTERNOON",
+  "homeEvening": "GOOD EVENING",
+  "homeToday": "TODAY",
+  "homeTotalSaved": "ALL TIME TOTAL SAVED",
+  "homeStampsProgress": "STAMP CARDS IN PROGRESS",
+  "homeSeeAll": "See all ›",
+  "homeCouponsReady": "{n, plural, =1{1 coupon ready to use} other{{n} coupons ready to use}}",
+  "homeDiscountToday": "DISCOUNT TODAY",
+  "homeNearest": "NEAREST RESTAURANTS",
+  "homeStampsAt": "{n, plural, =1{1 stamp} other{{n} stamps}}",
+  "errLoad": "Could not load this ({code}). Try again.",
+  "@errLoad": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  }
 }

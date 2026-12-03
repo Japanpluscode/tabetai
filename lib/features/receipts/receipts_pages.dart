@@ -42,7 +42,7 @@ class _ReceiptsPageState extends ConsumerState<ReceiptsPage> {
       ),
       body: visits.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => ErrorRetry(message: l.errNetwork, retry: l.retry, onRetry: () => ref.invalidate(visitsProvider)),
+        error: (e, _) => ErrorRetry(message: loadErrorText(context, e), retry: l.retry, onRetry: () => ref.invalidate(visitsProvider)),
         data: (all) {
           final months = all.map((v) => '${v.createdAt.year}${v.createdAt.month.toString().padLeft(2, '0')}').toSet().toList()..sort((a, b) => b.compareTo(a));
           final list = _month == null ? all : all.where((v) => '${v.createdAt.year}${v.createdAt.month.toString().padLeft(2, '0')}' == _month).toList();
@@ -94,7 +94,7 @@ class ReceiptDetailPage extends ConsumerWidget {
       appBar: AppBar(title: Text(l.receipts)),
       body: v.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => ErrorRetry(message: l.errNetwork, retry: l.retry, onRetry: () => ref.invalidate(visitProvider(id))),
+        error: (e, _) => ErrorRetry(message: loadErrorText(context, e), retry: l.retry, onRetry: () => ref.invalidate(visitProvider(id))),
         data: (v) => ListView(padding: const EdgeInsets.all(16), children: [
           AppCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(v.restaurantName, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20)),

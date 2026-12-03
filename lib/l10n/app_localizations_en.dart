@@ -1168,4 +1168,109 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get qrPrintTip =>
       'Print this and put it at your counter. Customers must be at your restaurant to use it.';
+
+  @override
+  String get tabNearby => 'Nearby';
+
+  @override
+  String get menuTitle => 'MENU';
+
+  @override
+  String get menuActivate => 'Activate Tabetai';
+
+  @override
+  String get menuActivateSub => 'Unlock discounts and stamps';
+
+  @override
+  String get menuPlan => 'Tabetai plan';
+
+  @override
+  String get menuPlanActive => 'Active';
+
+  @override
+  String get menuUpgrade => 'UPGRADE';
+
+  @override
+  String get menuActive => 'ACTIVE';
+
+  @override
+  String get menuHome => 'Home';
+
+  @override
+  String get menuStamps => 'My Stamps';
+
+  @override
+  String get menuReceipts => 'My Receipts';
+
+  @override
+  String get menuFavourites => 'My Favourites';
+
+  @override
+  String get menuReport => 'Monthly Report';
+
+  @override
+  String get menuNew => 'NEW';
+
+  @override
+  String get menuRate => 'Rate the App';
+
+  @override
+  String get menuShare => 'Share the App';
+
+  @override
+  String get menuSoon => 'Coming soon';
+
+  @override
+  String get homeMorning => 'GOOD MORNING';
+
+  @override
+  String get homeAfternoon => 'GOOD AFTERNOON';
+
+  @override
+  String get homeEvening => 'GOOD EVENING';
+
+  @override
+  String get homeToday => 'TODAY';
+
+  @override
+  String get homeTotalSaved => 'ALL TIME TOTAL SAVED';
+
+  @override
+  String get homeStampsProgress => 'STAMP CARDS IN PROGRESS';
+
+  @override
+  String get homeSeeAll => 'See all ›';
+
+  @override
+  String homeCouponsReady(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n coupons ready to use',
+      one: '1 coupon ready to use',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDiscountToday => 'DISCOUNT TODAY';
+
+  @override
+  String get homeNearest => 'NEAREST RESTAURANTS';
+
+  @override
+  String homeStampsAt(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stamps',
+      one: '1 stamp',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errLoad(String code) {
+    return 'Could not load this ($code). Try again.';
+  }
 }

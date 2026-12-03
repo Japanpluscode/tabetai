@@ -1133,4 +1133,97 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get qrPrintTip => 'これを印刷してレジに置いてください。お客様は店内にいる場合のみ利用できます。';
+
+  @override
+  String get tabNearby => '近く';
+
+  @override
+  String get menuTitle => 'メニュー';
+
+  @override
+  String get menuActivate => 'Tabetaiを有効にする';
+
+  @override
+  String get menuActivateSub => '割引とスタンプを使えるようにします';
+
+  @override
+  String get menuPlan => 'Tabetaiプラン';
+
+  @override
+  String get menuPlanActive => '有効';
+
+  @override
+  String get menuUpgrade => 'アップグレード';
+
+  @override
+  String get menuActive => '有効';
+
+  @override
+  String get menuHome => 'ホーム';
+
+  @override
+  String get menuStamps => 'マイスタンプ';
+
+  @override
+  String get menuReceipts => 'マイレシート';
+
+  @override
+  String get menuFavourites => 'お気に入り';
+
+  @override
+  String get menuReport => '月次レポート';
+
+  @override
+  String get menuNew => 'NEW';
+
+  @override
+  String get menuRate => 'アプリを評価';
+
+  @override
+  String get menuShare => 'アプリをシェア';
+
+  @override
+  String get menuSoon => '近日公開';
+
+  @override
+  String get homeMorning => 'おはようございます';
+
+  @override
+  String get homeAfternoon => 'こんにちは';
+
+  @override
+  String get homeEvening => 'こんばんは';
+
+  @override
+  String get homeToday => '今日';
+
+  @override
+  String get homeTotalSaved => 'これまでの節約額';
+
+  @override
+  String get homeStampsProgress => '進行中のスタンプカード';
+
+  @override
+  String get homeSeeAll => 'すべて見る ›';
+
+  @override
+  String homeCouponsReady(num n) {
+    return '$n枚のクーポンが使えます';
+  }
+
+  @override
+  String get homeDiscountToday => '今日の割引';
+
+  @override
+  String get homeNearest => '近くのレストラン';
+
+  @override
+  String homeStampsAt(num n) {
+    return 'スタンプ$n個';
+  }
+
+  @override
+  String errLoad(String code) {
+    return '読み込めませんでした（$code）。もう一度お試しください。';
+  }
 }

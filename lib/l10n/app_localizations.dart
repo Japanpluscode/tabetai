@@ -2269,6 +2269,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Print this and put it at your counter. Customers must be at your restaurant to use it.'**
   String get qrPrintTip;
+
+  /// No description provided for @tabNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby'**
+  String get tabNearby;
+
+  /// No description provided for @menuTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'MENU'**
+  String get menuTitle;
+
+  /// No description provided for @menuActivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate Tabetai'**
+  String get menuActivate;
+
+  /// No description provided for @menuActivateSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock discounts and stamps'**
+  String get menuActivateSub;
+
+  /// No description provided for @menuPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabetai plan'**
+  String get menuPlan;
+
+  /// No description provided for @menuPlanActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get menuPlanActive;
+
+  /// No description provided for @menuUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'UPGRADE'**
+  String get menuUpgrade;
+
+  /// No description provided for @menuActive.
+  ///
+  /// In en, this message translates to:
+  /// **'ACTIVE'**
+  String get menuActive;
+
+  /// No description provided for @menuHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get menuHome;
+
+  /// No description provided for @menuStamps.
+  ///
+  /// In en, this message translates to:
+  /// **'My Stamps'**
+  String get menuStamps;
+
+  /// No description provided for @menuReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'My Receipts'**
+  String get menuReceipts;
+
+  /// No description provided for @menuFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'My Favourites'**
+  String get menuFavourites;
+
+  /// No description provided for @menuReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Report'**
+  String get menuReport;
+
+  /// No description provided for @menuNew.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW'**
+  String get menuNew;
+
+  /// No description provided for @menuRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the App'**
+  String get menuRate;
+
+  /// No description provided for @menuShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the App'**
+  String get menuShare;
+
+  /// No description provided for @menuSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get menuSoon;
+
+  /// No description provided for @homeMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'GOOD MORNING'**
+  String get homeMorning;
+
+  /// No description provided for @homeAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'GOOD AFTERNOON'**
+  String get homeAfternoon;
+
+  /// No description provided for @homeEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'GOOD EVENING'**
+  String get homeEvening;
+
+  /// No description provided for @homeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'TODAY'**
+  String get homeToday;
+
+  /// No description provided for @homeTotalSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'ALL TIME TOTAL SAVED'**
+  String get homeTotalSaved;
+
+  /// No description provided for @homeStampsProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'STAMP CARDS IN PROGRESS'**
+  String get homeStampsProgress;
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all ›'**
+  String get homeSeeAll;
+
+  /// No description provided for @homeCouponsReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 coupon ready to use} other{{n} coupons ready to use}}'**
+  String homeCouponsReady(num n);
+
+  /// No description provided for @homeDiscountToday.
+  ///
+  /// In en, this message translates to:
+  /// **'DISCOUNT TODAY'**
+  String get homeDiscountToday;
+
+  /// No description provided for @homeNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'NEAREST RESTAURANTS'**
+  String get homeNearest;
+
+  /// No description provided for @homeStampsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 stamp} other{{n} stamps}}'**
+  String homeStampsAt(num n);
+
+  /// No description provided for @errLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this ({code}). Try again.'**
+  String errLoad(String code);
 }
 
 class _AppLocalizationsDelegate

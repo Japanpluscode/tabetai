@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/errors.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -24,7 +25,7 @@ class CouponsPage extends ConsumerWidget {
         appBar: AppBar(title: Text(l.coupons), bottom: TabBar(tabs: [Tab(text: l.available), Tab(text: l.used)])),
         body: coupons.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (_, __) => ErrorRetry(message: l.errNetwork, retry: l.retry, onRetry: () => ref.invalidate(couponsProvider)),
+          error: (e, _) => ErrorRetry(message: loadErrorText(context, e), retry: l.retry, onRetry: () => ref.invalidate(couponsProvider)),
           data: (all) {
             final avail = all.where((c) => c.isAvailable).toList();
             final used = all.where((c) => !c.isAvailable).toList();

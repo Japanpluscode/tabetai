@@ -115,11 +115,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/home', builder: (_, __) => const HomePage()),
           GoRoute(path: '/restaurants', builder: (_, __) => const RestaurantsPage()),
           GoRoute(path: '/stamps', builder: (_, __) => const StampsPage()),
-          GoRoute(path: '/profile', builder: (_, __) => const ProfilePage()),
+          GoRoute(path: '/nearby', builder: (_, __) => const NearbyPage()),
         ],
       ),
+      GoRoute(path: '/profile', builder: (_, __) => const ProfilePage()),
       GoRoute(path: '/restaurant/:id', builder: (_, s) => RestaurantDetailPage(id: s.pathParameters['id']!)),
-      GoRoute(path: '/nearby', builder: (_, __) => const NearbyPage()),
       GoRoute(
         path: '/scan',
         builder: (_, s) => ScanFlow(

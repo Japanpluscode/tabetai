@@ -1,35 +1,117 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
+import '../../core/icons.dart';
+import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../services/providers.dart';
 
-/// Side menu. Pages opened from here get ?menu=1 so Back reopens the menu.
-class AppDrawer extends StatelessWidget {
+/// Menu drawer from the mockup. Pages opened from here get ?menu=1 so Back reopens the menu.
+class AppDrawer extends ConsumerWidget {
   const AppDrawer({super.key});
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
-    Widget row(IconData i, String t, String path) => ListTile(
-          leading: Icon(i),
-          title: Text(t),
+    final user = ref.watch(userProvider).valueOrNull;
+    final active = user?.subscribed ?? false;
+    final unrated = (ref.watch(visitsProvider).valueOrNull ?? const []).where((v) => v.canRate).length;
+
+    Widget row(String icon, String title, VoidCallback onTap,
+        {String? sub, bool hi = false, String? tag, int badge = 0, bool gap = false}) {
+      return Padding(
+        padding: EdgeInsets.only(top: gap ? 10 : 0),
+        child: InkWell(
           onTap: () {
             Navigator.of(context).pop();
-            context.push(path);
+            onTap();
           },
-        );
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 13),
+            decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: T.border))),
+            child: Row(children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(color: hi ? T.pinkDim : T.card, borderRadius: BorderRadius.circular(10)),
+                alignment: Alignment.center,
+                child: Icn(icon, size: 18, color: hi ? T.pink : T.muted),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(title,
+                      style: TextStyle(fontSize: 15, fontWeight: hi ? FontWeight.w700 : FontWeight.w500, color: hi ? T.pink : T.ink)),
+                  if (sub != null) Text(sub, style: const TextStyle(fontSize: 11, color: T.muted)),
+                ]),
+              ),
+              if (badge > 0)
+                Container(
+                  constraints: const BoxConstraints(minWidth: 20),
+                  height: 20,
+                  padding: const EdgeInsets.symmetric(horizontal: 5),
+                  decoration: BoxDecoration(color: T.pink, borderRadius: BorderRadius.circular(10)),
+                  alignment: Alignment.center,
+                  child: Text('$badge', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Colors.white)),
+                ),
+              if (hi && tag != null)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(color: T.pink, borderRadius: BorderRadius.circular(6)),
+                  child: Text(tag, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
+                ),
+            ]),
+          ),
+        ),
+      );
+    }
+
     return Drawer(
-      child: SafeArea(
-        child: ListView(children: [
-          const SizedBox(height: 12),
-          row(Icons.receipt_long, l.receipts, '/receipts?menu=1'),
-          row(Icons.confirmation_number_outlined, l.coupons, '/coupons'),
-          row(Icons.emoji_events_outlined, l.badgesTitle, '/badges?menu=1'),
-          row(Icons.notifications_none, l.notifications, '/notifications'),
-          row(Icons.settings_outlined, l.settings, '/settings'),
-          row(Icons.support_agent, l.support, '/support'),
-          row(Icons.description_outlined, l.terms, '/terms'),
-          row(Icons.privacy_tip_outlined, l.privacyPolicy, '/privacy'),
-        ]),
-      ),
+      backgroundColor: Colors.white,
+      width: MediaQuery.of(context).size.width * 0.75,
+      shape: const RoundedRectangleBorder(),
+      child: Column(children: [
+        Container(
+          width: double.infinity,
+          padding: EdgeInsets.fromLTRB(24, MediaQuery.of(context).padding.top + 24, 24, 24),
+          decoration: const BoxDecoration(gradient: T.headerGradient, border: Border(bottom: BorderSide(color: T.border))),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(l.menuTitle,
+                style: const TextStyle(fontSize: 10, color: T.muted, letterSpacing: 2, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 10),
+            Text('tabetai', style: logoStyle(size: 40, color: T.ink)),
+          ]),
+        ),
+        Expanded(
+          child: ListView(padding: EdgeInsets.zero, children: [
+            row(Ic.bolt, active ? l.menuPlan : l.menuActivate,
+                () => ref.read(wallVisibleProvider.notifier).state = true,
+                sub: active ? l.menuPlanActive : l.menuActivateSub,
+                hi: true,
+                tag: active ? l.menuActive : l.menuUpgrade),
+            row(Ic.home, l.menuHome, () => context.go('/home')),
+            row(Ic.stamps, l.menuStamps, () => context.go('/stamps')),
+            row(Ic.receipt, l.menuReceipts, () => context.push('/receipts?menu=1'), badge: unrated),
+            row(Ic.heart, l.menuFavourites, () {
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.menuSoon)));
+            }),
+            row(Ic.trophy, l.badgesTitle, () => context.push('/badges?menu=1')),
+            row(Ic.report, l.menuReport, () => context.push('/report'), hi: true, tag: l.menuNew),
+            row(Ic.gear, l.settings, () => context.push('/settings'), gap: true),
+            row(Ic.star, l.menuRate, () {
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.menuSoon)));
+            }),
+            row(Ic.share, l.menuShare, () => Share.share('Tabetai - eat more, pay less')),
+          ]),
+        ),
+        const SafeArea(
+          top: false,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(24, 16, 24, 8),
+            child: Align(alignment: Alignment.centerLeft, child: Text('Tabetai', style: TextStyle(fontSize: 11, color: T.muted2))),
+          ),
+        ),
+      ]),
     );
   }
 }

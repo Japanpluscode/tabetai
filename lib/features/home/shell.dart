@@ -1,69 +1,103 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/icons.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import 'drawer.dart';
 
-/// Bottom bar: Home, Restaurants, Scan (center), Stamps, Profile.
+/// Bottom bar: Home, Stamps, Scan (raised, pink), Nearby, Restaurants.
 class MainShell extends StatelessWidget {
   final String location;
   final Widget child;
   const MainShell({super.key, required this.location, required this.child});
 
-  int get _index {
-    if (location.startsWith('/restaurants')) return 1;
-    if (location.startsWith('/stamps')) return 3;
-    if (location.startsWith('/profile')) return 4;
-    return 0;
+  String get _active {
+    if (location.startsWith('/restaurants')) return 'restaurants';
+    if (location.startsWith('/nearby')) return 'nearby';
+    if (location.startsWith('/stamps')) return 'stamps';
+    if (location.startsWith('/home')) return 'home';
+    return '';
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    Widget item(int i, IconData icon, String label, String path) => Expanded(
+    final a = _active;
+    Widget tab(String id, String icon, String label, String path,
+        {bool fill = false}) {
+      final on = a == id;
+      return Expanded(
           child: InkWell(
-            onTap: () => context.go(path),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Icon(icon, color: _index == i ? T.orange : T.mute),
-                Text(label,
-                    style: TextStyle(
-                        fontSize: 11, color: _index == i ? T.orange : T.mute)),
-              ]),
-            ),
-          ),
-        );
+        onTap: () => context.go(path),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 2),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Icn(icon, color: on ? T.pink : T.muted, filled: fill && on),
+            const SizedBox(height: 4),
+            Text(label,
+                maxLines: 1,
+                style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w500,
+                    color: on ? T.pink : T.muted)),
+          ]),
+        ),
+      ));
+    }
+
     return Scaffold(
       key: shellKey,
       drawer: const AppDrawer(),
       body: child,
       bottomNavigationBar: Container(
-        color: Colors.white,
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          border: Border(top: BorderSide(color: T.border)),
+          boxShadow: [
+            BoxShadow(
+                color: Color(0x14B4508C), blurRadius: 16, offset: Offset(0, -4))
+          ],
+        ),
         child: SafeArea(
-          // The bar is only as tall as its tallest item (also with large text sizes): without this the
-          // Center holding the Scan button grows to the whole screen and leaves the page no room.
-          child: IntrinsicHeight(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 10, bottom: 8),
             child: Row(children: [
-              item(0, Icons.home_rounded, l.tabHome, '/home'),
-              item(1, Icons.restaurant_rounded, l.tabRestaurants,
-                  '/restaurants'),
+              tab('home', Ic.home, l.tabHome, '/home', fill: true),
+              tab('stamps', Ic.stamps, l.tabStamps, '/stamps'),
               Expanded(
-                child: Center(
-                  child: Transform.translate(
-                    offset: const Offset(0, -10),
-                    child: FloatingActionButton(
-                      heroTag: 'scan',
-                      backgroundColor: T.orange,
-                      foregroundColor: Colors.white,
-                      onPressed: () => context.push('/scan'),
-                      child: const Icon(Icons.qr_code_scanner_rounded),
+                  child: InkWell(
+                onTap: () => context.push('/scan'),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 2),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: T.pink,
+                        borderRadius: BorderRadius.circular(12),
+                        boxShadow: const [
+                          BoxShadow(
+                              color: Color(0x59E8197A),
+                              blurRadius: 10,
+                              offset: Offset(0, 3))
+                        ],
+                      ),
+                      alignment: Alignment.center,
+                      child: const Icn(Ic.scan,
+                          color: Colors.white, size: 22, stroke: 2),
                     ),
-                  ),
+                    const SizedBox(height: 4),
+                    Text(l.tabScan,
+                        style: const TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                            color: T.muted)),
+                  ]),
                 ),
-              ),
-              item(3, Icons.local_activity_rounded, l.tabStamps, '/stamps'),
-              item(4, Icons.person_rounded, l.tabProfile, '/profile'),
+              )),
+              tab('nearby', Ic.pin, l.tabNearby, '/nearby'),
+              tab('restaurants', Ic.fork, l.tabRestaurants, '/restaurants'),
             ]),
           ),
         ),

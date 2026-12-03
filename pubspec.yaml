@@ -33,6 +33,7 @@ dependencies:
   in_app_purchase: ^3.2.0
   flutter_local_notifications: ^17.2.1
   google_fonts: ^6.2.1
+  flutter_svg: ^2.0.10
   path_provider: ^2.1.4
   url_launcher: ^6.3.0
   qr_flutter: ^4.1.0
@@ -52,3 +53,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+  assets:
+    - assets/illustrations/
+    - assets/stamps/

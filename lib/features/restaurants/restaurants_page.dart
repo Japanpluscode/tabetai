@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/errors.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
-import '../../models/models.dart';
 import '../../services/providers.dart';
 import 'restaurant_card.dart';
 
@@ -30,7 +29,7 @@ class _RestaurantsPageState extends ConsumerState<RestaurantsPage> {
       appBar: AppBar(title: Text(l.tabRestaurants)),
       body: rests.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => ErrorRetry(message: errorText(context, AppError('NETWORK')), retry: l.retry, onRetry: () => ref.invalidate(restaurantsProvider)),
+        error: (e, _) => ErrorRetry(message: loadErrorText(context, e), retry: l.retry, onRetry: () => ref.invalidate(restaurantsProvider)),
         data: (all) {
           final cats = all.map((r) => r.category).where((c) => c.isNotEmpty).toSet().toList()..sort();
           final now = jstNow();

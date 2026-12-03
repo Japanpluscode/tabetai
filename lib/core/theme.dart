@@ -2,19 +2,45 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class T {
-  static const orange = Color(0xFFE8197A);
+  static const pink = Color(0xFFE8197A);
+  static const pinkLight = Color(0xFFF050A0);
+  static const pinkDim = Color(0x1AE8197A);
+  static const pinkL = Color(0xFFFDE8F2);
   static const bg = Color(0xFFF7F0F5);
-  static const ink = Color(0xFF241A21);
-  static const mute = Color(0xFF7A6B75);
   static const card = Colors.white;
-  static const green = Color(0xFF1E9E5A);
-  static const red = Color(0xFFD93B3B);
+  static const card2 = Color(0xFFF2E8F0);
+  static const card3 = Color(0xFFEAD8E8);
+  static const border = Color(0x24DC78B4);
+  static const ink = Color(0xFF1A1010);
+  static const muted = Color(0xFF9A6080);
+  static const muted2 = Color(0xFFC8A0C0);
+  static const green = Color(0xFF00A86B);
+  static const greenDim = Color(0x1F00A86B);
+  static const gold = Color(0xFFF5B301);
+  static const error = Color(0xFFC92A2A);
+  static const headerA = Color(0xFFF9D5E8);
+  static const headerB = Color(0xFFEDD5F5);
+  static const track = Color(0xFFEADCE6);
+  // Old names, kept so existing screens keep compiling.
+  static const orange = pink;
+  static const mute = muted;
+  static const red = error;
+
+  static const headerGradient = LinearGradient(
+    begin: Alignment(-0.34, -0.94),
+    end: Alignment(0.34, 0.94),
+    colors: [headerA, headerB],
+  );
 }
+
+/// Logo only: M PLUS Rounded 1c, weight 900, letter-spacing -0.6.
+TextStyle logoStyle({double size = 20, Color color = T.pink}) =>
+    GoogleFonts.mPlusRounded1c(fontSize: size, fontWeight: FontWeight.w900, letterSpacing: -0.6, color: color);
 
 ThemeData buildTheme(Locale locale) {
   final base = ThemeData(
     useMaterial3: true,
-    colorScheme: ColorScheme.fromSeed(seedColor: T.orange, primary: T.orange),
+    colorScheme: ColorScheme.fromSeed(seedColor: T.pink, primary: T.pink, surface: T.bg),
     scaffoldBackgroundColor: T.bg,
   );
   final text = locale.languageCode == 'ja'

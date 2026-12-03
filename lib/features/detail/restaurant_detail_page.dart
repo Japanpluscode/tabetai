@@ -43,7 +43,7 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
     final coupons = ref.watch(couponsProvider).valueOrNull ?? const <Coupon>[];
     return rAsync.when(
       loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
-      error: (e, _) => Scaffold(appBar: AppBar(), body: ErrorRetry(message: l.errNetwork, retry: l.retry, onRetry: () => ref.invalidate(restaurantProvider(widget.id)))),
+      error: (e, _) => Scaffold(appBar: AppBar(), body: ErrorRetry(message: loadErrorText(context, e), retry: l.retry, onRetry: () => ref.invalidate(restaurantProvider(widget.id)))),
       data: (r) {
         final today = r.isDiscountDay(jstNow());
         final my = stamps.where((s) => s.rid == r.id).fold<int>(0, (a, s) => a + s.count);

@@ -382,5 +382,41 @@
   "qrRegenerate": "新しいQRコードを作成",
   "qrRegenerateWarn": "印刷済みの古いQRコードは使えなくなります。コードがコピーされたり悪用された場合のみ実行してください。その後、新しいポスターを印刷してください。",
   "qrRegenerated": "新しいQRコードを作成しました。新しいポスターを印刷してください。",
-  "qrPrintTip": "これを印刷してレジに置いてください。お客様は店内にいる場合のみ利用できます。"
+  "qrPrintTip": "これを印刷してレジに置いてください。お客様は店内にいる場合のみ利用できます。",
+  "tabNearby": "近く",
+  "menuTitle": "メニュー",
+  "menuActivate": "Tabetaiを有効にする",
+  "menuActivateSub": "割引とスタンプを使えるようにします",
+  "menuPlan": "Tabetaiプラン",
+  "menuPlanActive": "有効",
+  "menuUpgrade": "アップグレード",
+  "menuActive": "有効",
+  "menuHome": "ホーム",
+  "menuStamps": "マイスタンプ",
+  "menuReceipts": "マイレシート",
+  "menuFavourites": "お気に入り",
+  "menuReport": "月次レポート",
+  "menuNew": "NEW",
+  "menuRate": "アプリを評価",
+  "menuShare": "アプリをシェア",
+  "menuSoon": "近日公開",
+  "homeMorning": "おはようございます",
+  "homeAfternoon": "こんにちは",
+  "homeEvening": "こんばんは",
+  "homeToday": "今日",
+  "homeTotalSaved": "これまでの節約額",
+  "homeStampsProgress": "進行中のスタンプカード",
+  "homeSeeAll": "すべて見る ›",
+  "homeCouponsReady": "{n}枚のクーポンが使えます",
+  "homeDiscountToday": "今日の割引",
+  "homeNearest": "近くのレストラン",
+  "homeStampsAt": "スタンプ{n}個",
+  "errLoad": "読み込めませんでした（{code}）。もう一度お試しください。",
+  "@errLoad": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  }
 }
