@@ -31,6 +31,14 @@
 - [ ] Make yourself admin: `GOOGLE_CLOUD_PROJECT=<project-id> node tools/set-admin.mjs <your-uid>` (sign out and in after).
 - [ ] Admin screen: sign in with your admin account, open Settings > Applications. It lists pending applications with role, business name, corporate number and licence photo, with Approve and Reject. Other admin actions (`adminHideRating`, `adminResolveReport`, `adminReviewHeldVisit`, `adminSetRestaurantSuspended`) are still functions only. Deploy functions for the new `adminListPendingRestaurants`.
 - [ ] New restaurants stay hidden until approved. The business license photo is at Storage `restaurant-private/<restaurantId>/license.jpg` (readable only in the console).
+- [ ] **Admin portal (later).** These admin features have a function but no screen. Build them in the portal:
+  - Suspend or restore a restaurant (`adminSetRestaurantSuspended`)
+  - Hide a rating (`adminHideRating`)
+  - Customer reports: list and reply (`adminResolveReport`; needs a list function)
+  - Held visits: approve or void (`adminReviewHeldVisit`; needs a list function)
+  - Past applications: approved and rejected list
+  - Search a customer; extend or cancel a subscription; app-wide numbers
+  - Receive and approve restaurant applications (the in-app Settings > Applications screen can be removed then)
 - [ ] Create `config/app` in Firestore (optional; defaults apply without it). See `docs/COST_AND_SETTINGS.md` for every setting, including `geminiModel`.
 
 ## 4. Decisions I need from you
