@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import '../../core/errors.dart';
 import '../../core/jst.dart';
 import '../../core/theme.dart';
@@ -8,7 +9,10 @@ import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/notification_service.dart';
 import '../../services/providers.dart';
+import '../../models/models.dart';
 import '../auth/auth_pages.dart';
+import 'app_widgets.dart';
+import 'restaurant_form.dart' show cuisineLabel;
 import 'owner_discount.dart';
 import 'owner_extra_pages.dart' show ownerTabRequestProvider;
 import 'owner_menu.dart';
@@ -46,7 +50,7 @@ class _OwnerDashboardState extends ConsumerState<OwnerDashboard> {
         final name = r?.name(lang) ?? l.ownerTitle;
         final premium = r?.plan == 'premium';
         if (r != null && (r.status == 'pending' || r.status == 'rejected')) {
-          return OwnerStatusPage(rejected: r.status == 'rejected');
+          return OwnerStatusPage(rejected: r.status == 'rejected', restaurant: r);
         }
         final flagged = (ref.watch(ownerVisitsProvider(id)).valueOrNull ?? const []).where((v) => v.flagged && v.counts).length;
         Widget tab(int i, IconData icon, String label, {int badge = 0}) => Expanded(
@@ -533,56 +537,109 @@ class OwnerReviewsTab extends ConsumerWidget {
 /// Application status: shown instead of the dashboard until the restaurant is approved.
 class OwnerStatusPage extends ConsumerWidget {
   final bool rejected;
-  const OwnerStatusPage({super.key, required this.rejected});
+  final Restaurant? restaurant;
+  const OwnerStatusPage({super.key, required this.rejected, this.restaurant});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
-    final steps = [l.stStep1, l.stStep2, l.stStep3, l.stStep4];
-    final done = rejected ? 1 : 1; // sent; review in progress
+    final r = restaurant;
+    final lang = ref.watch(localeProvider).languageCode;
+    final ref6 = r == null ? '' : 'TB-APP-${(r.id.codeUnits.fold<int>(0, (a, c) => (a * 31 + c) % 100000)).toString().padLeft(5, '0')}';
+    final sent = r?.createdAt == null ? '' : DateFormat.yMMMd(lang).format(r!.createdAt!);
+    final steps = <(String, String)>[
+      (l.stsSent, sent),
+      (l.stsReview, l.stsReviewSub),
+      (l.stsApproved, l.stsApprovedSub),
+      (l.stsLive, l.stsLiveSub),
+    ];
+    const done = 1;
+    final days = (r?.dayPercents.keys.toList() ?? <int>[])..sort((a, b) => (a == 0 ? 7 : a).compareTo(b == 0 ? 7 : b));
+    Widget card(Widget c) => Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+          child: c,
+        );
     return Scaffold(
       backgroundColor: T.bg,
       body: SafeArea(
-        child: ListView(padding: const EdgeInsets.all(20), children: [
-          const SizedBox(height: 20),
+        child: Column(children: [
           Container(
-            width: 72,
-            height: 72,
-            decoration: BoxDecoration(color: T.pinkL, borderRadius: BorderRadius.circular(22)),
-            child: Icon(rejected ? Icons.edit_note_rounded : Icons.hourglass_top_rounded, size: 36, color: T.pink),
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
+            decoration: const BoxDecoration(color: Colors.white, border: Border(bottom: BorderSide(color: T.rLine))),
+            child: Text(l.stsTitle, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
           ),
-          const SizedBox(height: 18),
-          Text(rejected ? l.stNeedsChanges : l.stAppReceived, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, letterSpacing: -.6)),
-          const SizedBox(height: 8),
-          Text(rejected ? l.statusRejected : l.stAppSub, key: const Key('statusBanner'), style: const TextStyle(color: T.muted, fontSize: 15, height: 1.4)),
-          const SizedBox(height: 24),
-          Container(
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
-            child: Column(children: [
-              for (var i = 0; i < steps.length; i++)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  child: Row(children: [
-                    Container(
-                      width: 28,
-                      height: 28,
-                      decoration: BoxDecoration(color: i < done ? T.pink : T.card2, shape: BoxShape.circle),
-                      alignment: Alignment.center,
-                      child: i < done ? const Icon(Icons.check, size: 16, color: Colors.white) : Text('${i + 1}', style: const TextStyle(color: T.muted, fontWeight: FontWeight.w800, fontSize: 12)),
-                    ),
-                    const SizedBox(width: 14),
-                    Text(steps[i], style: TextStyle(fontWeight: i == done ? FontWeight.w900 : FontWeight.w600, fontSize: 15, color: i <= done ? T.ink : T.muted)),
-                  ]),
+          Expanded(
+            child: ListView(padding: const EdgeInsets.all(16), children: [
+              const SizedBox(height: 14),
+              Center(child: Container(width: 68, height: 68, decoration: BoxDecoration(color: rejected ? T.pinkL : T.okL, shape: BoxShape.circle), child: Icon(rejected ? Icons.edit_note_rounded : Icons.check_rounded, size: 32, color: rejected ? T.pink : T.ok))),
+              const SizedBox(height: 14),
+              Text(rejected ? l.stNeedsChanges : l.stsReceived, textAlign: TextAlign.center, style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w900, letterSpacing: -.6)),
+              const SizedBox(height: 6),
+              Text(rejected ? l.statusRejected : l.stsThanks, key: const Key('statusBanner'), textAlign: TextAlign.center, style: const TextStyle(color: T.rMut, fontSize: 13.5)),
+              const SizedBox(height: 18),
+              if (ref6.isNotEmpty)
+                card(Row(children: [
+                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(l.stsRef, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5)),
+                    Text(l.stsKeep, style: const TextStyle(color: T.rMut, fontSize: 12.5)),
+                  ])),
+                  Text(ref6, key: const Key('appRef'), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15.5)),
+                ])),
+              card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(l.stsNext, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5)),
+                const SizedBox(height: 10),
+                for (var i = 0; i < steps.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Container(
+                        width: 24,
+                        height: 24,
+                        decoration: BoxDecoration(color: i < done ? T.ok : Colors.transparent, shape: BoxShape.circle, border: i < done ? null : Border.all(color: T.dotOff, width: 1.5)),
+                        child: i < done ? const Icon(Icons.check, size: 15, color: Colors.white) : null,
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(steps[i].$1, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5)),
+                        if (steps[i].$2.isNotEmpty) Text(steps[i].$2, style: const TextStyle(color: T.rMut, fontSize: 12.5, height: 1.35)),
+                      ])),
+                    ]),
+                  ),
+              ])),
+              card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(l.stsOwnership, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5)),
+                const SizedBox(height: 12),
+                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Container(width: 48, height: 48, decoration: BoxDecoration(color: T.card2, borderRadius: BorderRadius.circular(14)), child: const Icon(Icons.verified_user_outlined, color: T.rMut)),
+                  const SizedBox(width: 14),
+                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(l.stsVerified, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5)),
+                    Text(l.stsVerifiedSub, style: const TextStyle(color: T.rMut, fontSize: 12.5, height: 1.35)),
+                  ])),
+                ]),
+              ])),
+              if (r != null) ...[
+                Padding(padding: const EdgeInsets.fromLTRB(4, 6, 0, 10), child: Text(l.stsPreview, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5))),
+                PagePreview(
+                  name: r.name(lang),
+                  cuisine: r.cuisines.isEmpty ? r.category : [for (final c in r.cuisines) cuisineLabel(context, c)].join(', '),
+                  price: r.priceRange,
+                  chips: [for (final d in days) (r.dayPercents[d]!, dayNames(l, [d]))],
+                  address: r.address,
+                  heroUrl: r.photos.isNotEmpty ? r.photos.first : null,
                 ),
+              ],
+              const SizedBox(height: 16),
+              OutlinedButton(
+                onPressed: () async {
+                  await NotificationService.removeToken();
+                  await ref.read(authServiceProvider).signOut();
+                },
+                child: Text(l.rdLogout),
+              ),
             ]),
-          ),
-          const SizedBox(height: 20),
-          OutlinedButton(
-            onPressed: () async {
-              await NotificationService.removeToken();
-              await ref.read(authServiceProvider).signOut();
-            },
-            child: Text(l.rdLogout),
           ),
         ]),
       ),

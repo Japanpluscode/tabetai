@@ -3447,4 +3447,103 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get apNoPay => 'お支払い情報は不要です';
+
+  @override
+  String get oiHero => '空いている日に、もっとお客様を。手数料は0円。';
+
+  @override
+  String get oiSub => 'Tabetaiで席を埋めているお店の仲間になりましょう。';
+
+  @override
+  String get oiS1 => '加入料';
+
+  @override
+  String get oiS2 => '手数料';
+
+  @override
+  String get oiS3 => '割引の日';
+
+  @override
+  String get oiWhy => 'Tabetaiが選ばれる理由';
+
+  @override
+  String get oiC1T => '空いている日を埋める';
+
+  @override
+  String get oiC1B => '平日を2日選んで、それぞれ割引を設定。お店が一番ほしい日にお客様が来ます。';
+
+  @override
+  String get oiC2T => '無料で参加、手数料なし';
+
+  @override
+  String get oiC2B => '参加は無料。売上は100%お店のもの。お客様ごと・注文ごとの手数料もありません。';
+
+  @override
+  String get oiC3T => '来店をリピーターに';
+
+  @override
+  String get oiC3B => 'スタンプカードと25%クーポンで、またお店に来てもらえます。';
+
+  @override
+  String get oiC4T => '本物のお客様だけ';
+
+  @override
+  String get oiC4B => 'お客様はQRをスキャンして、その場でレシートを撮影。偽の来店もトラブルもありません。';
+
+  @override
+  String get oiApply => '今すぐ無料で申し込む';
+
+  @override
+  String get oiNote => 'お支払い情報は不要です';
+
+  @override
+  String get stsTitle => '申し込みの状況';
+
+  @override
+  String get stsReceived => '申し込みを受け付けました';
+
+  @override
+  String get stsThanks => 'ありがとうございます。結果が出たらメールでお知らせします。';
+
+  @override
+  String get stsRef => '受付番号';
+
+  @override
+  String get stsKeep => 'お問い合わせの際にお伝えください';
+
+  @override
+  String get stsNext => '今後の流れ';
+
+  @override
+  String get stsSent => '申し込み完了';
+
+  @override
+  String get stsReview => '審査中';
+
+  @override
+  String get stsReviewSub => '詳細と書類を確認します · 1〜3営業日';
+
+  @override
+  String get stsApproved => '承認';
+
+  @override
+  String get stsApprovedSub => 'メールが届き、ログインできます';
+
+  @override
+  String get stsLive => '公開';
+
+  @override
+  String get stsLiveSub => 'お客様がTabetaiでお店を見つけられます';
+
+  @override
+  String get stsOwnership => 'オーナー確認';
+
+  @override
+  String get stsVerified => '確認済みオーナー';
+
+  @override
+  String get stsVerifiedSub => '確認中。書類の確認後にバッジが付きます。';
+
+  @override
+  String get stsPreview => 'ページのプレビュー';
 }

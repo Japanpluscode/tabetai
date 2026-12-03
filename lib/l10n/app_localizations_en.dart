@@ -3623,4 +3623,109 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get apNoPay => 'No payment details needed';
+
+  @override
+  String get oiHero => 'More guests on your quiet days. Zero commission.';
+
+  @override
+  String get oiSub => 'Join the restaurants filling their tables with Tabetai.';
+
+  @override
+  String get oiS1 => 'to join';
+
+  @override
+  String get oiS2 => 'commission';
+
+  @override
+  String get oiS3 => 'discount days';
+
+  @override
+  String get oiWhy => 'Why restaurants choose Tabetai';
+
+  @override
+  String get oiC1T => 'Fill your quiet days';
+
+  @override
+  String get oiC1B =>
+      'Pick 2 weekdays and set a discount for each. Customers come on the days you need them most.';
+
+  @override
+  String get oiC2T => 'Free to join, no commission';
+
+  @override
+  String get oiC2B =>
+      'Joining is free. You keep 100% of every sale. No fee per customer, no fee per order.';
+
+  @override
+  String get oiC3T => 'Turn visitors into regulars';
+
+  @override
+  String get oiC3B =>
+      'Stamp cards and 25% coupons give customers a reason to come back to you.';
+
+  @override
+  String get oiC4T => 'Real customers only';
+
+  @override
+  String get oiC4B =>
+      'Customers scan your QR and photograph the bill live. No fake visits, no disputes.';
+
+  @override
+  String get oiApply => 'Apply now, it is free';
+
+  @override
+  String get oiNote => 'No payment details needed';
+
+  @override
+  String get stsTitle => 'Application status';
+
+  @override
+  String get stsReceived => 'Application received';
+
+  @override
+  String get stsThanks => 'Thanks. We will email when we have decided.';
+
+  @override
+  String get stsRef => 'Reference';
+
+  @override
+  String get stsKeep => 'Keep this if you contact us';
+
+  @override
+  String get stsNext => 'What happens next';
+
+  @override
+  String get stsSent => 'Application sent';
+
+  @override
+  String get stsReview => 'Under review';
+
+  @override
+  String get stsReviewSub =>
+      'We check your details and documents · 1 to 3 business days';
+
+  @override
+  String get stsApproved => 'Approved';
+
+  @override
+  String get stsApprovedSub => 'You get an email and can log in';
+
+  @override
+  String get stsLive => 'Go live';
+
+  @override
+  String get stsLiveSub => 'Customers can find you on Tabetai';
+
+  @override
+  String get stsOwnership => 'Ownership';
+
+  @override
+  String get stsVerified => 'Verified owner';
+
+  @override
+  String get stsVerifiedSub =>
+      'Pending. You get the badge once we confirm your documents.';
+
+  @override
+  String get stsPreview => 'Your page preview';
 }

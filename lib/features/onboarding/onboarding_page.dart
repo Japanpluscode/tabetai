@@ -37,23 +37,92 @@ class OwnerOnboardingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    return BenefitsCarousel(
-      illustration: 'restaurant_benefit',
-      kick: [l.rk1, l.rk2, l.rk3, l.rk4, l.rk5],
-      head: [l.rh1, l.rh2, l.rh3, l.rh4, l.rh5],
-      body: [l.rp1, l.rp2, l.rp3, l.rp4, l.rp5],
-      primary: l.rApply,
-      haveText: l.rHaveAcct,
-      loginText: l.bLogIn,
-      fine: l.rFine,
-      onPrimary: () async {
-        await setOnboardingDone();
-        if (context.mounted) context.go('/register?role=owner');
-      },
-      onLogin: () async {
-        await setOnboardingDone();
-        if (context.mounted) context.go('/signin');
-      },
+    Widget stat(String big, String small) => Expanded(
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+            child: Column(children: [
+              Text(big, style: const TextStyle(color: T.pink, fontSize: 24, fontWeight: FontWeight.w900)),
+              const SizedBox(height: 2),
+              Text(small, style: const TextStyle(color: T.rMut, fontSize: 12, fontWeight: FontWeight.w700)),
+            ]),
+          ),
+        );
+    Widget card(String emoji, String title, String body) => Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Container(width: 44, height: 44, alignment: Alignment.center, decoration: BoxDecoration(color: T.pinkL, borderRadius: BorderRadius.circular(14)), child: Text(emoji, style: const TextStyle(fontSize: 22))),
+            const SizedBox(width: 14),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(title, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15.5)),
+              const SizedBox(height: 4),
+              Text(body, style: const TextStyle(color: T.rMut, fontSize: 13.5, height: 1.4)),
+            ])),
+          ]),
+        );
+    return Scaffold(
+      backgroundColor: T.bg,
+      body: Column(children: [
+        Expanded(
+          child: ListView(padding: EdgeInsets.zero, children: [
+            Container(
+              padding: EdgeInsets.fromLTRB(24, MediaQuery.of(context).padding.top + 16, 24, 28),
+              decoration: const BoxDecoration(gradient: T.headerGradient, borderRadius: BorderRadius.vertical(bottom: Radius.circular(32))),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                InkWell(
+                  key: const Key('ownerIntroBack'),
+                  onTap: () => context.canPop() ? context.pop() : context.go('/welcome'),
+                  borderRadius: BorderRadius.circular(12),
+                  child: Container(width: 40, height: 40, decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(12)), child: const Icon(Icons.chevron_left_rounded, color: Colors.white, size: 26)),
+                ),
+                const SizedBox(height: 22),
+                const Text('tabetai', style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w900, letterSpacing: -.8)),
+                const SizedBox(height: 8),
+                Text(l.oiHero, style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w900, height: 1.15, letterSpacing: -.6)),
+                const SizedBox(height: 10),
+                Text(l.oiSub, style: const TextStyle(color: Colors.white, fontSize: 15, height: 1.35)),
+              ]),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+              child: Row(children: [stat('¥0', l.oiS1), const SizedBox(width: 10), stat('0%', l.oiS2), const SizedBox(width: 10), stat('2', l.oiS3)]),
+            ),
+            Padding(padding: const EdgeInsets.fromLTRB(20, 4, 20, 12), child: Text(l.oiWhy, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17))),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(children: [
+                card('📈', l.oiC1T, l.oiC1B),
+                card('🆓', l.oiC2T, l.oiC2B),
+                card('🔁', l.oiC3T, l.oiC3B),
+                card('✅', l.oiC4T, l.oiC4B),
+              ]),
+            ),
+          ]),
+        ),
+        Container(
+          padding: EdgeInsets.fromLTRB(16, 12, 16, MediaQuery.of(context).padding.bottom + 12),
+          decoration: const BoxDecoration(color: Colors.white, border: Border(top: BorderSide(color: T.rLine))),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            SizedBox(
+              width: double.infinity,
+              height: 52,
+              child: ElevatedButton(
+                key: const Key('ownerApply'),
+                style: ElevatedButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)), textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
+                onPressed: () async {
+                  await setOnboardingDone();
+                  if (context.mounted) context.go('/register?role=owner');
+                },
+                child: Text(l.oiApply),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(l.oiNote, style: const TextStyle(color: T.rMut, fontSize: 12.5)),
+          ]),
+        ),
+      ]),
     );
   }
 }

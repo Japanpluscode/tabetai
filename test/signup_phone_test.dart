@@ -121,15 +121,12 @@ void main() {
       expect((await SharedPreferences.getInstance()).getBool('tabetai_onboarding_done'), true);
     });
 
-    testWidgets('restaurant carousel: copy, last slide applies as a restaurant', (t) async {
+    testWidgets('restaurant intro: copy, Apply goes to the owner sign-up', (t) async {
       await pumpRouted(t, const OwnerOnboardingPage(), extraRoutes: ['/register']);
-      expect(find.text('MORE GUESTS'), findsOneWidget);
-      await t.tap(find.byKey(const Key('skip')));
-      await t.pumpAndSettle();
-      expect(find.text('YOU STAY IN CONTROL'), findsOneWidget);
-      expect(find.text('Free · No card needed · About 5 minutes'), findsOneWidget);
-      expect(find.textContaining('Already a partner?', findRichText: true), findsOneWidget);
-      await t.tap(find.text('Apply now, it is free'));
+      expect(find.text('More guests on your quiet days. Zero commission.'), findsOneWidget);
+      expect(find.text('Why restaurants choose Tabetai'), findsOneWidget);
+      expect(find.text('No payment details needed'), findsOneWidget);
+      await t.tap(find.byKey(const Key('ownerApply')));
       await t.pumpAndSettle();
       expect(find.text('AT /register'), findsOneWidget);
       expect(onboardingDone, true, reason: 'otherwise the router sends a new owner back to /welcome');

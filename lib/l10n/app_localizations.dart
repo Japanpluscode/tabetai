@@ -6643,6 +6643,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No payment details needed'**
   String get apNoPay;
+
+  /// No description provided for @oiHero.
+  ///
+  /// In en, this message translates to:
+  /// **'More guests on your quiet days. Zero commission.'**
+  String get oiHero;
+
+  /// No description provided for @oiSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the restaurants filling their tables with Tabetai.'**
+  String get oiSub;
+
+  /// No description provided for @oiS1.
+  ///
+  /// In en, this message translates to:
+  /// **'to join'**
+  String get oiS1;
+
+  /// No description provided for @oiS2.
+  ///
+  /// In en, this message translates to:
+  /// **'commission'**
+  String get oiS2;
+
+  /// No description provided for @oiS3.
+  ///
+  /// In en, this message translates to:
+  /// **'discount days'**
+  String get oiS3;
+
+  /// No description provided for @oiWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why restaurants choose Tabetai'**
+  String get oiWhy;
+
+  /// No description provided for @oiC1T.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill your quiet days'**
+  String get oiC1T;
+
+  /// No description provided for @oiC1B.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick 2 weekdays and set a discount for each. Customers come on the days you need them most.'**
+  String get oiC1B;
+
+  /// No description provided for @oiC2T.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to join, no commission'**
+  String get oiC2T;
+
+  /// No description provided for @oiC2B.
+  ///
+  /// In en, this message translates to:
+  /// **'Joining is free. You keep 100% of every sale. No fee per customer, no fee per order.'**
+  String get oiC2B;
+
+  /// No description provided for @oiC3T.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn visitors into regulars'**
+  String get oiC3T;
+
+  /// No description provided for @oiC3B.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp cards and 25% coupons give customers a reason to come back to you.'**
+  String get oiC3B;
+
+  /// No description provided for @oiC4T.
+  ///
+  /// In en, this message translates to:
+  /// **'Real customers only'**
+  String get oiC4T;
+
+  /// No description provided for @oiC4B.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers scan your QR and photograph the bill live. No fake visits, no disputes.'**
+  String get oiC4B;
+
+  /// No description provided for @oiApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply now, it is free'**
+  String get oiApply;
+
+  /// No description provided for @oiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment details needed'**
+  String get oiNote;
+
+  /// No description provided for @stsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Application status'**
+  String get stsTitle;
+
+  /// No description provided for @stsReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Application received'**
+  String get stsReceived;
+
+  /// No description provided for @stsThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. We will email when we have decided.'**
+  String get stsThanks;
+
+  /// No description provided for @stsRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get stsRef;
+
+  /// No description provided for @stsKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this if you contact us'**
+  String get stsKeep;
+
+  /// No description provided for @stsNext.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens next'**
+  String get stsNext;
+
+  /// No description provided for @stsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Application sent'**
+  String get stsSent;
+
+  /// No description provided for @stsReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get stsReview;
+
+  /// No description provided for @stsReviewSub.
+  ///
+  /// In en, this message translates to:
+  /// **'We check your details and documents · 1 to 3 business days'**
+  String get stsReviewSub;
+
+  /// No description provided for @stsApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get stsApproved;
+
+  /// No description provided for @stsApprovedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You get an email and can log in'**
+  String get stsApprovedSub;
+
+  /// No description provided for @stsLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Go live'**
+  String get stsLive;
+
+  /// No description provided for @stsLiveSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers can find you on Tabetai'**
+  String get stsLiveSub;
+
+  /// No description provided for @stsOwnership.
+  ///
+  /// In en, this message translates to:
+  /// **'Ownership'**
+  String get stsOwnership;
+
+  /// No description provided for @stsVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified owner'**
+  String get stsVerified;
+
+  /// No description provided for @stsVerifiedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending. You get the badge once we confirm your documents.'**
+  String get stsVerifiedSub;
+
+  /// No description provided for @stsPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your page preview'**
+  String get stsPreview;
 }
 
 class _AppLocalizationsDelegate
