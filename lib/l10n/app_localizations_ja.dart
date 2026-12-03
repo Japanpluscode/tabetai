@@ -1325,4 +1325,86 @@ class AppLocalizationsJa extends AppLocalizations {
   String nbKm(Object km) {
     return '$km km';
   }
+
+  @override
+  String get rcptTitle => 'マイレシート';
+
+  @override
+  String get rcptSub => '適用した割引の一覧です。金額に誤りがある場合は、お店にレシートを見せてください。';
+
+  @override
+  String get rcptTotalSaved => '節約合計';
+
+  @override
+  String get rcptVisits => '来店';
+
+  @override
+  String get rcptAll => 'すべて';
+
+  @override
+  String get rcptToRate => '未評価';
+
+  @override
+  String get rcptPaid => 'お支払い';
+
+  @override
+  String get rcptSavedLine => '節約';
+
+  @override
+  String get rcptBillTotal => '会計合計';
+
+  @override
+  String get rcptDiscount => '割引';
+
+  @override
+  String get rcptYourRating => 'あなたの評価';
+
+  @override
+  String get notifSub => 'プッシュ通知でも届きます。';
+
+  @override
+  String get cpnTitle => 'マイクーポン';
+
+  @override
+  String get cpnSub => '同じお店で4スタンプ貯めると届きます。';
+
+  @override
+  String get cpnReady => '使えるクーポン';
+
+  @override
+  String get cpnNext => 'もうすぐ期限';
+
+  @override
+  String cpnDaysLeft(num n) {
+    return 'あと$n日';
+  }
+
+  @override
+  String cpnIn(num n) {
+    return 'あと$n日';
+  }
+
+  @override
+  String get cpnOff => 'OFF';
+
+  @override
+  String get cpnWholeBill => 'お会計全体から';
+
+  @override
+  String get cpnHow => '使い方';
+
+  @override
+  String get cpnStep1 => 'QRコードをスキャン';
+
+  @override
+  String get cpnStep2 => 'レシートを撮影';
+
+  @override
+  String get cpnStep3 => '合計を確認';
+
+  @override
+  String get cpnStep4 => '画面を見せて支払い';
+
+  @override
+  String get cpnNoStamp => 'クーポン利用ではスタンプは付きません';
 }

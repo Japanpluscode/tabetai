@@ -2617,6 +2617,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{km} km'**
   String nbKm(Object km);
+
+  /// No description provided for @rcptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My receipts'**
+  String get rcptTitle;
+
+  /// No description provided for @rcptSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Every discount you applied. Show a receipt to the restaurant if the amount needs fixing.'**
+  String get rcptSub;
+
+  /// No description provided for @rcptTotalSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'TOTAL SAVED'**
+  String get rcptTotalSaved;
+
+  /// No description provided for @rcptVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'VISITS'**
+  String get rcptVisits;
+
+  /// No description provided for @rcptAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get rcptAll;
+
+  /// No description provided for @rcptToRate.
+  ///
+  /// In en, this message translates to:
+  /// **'To rate'**
+  String get rcptToRate;
+
+  /// No description provided for @rcptPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'YOU PAID'**
+  String get rcptPaid;
+
+  /// No description provided for @rcptSavedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'saved'**
+  String get rcptSavedLine;
+
+  /// No description provided for @rcptBillTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill total'**
+  String get rcptBillTotal;
+
+  /// No description provided for @rcptDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get rcptDiscount;
+
+  /// No description provided for @rcptYourRating.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR RATING'**
+  String get rcptYourRating;
+
+  /// No description provided for @notifSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You also get these as push notifications.'**
+  String get notifSub;
+
+  /// No description provided for @cpnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My coupons'**
+  String get cpnTitle;
+
+  /// No description provided for @cpnSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned with 4 stamps at the same restaurant.'**
+  String get cpnSub;
+
+  /// No description provided for @cpnReady.
+  ///
+  /// In en, this message translates to:
+  /// **'READY TO USE'**
+  String get cpnReady;
+
+  /// No description provided for @cpnNext.
+  ///
+  /// In en, this message translates to:
+  /// **'NEXT TO EXPIRE'**
+  String get cpnNext;
+
+  /// No description provided for @cpnDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Today} =1{1 day left} other{{n} days left}}'**
+  String cpnDaysLeft(num n);
+
+  /// No description provided for @cpnIn.
+  ///
+  /// In en, this message translates to:
+  /// **'in {n, plural, =1{1 day} other{{n} days}}'**
+  String cpnIn(num n);
+
+  /// No description provided for @cpnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'OFF'**
+  String get cpnOff;
+
+  /// No description provided for @cpnWholeBill.
+  ///
+  /// In en, this message translates to:
+  /// **'off your whole bill'**
+  String get cpnWholeBill;
+
+  /// No description provided for @cpnHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How to use it'**
+  String get cpnHow;
+
+  /// No description provided for @cpnStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the QR code'**
+  String get cpnStep1;
+
+  /// No description provided for @cpnStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo of your bill'**
+  String get cpnStep2;
+
+  /// No description provided for @cpnStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the total'**
+  String get cpnStep3;
+
+  /// No description provided for @cpnStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the screen and pay'**
+  String get cpnStep4;
+
+  /// No description provided for @cpnNoStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'No new stamp with this coupon'**
+  String get cpnNoStamp;
 }
 
 class _AppLocalizationsDelegate

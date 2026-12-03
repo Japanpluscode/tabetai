@@ -2,7 +2,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'constants.dart';
+import 'icons.dart';
 import 'theme.dart';
+import '../l10n/app_localizations.dart';
 
 class AppCard extends StatelessWidget {
   final Widget child;
@@ -147,4 +149,42 @@ String yen(num v) {
 Timer? debounce(Timer? t, Duration d, VoidCallback f) {
   t?.cancel();
   return Timer(d, f);
+}
+
+/// Mockup page header: "‹ Back", big title, muted sub line. [trailing] sits on the title row.
+class PageHeader extends StatelessWidget {
+  final String title;
+  final String? sub;
+  final VoidCallback? onBack;
+  final Widget? trailing;
+  const PageHeader({super.key, required this.title, this.sub, this.onBack, this.trailing});
+  @override
+  Widget build(BuildContext context) {
+    final back = AppLocalizations.of(context)!.back;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        InkWell(
+          onTap: onBack ?? () => Navigator.of(context).maybePop(),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              const Icn(Ic.back, size: 20, color: T.muted),
+              const SizedBox(width: 6),
+              Text(back, style: const TextStyle(color: T.muted, fontSize: 14)),
+            ]),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+          Expanded(child: Text(title, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, letterSpacing: -.5))),
+          if (trailing != null) trailing!,
+        ]),
+        if (sub != null) ...[
+          const SizedBox(height: 10),
+          Text(sub!, style: const TextStyle(fontSize: 13, color: T.muted, height: 1.4)),
+        ],
+      ]),
+    );
+  }
 }

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import '../../core/errors.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
+import '../../models/models.dart';
 import '../../services/providers.dart';
 import '../home/drawer.dart';
 
@@ -29,55 +31,106 @@ class ReceiptsPage extends ConsumerStatefulWidget {
 }
 
 class _ReceiptsPageState extends ConsumerState<ReceiptsPage> {
-  String? _month; // yyyyMM or null = all
+  bool _toRate = false;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    final lang = ref.watch(localeProvider).languageCode;
     final visits = ref.watch(visitsProvider);
     return Scaffold(
-      appBar: AppBar(
-        leading: BackButton(onPressed: () => backOrMenu(context, widget.fromMenu)),
-        title: Text(l.receipts),
-      ),
-      body: visits.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => ErrorRetry(message: loadErrorText(context, e), retry: l.retry, onRetry: () => ref.invalidate(visitsProvider)),
-        data: (all) {
-          final months = all.map((v) => '${v.createdAt.year}${v.createdAt.month.toString().padLeft(2, '0')}').toSet().toList()..sort((a, b) => b.compareTo(a));
-          final list = _month == null ? all : all.where((v) => '${v.createdAt.year}${v.createdAt.month.toString().padLeft(2, '0')}' == _month).toList();
-          if (all.isEmpty) return EmptyState(icon: Icons.receipt_long, text: l.noReceipts);
-          return Column(children: [
-            SizedBox(
-              height: 48,
-              child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 12), children: [
-                for (final m in months)
-                  Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: ChoiceChip(label: Text('${m.substring(0, 4)}/${m.substring(4)}'), selected: _month == m, onSelected: (v) => setState(() => _month = v ? m : null))),
-              ]),
-            ),
-            Expanded(
-              child: ListView(padding: const EdgeInsets.all(16), children: [
-                for (final v in list)
-                  AppCard(
-                    onTap: () => context.push('/receipt/${v.id}'),
-                    child: Row(children: [
-                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(v.restaurantName, style: const TextStyle(fontWeight: FontWeight.w800)),
-                        Text(_date(v.createdAt), style: const TextStyle(color: T.mute, fontSize: 12)),
-                        const SizedBox(height: 4),
-                        Pill(statusLabel(l, v.status), color: statusColor(v.status)),
-                      ])),
-                      Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                        Text(yen(v.payable), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
-                        Text('-${yen(v.discountAmount)}', style: const TextStyle(color: T.green, fontSize: 12)),
-                        if (v.canRate) Text(l.rate, style: const TextStyle(color: T.orange, fontWeight: FontWeight.w700)) else if (v.rated) Text(l.rated, style: const TextStyle(color: T.mute, fontSize: 12)),
-                      ]),
+      backgroundColor: T.bg,
+      body: SafeArea(
+        child: visits.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => ErrorRetry(message: loadErrorText(context, e), retry: l.retry, onRetry: () => ref.invalidate(visitsProvider)),
+          data: (all) {
+            final ok = all.where((v) => v.status != 'cancelled');
+            final saved = ok.fold<int>(0, (a, v) => a + v.discountAmount);
+            final rateN = all.where((v) => v.canRate).length;
+            final list = _toRate ? all.where((v) => v.canRate).toList() : all;
+            // group by month
+            final groups = <String, List<Visit>>{};
+            for (final v in list) {
+              final j = v.createdAt.toUtc().add(const Duration(hours: 9));
+              groups.putIfAbsent(DateFormat('MMM yyyy', lang).format(j).toUpperCase(), () => []).add(v);
+            }
+            Widget chip(String label, bool on, int n, VoidCallback tap) => Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: InkWell(
+                    onTap: tap,
+                    borderRadius: BorderRadius.circular(20),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                      decoration: BoxDecoration(color: on ? T.pink : Colors.white, borderRadius: BorderRadius.circular(20)),
+                      child: Text('$label  $n', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: on ? Colors.white : T.ink)),
+                    ),
+                  ),
+                );
+            return ListView(padding: const EdgeInsets.only(bottom: 24), children: [
+              PageHeader(title: l.rcptTitle, sub: l.rcptSub, onBack: () => backOrMenu(context, widget.fromMenu)),
+              Container(
+                margin: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+                child: Row(children: [
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(l.rcptTotalSaved, style: const TextStyle(fontSize: 10, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: 1)),
+                      Text(yen(saved), style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: T.pink)),
                     ]),
                   ),
-              ]),
-            ),
-          ]);
-        },
+                  Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                    Text(l.rcptVisits, style: const TextStyle(fontSize: 10, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: 1)),
+                    Text('${ok.length}', style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900)),
+                  ]),
+                ]),
+              ),
+              SizedBox(
+                height: 38,
+                child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 16), children: [
+                  chip(l.rcptAll, !_toRate, all.length, () => setState(() => _toRate = false)),
+                  chip(l.rcptToRate, _toRate, rateN, () => setState(() => _toRate = true)),
+                ]),
+              ),
+              if (all.isEmpty) EmptyState(icon: Icons.receipt_long, text: l.noReceipts),
+              for (final e in groups.entries) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
+                  child: Text(e.key, style: const TextStyle(fontSize: 12, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: 1)),
+                ),
+                for (final v in e.value)
+                  InkWell(
+                    onTap: () => context.push('/receipt/${v.id}'),
+                    child: Container(
+                      margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+                      child: Row(children: [
+                        Expanded(
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Text(v.restaurantName, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                            const SizedBox(height: 2),
+                            Text(_date(v.createdAt), style: const TextStyle(color: T.muted, fontSize: 11)),
+                            const SizedBox(height: 6),
+                            Wrap(spacing: 6, children: [
+                              Pill(statusLabel(l, v.status), color: statusColor(v.status)),
+                              if (v.canRate) Pill(l.rate, color: T.pink) else if (v.rated) Pill(l.rated, color: T.muted),
+                            ]),
+                          ]),
+                        ),
+                        Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                          Text(yen(v.payable), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
+                          Text(yen(v.billTotal), style: const TextStyle(color: T.muted2, fontSize: 11, decoration: TextDecoration.lineThrough)),
+                          Text('-${v.percent}%', style: const TextStyle(color: T.green, fontSize: 12, fontWeight: FontWeight.w800)),
+                        ]),
+                      ]),
+                    ),
+                  ),
+              ],
+            ]);
+          },
+        ),
       ),
     );
   }
@@ -91,33 +144,70 @@ class ReceiptDetailPage extends ConsumerWidget {
     final l = AppLocalizations.of(context)!;
     final v = ref.watch(visitProvider(id));
     return Scaffold(
-      appBar: AppBar(title: Text(l.receipts)),
-      body: v.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => ErrorRetry(message: loadErrorText(context, e), retry: l.retry, onRetry: () => ref.invalidate(visitProvider(id))),
-        data: (v) => ListView(padding: const EdgeInsets.all(16), children: [
-          AppCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(v.restaurantName, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20)),
-            Text(_date(v.createdAt), style: const TextStyle(color: T.mute)),
-            const SizedBox(height: 8),
-            Pill(statusLabel(l, v.status), color: statusColor(v.status)),
-            const Divider(height: 28),
-            _r(l.billBefore, yen(v.billTotal)),
-            _r('${l.youSave} (${v.percent}%)', '-${yen(v.discountAmount)}'),
-            _r(l.youPay, yen(v.payable), bold: true),
-          ])),
-          if (v.canRate) ElevatedButton(onPressed: () => showRateModal(context, ref, v.id), child: Text(l.rate)),
-          if (v.rated) Center(child: Text(l.rated, style: const TextStyle(color: T.mute))),
-          const SizedBox(height: 8),
-          OutlinedButton(onPressed: () => context.push('/report?visit=${v.id}'), child: Text(l.reportProblem)),
-        ]),
+      backgroundColor: T.bg,
+      body: SafeArea(
+        child: v.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => ErrorRetry(message: loadErrorText(context, e), retry: l.retry, onRetry: () => ref.invalidate(visitProvider(id))),
+          data: (v) => ListView(padding: const EdgeInsets.only(bottom: 24), children: [
+            PageHeader(title: l.receipts, onBack: () => context.canPop() ? context.pop() : context.go('/home')),
+            Container(
+              margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)),
+              child: Column(children: [
+                Row(children: [
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(v.restaurantName, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
+                      Text(_date(v.createdAt), style: const TextStyle(color: T.muted, fontSize: 12)),
+                    ]),
+                  ),
+                  Pill(statusLabel(l, v.status), color: statusColor(v.status)),
+                ]),
+                const SizedBox(height: 18),
+                Text(l.rcptPaid, style: const TextStyle(fontSize: 11, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: 1)),
+                Text(yen(v.payable), style: const TextStyle(fontSize: 52, fontWeight: FontWeight.w900, letterSpacing: -1.5)),
+                Text.rich(TextSpan(style: const TextStyle(fontSize: 13, color: T.muted), children: [
+                  TextSpan(text: yen(v.billTotal), style: const TextStyle(decoration: TextDecoration.lineThrough)),
+                  TextSpan(text: ' · ${l.rcptSavedLine} '),
+                  TextSpan(text: yen(v.discountAmount), style: const TextStyle(color: T.green, fontWeight: FontWeight.w800)),
+                  TextSpan(text: ' (${v.percent}%)'),
+                ])),
+                const SizedBox(height: 14),
+                _r(l.rcptBillTotal, yen(v.billTotal)),
+                _r('${l.rcptDiscount} ${v.percent}%', '-${yen(v.discountAmount)}'),
+              ]),
+            ),
+            if (v.canRate)
+              Container(
+                margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)),
+                child: Column(children: [
+                  Text(l.rcptYourRating, style: const TextStyle(fontSize: 11, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: 1)),
+                  const SizedBox(height: 10),
+                  ElevatedButton(onPressed: () => showRateModal(context, ref, v.id), child: Text(l.rate)),
+                ]),
+              ),
+            if (v.rated) Center(child: Text(l.rated, style: const TextStyle(color: T.muted))),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: OutlinedButton(onPressed: () => context.push('/report?visit=${v.id}'), child: Text(l.reportProblem)),
+            ),
+          ]),
+        ),
       ),
     );
   }
 
-  Widget _r(String a, String b, {bool bold = false}) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text(a), Text(b, style: TextStyle(fontWeight: bold ? FontWeight.w900 : FontWeight.w700, fontSize: bold ? 20 : 16))]),
+  Widget _r(String a, String b) => Container(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        decoration: const BoxDecoration(border: Border(top: BorderSide(color: T.border))),
+        child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          Text(a, style: const TextStyle(color: T.muted, fontSize: 14)),
+          Text(b, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+        ]),
       );
 }
 

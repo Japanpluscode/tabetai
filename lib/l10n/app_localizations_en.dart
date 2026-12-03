@@ -1385,4 +1385,100 @@ class AppLocalizationsEn extends AppLocalizations {
   String nbKm(Object km) {
     return '$km km';
   }
+
+  @override
+  String get rcptTitle => 'My receipts';
+
+  @override
+  String get rcptSub =>
+      'Every discount you applied. Show a receipt to the restaurant if the amount needs fixing.';
+
+  @override
+  String get rcptTotalSaved => 'TOTAL SAVED';
+
+  @override
+  String get rcptVisits => 'VISITS';
+
+  @override
+  String get rcptAll => 'All';
+
+  @override
+  String get rcptToRate => 'To rate';
+
+  @override
+  String get rcptPaid => 'YOU PAID';
+
+  @override
+  String get rcptSavedLine => 'saved';
+
+  @override
+  String get rcptBillTotal => 'Bill total';
+
+  @override
+  String get rcptDiscount => 'Discount';
+
+  @override
+  String get rcptYourRating => 'YOUR RATING';
+
+  @override
+  String get notifSub => 'You also get these as push notifications.';
+
+  @override
+  String get cpnTitle => 'My coupons';
+
+  @override
+  String get cpnSub => 'Earned with 4 stamps at the same restaurant.';
+
+  @override
+  String get cpnReady => 'READY TO USE';
+
+  @override
+  String get cpnNext => 'NEXT TO EXPIRE';
+
+  @override
+  String cpnDaysLeft(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days left',
+      one: '1 day left',
+      zero: 'Today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cpnIn(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return 'in $_temp0';
+  }
+
+  @override
+  String get cpnOff => 'OFF';
+
+  @override
+  String get cpnWholeBill => 'off your whole bill';
+
+  @override
+  String get cpnHow => 'How to use it';
+
+  @override
+  String get cpnStep1 => 'Scan the QR code';
+
+  @override
+  String get cpnStep2 => 'Take a photo of your bill';
+
+  @override
+  String get cpnStep3 => 'Check the total';
+
+  @override
+  String get cpnStep4 => 'Show the screen and pay';
+
+  @override
+  String get cpnNoStamp => 'No new stamp with this coupon';
 }
