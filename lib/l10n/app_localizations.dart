@@ -1877,7 +1877,7 @@ abstract class AppLocalizations {
   /// No description provided for @roleManager.
   ///
   /// In en, this message translates to:
-  /// **'Manager (edit and cancel transactions, menu)'**
+  /// **'Manager'**
   String get roleManager;
 
   /// No description provided for @roleStaff.
@@ -3781,6 +3781,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit'**
   String get editLink;
+
+  /// No description provided for @roleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role'**
+  String get roleLabel;
+
+  /// No description provided for @roleOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get roleOwner;
+
+  /// No description provided for @roleRep.
+  ///
+  /// In en, this message translates to:
+  /// **'Authorised representative'**
+  String get roleRep;
+
+  /// No description provided for @bizNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered business name'**
+  String get bizNameLabel;
+
+  /// No description provided for @bizNameNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Business name is required.'**
+  String get bizNameNeeded;
+
+  /// No description provided for @corpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Corporate number (13 digits, optional)'**
+  String get corpLabel;
+
+  /// No description provided for @corpInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The corporate number must have 13 digits.'**
+  String get corpInvalid;
 }
 
 class _AppLocalizationsDelegate

@@ -704,5 +704,13 @@
   "agreeAll": "内容は正確で、利用規約・プライバシーポリシー・パートナー契約（割引の提供を含む）に同意します。",
   "agreeNeeded": "同意してください。",
   "ownershipNeeded": "オーナーまたは代理人であることを確認してください。",
-  "editLink": "編集"
+  "editLink": "編集",
+  "roleLabel": "あなたの役割",
+  "roleOwner": "オーナー",
+  "roleManager": "店長",
+  "roleRep": "正式な代理人",
+  "bizNameLabel": "登録事業者名",
+  "bizNameNeeded": "事業者名を入力してください。",
+  "corpLabel": "法人番号（13桁・任意）",
+  "corpInvalid": "法人番号は13桁で入力してください。"
 }

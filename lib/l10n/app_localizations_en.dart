@@ -957,7 +957,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffPhone => 'Phone number (+81...)';
 
   @override
-  String get roleManager => 'Manager (edit and cancel transactions, menu)';
+  String get roleManager => 'Manager';
 
   @override
   String get roleStaff => 'Staff (view only)';
@@ -2029,4 +2029,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editLink => 'Edit';
+
+  @override
+  String get roleLabel => 'Your role';
+
+  @override
+  String get roleOwner => 'Owner';
+
+  @override
+  String get roleRep => 'Authorised representative';
+
+  @override
+  String get bizNameLabel => 'Registered business name';
+
+  @override
+  String get bizNameNeeded => 'Business name is required.';
+
+  @override
+  String get corpLabel => 'Corporate number (13 digits, optional)';
+
+  @override
+  String get corpInvalid => 'The corporate number must have 13 digits.';
 }

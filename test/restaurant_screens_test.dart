@@ -60,6 +60,8 @@ void main() {
     await tapKey(t, 'addPhoto');
     if (upTo == 4) return;
     await next();
+    await t.enterText(find.byKey(const Key('businessName')), 'Sushi KK');
+    await t.enterText(find.byKey(const Key('corporateNumber')), '1234567890123');
     await tapKey(t, 'addLicense');
     await tapKey(t, 'confirmOwner');
     if (upTo == 5) return;
@@ -84,6 +86,9 @@ void main() {
       expect((d['hours'] as Map).length, 7);
       expect(owner.updates.single['photos'], ['https://x/photo1.jpg']);
       expect(owner.updates.single['licensePath'], 'restaurant-private/newrid/license.jpg');
+      expect(owner.updates.single['ownerRole'], 'owner');
+      expect(owner.updates.single['businessName'], 'Sushi KK');
+      expect(owner.updates.single['corporateNumber'], '1234567890123');
       expect(find.text('OWNER HOME'), findsOneWidget);
     });
 
@@ -112,6 +117,13 @@ void main() {
       await t.pumpAndSettle();
       await tapKey(t, 'regNext');
       await t.pumpAndSettle();
+      await tapKey(t, 'regNext');
+      expect(find.text('Business name is required.'), findsOneWidget);
+      await t.enterText(find.byKey(const Key('businessName')), 'Sushi KK');
+      await t.enterText(find.byKey(const Key('corporateNumber')), '12');
+      await tapKey(t, 'regNext');
+      expect(find.text('The corporate number must have 13 digits.'), findsOneWidget);
+      await t.enterText(find.byKey(const Key('corporateNumber')), '');
       await tapKey(t, 'regNext');
       expect(find.text('Add the license photo'), findsOneWidget);
       await tapKey(t, 'addLicense');

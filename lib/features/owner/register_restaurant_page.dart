@@ -45,6 +45,9 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
         if (_d.days.length != 2) return l.twoDaysNeeded;
         return null;
       case 5:
+        if (_d.businessName.text.trim().isEmpty) return l.bizNameNeeded;
+        final c = _d.corporateNumber.text.trim();
+        if (c.isNotEmpty && !RegExp(r'^\d{13}$').hasMatch(c)) return l.corpInvalid;
         if (_d.license == null) return l.licenseNeeded;
         if (!_confirmOwner) return l.ownershipNeeded;
         return null;
@@ -99,7 +102,7 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
       }
       _d.photoUrls = urls;
       final path = await svc.uploadLicense(_rid!, _d.license!);
-      await svc.updateRestaurant(_rid!, {'photos': urls, 'licensePath': path});
+      await svc.updateRestaurant(_rid!, {'photos': urls, 'licensePath': path, ..._d.toOwnershipUpdate()});
       ref.invalidate(ownerRestaurantIdProvider);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.applicationSent)));
@@ -174,6 +177,22 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
       3 => Column(children: [HoursSection(d: _d, onChanged: ch), DiscountSection(d: _d, onChanged: ch)]),
       4 => PhotosSection(d: _d, onChanged: ch),
       5 => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          sectionTitle(l.stOwnership7),
+          DropdownButtonFormField<String>(
+            key: const Key('ownerRole'),
+            initialValue: _d.ownerRole,
+            decoration: InputDecoration(labelText: l.roleLabel),
+            items: [
+              DropdownMenuItem(value: 'owner', child: Text(l.roleOwner)),
+              DropdownMenuItem(value: 'manager', child: Text(l.roleManager)),
+              DropdownMenuItem(value: 'representative', child: Text(l.roleRep)),
+            ],
+            onChanged: (v) => setState(() => _d.ownerRole = v!),
+          ),
+          const SizedBox(height: 12),
+          TextFormField(key: const Key('businessName'), controller: _d.businessName, decoration: InputDecoration(labelText: l.bizNameLabel)),
+          const SizedBox(height: 12),
+          TextFormField(key: const Key('corporateNumber'), controller: _d.corporateNumber, keyboardType: TextInputType.number, decoration: InputDecoration(labelText: l.corpLabel)),
           LicenseSection(d: _d, onChanged: ch),
           const SizedBox(height: 8),
           Text(l.ownershipHint, style: const TextStyle(color: T.muted, fontSize: 12)),

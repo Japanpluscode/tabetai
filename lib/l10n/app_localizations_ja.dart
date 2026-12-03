@@ -930,7 +930,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get staffPhone => '電話番号(+81...)';
 
   @override
-  String get roleManager => 'マネージャー(取引の修正・取消、メニュー)';
+  String get roleManager => '店長';
 
   @override
   String get roleStaff => 'スタッフ(閲覧のみ)';
@@ -1933,4 +1933,25 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get editLink => '編集';
+
+  @override
+  String get roleLabel => 'あなたの役割';
+
+  @override
+  String get roleOwner => 'オーナー';
+
+  @override
+  String get roleRep => '正式な代理人';
+
+  @override
+  String get bizNameLabel => '登録事業者名';
+
+  @override
+  String get bizNameNeeded => '事業者名を入力してください。';
+
+  @override
+  String get corpLabel => '法人番号（13桁・任意）';
+
+  @override
+  String get corpInvalid => '法人番号は13桁で入力してください。';
 }

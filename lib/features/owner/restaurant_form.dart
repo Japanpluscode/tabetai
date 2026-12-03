@@ -30,6 +30,9 @@ class RestaurantDraft {
   List<String> photoUrls = []; // already uploaded
   List<File> newPhotos = [];
   File? license;
+  String ownerRole = 'owner';
+  final businessName = TextEditingController();
+  final corporateNumber = TextEditingController();
 
   int get photoCount => photoUrls.length + newPhotos.length;
 
@@ -61,6 +64,12 @@ class RestaurantDraft {
         'minPurchase': minPurchase,
       };
 
+  Map<String, dynamic> toOwnershipUpdate() => {
+        'ownerRole': ownerRole,
+        'businessName': businessName.text.trim(),
+        if (corporateNumber.text.trim().isNotEmpty) 'corporateNumber': corporateNumber.text.trim(),
+      };
+
   Map<String, dynamic> toProfileUpdate() => {
         'nameJa': nameJa.text.trim(),
         'nameEn': nameEn.text.trim(),
@@ -78,6 +87,8 @@ class RestaurantDraft {
     nameEn.dispose();
     address.dispose();
     phone.dispose();
+    businessName.dispose();
+    corporateNumber.dispose();
   }
 }
 

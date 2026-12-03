@@ -804,5 +804,13 @@
   "agreeAll": "Everything is accurate, and I accept the Terms, the Privacy Policy and the Partner agreement, including honouring the discount.",
   "agreeNeeded": "Please accept the agreement.",
   "ownershipNeeded": "Please confirm you are the owner or representative.",
-  "editLink": "Edit"
+  "editLink": "Edit",
+  "roleLabel": "Your role",
+  "roleOwner": "Owner",
+  "roleManager": "Manager",
+  "roleRep": "Authorised representative",
+  "bizNameLabel": "Registered business name",
+  "bizNameNeeded": "Business name is required.",
+  "corpLabel": "Corporate number (13 digits, optional)",
+  "corpInvalid": "The corporate number must have 13 digits."
 }
