@@ -3671,7 +3671,7 @@ abstract class AppLocalizations {
   /// No description provided for @rateAppSub.
   ///
   /// In en, this message translates to:
-  /// **'Tap a star to rate us.'**
+  /// **'Tap a star to rate your experience.'**
   String get rateAppSub;
 
   /// No description provided for @rateAppSend.
@@ -4249,6 +4249,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free · No card needed · About 5 minutes'**
   String get rFine;
+
+  /// No description provided for @stNewNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'New restaurants nearby'**
+  String get stNewNearby;
+
+  /// No description provided for @stNewNearbySub.
+  ///
+  /// In en, this message translates to:
+  /// **'When a new partner opens in your area'**
+  String get stNewNearbySub;
+
+  /// No description provided for @stMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly savings report'**
+  String get stMonthly;
+
+  /// No description provided for @stMonthlySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Email summary of what you saved'**
+  String get stMonthlySub;
+
+  /// No description provided for @stUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance units'**
+  String get stUnits;
+
+  /// No description provided for @stUseGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Use GPS location'**
+  String get stUseGps;
+
+  /// No description provided for @stUseGpsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Used only to show nearby restaurants'**
+  String get stUseGpsSub;
+
+  /// No description provided for @stPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalised offers'**
+  String get stPersonal;
+
+  /// No description provided for @stPersonalSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest restaurants based on your visits'**
+  String get stPersonalSub;
+
+  /// No description provided for @stDeleteSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently removes your stamps, coupons and badges'**
+  String get stDeleteSub;
+
+  /// No description provided for @termsOfService.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfService;
+
+  /// No description provided for @logOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logOut;
+
+  /// No description provided for @rateAppSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a rating'**
+  String get rateAppSelect;
+
+  /// No description provided for @rateAppThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you!'**
+  String get rateAppThanks;
+
+  /// No description provided for @allCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get allCategories;
+
+  /// No description provided for @nbTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurants'**
+  String get nbTitle;
+
+  /// No description provided for @nbLegendDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount today'**
+  String get nbLegendDiscount;
+
+  /// No description provided for @nbLegendNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No discount'**
+  String get nbLegendNone;
+
+  /// No description provided for @nbLegendYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get nbLegendYou;
 }
 
 class _AppLocalizationsDelegate

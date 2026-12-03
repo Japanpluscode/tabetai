@@ -52,6 +52,8 @@ class _StampsPageState extends ConsumerState<StampsPage> {
     final lang = ref.watch(localeProvider).languageCode;
     final cards = ref.watch(stampsProvider);
     final coupons = ref.watch(couponsProvider).valueOrNull ?? const <Coupon>[];
+    final rests = ref.watch(restaurantsProvider).valueOrNull ?? const <Restaurant>[];
+    Restaurant? rest(String rid) => rests.where((r) => r.id == rid).firstOrNull;
     final month = DateFormat('MMMM yyyy', lang).format(jstNow());
     return Scaffold(
       backgroundColor: T.bg,
@@ -89,12 +91,16 @@ class _StampsPageState extends ConsumerState<StampsPage> {
                   decoration: BoxDecoration(
                       color: on ? T.pink : Colors.white,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: on ? T.pink : T.border)),
+                      border: Border.all(color: on ? T.pink : T.pinkM)),
                   child: Row(children: [
                     Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: on ? Colors.white : T.ink)),
                     if (n != null) ...[
                       const SizedBox(width: 6),
-                      Text('$n', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: on ? Colors.white : T.pink)),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                        decoration: BoxDecoration(color: on ? Colors.white.withValues(alpha: .25) : T.pinkL, borderRadius: BorderRadius.circular(10)),
+                        child: Text('$n', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: on ? Colors.white : T.pink)),
+                      ),
                     ],
                   ]),
                 ),
@@ -131,6 +137,7 @@ class _StampsPageState extends ConsumerState<StampsPage> {
                   hintText: l.stampsSearch,
                   filled: true,
                   fillColor: Colors.white,
+                  contentPadding: const EdgeInsets.symmetric(vertical: 16),
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
                 ),
               ),
@@ -149,7 +156,7 @@ class _StampsPageState extends ConsumerState<StampsPage> {
             if (readyShown.isNotEmpty) ...[
               _Label(l.stampsCouponsReady),
               SizedBox(
-                height: 210,
+                height: 226,
                 child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 16), children: [
                   for (final c in readyShown)
                     Container(
@@ -157,12 +164,14 @@ class _StampsPageState extends ConsumerState<StampsPage> {
                       margin: const EdgeInsets.only(right: 12),
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                          color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: T.pink.withValues(alpha: .5))),
+                          color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: T.pinkM, width: 1.5)),
                       child: InkWell(
                         onTap: () => context.push('/coupon/${c.id}'),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Row(children: [
-                            Expanded(child: Text(c.restaurantName, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15))),
+                            _Avatar(rest(c.rid)),
+                            const SizedBox(width: 12),
+                            Expanded(child: _Title(c.restaurantName, rest(c.rid)?.category ?? '')),
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                               decoration: BoxDecoration(color: T.pink, borderRadius: BorderRadius.circular(12)),
@@ -199,7 +208,9 @@ class _StampsPageState extends ConsumerState<StampsPage> {
                     onTap: () => context.push('/restaurant/${c.rid}'),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Row(children: [
-                        Expanded(child: Text(c.restaurantName, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15))),
+                        _Avatar(rest(c.rid)),
+                        const SizedBox(width: 12),
+                        Expanded(child: _Title(c.restaurantName, rest(c.rid)?.category ?? '')),
                         Text('${c.count}/${K.stampsForCoupon}', style: const TextStyle(color: T.muted, fontWeight: FontWeight.w700)),
                       ]),
                       const SizedBox(height: 12),
@@ -232,4 +243,30 @@ class _Label extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 10),
         child: Text(text, style: const TextStyle(fontSize: 13, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: .8)),
       );
+}
+
+class _Avatar extends StatelessWidget {
+  final Restaurant? r;
+  const _Avatar(this.r);
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: SizedBox(
+          width: 44,
+          height: 44,
+          child: (r == null || r!.photo.isEmpty)
+              ? Container(color: T.pinkDim)
+              : Image.network(r!.photo, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: T.pinkDim)),
+        ),
+      );
+}
+
+class _Title extends StatelessWidget {
+  final String name, sub;
+  const _Title(this.name, this.sub);
+  @override
+  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+        if (sub.isNotEmpty) Text(sub, style: const TextStyle(fontSize: 12, color: T.muted)),
+      ]);
 }

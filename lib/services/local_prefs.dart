@@ -46,3 +46,49 @@ class CityNotifier extends StateNotifier<String?> {
 }
 
 final cityProvider = StateNotifierProvider<CityNotifier, String?>((_) => CityNotifier());
+
+/// Small on-phone settings: GPS use, personalised offers, distance unit.
+class LocalSettings {
+  final bool gps;
+  final bool personalised;
+  final bool miles;
+  const LocalSettings({this.gps = true, this.personalised = true, this.miles = false});
+  LocalSettings copy({bool? gps, bool? personalised, bool? miles}) =>
+      LocalSettings(gps: gps ?? this.gps, personalised: personalised ?? this.personalised, miles: miles ?? this.miles);
+}
+
+class LocalSettingsNotifier extends StateNotifier<LocalSettings> {
+  LocalSettingsNotifier() : super(const LocalSettings()) {
+    _load();
+  }
+  Future<void> _load() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      state = LocalSettings(
+          gps: p.getBool('s_gps') ?? true, personalised: p.getBool('s_personal') ?? true, miles: p.getBool('s_miles') ?? false);
+    } catch (_) {}
+  }
+
+  Future<void> _save(String k, bool v) async {
+    try {
+      await (await SharedPreferences.getInstance()).setBool(k, v);
+    } catch (_) {}
+  }
+
+  void setGps(bool v) {
+    state = state.copy(gps: v);
+    _save('s_gps', v);
+  }
+
+  void setPersonalised(bool v) {
+    state = state.copy(personalised: v);
+    _save('s_personal', v);
+  }
+
+  void setMiles(bool v) {
+    state = state.copy(miles: v);
+    _save('s_miles', v);
+  }
+}
+
+final localSettingsProvider = StateNotifierProvider<LocalSettingsNotifier, LocalSettings>((_) => LocalSettingsNotifier());

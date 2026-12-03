@@ -8,6 +8,7 @@ import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/export_service.dart';
 import '../../services/notification_service.dart';
+import '../../services/local_prefs.dart';
 import '../../services/providers.dart';
 import '../auth/auth_pages.dart';
 import 'delete_account_dialog.dart';
@@ -50,17 +51,23 @@ class SettingsPage extends ConsumerWidget {
             ]),
           ),
         );
-    Widget toggle(String key, String label, String sub) => item(label,
+    Widget sw(bool v, ValueChanged<bool> f) => Switch(
+        value: v,
+        activeThumbColor: Colors.white,
+        activeTrackColor: T.pink,
+        inactiveTrackColor: const Color(0xFFD9D9D9),
+        inactiveThumbColor: Colors.white,
+        trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+        onChanged: f);
+    Widget toggle(String key, String label, String sub, {bool def = true}) => item(label,
         sub: sub,
-        trailing: Switch(
-          value: (prefs[key] ?? true) as bool,
-          activeThumbColor: Colors.white,
-          activeTrackColor: T.pink,
-          onChanged: (v) {
-            prefs[key] = v;
-            ref.read(repoProvider).updateProfile(notifPrefs: prefs);
-          },
-        ));
+        trailing: sw((prefs[key] ?? def) as bool, (v) {
+          prefs[key] = v;
+          ref.read(repoProvider).updateProfile(notifPrefs: prefs);
+        }));
+    final ls = ref.watch(localSettingsProvider);
+    final city = ref.watch(cityProvider);
+    Widget chev() => const Icon(Icons.chevron_right_rounded, color: T.muted, size: 22);
     Widget seg(String label, bool on, VoidCallback tap) => InkWell(
           onTap: tap,
           borderRadius: BorderRadius.circular(12),
@@ -77,22 +84,31 @@ class SettingsPage extends ConsumerWidget {
           PageHeader(title: l.settings, onBack: () => context.canPop() ? context.pop() : context.go('/home')),
           group(l.stNotifications),
           card([
-            toggle('visits', l.receipts, l.stVisitsSub),
-            toggle('coupons', '${l.coupons} / ${l.stampsTitle}', l.stCouponRemSub),
-            toggle('reminders', l.rate, l.rateTitle),
+            toggle('discount', l.stDiscountAlerts, l.stDiscountAlertsSub),
+            toggle('coupons', l.stCouponRem, l.stCouponRemSub),
+            toggle('nearby', l.stNewNearby, l.stNewNearbySub, def: false),
+            toggle('monthly', l.stMonthly, l.stMonthlySub),
           ]),
           group(l.stPrefs),
           card([
-            item(l.myLocation, onTap: () => context.push('/location')),
             item(l.language,
                 trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                   seg(l.languageEn, locale.languageCode == 'en', () => _setLang(ref, 'en')),
                   const SizedBox(width: 6),
                   seg(l.languageJa, locale.languageCode == 'ja', () => _setLang(ref, 'ja')),
                 ])),
+            item(l.stUnits,
+                trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                  seg('km', !ls.miles, () => ref.read(localSettingsProvider.notifier).setMiles(false)),
+                  const SizedBox(width: 6),
+                  seg('mi', ls.miles, () => ref.read(localSettingsProvider.notifier).setMiles(true)),
+                ])),
+            item(l.myLocation, sub: city, trailing: chev(), onTap: () => context.push('/location')),
           ]),
           group(l.stPrivacy),
           card([
+            item(l.stUseGps, sub: l.stUseGpsSub, trailing: sw(ls.gps, ref.read(localSettingsProvider.notifier).setGps)),
+            item(l.stPersonal, sub: l.stPersonalSub, trailing: sw(ls.personalised, ref.read(localSettingsProvider.notifier).setPersonalised)),
             item(l.downloadData, onTap: () async {
               final messenger = ScaffoldMessenger.of(context);
               try {
@@ -104,18 +120,18 @@ class SettingsPage extends ConsumerWidget {
           ]),
           if (ref.watch(isAdminProvider).valueOrNull == true) ...[group(l.adminTitle), card([item(l.adminTitle, onTap: () => context.push('/admin'))])],
           group(l.stSupport),
-          card([item(l.support, onTap: () => context.push('/support')), item(l.faq, onTap: () => context.push('/faq'))]),
+          card([item(l.reportProblem, trailing: chev(), onTap: () => context.push('/support')), item(l.faq, trailing: chev(), onTap: () => context.push('/faq'))]),
           group(l.stLegal),
-          card([item(l.terms, onTap: () => context.push('/terms')), item(l.privacyPolicy, onTap: () => context.push('/privacy'))]),
+          card([item(l.termsOfService, trailing: chev(), onTap: () => context.push('/terms')), item(l.privacyPolicy, trailing: chev(), onTap: () => context.push('/privacy'))]),
           group(l.stAccount),
           card([
-            item(l.signOut, color: T.error, onTap: () async {
+            item(l.logOut, trailing: chev(), onTap: () async {
               await NotificationService.removeToken();
               await ref.read(authServiceProvider).signOut();
             }),
-            item(l.deleteAccount, color: T.error, onTap: () => showDeleteAccountDialog(context)),
+            item(l.deleteAccount, sub: l.stDeleteSub, color: T.error, trailing: chev(), onTap: () => showDeleteAccountDialog(context)),
           ]),
-          const Padding(padding: EdgeInsets.only(top: 18), child: Center(child: Text('Tabetai 1.0.0', style: TextStyle(fontSize: 11, color: T.muted2)))),
+          const Padding(padding: EdgeInsets.only(top: 18), child: Center(child: Text('Tabetai v1.0', style: TextStyle(fontSize: 11, color: T.muted2)))),
         ]),
       ),
     );

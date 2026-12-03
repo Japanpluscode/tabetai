@@ -130,31 +130,58 @@ Future<void> showRateAppDialog(BuildContext context) {
   return showDialog<void>(
     context: context,
     builder: (ctx) => StatefulBuilder(
-      builder: (ctx, set) => AlertDialog(
-        title: Text(l.rateAppTitle),
-        content: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text(l.rateAppSub, style: const TextStyle(color: T.muted)),
-          const SizedBox(height: 12),
-          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            for (var i = 1; i <= 5; i++)
-              IconButton(
-                onPressed: () => set(() => stars = i),
-                icon: Icon(i <= stars ? Icons.star_rounded : Icons.star_border_rounded, color: T.gold, size: 36),
+      builder: (ctx, set) => Dialog(
+        backgroundColor: Colors.white,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 20),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 18),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Text(l.rateAppTitle, textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, letterSpacing: -.3)),
+            const SizedBox(height: 8),
+            Text(l.rateAppSub, textAlign: TextAlign.center, style: const TextStyle(color: T.muted, fontSize: 13.5)),
+            const SizedBox(height: 22),
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              for (var i = 1; i <= 5; i++)
+                GestureDetector(
+                  key: Key('star_$i'),
+                  onTap: () => set(() => stars = i),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: Icon(i <= stars ? Icons.star_rounded : Icons.star_outline_rounded,
+                        color: i <= stars ? T.gold : const Color(0xFFD9C2CE), size: 40),
+                  ),
+                ),
+            ]),
+            const SizedBox(height: 24),
+            SizedBox(
+              width: double.infinity,
+              height: 52,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: T.pink,
+                  foregroundColor: Colors.white,
+                  disabledBackgroundColor: const Color(0xFFE6E6E6),
+                  disabledForegroundColor: Colors.white,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                ),
+                onPressed: stars == 0
+                    ? null
+                    : () async {
+                        Navigator.pop(ctx);
+                        await launchUrl(Uri.parse('https://play.google.com/store/apps/details?id=com.tabetaiapp.app'), mode: LaunchMode.externalApplication);
+                      },
+                child: Text(stars == 0 ? l.rateAppSelect : l.rateAppSend, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
               ),
+            ),
+            const SizedBox(height: 10),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(l.rateAppLater, style: const TextStyle(color: T.muted, fontWeight: FontWeight.w600)),
+            ),
           ]),
-        ]),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.rateAppLater)),
-          ElevatedButton(
-            onPressed: stars == 0
-                ? null
-                : () async {
-                    Navigator.pop(ctx);
-                    await launchUrl(Uri.parse('https://play.google.com/store/apps/details?id=com.tabetaiapp.app'), mode: LaunchMode.externalApplication);
-                  },
-            child: Text(l.rateAppSend),
-          ),
-        ],
+        ),
       ),
     ),
   );

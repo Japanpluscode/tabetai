@@ -2174,4 +2174,61 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rFine => '無料 · カード不要 · 約5分';
+
+  @override
+  String get stNewNearby => '近くの新しいお店';
+
+  @override
+  String get stNewNearbySub => 'お近くに新しい提携店ができたとき';
+
+  @override
+  String get stMonthly => '月間節約レポート';
+
+  @override
+  String get stMonthlySub => '節約額のまとめをメールでお届け';
+
+  @override
+  String get stUnits => '距離の単位';
+
+  @override
+  String get stUseGps => 'GPSを使う';
+
+  @override
+  String get stUseGpsSub => '近くのお店の表示にのみ使います';
+
+  @override
+  String get stPersonal => 'おすすめのパーソナライズ';
+
+  @override
+  String get stPersonalSub => '利用履歴をもとにお店を提案します';
+
+  @override
+  String get stDeleteSub => 'スタンプ、クーポン、バッジが完全に削除されます';
+
+  @override
+  String get termsOfService => '利用規約';
+
+  @override
+  String get logOut => 'ログアウト';
+
+  @override
+  String get rateAppSelect => '評価を選んでください';
+
+  @override
+  String get rateAppThanks => 'ありがとうございます！';
+
+  @override
+  String get allCategories => 'すべてのカテゴリ';
+
+  @override
+  String get nbTitle => 'レストラン';
+
+  @override
+  String get nbLegendDiscount => '本日割引';
+
+  @override
+  String get nbLegendNone => '割引なし';
+
+  @override
+  String get nbLegendYou => '現在地';
 }

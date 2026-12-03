@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import '../../core/jst.dart';
 import '../../core/errors.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
@@ -51,7 +53,7 @@ class NotificationsPage extends ConsumerWidget {
                               decoration: BoxDecoration(
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(18),
-                                  border: Border.all(color: n.read ? T.border : T.pink.withValues(alpha: .3))),
+                                  border: Border.all(color: n.read ? T.border : T.pinkM)),
                               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                 Container(
                                   width: 44,
@@ -65,6 +67,8 @@ class NotificationsPage extends ConsumerWidget {
                                     Text(n.title, style: TextStyle(fontWeight: n.read ? FontWeight.w600 : FontWeight.w800, fontSize: 14)),
                                     const SizedBox(height: 2),
                                     Text(n.body, style: const TextStyle(color: T.muted, fontSize: 12.5, height: 1.35)),
+                                    const SizedBox(height: 6),
+                                    Text(_when(context, n.createdAt), style: const TextStyle(color: T.muted2, fontSize: 11)),
                                   ]),
                                 ),
                                 if (!n.read)
@@ -84,6 +88,14 @@ class NotificationsPage extends ConsumerWidget {
         ]),
       ),
     );
+  }
+
+  static String _when(BuildContext context, DateTime d) {
+    final l = AppLocalizations.of(context)!;
+    final now = jstNow();
+    final j = d.toUtc().add(const Duration(hours: 9));
+    if (j.year == now.year && j.month == now.month && j.day == now.day) return l.rdToday;
+    return DateFormat('MMM d', Localizations.localeOf(context).languageCode).format(j);
   }
 
   static IconData _icon(String t) => switch (t) {

@@ -410,7 +410,7 @@
   "menuMore": "Restaurant menu",
   "inviteStaff": "Invite staff",
   "staffPhone": "Phone number (+81...)",
-  "roleManager": "Manager (edit and cancel transactions, menu)",
+  "roleManager": "Manager",
   "roleStaff": "Staff (view only)",
   "staffAdded": "Staff added",
   "staffInvited": "Invite saved. It starts when they sign up.",
@@ -785,11 +785,17 @@
   "favEmptySub": "Tap the heart on a restaurant to save it here.",
   "myLocation": "My location",
   "rateAppTitle": "Enjoying Tabetai?",
-  "rateAppSub": "Tap a star to rate us.",
+  "rateAppSub": "Tap a star to rate your experience.",
   "rateAppSend": "Rate on the store",
   "rateAppLater": "Not now",
   "regStepOf": "Step {n} of 7",
-  "@regStepOf": {"placeholders": {"n": {"type": "int"}}},
+  "@regStepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "regNext": "Continue",
   "stAccount7": "Account",
   "stRestaurant7": "Restaurant",
@@ -807,7 +813,6 @@
   "editLink": "Edit",
   "roleLabel": "Your role",
   "roleOwner": "Owner",
-  "roleManager": "Manager",
   "roleRep": "Authorised representative",
   "bizNameLabel": "Registered business name",
   "bizNameNeeded": "Business name is required.",
@@ -836,9 +841,30 @@
   "planYourMenu": "Your menu",
   "planManageMenu": "Manage menu",
   "planCurrentPlan": "Current plan",
-  "@planItemsIncluded": {"placeholders": {"n": {"type": "int"}}},
-  "@planItemsUsed": {"placeholders": {"used": {"type": "int"}, "max": {"type": "int"}}},
-  "@planPremiumNoLimit": {"placeholders": {"n": {"type": "int"}}},
+  "@planItemsIncluded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@planItemsUsed": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@planPremiumNoLimit": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "rdStampsGiven": "Stamps given",
   "planBuyTitle": "Get unlimited dishes",
   "planMonthly": "Monthly",
@@ -886,5 +912,24 @@
   "rp5": "Track visits, sales and reviews, correct any amount and export a monthly report. Applying takes about 5 minutes.",
   "rApply": "Apply now, it is free",
   "rHaveAcct": "Already a partner?",
-  "rFine": "Free · No card needed · About 5 minutes"
+  "rFine": "Free · No card needed · About 5 minutes",
+  "stNewNearby": "New restaurants nearby",
+  "stNewNearbySub": "When a new partner opens in your area",
+  "stMonthly": "Monthly savings report",
+  "stMonthlySub": "Email summary of what you saved",
+  "stUnits": "Distance units",
+  "stUseGps": "Use GPS location",
+  "stUseGpsSub": "Used only to show nearby restaurants",
+  "stPersonal": "Personalised offers",
+  "stPersonalSub": "Suggest restaurants based on your visits",
+  "stDeleteSub": "Permanently removes your stamps, coupons and badges",
+  "termsOfService": "Terms of Service",
+  "logOut": "Log out",
+  "rateAppSelect": "Select a rating",
+  "rateAppThanks": "Thank you!",
+  "allCategories": "All categories",
+  "nbTitle": "Restaurants",
+  "nbLegendDiscount": "Discount today",
+  "nbLegendNone": "No discount",
+  "nbLegendYou": "You"
 }

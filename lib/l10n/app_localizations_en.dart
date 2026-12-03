@@ -1968,7 +1968,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rateAppTitle => 'Enjoying Tabetai?';
 
   @override
-  String get rateAppSub => 'Tap a star to rate us.';
+  String get rateAppSub => 'Tap a star to rate your experience.';
 
   @override
   String get rateAppSend => 'Rate on the store';
@@ -2283,4 +2283,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rFine => 'Free · No card needed · About 5 minutes';
+
+  @override
+  String get stNewNearby => 'New restaurants nearby';
+
+  @override
+  String get stNewNearbySub => 'When a new partner opens in your area';
+
+  @override
+  String get stMonthly => 'Monthly savings report';
+
+  @override
+  String get stMonthlySub => 'Email summary of what you saved';
+
+  @override
+  String get stUnits => 'Distance units';
+
+  @override
+  String get stUseGps => 'Use GPS location';
+
+  @override
+  String get stUseGpsSub => 'Used only to show nearby restaurants';
+
+  @override
+  String get stPersonal => 'Personalised offers';
+
+  @override
+  String get stPersonalSub => 'Suggest restaurants based on your visits';
+
+  @override
+  String get stDeleteSub =>
+      'Permanently removes your stamps, coupons and badges';
+
+  @override
+  String get termsOfService => 'Terms of Service';
+
+  @override
+  String get logOut => 'Log out';
+
+  @override
+  String get rateAppSelect => 'Select a rating';
+
+  @override
+  String get rateAppThanks => 'Thank you!';
+
+  @override
+  String get allCategories => 'All categories';
+
+  @override
+  String get nbTitle => 'Restaurants';
+
+  @override
+  String get nbLegendDiscount => 'Discount today';
+
+  @override
+  String get nbLegendNone => 'No discount';
+
+  @override
+  String get nbLegendYou => 'You';
 }

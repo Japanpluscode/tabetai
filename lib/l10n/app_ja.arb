@@ -310,7 +310,7 @@
   "menuMore": "店舗メニュー",
   "inviteStaff": "スタッフを招待",
   "staffPhone": "電話番号(+81...)",
-  "roleManager": "マネージャー(取引の修正・取消、メニュー)",
+  "roleManager": "店長",
   "roleStaff": "スタッフ(閲覧のみ)",
   "staffAdded": "スタッフを追加しました",
   "staffInvited": "招待を保存しました。登録後に有効になります。",
@@ -689,7 +689,13 @@
   "rateAppSend": "ストアで評価する",
   "rateAppLater": "あとで",
   "regStepOf": "ステップ {n} / 7",
-  "@regStepOf": {"placeholders": {"n": {"type": "int"}}},
+  "@regStepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "regNext": "次へ",
   "stAccount7": "アカウント",
   "stRestaurant7": "お店の情報",
@@ -707,7 +713,6 @@
   "editLink": "編集",
   "roleLabel": "あなたの役割",
   "roleOwner": "オーナー",
-  "roleManager": "店長",
   "roleRep": "正式な代理人",
   "bizNameLabel": "登録事業者名",
   "bizNameNeeded": "事業者名を入力してください。",
@@ -736,9 +741,30 @@
   "planYourMenu": "あなたのメニュー",
   "planManageMenu": "メニューを管理",
   "planCurrentPlan": "現在のプラン",
-  "@planItemsIncluded": {"placeholders": {"n": {"type": "int"}}},
-  "@planItemsUsed": {"placeholders": {"used": {"type": "int"}, "max": {"type": "int"}}},
-  "@planPremiumNoLimit": {"placeholders": {"n": {"type": "int"}}},
+  "@planItemsIncluded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@planItemsUsed": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@planPremiumNoLimit": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "rdStampsGiven": "付与したスタンプ",
   "planBuyTitle": "メニュー数を無制限に",
   "planMonthly": "月額",
@@ -786,5 +812,24 @@
   "rp5": "来店数・売上・レビューを確認し、金額の訂正や月次レポートの出力もできます。申し込みは約5分です。",
   "rApply": "今すぐ無料で申し込む",
   "rHaveAcct": "すでにパートナーですか？",
-  "rFine": "無料 · カード不要 · 約5分"
+  "rFine": "無料 · カード不要 · 約5分",
+  "stNewNearby": "近くの新しいお店",
+  "stNewNearbySub": "お近くに新しい提携店ができたとき",
+  "stMonthly": "月間節約レポート",
+  "stMonthlySub": "節約額のまとめをメールでお届け",
+  "stUnits": "距離の単位",
+  "stUseGps": "GPSを使う",
+  "stUseGpsSub": "近くのお店の表示にのみ使います",
+  "stPersonal": "おすすめのパーソナライズ",
+  "stPersonalSub": "利用履歴をもとにお店を提案します",
+  "stDeleteSub": "スタンプ、クーポン、バッジが完全に削除されます",
+  "termsOfService": "利用規約",
+  "logOut": "ログアウト",
+  "rateAppSelect": "評価を選んでください",
+  "rateAppThanks": "ありがとうございます！",
+  "allCategories": "すべてのカテゴリ",
+  "nbTitle": "レストラン",
+  "nbLegendDiscount": "本日割引",
+  "nbLegendNone": "割引なし",
+  "nbLegendYou": "現在地"
 }

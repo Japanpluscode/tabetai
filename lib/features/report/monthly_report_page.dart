@@ -139,7 +139,10 @@ class _MonthlyReportPageState extends ConsumerState<MonthlyReportPage> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                     decoration: BoxDecoration(color: T.pinkL, borderRadius: BorderRadius.circular(10), border: Border.all(color: T.pinkM)),
-                    child: Text('${v.percent}% ${l.rstOff}', style: const TextStyle(color: T.pink, fontSize: 11, fontWeight: FontWeight.w800)),
+                    child: Text.rich(TextSpan(children: [
+                      TextSpan(text: '${v.percent}% ', style: const TextStyle(color: T.pink, fontSize: 11, fontWeight: FontWeight.w800)),
+                      TextSpan(text: l.rstOff, style: TextStyle(color: T.pink.withValues(alpha: .7), fontSize: 9.5, fontWeight: FontWeight.w700)),
+                    ])),
                   ),
                 ]),
               ),
