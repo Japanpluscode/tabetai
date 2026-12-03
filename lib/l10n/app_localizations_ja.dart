@@ -2063,4 +2063,61 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get planPending => 'お支払いを確認しました。まもなくプレミアムが反映されます。';
+
+  @override
+  String get bk1 => 'お得に外食';
+
+  @override
+  String get bh1 => '毎回のお会計が最大**25%オフ**';
+
+  @override
+  String get bp1 => '近くのお店で本物の割引。行く前に、いくら節約できるかがわかります。';
+
+  @override
+  String get bk2 => '行く前にチェック';
+
+  @override
+  String get bh2 => '**あなたに合う曜日**に割引';
+
+  @override
+  String get bp2 => 'お店ごとに割引の曜日が決まっています。今日を確認して、先の予定も立てて、うっかり払いすぎを防ぎましょう。';
+
+  @override
+  String get bk3 => '通うほどお得';
+
+  @override
+  String get bh3 => 'スタンプ4つで**25%クーポン**';
+
+  @override
+  String get bp3 => '来店ごとにスタンプが1つ。同じお店で4つ貯めると、いつでも使えるクーポンがもらえます。';
+
+  @override
+  String get bk4 => 'かんたん3ステップ';
+
+  @override
+  String get bh4 => 'スキャン。撮影。**節約。**';
+
+  @override
+  String get bp4 => 'コードの入力も、アプリの切り替えも不要。テーブルで数秒で終わります。';
+
+  @override
+  String get bk5 => '貯まるのが見える';
+
+  @override
+  String get bh5 => '**節約額がどんどん増える**';
+
+  @override
+  String get bp5 => '毎月の節約額を確認して、バッジを集めましょう。無料アカウントを作って、次の食事から始めましょう。';
+
+  @override
+  String get bCreate => '無料アカウントを作成';
+
+  @override
+  String get bHaveAcct => 'すでにアカウントをお持ちですか？';
+
+  @override
+  String get bLogIn => 'ログイン';
+
+  @override
+  String get bFine => '登録無料 · 約1分で完了';
 }

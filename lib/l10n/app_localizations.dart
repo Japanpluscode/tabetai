@@ -4027,6 +4027,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment received. Your Premium will appear in a moment.'**
   String get planPending;
+
+  /// No description provided for @bk1.
+  ///
+  /// In en, this message translates to:
+  /// **'EAT OUT FOR LESS'**
+  String get bk1;
+
+  /// No description provided for @bh1.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to **25% off** your bill, every visit'**
+  String get bh1;
+
+  /// No description provided for @bp1.
+  ///
+  /// In en, this message translates to:
+  /// **'Real discounts at real restaurants near you. See exactly what you save before you go.'**
+  String get bp1;
+
+  /// No description provided for @bk2.
+  ///
+  /// In en, this message translates to:
+  /// **'KNOW BEFORE YOU GO'**
+  String get bk2;
+
+  /// No description provided for @bh2.
+  ///
+  /// In en, this message translates to:
+  /// **'Discounts on the **days that fit you**'**
+  String get bh2;
+
+  /// No description provided for @bp2.
+  ///
+  /// In en, this message translates to:
+  /// **'Every restaurant picks its discount days. Check today, plan ahead, and never overpay by accident.'**
+  String get bp2;
+
+  /// No description provided for @bk3.
+  ///
+  /// In en, this message translates to:
+  /// **'LOYALTY THAT PAYS'**
+  String get bk3;
+
+  /// No description provided for @bh3.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect 4 stamps. Get a **25% coupon**'**
+  String get bh3;
+
+  /// No description provided for @bp3.
+  ///
+  /// In en, this message translates to:
+  /// **'Every visit earns a stamp. Four at one restaurant unlock a coupon you can use any day.'**
+  String get bp3;
+
+  /// No description provided for @bk4.
+  ///
+  /// In en, this message translates to:
+  /// **'SIMPLE AS 1-2-3'**
+  String get bk4;
+
+  /// No description provided for @bh4.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan. Snap. **Save.**'**
+  String get bh4;
+
+  /// No description provided for @bp4.
+  ///
+  /// In en, this message translates to:
+  /// **'No codes to type, no apps to juggle. It takes seconds at the table.'**
+  String get bp4;
+
+  /// No description provided for @bk5.
+  ///
+  /// In en, this message translates to:
+  /// **'WATCH IT ADD UP'**
+  String get bk5;
+
+  /// No description provided for @bh5.
+  ///
+  /// In en, this message translates to:
+  /// **'See your **savings grow**'**
+  String get bh5;
+
+  /// No description provided for @bp5.
+  ///
+  /// In en, this message translates to:
+  /// **'Track what you save every month and unlock badges along the way. Create your free account and start with your next meal.'**
+  String get bp5;
+
+  /// No description provided for @bCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create free account'**
+  String get bCreate;
+
+  /// No description provided for @bHaveAcct.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get bHaveAcct;
+
+  /// No description provided for @bLogIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get bLogIn;
+
+  /// No description provided for @bFine.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to sign up · Takes about a minute'**
+  String get bFine;
 }
 
 class _AppLocalizationsDelegate

@@ -100,26 +100,34 @@ void main() {
 
     testWidgets('after the last slide: sign-up, and it is remembered as done', (t) async {
       await pumpRouted(t, const OnboardingPage(), extraRoutes: ['/register', '/signin']);
+      expect(find.text('EAT OUT FOR LESS'), findsOneWidget);
       for (var i = 0; i < 4; i++) {
         await t.tap(find.text('Next'));
         await t.pumpAndSettle();
       }
-      await t.tap(find.text('Get started'));
+      expect(find.text('WATCH IT ADD UP'), findsOneWidget);
+      expect(find.text('Free to sign up · Takes about a minute'), findsOneWidget);
+      await t.tap(find.text('Create free account'));
       await t.pumpAndSettle();
       expect(find.text('AT /register'), findsOneWidget);
       expect(onboardingDone, true);
       expect((await SharedPreferences.getInstance()).getBool('tabetai_onboarding_done'), true);
     });
 
-    testWidgets('Skip does the same', (t) async {
+    testWidgets('Skip jumps to the last slide (and is hidden there)', (t) async {
       await pumpRouted(t, const OnboardingPage(), extraRoutes: ['/register']);
-      await t.tap(find.text('Skip'));
+      await t.tap(find.byKey(const Key('skip')));
       await t.pumpAndSettle();
-      expect(find.text('AT /register'), findsOneWidget);
+      expect(find.text('WATCH IT ADD UP'), findsOneWidget);
+      expect(find.text('Create free account'), findsOneWidget);
+      expect(find.byKey(const Key('skip')), findsNothing);
     });
 
-    testWidgets('"I already have an account" goes to sign-in', (t) async {
+    testWidgets('Log in goes to sign-in (last slide only)', (t) async {
       await pumpRouted(t, const OnboardingPage(), extraRoutes: ['/signin']);
+      expect(find.byKey(const Key('haveAccount')), findsNothing);
+      await t.tap(find.byKey(const Key('skip')));
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('haveAccount')));
       await t.pumpAndSettle();
       expect(find.text('AT /signin'), findsOneWidget);

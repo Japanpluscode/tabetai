@@ -2162,4 +2162,66 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get planPending =>
       'Payment received. Your Premium will appear in a moment.';
+
+  @override
+  String get bk1 => 'EAT OUT FOR LESS';
+
+  @override
+  String get bh1 => 'Up to **25% off** your bill, every visit';
+
+  @override
+  String get bp1 =>
+      'Real discounts at real restaurants near you. See exactly what you save before you go.';
+
+  @override
+  String get bk2 => 'KNOW BEFORE YOU GO';
+
+  @override
+  String get bh2 => 'Discounts on the **days that fit you**';
+
+  @override
+  String get bp2 =>
+      'Every restaurant picks its discount days. Check today, plan ahead, and never overpay by accident.';
+
+  @override
+  String get bk3 => 'LOYALTY THAT PAYS';
+
+  @override
+  String get bh3 => 'Collect 4 stamps. Get a **25% coupon**';
+
+  @override
+  String get bp3 =>
+      'Every visit earns a stamp. Four at one restaurant unlock a coupon you can use any day.';
+
+  @override
+  String get bk4 => 'SIMPLE AS 1-2-3';
+
+  @override
+  String get bh4 => 'Scan. Snap. **Save.**';
+
+  @override
+  String get bp4 =>
+      'No codes to type, no apps to juggle. It takes seconds at the table.';
+
+  @override
+  String get bk5 => 'WATCH IT ADD UP';
+
+  @override
+  String get bh5 => 'See your **savings grow**';
+
+  @override
+  String get bp5 =>
+      'Track what you save every month and unlock badges along the way. Create your free account and start with your next meal.';
+
+  @override
+  String get bCreate => 'Create free account';
+
+  @override
+  String get bHaveAcct => 'Already have an account?';
+
+  @override
+  String get bLogIn => 'Log in';
+
+  @override
+  String get bFine => 'Free to sign up · Takes about a minute';
 }
