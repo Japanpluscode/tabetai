@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import '../../core/constants.dart';
+import '../../core/router.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/paywall_service.dart';
@@ -202,8 +203,8 @@ class _PaywallBodyState extends ConsumerState<_PaywallBody> {
             Text(l.renewalText, textAlign: TextAlign.center, style: const TextStyle(fontSize: 11, color: T.muted, height: 1.5)),
             Wrap(alignment: WrapAlignment.center, children: [
               TextButton(onPressed: () => ref.read(paywallServiceProvider).restore(), child: Text(l.restore)),
-              TextButton(onPressed: () {}, child: Text(l.terms)),
-              TextButton(onPressed: () {}, child: Text(l.privacyPolicy)),
+              TextButton(onPressed: () => _legal(ref, '/terms'), child: Text(l.terms)),
+              TextButton(onPressed: () => _legal(ref, '/privacy'), child: Text(l.privacyPolicy)),
               TextButton(onPressed: widget.onNotNow, child: Text(l.notNow)),
             ]),
           ]),
@@ -211,4 +212,10 @@ class _PaywallBodyState extends ConsumerState<_PaywallBody> {
       ]),
     );
   }
+}
+
+/// The paywall is an overlay: close it, then open the page on top of the app.
+void _legal(WidgetRef ref, String path) {
+  ref.read(wallVisibleProvider.notifier).state = false;
+  ref.read(routerProvider).push(path);
 }

@@ -151,7 +151,7 @@ class ProfilePage extends ConsumerWidget {
               clipBehavior: Clip.antiAlias,
               child: Column(children: [
                 if (user != null && user.phone.isEmpty) row(Icons.phone_iphone, l.verifyPhoneRow, () => context.push('/verify-phone')),
-                row(Icons.favorite_border, l.menuFavourites, () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.menuSoon)))),
+                row(Icons.favorite_border, l.menuFavourites, () => context.push('/favourites')),
                 row(Icons.description_outlined, l.menuReport, () => context.push('/monthly')),
                 row(Icons.edit_outlined, l.editProfile, () => context.push('/profile/edit')),
                 row(Icons.translate, l.language, () => context.push('/settings'), trailing: ref.watch(localeProvider).languageCode == 'ja' ? l.languageJa : l.languageEn),
