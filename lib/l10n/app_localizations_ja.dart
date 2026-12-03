@@ -1407,4 +1407,98 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cpnNoStamp => 'クーポン利用ではスタンプは付きません';
+
+  @override
+  String get bdgCurrent => '現在のバッジ';
+
+  @override
+  String bdgSaved(Object amount) {
+    return '$amount 節約';
+  }
+
+  @override
+  String get bdgNext => '次のバッジ';
+
+  @override
+  String bdgToGo(Object amount) {
+    return 'あと$amount';
+  }
+
+  @override
+  String get bdgAll => 'すべてのバッジ（10）';
+
+  @override
+  String get bdgEarned => '獲得';
+
+  @override
+  String get bdgLocked => '未獲得';
+
+  @override
+  String get bdgTag => '現在';
+
+  @override
+  String get mrTitle => '月次レポート';
+
+  @override
+  String get mrSub => '割引の履歴';
+
+  @override
+  String get mrExport => 'エクスポート';
+
+  @override
+  String get mrSavedMonth => '今月の節約額';
+
+  @override
+  String get mrVisits => '来店';
+
+  @override
+  String get mrDiscount => '割引';
+
+  @override
+  String get prfCouponsUsed => '使用クーポン';
+
+  @override
+  String get prfStampsTotal => 'スタンプ合計';
+
+  @override
+  String get prfRestaurants => 'お店';
+
+  @override
+  String get prfTotalSaved => '節約合計';
+
+  @override
+  String get prfNextBadge => '次のバッジ';
+
+  @override
+  String get stNotifications => '通知';
+
+  @override
+  String get stDiscountAlerts => '割引日のお知らせ';
+
+  @override
+  String get stDiscountAlertsSub => 'お気に入りのお店が今日割引のとき';
+
+  @override
+  String get stCouponRem => 'クーポンのリマインド';
+
+  @override
+  String get stCouponRemSub => 'クーポンの期限前';
+
+  @override
+  String get stVisitsSub => 'レシートと評価';
+
+  @override
+  String get stPrefs => '設定';
+
+  @override
+  String get stPrivacy => 'プライバシー';
+
+  @override
+  String get stAccount => 'アカウント';
+
+  @override
+  String get stSupport => 'サポート';
+
+  @override
+  String get stLegal => '法的情報';
 }

@@ -96,7 +96,7 @@ class AppDrawer extends ConsumerWidget {
               ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.menuSoon)));
             }),
             row(Ic.trophy, l.badgesTitle, () => context.push('/badges?menu=1')),
-            row(Ic.report, l.menuReport, () => context.push('/report'), hi: true, tag: l.menuNew),
+            row(Ic.report, l.menuReport, () => context.push('/monthly'), hi: true, tag: l.menuNew),
             row(Ic.gear, l.settings, () => context.push('/settings'), gap: true),
             row(Ic.star, l.menuRate, () {
               ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.menuSoon)));

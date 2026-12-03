@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../core/avatars.dart';
+import '../../core/badges.dart';
 import '../../core/constants.dart';
 import '../../core/errors.dart';
 import '../../core/icons.dart';
@@ -131,7 +132,11 @@ class HomePage extends ConsumerWidget {
                           ),
                         ]),
                       ),
-                      const Icn(Ic.trophy, size: 56, color: T.gold, stroke: 1.6),
+                      Column(mainAxisSize: MainAxisSize.min, children: [
+                        BadgeMedal(badgeDefs[currentBadgeIndex(saved)], size: 72),
+                        const SizedBox(height: 4),
+                        Text(badgeDefs[currentBadgeIndex(saved)].name, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: badgeDefs[currentBadgeIndex(saved)].ink)),
+                      ]),
                     ]),
                   ),
                   if (inProgress.isNotEmpty) ...[

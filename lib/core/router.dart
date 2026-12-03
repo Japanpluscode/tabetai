@@ -13,6 +13,7 @@ import '../features/home/home_page.dart';
 import '../features/auth/verify_device_page.dart';
 import '../features/auth/verify_phone_page.dart';
 import '../features/home/shell.dart';
+import '../features/report/monthly_report_page.dart';
 import '../features/notifications/notifications_page.dart';
 import '../features/onboarding/onboarding_page.dart';
 import '../features/owner/owner_pages.dart';
@@ -140,6 +141,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/privacy', builder: (_, __) => const LegalPage(privacy: true)),
       GoRoute(path: '/faq', builder: (_, __) => const FaqPage()),
       GoRoute(path: '/support', builder: (_, __) => const SupportPage()),
+      GoRoute(path: '/monthly', builder: (_, __) => const MonthlyReportPage()),
       GoRoute(path: '/report', builder: (_, s) => ReportPage(visitId: s.uri.queryParameters['visit'])),
       GoRoute(path: '/owner', builder: (_, __) => const OwnerDashboard()),
       GoRoute(path: '/owner/register', builder: (_, __) => const RegisterRestaurantPage()),

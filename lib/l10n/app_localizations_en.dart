@@ -1481,4 +1481,99 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cpnNoStamp => 'No new stamp with this coupon';
+
+  @override
+  String get bdgCurrent => 'CURRENT BADGE';
+
+  @override
+  String bdgSaved(Object amount) {
+    return '$amount saved';
+  }
+
+  @override
+  String get bdgNext => 'NEXT BADGE';
+
+  @override
+  String bdgToGo(Object amount) {
+    return '$amount to go';
+  }
+
+  @override
+  String get bdgAll => 'ALL 10 BADGES';
+
+  @override
+  String get bdgEarned => 'earned';
+
+  @override
+  String get bdgLocked => 'locked';
+
+  @override
+  String get bdgTag => 'CURRENT';
+
+  @override
+  String get mrTitle => 'Monthly Report';
+
+  @override
+  String get mrSub => 'Your discount history';
+
+  @override
+  String get mrExport => 'Export';
+
+  @override
+  String get mrSavedMonth => 'SAVED THIS MONTH';
+
+  @override
+  String get mrVisits => 'VISITS';
+
+  @override
+  String get mrDiscount => 'discount';
+
+  @override
+  String get prfCouponsUsed => 'COUPONS USED';
+
+  @override
+  String get prfStampsTotal => 'STAMPS TOTAL';
+
+  @override
+  String get prfRestaurants => 'RESTAURANTS';
+
+  @override
+  String get prfTotalSaved => 'TOTAL SAVED';
+
+  @override
+  String get prfNextBadge => 'NEXT BADGE';
+
+  @override
+  String get stNotifications => 'NOTIFICATIONS';
+
+  @override
+  String get stDiscountAlerts => 'Discount day alerts';
+
+  @override
+  String get stDiscountAlertsSub =>
+      'When a favourite restaurant has a discount today';
+
+  @override
+  String get stCouponRem => 'Coupon reminders';
+
+  @override
+  String get stCouponRemSub => 'Before a coupon expires';
+
+  @override
+  String get stVisitsSub => 'Receipts and ratings';
+
+  @override
+  String get stPrefs => 'PREFERENCES';
+
+  @override
+  String get stPrivacy => 'PRIVACY';
+
+  @override
+  String get stAccount => 'ACCOUNT';
+
+  @override
+  String get stSupport => 'SUPPORT';
+
+  @override
+  String get stLegal => 'LEGAL';
 }

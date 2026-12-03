@@ -2773,6 +2773,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No new stamp with this coupon'**
   String get cpnNoStamp;
+
+  /// No description provided for @bdgCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'CURRENT BADGE'**
+  String get bdgCurrent;
+
+  /// No description provided for @bdgSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} saved'**
+  String bdgSaved(Object amount);
+
+  /// No description provided for @bdgNext.
+  ///
+  /// In en, this message translates to:
+  /// **'NEXT BADGE'**
+  String get bdgNext;
+
+  /// No description provided for @bdgToGo.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to go'**
+  String bdgToGo(Object amount);
+
+  /// No description provided for @bdgAll.
+  ///
+  /// In en, this message translates to:
+  /// **'ALL 10 BADGES'**
+  String get bdgAll;
+
+  /// No description provided for @bdgEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'earned'**
+  String get bdgEarned;
+
+  /// No description provided for @bdgLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'locked'**
+  String get bdgLocked;
+
+  /// No description provided for @bdgTag.
+  ///
+  /// In en, this message translates to:
+  /// **'CURRENT'**
+  String get bdgTag;
+
+  /// No description provided for @mrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Report'**
+  String get mrTitle;
+
+  /// No description provided for @mrSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your discount history'**
+  String get mrSub;
+
+  /// No description provided for @mrExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get mrExport;
+
+  /// No description provided for @mrSavedMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'SAVED THIS MONTH'**
+  String get mrSavedMonth;
+
+  /// No description provided for @mrVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'VISITS'**
+  String get mrVisits;
+
+  /// No description provided for @mrDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'discount'**
+  String get mrDiscount;
+
+  /// No description provided for @prfCouponsUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'COUPONS USED'**
+  String get prfCouponsUsed;
+
+  /// No description provided for @prfStampsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'STAMPS TOTAL'**
+  String get prfStampsTotal;
+
+  /// No description provided for @prfRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'RESTAURANTS'**
+  String get prfRestaurants;
+
+  /// No description provided for @prfTotalSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'TOTAL SAVED'**
+  String get prfTotalSaved;
+
+  /// No description provided for @prfNextBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'NEXT BADGE'**
+  String get prfNextBadge;
+
+  /// No description provided for @stNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'NOTIFICATIONS'**
+  String get stNotifications;
+
+  /// No description provided for @stDiscountAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount day alerts'**
+  String get stDiscountAlerts;
+
+  /// No description provided for @stDiscountAlertsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'When a favourite restaurant has a discount today'**
+  String get stDiscountAlertsSub;
+
+  /// No description provided for @stCouponRem.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon reminders'**
+  String get stCouponRem;
+
+  /// No description provided for @stCouponRemSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Before a coupon expires'**
+  String get stCouponRemSub;
+
+  /// No description provided for @stVisitsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts and ratings'**
+  String get stVisitsSub;
+
+  /// No description provided for @stPrefs.
+  ///
+  /// In en, this message translates to:
+  /// **'PREFERENCES'**
+  String get stPrefs;
+
+  /// No description provided for @stPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'PRIVACY'**
+  String get stPrivacy;
+
+  /// No description provided for @stAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'ACCOUNT'**
+  String get stAccount;
+
+  /// No description provided for @stSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'SUPPORT'**
+  String get stSupport;
+
+  /// No description provided for @stLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'LEGAL'**
+  String get stLegal;
 }
 
 class _AppLocalizationsDelegate
