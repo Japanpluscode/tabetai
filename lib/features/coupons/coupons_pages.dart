@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import '../../core/errors.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
@@ -97,61 +98,100 @@ class _CouponsPageState extends ConsumerState<CouponsPage> {
   }
 }
 
-class _CouponTile extends StatelessWidget {
+class _CouponTile extends ConsumerWidget {
   final Coupon c;
   final bool past;
   const _CouponTile({required this.c, required this.past});
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
+    final lang = ref.watch(localeProvider).languageCode;
+    final r = (ref.watch(restaurantsProvider).valueOrNull ?? const <Restaurant>[]).where((x) => x.id == c.rid).firstOrNull;
     final days = c.expiresAt.difference(DateTime.now()).inDays;
     final frac = (days / 30).clamp(0.0, 1.0);
     final color = past ? T.muted : (days <= 7 ? T.error : T.green);
+    final until = l.cpnUntil(DateFormat(lang == 'ja' ? 'M/d' : 'MMM d', lang).format(c.expiresAt.toUtc().add(const Duration(hours: 9))));
+    Widget notch(bool top) => Positioned(
+          left: 112 - 8,
+          top: top ? -8 : null,
+          bottom: top ? null : -8,
+          child: Container(width: 16, height: 16, decoration: const BoxDecoration(color: T.bg, shape: BoxShape.circle)),
+        );
     return InkWell(
       onTap: () => context.push('/coupon/${c.id}'),
       child: Container(
         margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         height: 104,
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: const [BoxShadow(color: Color(0x0FE8197A), blurRadius: 12, offset: Offset(0, 3))],
+        ),
         clipBehavior: Clip.antiAlias,
-        child: Row(children: [
-          Container(
-            width: 112,
-            decoration: BoxDecoration(
-              gradient: past
-                  ? const LinearGradient(colors: [T.muted2, T.muted])
-                  : const LinearGradient(colors: [T.pink, T.pinkLight], begin: Alignment.topCenter, end: Alignment.bottomCenter),
-            ),
-            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Text.rich(TextSpan(children: [
-                TextSpan(text: '${c.percent}', style: const TextStyle(fontSize: 38, fontWeight: FontWeight.w900, color: Colors.white)),
-                const TextSpan(text: '%', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Colors.white)),
-              ])),
-              Text(l.cpnOff, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 12, letterSpacing: 1.5)),
-            ]),
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                Text(c.restaurantName, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
-                Text(l.cpnWholeBill, style: const TextStyle(color: T.muted, fontSize: 12)),
-                const SizedBox(height: 10),
-                Row(children: [
-                  Expanded(
-                    child: Text(past ? (c.status == 'used' ? l.used : l.expired) : l.cpnDaysLeft(days),
-                        style: TextStyle(color: color, fontWeight: FontWeight.w800, fontSize: 12)),
-                  ),
-                  Text(_d(c.expiresAt), style: const TextStyle(color: T.muted, fontSize: 11)),
-                ]),
-                const SizedBox(height: 4),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(3),
-                  child: LinearProgressIndicator(value: past ? 0 : frac, minHeight: 4, color: color, backgroundColor: T.card2),
-                ),
+        child: Stack(children: [
+          Row(children: [
+            Container(
+              width: 112,
+              decoration: BoxDecoration(
+                gradient: past
+                    ? const LinearGradient(colors: [Color(0xFFC9C0C5), Color(0xFFB8AEB4)])
+                    : const LinearGradient(colors: [T.pink, T.pinkLight], begin: Alignment.topCenter, end: Alignment.bottomCenter),
+              ),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Text.rich(TextSpan(children: [
+                  TextSpan(text: '${c.percent}', style: const TextStyle(fontSize: 38, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: -1)),
+                  const TextSpan(text: '%', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Colors.white)),
+                ])),
+                Text(l.cpnOff, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 12, letterSpacing: 1.5)),
               ]),
             ),
-          ),
+            Expanded(
+              child: Opacity(
+                opacity: past ? .7 : 1,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+                    Row(children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: SizedBox(
+                          width: 38,
+                          height: 38,
+                          child: (r == null || r.photo.isEmpty)
+                              ? Container(color: T.pinkDim)
+                              : Image.network(r.photo, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: T.pinkDim)),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text(c.restaurantName, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                          Text([if (r != null && r.category.isNotEmpty) r.category, l.cpnWholeBill].join(' · '),
+                              maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: T.muted, fontSize: 12)),
+                        ]),
+                      ),
+                    ]),
+                    const SizedBox(height: 8),
+                    if (past)
+                      Text(c.status == 'used' ? l.cpnRedeemed : l.expired, style: const TextStyle(color: T.muted, fontWeight: FontWeight.w800, fontSize: 12))
+                    else ...[
+                      Row(children: [
+                        Expanded(child: Text(l.cpnDaysLeft(days), style: TextStyle(color: color, fontWeight: FontWeight.w800, fontSize: 12))),
+                        Text(until, style: const TextStyle(color: T.muted, fontSize: 11)),
+                      ]),
+                      const SizedBox(height: 4),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(3),
+                        child: LinearProgressIndicator(value: frac, minHeight: 4, color: color, backgroundColor: T.card2),
+                      ),
+                    ],
+                  ]),
+                ),
+              ),
+            ),
+          ]),
+          notch(true),
+          notch(false),
         ]),
       ),
     );

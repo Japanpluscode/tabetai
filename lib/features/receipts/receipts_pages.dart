@@ -144,80 +144,139 @@ class ReceiptDetailPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
+    final lang = ref.watch(localeProvider).languageCode;
     final v = ref.watch(visitProvider(id));
+    final rests = ref.watch(restaurantsProvider).valueOrNull ?? const <Restaurant>[];
+    Widget label(String t) => Padding(
+          padding: const EdgeInsets.fromLTRB(22, 8, 20, 8),
+          child: Text(t, style: const TextStyle(fontSize: 12, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: 1)),
+        );
     return Scaffold(
       backgroundColor: T.bg,
       body: SafeArea(
         child: v.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => ErrorRetry(message: loadErrorText(context, e), retry: l.retry, onRetry: () => ref.invalidate(visitProvider(id))),
-          data: (v) => ListView(padding: const EdgeInsets.only(bottom: 24), children: [
-            PageHeader(title: l.receipts, onBack: () => context.canPop() ? context.pop() : context.go('/home')),
-            Container(
-              margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)),
-              child: Column(children: [
-                Row(children: [
-                  Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(v.restaurantName, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
-                      Text(_date(v.createdAt), style: const TextStyle(color: T.muted, fontSize: 12)),
-                    ]),
-                  ),
-                  Pill(statusLabel(l, v.status), color: statusColor(v.status)),
-                ]),
-                const SizedBox(height: 18),
-                Text(l.rcptPaid, style: const TextStyle(fontSize: 11, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: 1)),
-                Text(yen(v.payable), style: const TextStyle(fontSize: 52, fontWeight: FontWeight.w900, letterSpacing: -1.5)),
-                Text.rich(TextSpan(style: const TextStyle(fontSize: 13, color: T.muted), children: [
-                  TextSpan(text: yen(v.billTotal), style: const TextStyle(decoration: TextDecoration.lineThrough)),
-                  TextSpan(text: ' · ${l.rcptSavedLine} '),
-                  TextSpan(text: yen(v.discountAmount), style: const TextStyle(color: T.green, fontWeight: FontWeight.w800)),
-                  TextSpan(text: ' (${v.percent}%)'),
-                ])),
-                const SizedBox(height: 14),
-                _r(l.rcptBillTotal, yen(v.billTotal)),
-                _r('${l.rcptDiscount} ${v.percent}%', '-${yen(v.discountAmount)}'),
-              ]),
-            ),
-            _BillPhoto(visitId: v.id),
-            if (v.canRate)
+          data: (v) {
+            final photo = rests.where((r) => r.id == v.rid).firstOrNull?.photo ?? '';
+            final j = v.createdAt.toUtc().add(const Duration(hours: 9));
+            final when = '${DateFormat('MMM d, yyyy', lang).format(j)} · ${DateFormat('HH:mm').format(j)}';
+            final (pillText, pillBg, pillFg) = v.status == 'cancelled'
+                ? (l.statusCancelled, const Color(0xFFFDE4E4), T.red)
+                : v.status == 'edited'
+                    ? (l.statusEdited, const Color(0xFFFFF0D6), const Color(0xFFB86E00))
+                    : v.needsReview
+                        ? (l.txReview, const Color(0xFFFFF0D6), const Color(0xFFB86E00))
+                        : (l.rcptVerified, const Color(0xFFE4F6EC), T.green);
+            final how = v.flags.contains('no_bill') ? l.rcptNoBill : (v.flags.contains('manual_amount') ? l.rcptManual : l.rcptAi);
+            Widget row(String a, String b, {bool first = false}) => Container(
+                  padding: const EdgeInsets.symmetric(vertical: 13),
+                  decoration: BoxDecoration(border: Border(top: BorderSide(color: first ? T.border : const Color(0xFFF1E6EC)))),
+                  child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    Text(a, style: const TextStyle(color: T.muted, fontSize: 14)),
+                    Text(b, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+                  ]),
+                );
+            return ListView(padding: const EdgeInsets.only(bottom: 24), children: [
+              const PageHeader(title: ''),
               Container(
                 margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)),
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: const [BoxShadow(color: Color(0x14E8197A), blurRadius: 20, offset: Offset(0, 6))],
+                ),
                 child: Column(children: [
-                  Text(l.rcptYourRating, style: const TextStyle(fontSize: 11, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: 1)),
-                  const SizedBox(height: 10),
-                  ElevatedButton(onPressed: () => showRateModal(context, ref, v.id), child: Text(l.rate)),
+                  Row(children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: SizedBox(
+                        width: 48,
+                        height: 48,
+                        child: photo.isEmpty ? Container(color: T.pinkDim) : Image.network(photo, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: T.pinkDim)),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(v.restaurantName, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
+                        Text(when, style: const TextStyle(color: T.muted, fontSize: 12)),
+                      ]),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                      decoration: BoxDecoration(color: pillBg, borderRadius: BorderRadius.circular(12)),
+                      child: Text(pillText, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: pillFg)),
+                    ),
+                  ]),
+                  const SizedBox(height: 18),
+                  Text(l.rcptPaid, style: const TextStyle(fontSize: 11, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: 1)),
+                  Text(yen(v.payable), style: const TextStyle(fontSize: 52, fontWeight: FontWeight.w900, letterSpacing: -1.5)),
+                  Text.rich(TextSpan(style: const TextStyle(fontSize: 13, color: T.muted), children: [
+                    TextSpan(text: yen(v.billTotal), style: const TextStyle(decoration: TextDecoration.lineThrough)),
+                    TextSpan(text: ' · ${l.rcptSavedLine} '),
+                    TextSpan(text: yen(v.discountAmount), style: const TextStyle(color: T.green, fontWeight: FontWeight.w800)),
+                    TextSpan(text: ' (${v.percent}%)'),
+                  ])),
+                  const SizedBox(height: 16),
+                  row(l.rcptBillTotal, yen(v.billTotal), first: true),
+                  row('${l.rcptDiscount} ${v.percent}%', '−${yen(v.discountAmount)}'),
+                  row(l.rcptHow, how),
+                  row(l.rcptNumber, receiptCode(v.id, j)),
                 ]),
               ),
-            if (v.rated) Center(child: Text(l.rated, style: const TextStyle(color: T.muted))),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: OutlinedButton(onPressed: () => context.push('/report?visit=${v.id}'), child: Text(l.reportProblem)),
-            ),
-          ]),
+              if (v.canRate || v.rated) ...[
+                label(l.rcptYourRating),
+                Container(
+                  margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  padding: const EdgeInsets.fromLTRB(18, 20, 18, 16),
+                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)),
+                  child: Column(children: [
+                    Text(v.rated ? l.rated : l.rcptHowWas(v.restaurantName), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+                    const SizedBox(height: 12),
+                    Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      for (var i = 1; i <= 5; i++)
+                        GestureDetector(
+                          key: Key('rcptStar_$i'),
+                          onTap: v.canRate ? () => showRateModal(context, ref, v.id, initialStars: i) : null,
+                          child: const Padding(padding: EdgeInsets.symmetric(horizontal: 5), child: Icon(Icons.star_outline_rounded, size: 40, color: Color(0xFFD9C2CE))),
+                        ),
+                    ]),
+                    if (v.canRate) ...[
+                      const SizedBox(height: 10),
+                      Text(l.rcptRateNote(v.rateDaysLeft), textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: T.muted)),
+                    ],
+                  ]),
+                ),
+              ],
+              _BillPhoto(visitId: v.id),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                child: OutlinedButton(
+                  onPressed: () => context.push('/report?visit=${v.id}'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: T.pink,
+                    side: const BorderSide(color: T.pink),
+                    minimumSize: const Size(0, 54),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    textStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+                  ),
+                  child: Text(l.rcptReportBtn),
+                ),
+              ),
+            ]);
+          },
         ),
       ),
     );
   }
-
-  Widget _r(String a, String b) => Container(
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        decoration: const BoxDecoration(border: Border(top: BorderSide(color: T.border))),
-        child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          Text(a, style: const TextStyle(color: T.muted, fontSize: 14)),
-          Text(b, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
-        ]),
-      );
 }
 
 /// 5 stars required, comment optional (300 chars). Cannot be edited later.
-Future<void> showRateModal(BuildContext context, WidgetRef ref, String visitId) async {
+Future<void> showRateModal(BuildContext context, WidgetRef ref, String visitId, {int initialStars = 0}) async {
   final l = AppLocalizations.of(context)!;
-  int stars = 0;
+  int stars = initialStars;
   final tags = <String>{};
   final c = TextEditingController();
   bool busy = false;
@@ -295,21 +354,27 @@ class _BillPhoto extends StatelessWidget {
         builder: (context, snap) {
           final url = snap.data;
           if (url == null) return const SizedBox.shrink();
-          return Container(
-            margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(14),
+          return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 8, 20, 8),
+              child: Text(AppLocalizations.of(context)!.rcptBillPhoto, style: const TextStyle(fontSize: 12, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: 1)),
+            ),
+            Container(
+              margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(color: const Color(0xFFE9E1E6), borderRadius: BorderRadius.circular(22)),
               child: InkWell(
                 onTap: () => showDialog<void>(
                   context: context,
                   builder: (_) => Dialog(child: InteractiveViewer(child: Image.network(url))),
                 ),
-                child: Image.network(url, height: 180, width: double.infinity, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+                child: Container(
+                  decoration: const BoxDecoration(boxShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 14, offset: Offset(0, 5))]),
+                  child: Image.network(url, height: 220, width: double.infinity, fit: BoxFit.contain, errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+                ),
               ),
             ),
-          );
+          ]);
         },
       );
 }

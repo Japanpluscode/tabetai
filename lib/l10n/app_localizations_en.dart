@@ -2543,4 +2543,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cashNote => 'Close only after the cashier has seen this screen';
+
+  @override
+  String get unrTitle => 'We couldn\'t read the bill';
+
+  @override
+  String get unrWhen => 'This can happen when:';
+
+  @override
+  String get unrB1 => 'the photo is blurry or too dark';
+
+  @override
+  String get unrB2 => 'the date or total is cut off';
+
+  @override
+  String get unrB3 => 'the bill is crumpled or handwritten';
+
+  @override
+  String get unrBody =>
+      'Try again with better light, or enter the date and total yourself. We will ask you to confirm them, and the restaurant can check them later.';
+
+  @override
+  String get unrManual => 'Enter details manually';
+
+  @override
+  String get rcptHow => 'How it was entered';
+
+  @override
+  String get rcptAi => 'Bill read by AI';
+
+  @override
+  String get rcptManual => 'Entered manually';
+
+  @override
+  String get rcptNoBill => 'No bill (needs review)';
+
+  @override
+  String get rcptNumber => 'Receipt number';
+
+  @override
+  String get rcptVerified => 'Verified';
+
+  @override
+  String get rcptBillPhoto => 'BILL PHOTO';
+
+  @override
+  String rcptRateNote(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days left to rate.',
+      one: '1 day left to rate.',
+      zero: 'Last day to rate.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcptHowWas(String name) {
+    return 'How was $name?';
+  }
+
+  @override
+  String cpnUntil(String date) {
+    return 'until $date';
+  }
+
+  @override
+  String get cpnRedeemed => 'Redeemed';
+
+  @override
+  String get rcptReportBtn => 'Report a problem or ask for a correction';
 }

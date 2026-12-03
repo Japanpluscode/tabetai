@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:screen_brightness/screen_brightness.dart';
+import '../../core/labels.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -91,7 +92,7 @@ class _CashierPageState extends State<CashierPage> {
     final left = const Duration(minutes: 15) - DateTime.now().difference(_shownAt);
     final remain = left.isNegative ? Duration.zero : left;
     final clock = '${remain.inMinutes.toString().padLeft(2, '0')}:${(remain.inSeconds % 60).toString().padLeft(2, '0')}';
-    final code = 'TBT-${DateFormat('yyMMdd').format(now)}-${a.visitId.substring(a.visitId.length >= 4 ? a.visitId.length - 4 : 0).toUpperCase()}';
+    final code = receiptCode(a.visitId, now);
     const muted = Color(0xFF9A6080);
     Widget meta(String k, Widget v) => Padding(
           padding: const EdgeInsets.symmetric(vertical: 6),

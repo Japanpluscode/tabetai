@@ -4699,6 +4699,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close only after the cashier has seen this screen'**
   String get cashNote;
+
+  /// No description provided for @unrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t read the bill'**
+  String get unrTitle;
+
+  /// No description provided for @unrWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'This can happen when:'**
+  String get unrWhen;
+
+  /// No description provided for @unrB1.
+  ///
+  /// In en, this message translates to:
+  /// **'the photo is blurry or too dark'**
+  String get unrB1;
+
+  /// No description provided for @unrB2.
+  ///
+  /// In en, this message translates to:
+  /// **'the date or total is cut off'**
+  String get unrB2;
+
+  /// No description provided for @unrB3.
+  ///
+  /// In en, this message translates to:
+  /// **'the bill is crumpled or handwritten'**
+  String get unrB3;
+
+  /// No description provided for @unrBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again with better light, or enter the date and total yourself. We will ask you to confirm them, and the restaurant can check them later.'**
+  String get unrBody;
+
+  /// No description provided for @unrManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter details manually'**
+  String get unrManual;
+
+  /// No description provided for @rcptHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How it was entered'**
+  String get rcptHow;
+
+  /// No description provided for @rcptAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill read by AI'**
+  String get rcptAi;
+
+  /// No description provided for @rcptManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered manually'**
+  String get rcptManual;
+
+  /// No description provided for @rcptNoBill.
+  ///
+  /// In en, this message translates to:
+  /// **'No bill (needs review)'**
+  String get rcptNoBill;
+
+  /// No description provided for @rcptNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt number'**
+  String get rcptNumber;
+
+  /// No description provided for @rcptVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get rcptVerified;
+
+  /// No description provided for @rcptBillPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'BILL PHOTO'**
+  String get rcptBillPhoto;
+
+  /// No description provided for @rcptRateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Last day to rate.} =1{1 day left to rate.} other{{n} days left to rate.}}'**
+  String rcptRateNote(int n);
+
+  /// No description provided for @rcptHowWas.
+  ///
+  /// In en, this message translates to:
+  /// **'How was {name}?'**
+  String rcptHowWas(String name);
+
+  /// No description provided for @cpnUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'until {date}'**
+  String cpnUntil(String date);
+
+  /// No description provided for @cpnRedeemed.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeemed'**
+  String get cpnRedeemed;
+
+  /// No description provided for @rcptReportBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem or ask for a correction'**
+  String get rcptReportBtn;
 }
 
 class _AppLocalizationsDelegate

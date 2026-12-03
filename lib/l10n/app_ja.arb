@@ -922,5 +922,45 @@
   "cashVerified": "確認済み",
   "cashReview": "要確認",
   "cashValid": "有効時間",
-  "cashNote": "店員が画面を確認してから閉じてください"
+  "cashNote": "店員が画面を確認してから閉じてください",
+  "unrTitle": "レシートを読み取れませんでした",
+  "unrWhen": "次のような場合に起こります：",
+  "unrB1": "写真がぼやけている、または暗い",
+  "unrB2": "日付または合計が切れている",
+  "unrB3": "レシートがしわくちゃ、または手書き",
+  "unrBody": "明るい場所でもう一度撮影するか、日付と合計金額を自分で入力してください。入力内容の確認をお願いし、お店が後で確認することがあります。",
+  "unrManual": "手入力する",
+  "rcptHow": "入力方法",
+  "rcptAi": "AIがレシートを確認",
+  "rcptManual": "手入力",
+  "rcptNoBill": "レシートなし（要確認）",
+  "rcptNumber": "レシート番号",
+  "rcptVerified": "確認済み",
+  "rcptBillPhoto": "レシート写真",
+  "rcptRateNote": "{n, plural, =0{今日が評価の最終日です。} other{評価できるのはあと{n}日です。}}",
+  "@rcptRateNote": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rcptHowWas": "{name}はいかがでしたか？",
+  "@rcptHowWas": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cpnUntil": "{date}まで",
+  "@cpnUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cpnRedeemed": "使用済み",
+  "rcptReportBtn": "問題を報告・修正を依頼する"
 }

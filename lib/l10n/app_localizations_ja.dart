@@ -2409,4 +2409,74 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cashNote => '店員が画面を確認してから閉じてください';
+
+  @override
+  String get unrTitle => 'レシートを読み取れませんでした';
+
+  @override
+  String get unrWhen => '次のような場合に起こります：';
+
+  @override
+  String get unrB1 => '写真がぼやけている、または暗い';
+
+  @override
+  String get unrB2 => '日付または合計が切れている';
+
+  @override
+  String get unrB3 => 'レシートがしわくちゃ、または手書き';
+
+  @override
+  String get unrBody =>
+      '明るい場所でもう一度撮影するか、日付と合計金額を自分で入力してください。入力内容の確認をお願いし、お店が後で確認することがあります。';
+
+  @override
+  String get unrManual => '手入力する';
+
+  @override
+  String get rcptHow => '入力方法';
+
+  @override
+  String get rcptAi => 'AIがレシートを確認';
+
+  @override
+  String get rcptManual => '手入力';
+
+  @override
+  String get rcptNoBill => 'レシートなし（要確認）';
+
+  @override
+  String get rcptNumber => 'レシート番号';
+
+  @override
+  String get rcptVerified => '確認済み';
+
+  @override
+  String get rcptBillPhoto => 'レシート写真';
+
+  @override
+  String rcptRateNote(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '評価できるのはあと$n日です。',
+      zero: '今日が評価の最終日です。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcptHowWas(String name) {
+    return '$nameはいかがでしたか？';
+  }
+
+  @override
+  String cpnUntil(String date) {
+    return '$dateまで';
+  }
+
+  @override
+  String get cpnRedeemed => '使用済み';
+
+  @override
+  String get rcptReportBtn => '問題を報告・修正を依頼する';
 }

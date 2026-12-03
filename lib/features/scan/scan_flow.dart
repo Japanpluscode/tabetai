@@ -16,7 +16,17 @@ import '../../services/paywall_service.dart';
 import '../../services/providers.dart';
 import 'cashier_page.dart';
 
-enum _Step { precheck, qr, found, bill, amount, noBill, reading, belowMin }
+enum _Step {
+  precheck,
+  qr,
+  found,
+  bill,
+  amount,
+  noBill,
+  reading,
+  unreadable,
+  belowMin
+}
 
 /// Full-screen scan flow. Blueprint 3.1 (pre-check), 3.3 (QR), 3.4 (bill), 3.5 (result).
 /// The camera for QR only opens after the server confirms every pre-check.
@@ -315,6 +325,8 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
       switch (_step) {
         case _Step.bill:
           setState(() => _step = _Step.found);
+        case _Step.unreadable:
+          setState(() => _step = _Step.found);
         case _Step.noBill:
           setState(() {
             _noBill = false;
@@ -393,6 +405,7 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
                 _Step.bill => _buildBill(l),
                 _Step.amount => _buildAmount(l),
                 _Step.noBill => _buildNoBill(l),
+                _Step.unreadable => _buildUnreadable(l),
                 _Step.reading => _buildReading(l),
                 _Step.belowMin => _buildBelowMin(l),
               },
@@ -1140,6 +1153,110 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
             child: Text(l.confirmApply(pct),
                 style:
                     const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+          ),
+        ),
+      ),
+    ]);
+  }
+
+  Widget _buildUnreadable(AppLocalizations l) {
+    Widget bullet(String t) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 3),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Padding(
+                padding: EdgeInsets.only(top: 7),
+                child: Icon(Icons.circle, size: 5, color: Color(0xFF8A4B00))),
+            const SizedBox(width: 10),
+            Expanded(
+                child: Text(t,
+                    style: const TextStyle(
+                        fontSize: 14, color: Color(0xFF8A4B00), height: 1.3))),
+          ]),
+        );
+    return Column(children: [
+      Expanded(
+        child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 0, 4, 14),
+                child: Text(l.unrTitle,
+                    style: const TextStyle(
+                        fontSize: 26,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: -.5)),
+              ),
+              Container(
+                padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+                decoration: BoxDecoration(
+                    color: const Color(0xFFF5E1D8),
+                    borderRadius: BorderRadius.circular(20)),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l.unrWhen,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 14,
+                              color: Color(0xFF8A4B00))),
+                      const SizedBox(height: 6),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 24),
+                        child: Column(children: [
+                          bullet(l.unrB1),
+                          bullet(l.unrB2),
+                          bullet(l.unrB3)
+                        ]),
+                      ),
+                    ]),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 16, 4, 0),
+                child: Text(l.unrBody,
+                    style: const TextStyle(
+                        fontSize: 14, color: T.muted, height: 1.45)),
+              ),
+            ]),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+        child: SizedBox(
+          width: double.infinity,
+          height: 56,
+          child: ElevatedButton(
+            key: const Key('unrRetake'),
+            onPressed: () => setState(() {
+              _photo = null;
+              _step = _Step.bill;
+            }),
+            style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18)),
+                elevation: 6,
+                shadowColor: const Color(0x66E8197A)),
+            child: Text(l.retakePhoto,
+                style:
+                    const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+          ),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+        child: SizedBox(
+          width: double.infinity,
+          height: 52,
+          child: ElevatedButton(
+            key: const Key('unrManual'),
+            onPressed: () => setState(() => _step = _Step.amount),
+            style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: T.ink,
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16))),
+            child: Text(l.unrManual,
+                style:
+                    const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
           ),
         ),
       ),

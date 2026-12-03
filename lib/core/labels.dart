@@ -23,3 +23,12 @@ String timeAgo(AppLocalizations l, DateTime d, DateTime now) {
   if (days < 30) return l.agoWeeks(days ~/ 7);
   return l.agoMonths(days ~/ 30);
 }
+
+/// Receipt number shown on the receipt and the cashier screen: TBT-yymmdd-xxxx (made from the visit).
+String receiptCode(String visitId, DateTime jst) {
+  final y = (jst.year % 100).toString().padLeft(2, '0');
+  final m = jst.month.toString().padLeft(2, '0');
+  final d = jst.day.toString().padLeft(2, '0');
+  final tail = visitId.length >= 4 ? visitId.substring(visitId.length - 4) : visitId;
+  return 'TBT-$y$m$d-${tail.toUpperCase()}';
+}

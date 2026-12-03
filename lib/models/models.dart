@@ -150,7 +150,8 @@ class Visit {
   final String id, rid, uid, status, kind;
   final int percent, billTotal, discountAmount, payable;
   final DateTime createdAt;
-  final bool rated;
+  final bool rated, needsReview;
+  final List<String> flags;
   final String restaurantName;
   Visit({
     required this.id,
@@ -165,7 +166,10 @@ class Visit {
     required this.createdAt,
     required this.rated,
     required this.restaurantName,
+    this.needsReview = false,
+    this.flags = const [],
   });
+  int get rateDaysLeft => (14 - DateTime.now().difference(createdAt).inDays).clamp(0, 14);
   bool get canRate =>
       !rated && status != 'cancelled' && DateTime.now().difference(createdAt).inDays < 14;
   factory Visit.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
@@ -183,6 +187,8 @@ class Visit {
       createdAt: _dt(m['createdAt']),
       rated: m['ratedAt'] != null,
       restaurantName: (m['restaurantName'] ?? '') as String,
+      needsReview: m['needsReview'] == true,
+      flags: [for (final f in (m['flags'] as List?) ?? const []) f as String],
     );
   }
 }

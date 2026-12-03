@@ -1022,5 +1022,45 @@
   "cashVerified": "Verified",
   "cashReview": "Needs review",
   "cashValid": "Valid for",
-  "cashNote": "Close only after the cashier has seen this screen"
+  "cashNote": "Close only after the cashier has seen this screen",
+  "unrTitle": "We couldn't read the bill",
+  "unrWhen": "This can happen when:",
+  "unrB1": "the photo is blurry or too dark",
+  "unrB2": "the date or total is cut off",
+  "unrB3": "the bill is crumpled or handwritten",
+  "unrBody": "Try again with better light, or enter the date and total yourself. We will ask you to confirm them, and the restaurant can check them later.",
+  "unrManual": "Enter details manually",
+  "rcptHow": "How it was entered",
+  "rcptAi": "Bill read by AI",
+  "rcptManual": "Entered manually",
+  "rcptNoBill": "No bill (needs review)",
+  "rcptNumber": "Receipt number",
+  "rcptVerified": "Verified",
+  "rcptBillPhoto": "BILL PHOTO",
+  "rcptRateNote": "{n, plural, =0{Last day to rate.} =1{1 day left to rate.} other{{n} days left to rate.}}",
+  "@rcptRateNote": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rcptHowWas": "How was {name}?",
+  "@rcptHowWas": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cpnUntil": "until {date}",
+  "@cpnUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cpnRedeemed": "Redeemed",
+  "rcptReportBtn": "Report a problem or ask for a correction"
 }
