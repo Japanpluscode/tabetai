@@ -2992,4 +2992,459 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dc2Cancelled => '予約した変更を取り消しました';
+
+  @override
+  String get apTitle => 'レストラン申し込み';
+
+  @override
+  String get apContinue => '続ける';
+
+  @override
+  String get apSubmit => '申し込みを送信';
+
+  @override
+  String get apS1 => 'アカウント';
+
+  @override
+  String get apS2 => 'レストラン';
+
+  @override
+  String get apS3 => '所在地';
+
+  @override
+  String get apS4 => '営業時間と割引';
+
+  @override
+  String get apS5 => '写真';
+
+  @override
+  String get apS6 => '所有者確認';
+
+  @override
+  String get apS7 => '確認';
+
+  @override
+  String get apAccTitle => 'アカウントを作成';
+
+  @override
+  String get apAccSub => 'あなたがアカウントのオーナーになります。マネージャーやスタッフは後で追加できます。';
+
+  @override
+  String get apOrCont => 'または次で続ける';
+
+  @override
+  String get apRestTitle => 'お店について教えてください';
+
+  @override
+  String get apRestSub => 'Tabetaiのお店ページでお客様に表示されます。';
+
+  @override
+  String get apName => '店名';
+
+  @override
+  String get apNameHint => '一蘭 ラーメン';
+
+  @override
+  String get apCuisine => '料理ジャンル';
+
+  @override
+  String get apUpTo3 => '（最大3つ）';
+
+  @override
+  String get apPrice => '価格帯';
+
+  @override
+  String get apPrice1 => '1人 1,500円まで';
+
+  @override
+  String get apPrice2 => '1人 1,500円〜4,000円';
+
+  @override
+  String get apPrice3 => '1人 4,000円以上';
+
+  @override
+  String get apShopPhone => 'お店の電話番号';
+
+  @override
+  String get apWeb => 'ウェブサイトまたはInstagram';
+
+  @override
+  String get apOptional => '（任意）';
+
+  @override
+  String get apWebHint => 'instagram.com/お店のアカウント';
+
+  @override
+  String get apDesc => 'ひとこと紹介';
+
+  @override
+  String get apDescHint => 'お店の魅力を教えてください';
+
+  @override
+  String get apErrName => '店名を入力してください';
+
+  @override
+  String get apErrCuisine => '料理ジャンルを1つ以上選んでください';
+
+  @override
+  String get apLocTitle => 'お店はどこですか？';
+
+  @override
+  String get apLocSub => 'お客様はこの住所とピンでお店を探し、チェックインします。';
+
+  @override
+  String get apUseLoc => '現在地を使う';
+
+  @override
+  String get apBest => '今お店にいる場合におすすめ';
+
+  @override
+  String get apOrFind => 'または住所を入力';
+
+  @override
+  String get apPostal => '郵便番号';
+
+  @override
+  String get apPostalHelp => '7桁を入力すると、残りを自動で入力します。';
+
+  @override
+  String get apAddress => '住所';
+
+  @override
+  String get apPref => '都道府県';
+
+  @override
+  String get apCity => '市区町村';
+
+  @override
+  String get apStreet => '番地';
+
+  @override
+  String get apBuilding => '建物名・階・部屋番号';
+
+  @override
+  String get apStation => '最寄り駅';
+
+  @override
+  String get apConfirmPin => 'ピンの確認';
+
+  @override
+  String get apPinEmpty => '住所を入力するとピンが表示されます';
+
+  @override
+  String get apPinAt => 'ピンはお店の入口にあります';
+
+  @override
+  String get apErrAddr => '住所を入力してください';
+
+  @override
+  String get apErrPin => 'ピンがお店の入口にあることを確認してください';
+
+  @override
+  String get apHoursTitle => '営業時間と割引';
+
+  @override
+  String get apHoursSub => '営業時間と、Tabetai割引を行う2日を選びます。';
+
+  @override
+  String get apOpenHours => '営業時間';
+
+  @override
+  String get apCopyMon => '月曜を全日にコピー';
+
+  @override
+  String get apTo => '〜';
+
+  @override
+  String get apYourDisc => 'Tabetaiの割引';
+
+  @override
+  String get apDiscSub => '週にちょうど2日を選びます。それぞれの日に別の割引を設定できます。';
+
+  @override
+  String get apDiscInfo => '割引は承認後の**翌月1日**から始まり、2か月ごとに変更できます。';
+
+  @override
+  String get apDiscAck => '割引は2か月ごと、1日からしか変更できないことを理解しました';
+
+  @override
+  String get apFree => '**参加は無料。**売上の手数料はありません。料理は6品まで無料で追加できます。';
+
+  @override
+  String get apErrAck => '割引のルールを理解したことを確認してください';
+
+  @override
+  String get apPhotoTitle => '写真を追加';
+
+  @override
+  String get apPhotoSub => 'メイン写真は、お店ページでお客様が最初に見る写真です。';
+
+  @override
+  String get apHero => 'メイン写真';
+
+  @override
+  String get apRequired => '必須';
+
+  @override
+  String get apAddHero => 'メイン写真を追加';
+
+  @override
+  String get apHeroHint => '横向き、1200 × 675 px 以上';
+
+  @override
+  String get apTip1 => '明るく、ピントが合った横向きの写真';
+
+  @override
+  String get apTip2 => '料理や店内を写す';
+
+  @override
+  String get apTip3 => '文字・ロゴ・人物の顔のアップは避ける';
+
+  @override
+  String get apLogo => 'ロゴ';
+
+  @override
+  String get apOptionalCap => '任意';
+
+  @override
+  String get apLogoHint => '正方形の画像。店名の横に表示されます。';
+
+  @override
+  String get apMore => 'その他の写真';
+
+  @override
+  String get apMoreCap => '任意・最大4枚';
+
+  @override
+  String get apHowSee => 'お客様への見え方';
+
+  @override
+  String get apYourRest => 'お店の名前';
+
+  @override
+  String get apYourAddr => 'お店の住所';
+
+  @override
+  String get apErrHero => 'メイン写真を追加してください';
+
+  @override
+  String get apOwnTitle => '所有者の確認';
+
+  @override
+  String get apOwnSub => 'お客様が安心できるよう、すべてのお店を確認しています。';
+
+  @override
+  String get apBadgeTitle => '認証済みオーナー';
+
+  @override
+  String get apBadgeSub => '承認されたお店のページにこのバッジが付きます。';
+
+  @override
+  String get apRole => 'あなたの役割';
+
+  @override
+  String get apBiz => '登録している事業者名';
+
+  @override
+  String get apBizHint => '株式会社一蘭';
+
+  @override
+  String get apCorp => '法人番号';
+
+  @override
+  String get apCorpHint => '13桁';
+
+  @override
+  String get apProof => '所有を証明する書類';
+
+  @override
+  String get apUpload => '書類をアップロード';
+
+  @override
+  String get apUploadSub => '営業許可証または事業登録書類 · JPGまたはPNG';
+
+  @override
+  String get apProofNote => 'お店の確認のみに使い、お客様には表示されません。';
+
+  @override
+  String get apOwnConfirm => 'このお店の所有者である、または代理で手続きする権限があることを確認します';
+
+  @override
+  String get apRevTitle => '確認して送信';
+
+  @override
+  String get apRevSub => '内容を確認してください。送信前にいつでも修正できます。';
+
+  @override
+  String get apAccount => 'アカウント';
+
+  @override
+  String get apRestaurant => 'レストラン';
+
+  @override
+  String get apLocation => '所在地';
+
+  @override
+  String get apOwnership => '所有者確認';
+
+  @override
+  String get apRowName => '名前';
+
+  @override
+  String get apRowEmail => 'メール';
+
+  @override
+  String get apRowPhone => '電話';
+
+  @override
+  String get apRowCuisine => 'ジャンル';
+
+  @override
+  String get apRowPrice => '価格帯';
+
+  @override
+  String get apRowAddress => '住所';
+
+  @override
+  String get apRowPostal => '郵便番号';
+
+  @override
+  String get apRowPin => 'ピン';
+
+  @override
+  String get apPinOk => '確認済み';
+
+  @override
+  String get apPinNo => '未確認';
+
+  @override
+  String get apRowRole => '役割';
+
+  @override
+  String get apRowBiz => '事業者';
+
+  @override
+  String get apRowDoc => '書類';
+
+  @override
+  String get apDocAdded => '追加済み';
+
+  @override
+  String get apAgreements => '同意事項';
+
+  @override
+  String get apAg1 => '入力した情報が正確であることを確認します';
+
+  @override
+  String get apAg2 => '**利用規約**に同意します';
+
+  @override
+  String get apAg3 => '**プライバシーポリシー**を読みました';
+
+  @override
+  String get apAg4 => '**レストランパートナー規約**に同意し、選んだ日に割引を提供します';
+
+  @override
+  String get apAg5 => 'ヒントやお知らせを受け取る（任意）';
+
+  @override
+  String get apErrAgree => '必須の同意事項すべてに同意してください';
+
+  @override
+  String get apStatusTitle => '申し込みの状況';
+
+  @override
+  String get apReceived => '申し込みを受け付けました';
+
+  @override
+  String apThanks(String name) {
+    return '$nameありがとうございます。結果が決まりましたらメールでお知らせします。';
+  }
+
+  @override
+  String get apRef => '受付番号';
+
+  @override
+  String get apRefSub => 'お問い合わせの際にお使いください';
+
+  @override
+  String get apNext => '今後の流れ';
+
+  @override
+  String get apN1 => '申し込み送信済み';
+
+  @override
+  String get apN2 => '審査中';
+
+  @override
+  String get apN2s => '情報と書類を確認します · 1〜3営業日';
+
+  @override
+  String get apN3 => '承認';
+
+  @override
+  String get apN3s => 'メールが届き、ログインできます';
+
+  @override
+  String get apN4 => '公開';
+
+  @override
+  String get apN4s => 'お客様がTabetaiでお店を見つけられます';
+
+  @override
+  String get apOwnPending => '確認中です。書類を確認でき次第、バッジが付きます。';
+
+  @override
+  String get apPreviewT => 'ページのプレビュー';
+
+  @override
+  String get apIntroSub => 'Tabetaiで席を埋めているお店の仲間に加わりましょう。';
+
+  @override
+  String get apStat1 => 'で参加';
+
+  @override
+  String get apStat2 => '手数料';
+
+  @override
+  String get apStat3 => '割引日';
+
+  @override
+  String get apWhy => 'Tabetaiが選ばれる理由';
+
+  @override
+  String get ai1t => '空いている日を埋める';
+
+  @override
+  String get ai1b => '平日を2日選び、それぞれ割引を設定。お店が必要な日にお客様が来ます。';
+
+  @override
+  String get ai2t => '参加無料、手数料なし';
+
+  @override
+  String get ai2b => '参加は無料。売上は100%お店のものです。お客様ごと・注文ごとの手数料もありません。';
+
+  @override
+  String get ai3t => '来店客を常連に';
+
+  @override
+  String get ai3b => 'スタンプカードと25%クーポンで、また来る理由をお客様に。';
+
+  @override
+  String get ai4t => '本物のお客様だけ';
+
+  @override
+  String get ai4b => 'お客様はQRをスキャンし、その場でお会計を撮影。偽の来店もトラブルもありません。';
+
+  @override
+  String get ai5t => 'シンプルなダッシュボード';
+
+  @override
+  String get ai5b => '来店・売上・レビューを確認し、金額の訂正や月次レポートの出力もできます。';
+
+  @override
+  String get apApplyNow => '今すぐ無料で申し込む';
+
+  @override
+  String get apNoPay => 'お支払い情報は不要です';
 }

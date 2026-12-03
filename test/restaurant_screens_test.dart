@@ -47,28 +47,34 @@ void main() {
     await t.pump();
   }
 
-  /// Fills the 7-step application up to (and showing) step [upTo] (0-based).
+  /// Fills the application up to (and showing) step [upTo]: 1 restaurant, 2 location, 3 hours and discount, 4 photos, 5 ownership, 6 review.
   Future<void> fillValid(WidgetTester t, {int upTo = 6}) async {
+    t.view.physicalSize = const Size(800, 3200);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pump();
     Future<void> next() async {
       await tapKey(t, 'regNext');
       await t.pumpAndSettle();
     }
 
-    if (upTo == 0) return;
-    await next();
     await t.enterText(find.byKey(const Key('nameJa')), 'すし店');
-    await t.enterText(find.byKey(const Key('nameEn')), 'Sushi Shop');
-    await t.enterText(find.byKey(const Key('address')), 'Tokyo 1-1');
+    await tapKey(t, 'cuisine_Sushi');
     if (upTo == 1) return;
     await next();
     await tapKey(t, 'useLocation');
     await t.pumpAndSettle();
+    await t.enterText(find.byKey(const Key('prefecture')), '東京都');
+    await t.enterText(find.byKey(const Key('city')), '港区');
+    await t.enterText(find.byKey(const Key('street')), '芝公園4-2-8');
+    await tapKey(t, 'pinConfirmed');
     if (upTo == 2) return;
     await next();
-    await tapKey(t, 'pct_22');
-    await tapKey(t, 'day_1');
-    await tapKey(t, 'day_4');
-    await tapKey(t, 'min_500');
+    await tapKey(t, 'dayPick1_1');
+    await tapKey(t, 'dayPick2_4');
+    await tapKey(t, 'pct1_22');
+    await tapKey(t, 'pct2_18');
+    await tapKey(t, 'discAck');
     if (upTo == 3) return;
     await next();
     await tapKey(t, 'addPhoto');
@@ -80,7 +86,9 @@ void main() {
     await tapKey(t, 'confirmOwner');
     if (upTo == 5) return;
     await next();
-    await tapKey(t, 'agree');
+    for (var i = 1; i <= 5; i++) {
+      await tapKey(t, 'agree$i');
+    }
   }
 
   group('register restaurant', () {
@@ -91,11 +99,11 @@ void main() {
       await t.pumpAndSettle();
       final d = owner.registered!;
       expect(d['nameJa'], 'すし店');
-      expect(d['nameEn'], 'Sushi Shop');
       expect(d['lat'], 35.6586);
-      expect(d['percent'], 22);
+      expect(d['address'], contains('港区'));
+      expect(d['dayPercents'], {'1': 22, '4': 18});
+      expect(d['percent'], isNull);
       expect(d['days'], [1, 4]);
-      expect(d['minPurchase'], 500);
       expect(d['radiusM'], 100);
       expect((d['hours'] as Map).length, 7);
       expect(owner.updates.single['photos'], ['https://x/photo1.jpg']);
@@ -108,35 +116,51 @@ void main() {
 
     testWidgets('each step blocks until its requirements are met', (t) async {
       await pumpRouted(t, const RegisterRestaurantPage(), overrides: base());
+      t.view.physicalSize = const Size(800, 3200);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
       await tapKey(t, 'regNext');
+      expect(find.text('Enter your restaurant name'), findsWidgets);
       await t.enterText(find.byKey(const Key('nameJa')), 'x');
-      await t.enterText(find.byKey(const Key('address')), 'y');
+      await tapKey(t, 'regNext');
+      expect(find.text('Pick at least one cuisine'), findsWidgets);
+      await tapKey(t, 'cuisine_Ramen');
       await tapKey(t, 'regNext');
       await t.pumpAndSettle();
+      await tapKey(t, 'regNext');
+      expect(find.text('Enter the address'), findsWidgets);
+      await t.enterText(find.byKey(const Key('prefecture')), 'a');
+      await t.enterText(find.byKey(const Key('city')), 'b');
+      await t.enterText(find.byKey(const Key('street')), 'c');
       await tapKey(t, 'regNext');
       expect(find.text('Set the location first'), findsOneWidget);
       await tapKey(t, 'useLocation');
       await t.pumpAndSettle();
       await tapKey(t, 'regNext');
-      await t.pumpAndSettle();
-      await tapKey(t, 'regNext');
-      expect(find.text('Choose exactly 2 discount days'), findsOneWidget);
-      await tapKey(t, 'day_1');
-      await tapKey(t, 'day_2');
-      await tapKey(t, 'day_3');
-      await tapKey(t, 'regNext');
-      expect(find.text('Choose exactly 2 discount days'), findsOneWidget, reason: '3 days');
-      await tapKey(t, 'day_3');
+      expect(find.text('Confirm that the pin is at your entrance'), findsOneWidget);
+      await tapKey(t, 'pinConfirmed');
       await tapKey(t, 'regNext');
       await t.pumpAndSettle();
       await tapKey(t, 'regNext');
+      await tapKey(t, 'dayPick1_1');
+      await tapKey(t, 'regNext');
+      await tapKey(t, 'dayPick2_4');
+      await tapKey(t, 'regNext');
+      expect(find.text('Please confirm you understand the discount rule'), findsOneWidget);
+      await tapKey(t, 'discAck');
+      await tapKey(t, 'regNext');
       await t.pumpAndSettle();
       await tapKey(t, 'regNext');
-      expect(find.text('Business name is required.'), findsOneWidget);
+      expect(find.text('Add a hero photo'), findsOneWidget);
+      await tapKey(t, 'addPhoto');
+      await tapKey(t, 'regNext');
+      await t.pumpAndSettle();
+      await tapKey(t, 'regNext');
+      expect(find.text('Business name is required.'), findsWidgets);
       await t.enterText(find.byKey(const Key('businessName')), 'Sushi KK');
       await t.enterText(find.byKey(const Key('corporateNumber')), '12');
       await tapKey(t, 'regNext');
-      expect(find.text('The corporate number must have 13 digits.'), findsOneWidget);
+      expect(find.text('The corporate number must have 13 digits.'), findsWidgets);
       await t.enterText(find.byKey(const Key('corporateNumber')), '');
       await tapKey(t, 'regNext');
       expect(find.text('Add the license photo'), findsOneWidget);
@@ -147,28 +171,25 @@ void main() {
       await tapKey(t, 'regNext');
       await t.pumpAndSettle();
       await tapKey(t, 'submitApplication');
-      expect(find.text('Please accept the agreement.'), findsOneWidget);
-      expect(owner.registered, isNull);
-    });
-
-    testWidgets('names and address are required', (t) async {
-      await pumpRouted(t, const RegisterRestaurantPage(), overrides: base());
-      await tapKey(t, 'regNext');
-      await tapKey(t, 'regNext');
-      expect(find.text('Name is required'), findsWidgets);
+      expect(find.text('Please accept all the required agreements'), findsOneWidget);
       expect(owner.registered, isNull);
     });
 
     testWidgets('all days closed is refused (the server would read it as always open)', (t) async {
       await pumpRouted(t, const RegisterRestaurantPage(), overrides: base());
-      await fillValid(t, upTo: 3);
+      await fillValid(t, upTo: 2);
+      await tapKey(t, 'regNext');
+      await t.pumpAndSettle();
       for (var i = 0; i < 7; i++) {
         await tapKey(t, 'open_$i');
       }
+      await tapKey(t, 'dayPick1_1');
+      await tapKey(t, 'dayPick2_4');
+      await tapKey(t, 'discAck');
       await tapKey(t, 'regNext');
       expect(owner.registered, isNull);
-      expect(find.text('Opening hours'), findsWidgets);
       expect(find.byKey(const Key('regNext')), findsOneWidget);
+      expect(find.byKey(const Key('regError')), findsOneWidget);
     });
 
     testWidgets('a failed upload can be retried without registering twice', (t) async {
@@ -212,24 +233,15 @@ void main() {
       await tapKey(t, 'saveLater');
       await t.pumpAndSettle();
       final raw = (await SharedPreferences.getInstance()).getString('restaurant_draft')!;
-      expect(raw, contains('Sushi Shop'));
+      expect(raw, contains('すし店'));
       expect(raw, contains('"step":2'));
       expect(owner.registered, isNull);
-      // opening the application again continues where it stopped
       await pumpRouted(t, const RegisterRestaurantPage(), overrides: base());
       await t.pumpAndSettle();
       expect(find.byKey(const Key('useLocation')), findsOneWidget);
       await tapKey(t, 'regNext');
       await t.pumpAndSettle();
       expect(find.text('Set the location first'), findsNothing, reason: 'location was saved too');
-    });
-
-    testWidgets('the review step links to the partner agreement', (t) async {
-      await pumpRouted(t, const RegisterRestaurantPage(), overrides: base(), extraRoutes: ['/partner-agreement']);
-      await fillValid(t);
-      await tapKey(t, 'readPartner');
-      await t.pumpAndSettle();
-      expect(find.text('AT /partner-agreement'), findsOneWidget);
     });
 
     testWidgets('the review step can jump back to edit a step', (t) async {
@@ -240,18 +252,18 @@ void main() {
       expect(find.byKey(const Key('useLocation')), findsOneWidget);
     });
 
-    testWidgets('at most 6 photos', (t) async {
+    testWidgets('at most 4 more photos', (t) async {
       await pumpRouted(t, const RegisterRestaurantPage(), overrides: base());
       await fillValid(t, upTo: 4);
       for (var i = 0; i < 5; i++) {
-        await tapKey(t, 'addPhoto');
+        if (find.byKey(const Key('addMore')).evaluate().isNotEmpty) await tapKey(t, 'addMore');
       }
-      expect(find.byKey(const Key('addPhoto')), findsNothing);
+      expect(find.byKey(const Key('addMore')), findsNothing);
     });
 
     testWidgets('Japanese labels', (t) async {
       await pumpRouted(t, const RegisterRestaurantPage(), overrides: base(), lang: 'ja');
-      expect(find.text('レストランを登録'), findsOneWidget);
+      expect(find.text('レストラン申し込み'), findsOneWidget);
     });
   });
 

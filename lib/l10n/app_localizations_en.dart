@@ -3146,4 +3146,481 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dc2Cancelled => 'Scheduled change cancelled';
+
+  @override
+  String get apTitle => 'Restaurant application';
+
+  @override
+  String get apContinue => 'Continue';
+
+  @override
+  String get apSubmit => 'Submit application';
+
+  @override
+  String get apS1 => 'ACCOUNT';
+
+  @override
+  String get apS2 => 'RESTAURANT';
+
+  @override
+  String get apS3 => 'LOCATION';
+
+  @override
+  String get apS4 => 'HOURS & DISCOUNT';
+
+  @override
+  String get apS5 => 'PHOTOS';
+
+  @override
+  String get apS6 => 'OWNERSHIP';
+
+  @override
+  String get apS7 => 'REVIEW';
+
+  @override
+  String get apAccTitle => 'Create your account';
+
+  @override
+  String get apAccSub =>
+      'You will be the account owner. You can add managers and staff later.';
+
+  @override
+  String get apOrCont => 'or continue with';
+
+  @override
+  String get apRestTitle => 'Tell us about your restaurant';
+
+  @override
+  String get apRestSub => 'This is what customers see on your Tabetai page.';
+
+  @override
+  String get apName => 'Restaurant name';
+
+  @override
+  String get apNameHint => 'Ichiran Ramen';
+
+  @override
+  String get apCuisine => 'Cuisine';
+
+  @override
+  String get apUpTo3 => '(up to 3)';
+
+  @override
+  String get apPrice => 'Price range';
+
+  @override
+  String get apPrice1 => 'Up to ¥1,500 per person';
+
+  @override
+  String get apPrice2 => '¥1,500 to ¥4,000 per person';
+
+  @override
+  String get apPrice3 => '¥4,000 and up per person';
+
+  @override
+  String get apShopPhone => 'Restaurant phone';
+
+  @override
+  String get apWeb => 'Website or Instagram';
+
+  @override
+  String get apOptional => '(optional)';
+
+  @override
+  String get apWebHint => 'instagram.com/yourrestaurant';
+
+  @override
+  String get apDesc => 'Short description';
+
+  @override
+  String get apDescHint => 'What makes your restaurant special?';
+
+  @override
+  String get apErrName => 'Enter your restaurant name';
+
+  @override
+  String get apErrCuisine => 'Pick at least one cuisine';
+
+  @override
+  String get apLocTitle => 'Where is your restaurant?';
+
+  @override
+  String get apLocSub =>
+      'Customers use this address and pin to find you and to check in.';
+
+  @override
+  String get apUseLoc => 'Use my current location';
+
+  @override
+  String get apBest => 'Best if you are at the restaurant now';
+
+  @override
+  String get apOrFind => 'or find your address';
+
+  @override
+  String get apPostal => 'Postal code';
+
+  @override
+  String get apPostalHelp => 'Enter 7 digits and we fill in the rest.';
+
+  @override
+  String get apAddress => 'Address';
+
+  @override
+  String get apPref => 'Prefecture';
+
+  @override
+  String get apCity => 'City / ward';
+
+  @override
+  String get apStreet => 'Street and number';
+
+  @override
+  String get apBuilding => 'Building, floor, unit';
+
+  @override
+  String get apStation => 'Nearest station';
+
+  @override
+  String get apConfirmPin => 'Confirm the pin';
+
+  @override
+  String get apPinEmpty => 'Add your address to see the pin';
+
+  @override
+  String get apPinAt => 'The pin is at my restaurant entrance';
+
+  @override
+  String get apErrAddr => 'Enter the address';
+
+  @override
+  String get apErrPin => 'Confirm that the pin is at your entrance';
+
+  @override
+  String get apHoursTitle => 'Hours and discount';
+
+  @override
+  String get apHoursSub =>
+      'When you are open, and which two days you offer a Tabetai discount.';
+
+  @override
+  String get apOpenHours => 'Opening hours';
+
+  @override
+  String get apCopyMon => 'Copy Monday to all';
+
+  @override
+  String get apTo => 'to';
+
+  @override
+  String get apYourDisc => 'Your Tabetai discount';
+
+  @override
+  String get apDiscSub =>
+      'Pick exactly 2 days a week. Each day has its own discount.';
+
+  @override
+  String get apDiscInfo =>
+      'Your discount starts on the **1st of the month** after approval and can be changed every 2 months.';
+
+  @override
+  String get apDiscAck =>
+      'I understand the discount can only be changed every 2 months, starting on the 1st';
+
+  @override
+  String get apFree =>
+      '**Free to join.** No commission on your sales. Add up to 6 dishes for free.';
+
+  @override
+  String get apErrAck => 'Please confirm you understand the discount rule';
+
+  @override
+  String get apPhotoTitle => 'Add your photos';
+
+  @override
+  String get apPhotoSub =>
+      'Your hero photo is the first thing customers see on your page.';
+
+  @override
+  String get apHero => 'Hero photo';
+
+  @override
+  String get apRequired => 'Required';
+
+  @override
+  String get apAddHero => 'Add hero photo';
+
+  @override
+  String get apHeroHint => 'Landscape, at least 1200 × 675 px';
+
+  @override
+  String get apTip1 => 'Bright, in focus, landscape';
+
+  @override
+  String get apTip2 => 'Show your food or dining room';
+
+  @override
+  String get apTip3 => 'No text, logos or people\'s faces up close';
+
+  @override
+  String get apLogo => 'Logo';
+
+  @override
+  String get apOptionalCap => 'Optional';
+
+  @override
+  String get apLogoHint => 'Square image, shown next to your name.';
+
+  @override
+  String get apMore => 'More photos';
+
+  @override
+  String get apMoreCap => 'Optional · up to 4';
+
+  @override
+  String get apHowSee => 'How customers will see you';
+
+  @override
+  String get apYourRest => 'Your restaurant';
+
+  @override
+  String get apYourAddr => 'Your address';
+
+  @override
+  String get apErrHero => 'Add a hero photo';
+
+  @override
+  String get apOwnTitle => 'Verify your ownership';
+
+  @override
+  String get apOwnSub =>
+      'We check every restaurant so customers can trust Tabetai.';
+
+  @override
+  String get apBadgeTitle => 'Verified owner';
+
+  @override
+  String get apBadgeSub => 'Approved restaurants get this badge on their page.';
+
+  @override
+  String get apRole => 'Your role';
+
+  @override
+  String get apBiz => 'Registered business name';
+
+  @override
+  String get apBizHint => 'Ichiran Co., Ltd.';
+
+  @override
+  String get apCorp => 'Corporate number';
+
+  @override
+  String get apCorpHint => '13 digits';
+
+  @override
+  String get apProof => 'Proof of ownership';
+
+  @override
+  String get apUpload => 'Upload a document';
+
+  @override
+  String get apUploadSub =>
+      'Food business license or business registration · JPG or PNG';
+
+  @override
+  String get apProofNote =>
+      'Used only to verify your restaurant. It is never shown to customers.';
+
+  @override
+  String get apOwnConfirm =>
+      'I confirm that I own this restaurant or am authorised to act on its behalf';
+
+  @override
+  String get apRevTitle => 'Review and submit';
+
+  @override
+  String get apRevSub =>
+      'Check your details. You can edit anything before sending.';
+
+  @override
+  String get apAccount => 'Account';
+
+  @override
+  String get apRestaurant => 'Restaurant';
+
+  @override
+  String get apLocation => 'Location';
+
+  @override
+  String get apOwnership => 'Ownership';
+
+  @override
+  String get apRowName => 'Name';
+
+  @override
+  String get apRowEmail => 'Email';
+
+  @override
+  String get apRowPhone => 'Phone';
+
+  @override
+  String get apRowCuisine => 'Cuisine';
+
+  @override
+  String get apRowPrice => 'Price';
+
+  @override
+  String get apRowAddress => 'Address';
+
+  @override
+  String get apRowPostal => 'Postal code';
+
+  @override
+  String get apRowPin => 'Pin';
+
+  @override
+  String get apPinOk => 'Confirmed';
+
+  @override
+  String get apPinNo => 'Not confirmed';
+
+  @override
+  String get apRowRole => 'Role';
+
+  @override
+  String get apRowBiz => 'Business';
+
+  @override
+  String get apRowDoc => 'Document';
+
+  @override
+  String get apDocAdded => 'Added';
+
+  @override
+  String get apAgreements => 'Agreements';
+
+  @override
+  String get apAg1 => 'I confirm that the information I gave is accurate';
+
+  @override
+  String get apAg2 => 'I agree to the **Terms of use**';
+
+  @override
+  String get apAg3 => 'I have read the **Privacy policy**';
+
+  @override
+  String get apAg4 =>
+      'I agree to the **Restaurant partner agreement**, including honouring my discount on the days I chose';
+
+  @override
+  String get apAg5 => 'Send me tips and product news (optional)';
+
+  @override
+  String get apErrAgree => 'Please accept all the required agreements';
+
+  @override
+  String get apStatusTitle => 'Application status';
+
+  @override
+  String get apReceived => 'Application received';
+
+  @override
+  String apThanks(String name) {
+    return 'Thanks $name. We will email when we have decided.';
+  }
+
+  @override
+  String get apRef => 'Reference';
+
+  @override
+  String get apRefSub => 'Keep this if you contact us';
+
+  @override
+  String get apNext => 'What happens next';
+
+  @override
+  String get apN1 => 'Application sent';
+
+  @override
+  String get apN2 => 'Under review';
+
+  @override
+  String get apN2s =>
+      'We check your details and documents · 1 to 3 business days';
+
+  @override
+  String get apN3 => 'Approved';
+
+  @override
+  String get apN3s => 'You get an email and can log in';
+
+  @override
+  String get apN4 => 'Go live';
+
+  @override
+  String get apN4s => 'Customers can find you on Tabetai';
+
+  @override
+  String get apOwnPending =>
+      'Pending. You get the badge once we confirm your documents.';
+
+  @override
+  String get apPreviewT => 'Your page preview';
+
+  @override
+  String get apIntroSub =>
+      'Join the restaurants filling their tables with Tabetai.';
+
+  @override
+  String get apStat1 => 'to join';
+
+  @override
+  String get apStat2 => 'commission';
+
+  @override
+  String get apStat3 => 'discount days';
+
+  @override
+  String get apWhy => 'Why restaurants choose Tabetai';
+
+  @override
+  String get ai1t => 'Fill your quiet days';
+
+  @override
+  String get ai1b =>
+      'Pick 2 weekdays and set a discount for each. Customers come on the days you need them most.';
+
+  @override
+  String get ai2t => 'Free to join, no commission';
+
+  @override
+  String get ai2b =>
+      'Joining is free. You keep 100% of every sale. No fee per customer, no fee per order.';
+
+  @override
+  String get ai3t => 'Turn visitors into regulars';
+
+  @override
+  String get ai3b =>
+      'Stamp cards and 25% coupons give guests a reason to come back to you.';
+
+  @override
+  String get ai4t => 'Real customers only';
+
+  @override
+  String get ai4b =>
+      'Guests scan your QR and photograph the bill live. No fake visits, no disputes.';
+
+  @override
+  String get ai5t => 'One simple dashboard';
+
+  @override
+  String get ai5b =>
+      'Track visits, sales and reviews, correct any amount and export a monthly report.';
+
+  @override
+  String get apApplyNow => 'Apply now, it is free';
+
+  @override
+  String get apNoPay => 'No payment details needed';
 }

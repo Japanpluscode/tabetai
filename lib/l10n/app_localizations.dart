@@ -5737,6 +5737,912 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scheduled change cancelled'**
   String get dc2Cancelled;
+
+  /// No description provided for @apTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant application'**
+  String get apTitle;
+
+  /// No description provided for @apContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get apContinue;
+
+  /// No description provided for @apSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit application'**
+  String get apSubmit;
+
+  /// No description provided for @apS1.
+  ///
+  /// In en, this message translates to:
+  /// **'ACCOUNT'**
+  String get apS1;
+
+  /// No description provided for @apS2.
+  ///
+  /// In en, this message translates to:
+  /// **'RESTAURANT'**
+  String get apS2;
+
+  /// No description provided for @apS3.
+  ///
+  /// In en, this message translates to:
+  /// **'LOCATION'**
+  String get apS3;
+
+  /// No description provided for @apS4.
+  ///
+  /// In en, this message translates to:
+  /// **'HOURS & DISCOUNT'**
+  String get apS4;
+
+  /// No description provided for @apS5.
+  ///
+  /// In en, this message translates to:
+  /// **'PHOTOS'**
+  String get apS5;
+
+  /// No description provided for @apS6.
+  ///
+  /// In en, this message translates to:
+  /// **'OWNERSHIP'**
+  String get apS6;
+
+  /// No description provided for @apS7.
+  ///
+  /// In en, this message translates to:
+  /// **'REVIEW'**
+  String get apS7;
+
+  /// No description provided for @apAccTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get apAccTitle;
+
+  /// No description provided for @apAccSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be the account owner. You can add managers and staff later.'**
+  String get apAccSub;
+
+  /// No description provided for @apOrCont.
+  ///
+  /// In en, this message translates to:
+  /// **'or continue with'**
+  String get apOrCont;
+
+  /// No description provided for @apRestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about your restaurant'**
+  String get apRestTitle;
+
+  /// No description provided for @apRestSub.
+  ///
+  /// In en, this message translates to:
+  /// **'This is what customers see on your Tabetai page.'**
+  String get apRestSub;
+
+  /// No description provided for @apName.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant name'**
+  String get apName;
+
+  /// No description provided for @apNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ichiran Ramen'**
+  String get apNameHint;
+
+  /// No description provided for @apCuisine.
+  ///
+  /// In en, this message translates to:
+  /// **'Cuisine'**
+  String get apCuisine;
+
+  /// No description provided for @apUpTo3.
+  ///
+  /// In en, this message translates to:
+  /// **'(up to 3)'**
+  String get apUpTo3;
+
+  /// No description provided for @apPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price range'**
+  String get apPrice;
+
+  /// No description provided for @apPrice1.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to ¥1,500 per person'**
+  String get apPrice1;
+
+  /// No description provided for @apPrice2.
+  ///
+  /// In en, this message translates to:
+  /// **'¥1,500 to ¥4,000 per person'**
+  String get apPrice2;
+
+  /// No description provided for @apPrice3.
+  ///
+  /// In en, this message translates to:
+  /// **'¥4,000 and up per person'**
+  String get apPrice3;
+
+  /// No description provided for @apShopPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant phone'**
+  String get apShopPhone;
+
+  /// No description provided for @apWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Website or Instagram'**
+  String get apWeb;
+
+  /// No description provided for @apOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'(optional)'**
+  String get apOptional;
+
+  /// No description provided for @apWebHint.
+  ///
+  /// In en, this message translates to:
+  /// **'instagram.com/yourrestaurant'**
+  String get apWebHint;
+
+  /// No description provided for @apDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Short description'**
+  String get apDesc;
+
+  /// No description provided for @apDescHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What makes your restaurant special?'**
+  String get apDescHint;
+
+  /// No description provided for @apErrName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your restaurant name'**
+  String get apErrName;
+
+  /// No description provided for @apErrCuisine.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one cuisine'**
+  String get apErrCuisine;
+
+  /// No description provided for @apLocTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is your restaurant?'**
+  String get apLocTitle;
+
+  /// No description provided for @apLocSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers use this address and pin to find you and to check in.'**
+  String get apLocSub;
+
+  /// No description provided for @apUseLoc.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my current location'**
+  String get apUseLoc;
+
+  /// No description provided for @apBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best if you are at the restaurant now'**
+  String get apBest;
+
+  /// No description provided for @apOrFind.
+  ///
+  /// In en, this message translates to:
+  /// **'or find your address'**
+  String get apOrFind;
+
+  /// No description provided for @apPostal.
+  ///
+  /// In en, this message translates to:
+  /// **'Postal code'**
+  String get apPostal;
+
+  /// No description provided for @apPostalHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 7 digits and we fill in the rest.'**
+  String get apPostalHelp;
+
+  /// No description provided for @apAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get apAddress;
+
+  /// No description provided for @apPref.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefecture'**
+  String get apPref;
+
+  /// No description provided for @apCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City / ward'**
+  String get apCity;
+
+  /// No description provided for @apStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Street and number'**
+  String get apStreet;
+
+  /// No description provided for @apBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Building, floor, unit'**
+  String get apBuilding;
+
+  /// No description provided for @apStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest station'**
+  String get apStation;
+
+  /// No description provided for @apConfirmPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the pin'**
+  String get apConfirmPin;
+
+  /// No description provided for @apPinEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your address to see the pin'**
+  String get apPinEmpty;
+
+  /// No description provided for @apPinAt.
+  ///
+  /// In en, this message translates to:
+  /// **'The pin is at my restaurant entrance'**
+  String get apPinAt;
+
+  /// No description provided for @apErrAddr.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the address'**
+  String get apErrAddr;
+
+  /// No description provided for @apErrPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm that the pin is at your entrance'**
+  String get apErrPin;
+
+  /// No description provided for @apHoursTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours and discount'**
+  String get apHoursTitle;
+
+  /// No description provided for @apHoursSub.
+  ///
+  /// In en, this message translates to:
+  /// **'When you are open, and which two days you offer a Tabetai discount.'**
+  String get apHoursSub;
+
+  /// No description provided for @apOpenHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours'**
+  String get apOpenHours;
+
+  /// No description provided for @apCopyMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Monday to all'**
+  String get apCopyMon;
+
+  /// No description provided for @apTo.
+  ///
+  /// In en, this message translates to:
+  /// **'to'**
+  String get apTo;
+
+  /// No description provided for @apYourDisc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Tabetai discount'**
+  String get apYourDisc;
+
+  /// No description provided for @apDiscSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick exactly 2 days a week. Each day has its own discount.'**
+  String get apDiscSub;
+
+  /// No description provided for @apDiscInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Your discount starts on the **1st of the month** after approval and can be changed every 2 months.'**
+  String get apDiscInfo;
+
+  /// No description provided for @apDiscAck.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand the discount can only be changed every 2 months, starting on the 1st'**
+  String get apDiscAck;
+
+  /// No description provided for @apFree.
+  ///
+  /// In en, this message translates to:
+  /// **'**Free to join.** No commission on your sales. Add up to 6 dishes for free.'**
+  String get apFree;
+
+  /// No description provided for @apErrAck.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm you understand the discount rule'**
+  String get apErrAck;
+
+  /// No description provided for @apPhotoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your photos'**
+  String get apPhotoTitle;
+
+  /// No description provided for @apPhotoSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hero photo is the first thing customers see on your page.'**
+  String get apPhotoSub;
+
+  /// No description provided for @apHero.
+  ///
+  /// In en, this message translates to:
+  /// **'Hero photo'**
+  String get apHero;
+
+  /// No description provided for @apRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get apRequired;
+
+  /// No description provided for @apAddHero.
+  ///
+  /// In en, this message translates to:
+  /// **'Add hero photo'**
+  String get apAddHero;
+
+  /// No description provided for @apHeroHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Landscape, at least 1200 × 675 px'**
+  String get apHeroHint;
+
+  /// No description provided for @apTip1.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright, in focus, landscape'**
+  String get apTip1;
+
+  /// No description provided for @apTip2.
+  ///
+  /// In en, this message translates to:
+  /// **'Show your food or dining room'**
+  String get apTip2;
+
+  /// No description provided for @apTip3.
+  ///
+  /// In en, this message translates to:
+  /// **'No text, logos or people\'s faces up close'**
+  String get apTip3;
+
+  /// No description provided for @apLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo'**
+  String get apLogo;
+
+  /// No description provided for @apOptionalCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get apOptionalCap;
+
+  /// No description provided for @apLogoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Square image, shown next to your name.'**
+  String get apLogoHint;
+
+  /// No description provided for @apMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More photos'**
+  String get apMore;
+
+  /// No description provided for @apMoreCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional · up to 4'**
+  String get apMoreCap;
+
+  /// No description provided for @apHowSee.
+  ///
+  /// In en, this message translates to:
+  /// **'How customers will see you'**
+  String get apHowSee;
+
+  /// No description provided for @apYourRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Your restaurant'**
+  String get apYourRest;
+
+  /// No description provided for @apYourAddr.
+  ///
+  /// In en, this message translates to:
+  /// **'Your address'**
+  String get apYourAddr;
+
+  /// No description provided for @apErrHero.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a hero photo'**
+  String get apErrHero;
+
+  /// No description provided for @apOwnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your ownership'**
+  String get apOwnTitle;
+
+  /// No description provided for @apOwnSub.
+  ///
+  /// In en, this message translates to:
+  /// **'We check every restaurant so customers can trust Tabetai.'**
+  String get apOwnSub;
+
+  /// No description provided for @apBadgeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified owner'**
+  String get apBadgeTitle;
+
+  /// No description provided for @apBadgeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved restaurants get this badge on their page.'**
+  String get apBadgeSub;
+
+  /// No description provided for @apRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role'**
+  String get apRole;
+
+  /// No description provided for @apBiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered business name'**
+  String get apBiz;
+
+  /// No description provided for @apBizHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ichiran Co., Ltd.'**
+  String get apBizHint;
+
+  /// No description provided for @apCorp.
+  ///
+  /// In en, this message translates to:
+  /// **'Corporate number'**
+  String get apCorp;
+
+  /// No description provided for @apCorpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'13 digits'**
+  String get apCorpHint;
+
+  /// No description provided for @apProof.
+  ///
+  /// In en, this message translates to:
+  /// **'Proof of ownership'**
+  String get apProof;
+
+  /// No description provided for @apUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a document'**
+  String get apUpload;
+
+  /// No description provided for @apUploadSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Food business license or business registration · JPG or PNG'**
+  String get apUploadSub;
+
+  /// No description provided for @apProofNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Used only to verify your restaurant. It is never shown to customers.'**
+  String get apProofNote;
+
+  /// No description provided for @apOwnConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm that I own this restaurant or am authorised to act on its behalf'**
+  String get apOwnConfirm;
+
+  /// No description provided for @apRevTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and submit'**
+  String get apRevTitle;
+
+  /// No description provided for @apRevSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your details. You can edit anything before sending.'**
+  String get apRevSub;
+
+  /// No description provided for @apAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get apAccount;
+
+  /// No description provided for @apRestaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant'**
+  String get apRestaurant;
+
+  /// No description provided for @apLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get apLocation;
+
+  /// No description provided for @apOwnership.
+  ///
+  /// In en, this message translates to:
+  /// **'Ownership'**
+  String get apOwnership;
+
+  /// No description provided for @apRowName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get apRowName;
+
+  /// No description provided for @apRowEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get apRowEmail;
+
+  /// No description provided for @apRowPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get apRowPhone;
+
+  /// No description provided for @apRowCuisine.
+  ///
+  /// In en, this message translates to:
+  /// **'Cuisine'**
+  String get apRowCuisine;
+
+  /// No description provided for @apRowPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get apRowPrice;
+
+  /// No description provided for @apRowAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get apRowAddress;
+
+  /// No description provided for @apRowPostal.
+  ///
+  /// In en, this message translates to:
+  /// **'Postal code'**
+  String get apRowPostal;
+
+  /// No description provided for @apRowPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin'**
+  String get apRowPin;
+
+  /// No description provided for @apPinOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get apPinOk;
+
+  /// No description provided for @apPinNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed'**
+  String get apPinNo;
+
+  /// No description provided for @apRowRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get apRowRole;
+
+  /// No description provided for @apRowBiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get apRowBiz;
+
+  /// No description provided for @apRowDoc.
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get apRowDoc;
+
+  /// No description provided for @apDocAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get apDocAdded;
+
+  /// No description provided for @apAgreements.
+  ///
+  /// In en, this message translates to:
+  /// **'Agreements'**
+  String get apAgreements;
+
+  /// No description provided for @apAg1.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm that the information I gave is accurate'**
+  String get apAg1;
+
+  /// No description provided for @apAg2.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the **Terms of use**'**
+  String get apAg2;
+
+  /// No description provided for @apAg3.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read the **Privacy policy**'**
+  String get apAg3;
+
+  /// No description provided for @apAg4.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the **Restaurant partner agreement**, including honouring my discount on the days I chose'**
+  String get apAg4;
+
+  /// No description provided for @apAg5.
+  ///
+  /// In en, this message translates to:
+  /// **'Send me tips and product news (optional)'**
+  String get apAg5;
+
+  /// No description provided for @apErrAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept all the required agreements'**
+  String get apErrAgree;
+
+  /// No description provided for @apStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Application status'**
+  String get apStatusTitle;
+
+  /// No description provided for @apReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Application received'**
+  String get apReceived;
+
+  /// No description provided for @apThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks {name}. We will email when we have decided.'**
+  String apThanks(String name);
+
+  /// No description provided for @apRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get apRef;
+
+  /// No description provided for @apRefSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this if you contact us'**
+  String get apRefSub;
+
+  /// No description provided for @apNext.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens next'**
+  String get apNext;
+
+  /// No description provided for @apN1.
+  ///
+  /// In en, this message translates to:
+  /// **'Application sent'**
+  String get apN1;
+
+  /// No description provided for @apN2.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get apN2;
+
+  /// No description provided for @apN2s.
+  ///
+  /// In en, this message translates to:
+  /// **'We check your details and documents · 1 to 3 business days'**
+  String get apN2s;
+
+  /// No description provided for @apN3.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get apN3;
+
+  /// No description provided for @apN3s.
+  ///
+  /// In en, this message translates to:
+  /// **'You get an email and can log in'**
+  String get apN3s;
+
+  /// No description provided for @apN4.
+  ///
+  /// In en, this message translates to:
+  /// **'Go live'**
+  String get apN4;
+
+  /// No description provided for @apN4s.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers can find you on Tabetai'**
+  String get apN4s;
+
+  /// No description provided for @apOwnPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending. You get the badge once we confirm your documents.'**
+  String get apOwnPending;
+
+  /// No description provided for @apPreviewT.
+  ///
+  /// In en, this message translates to:
+  /// **'Your page preview'**
+  String get apPreviewT;
+
+  /// No description provided for @apIntroSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the restaurants filling their tables with Tabetai.'**
+  String get apIntroSub;
+
+  /// No description provided for @apStat1.
+  ///
+  /// In en, this message translates to:
+  /// **'to join'**
+  String get apStat1;
+
+  /// No description provided for @apStat2.
+  ///
+  /// In en, this message translates to:
+  /// **'commission'**
+  String get apStat2;
+
+  /// No description provided for @apStat3.
+  ///
+  /// In en, this message translates to:
+  /// **'discount days'**
+  String get apStat3;
+
+  /// No description provided for @apWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why restaurants choose Tabetai'**
+  String get apWhy;
+
+  /// No description provided for @ai1t.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill your quiet days'**
+  String get ai1t;
+
+  /// No description provided for @ai1b.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick 2 weekdays and set a discount for each. Customers come on the days you need them most.'**
+  String get ai1b;
+
+  /// No description provided for @ai2t.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to join, no commission'**
+  String get ai2t;
+
+  /// No description provided for @ai2b.
+  ///
+  /// In en, this message translates to:
+  /// **'Joining is free. You keep 100% of every sale. No fee per customer, no fee per order.'**
+  String get ai2b;
+
+  /// No description provided for @ai3t.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn visitors into regulars'**
+  String get ai3t;
+
+  /// No description provided for @ai3b.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp cards and 25% coupons give guests a reason to come back to you.'**
+  String get ai3b;
+
+  /// No description provided for @ai4t.
+  ///
+  /// In en, this message translates to:
+  /// **'Real customers only'**
+  String get ai4t;
+
+  /// No description provided for @ai4b.
+  ///
+  /// In en, this message translates to:
+  /// **'Guests scan your QR and photograph the bill live. No fake visits, no disputes.'**
+  String get ai4b;
+
+  /// No description provided for @ai5t.
+  ///
+  /// In en, this message translates to:
+  /// **'One simple dashboard'**
+  String get ai5t;
+
+  /// No description provided for @ai5b.
+  ///
+  /// In en, this message translates to:
+  /// **'Track visits, sales and reviews, correct any amount and export a monthly report.'**
+  String get ai5b;
+
+  /// No description provided for @apApplyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply now, it is free'**
+  String get apApplyNow;
+
+  /// No description provided for @apNoPay.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment details needed'**
+  String get apNoPay;
 }
 
 class _AppLocalizationsDelegate

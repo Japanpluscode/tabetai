@@ -4,15 +4,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/errors.dart';
 import '../../core/hours.dart';
 import '../../core/theme.dart';
-import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
 import '../../services/providers.dart';
-import 'owner_discount.dart';
 
 /// Categories are stored as these English labels.
-const restaurantCategories = ['Sushi', 'Ramen', 'Izakaya', 'Cafe', 'Yakiniku', 'Udon / Soba', 'Other'];
+const restaurantCategories = ['Ramen', 'Sushi', 'Yakiniku', 'Tempura', 'Izakaya', 'Soba & Udon', 'Tonkatsu', 'Okonomiyaki', 'Cafe', 'Other'];
 const maxPhotos = 6;
+const _cuisineJa = {
+  'Ramen': 'ラーメン', 'Sushi': '寿司', 'Yakiniku': '焼肉', 'Tempura': '天ぷら', 'Izakaya': '居酒屋', 'Soba & Udon': 'そば・うどん',
+  'Tonkatsu': 'とんかつ', 'Okonomiyaki': 'お好み焼き', 'Cafe': 'カフェ', 'Other': 'その他',
+};
+
+/// Cuisine name in the app language (stored values are the English names).
+String cuisineLabel(BuildContext context, String c) {
+  final key = c == 'Udon / Soba' ? 'Soba & Udon' : c;
+  return Localizations.localeOf(context).languageCode == 'ja' ? (_cuisineJa[key] ?? key) : key;
+}
 
 /// Everything the registration and profile forms edit.
 class RestaurantDraft {
@@ -33,6 +41,26 @@ class RestaurantDraft {
   String ownerRole = 'owner';
   final businessName = TextEditingController();
   final corporateNumber = TextEditingController();
+  // Application form (new)
+  List<String> cuisines = [];
+  int priceRange = 2;
+  final website = TextEditingController();
+  final description = TextEditingController();
+  final postal = TextEditingController();
+  final prefecture = TextEditingController();
+  final city = TextEditingController();
+  final street = TextEditingController();
+  final building = TextEditingController();
+  final station = TextEditingController();
+  bool pinConfirmed = false, discAck = false;
+  int? d1, d2;
+  int p1 = 20, p2 = 20;
+  File? hero, logo;
+  List<File> more = [];
+
+  /// Address as one line, from the parts the application asks for.
+  String get fullAddress => [prefecture.text, city.text, street.text, building.text].map((e) => e.trim()).where((e) => e.isNotEmpty).join(' ');
+  Map<int, int> get dayPercents => {if (d1 != null) d1!: p1, if (d2 != null) d2!: p2};
 
   int get photoCount => photoUrls.length + newPhotos.length;
 
@@ -41,7 +69,7 @@ class RestaurantDraft {
     nameEn.text = r.nameEn;
     address.text = r.address;
     phone.text = r.phone;
-    category = restaurantCategories.contains(r.category) ? r.category : restaurantCategories.last;
+    category = restaurantCategories.contains(r.category) ? r.category : (r.category == 'Udon / Soba' ? 'Soba & Udon' : restaurantCategories.last);
     lat = r.lat;
     lng = r.lng;
     radius = r.radiusM.clamp(50, 150).toDouble();
@@ -49,20 +77,35 @@ class RestaurantDraft {
     photoUrls = [...r.photos];
   }
 
-  Map<String, dynamic> toRegisterData() => {
-        'nameJa': nameJa.text.trim(),
-        'nameEn': nameEn.text.trim(),
-        'category': category,
-        'address': address.text.trim(),
-        'phone': phone.text.trim(),
-        'lat': lat,
-        'lng': lng,
-        'radiusM': radius.round(),
-        'hours': hoursToMap(hours),
-        'percent': percent,
-        'days': (days.toList()..sort()),
-        'minPurchase': minPurchase,
-      };
+  Map<String, dynamic> toRegisterData() {
+    final dp = dayPercents;
+    final dayList = dp.keys.toList()..sort();
+    return {
+      'nameJa': nameJa.text.trim(),
+      'nameEn': nameEn.text.trim(),
+      'category': cuisines.isEmpty ? category : cuisines.first,
+      'cuisines': cuisines,
+      'priceRange': priceRange,
+      'address': fullAddress,
+      'phone': phone.text.trim(),
+      'website': website.text.trim(),
+      'description': description.text.trim(),
+      'postalCode': postal.text.trim(),
+      'prefecture': prefecture.text.trim(),
+      'city': city.text.trim(),
+      'street': street.text.trim(),
+      'building': building.text.trim(),
+      'station': station.text.trim(),
+      'pinConfirmed': pinConfirmed,
+      'lat': lat,
+      'lng': lng,
+      'radiusM': radius.round(),
+      'hours': hoursToMap(hours),
+      'dayPercents': {for (final e in dp.entries) '${e.key}': e.value},
+      'days': dayList,
+      'minPurchase': minPurchase,
+    };
+  }
 
   Map<String, dynamic> toOwnershipUpdate() => {
         'ownerRole': ownerRole,
@@ -89,18 +132,13 @@ class RestaurantDraft {
     phone.dispose();
     businessName.dispose();
     corporateNumber.dispose();
+    for (final c in [website, description, postal, prefecture, city, street, building, station]) {
+      c.dispose();
+    }
   }
 }
 
-String categoryLabel(AppLocalizations l, String c) => switch (c) {
-      'Sushi' => l.catSushi,
-      'Ramen' => l.catRamen,
-      'Izakaya' => l.catIzakaya,
-      'Cafe' => l.catCafe,
-      'Yakiniku' => l.catYakiniku,
-      'Udon / Soba' => l.catNoodles,
-      _ => l.catOther,
-    };
+String categoryLabel(BuildContext context, String c) => cuisineLabel(context, c);
 
 Widget sectionTitle(String t) => Padding(
     padding: const EdgeInsets.fromLTRB(0, 22, 0, 10),
@@ -129,7 +167,7 @@ class InfoSection extends StatelessWidget {
         key: const Key('category'),
         initialValue: d.category,
         decoration: dec(l.categoryLabel),
-        items: [for (final c in restaurantCategories) DropdownMenuItem(value: c, child: Text(categoryLabel(l, c)))],
+        items: [for (final c in restaurantCategories) DropdownMenuItem(value: c, child: Text(categoryLabel(context, c)))],
         onChanged: (v) {
           d.category = v!;
           onChanged();
@@ -221,37 +259,6 @@ class HoursSection extends StatelessWidget {
           ] else
             Text(l.closedDay, style: const TextStyle(color: T.mute)),
         ]),
-    ]);
-  }
-}
-
-class DiscountSection extends StatelessWidget {
-  final RestaurantDraft d;
-  final VoidCallback onChanged;
-  const DiscountSection({super.key, required this.d, required this.onChanged});
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    final names = [l.days_0, l.days_1, l.days_2, l.days_3, l.days_4, l.days_5, l.days_6];
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      sectionTitle(l.secDiscount),
-      Text(l.percentLabel, style: const TextStyle(fontWeight: FontWeight.w800)),
-      Wrap(spacing: 8, children: [for (final p in discountPercents) ChoiceChip(key: Key('pct_$p'), label: Text('$p%'), selected: d.percent == p, onSelected: (_) {
-        d.percent = p;
-        onChanged();
-      })]),
-      const SizedBox(height: 12),
-      Text(l.discountDaysLabel, style: const TextStyle(fontWeight: FontWeight.w800)),
-      Wrap(spacing: 8, children: [for (var i = 0; i < 7; i++) FilterChip(key: Key('day_$i'), label: Text(names[i]), selected: d.days.contains(i), onSelected: (on) {
-        on ? d.days.add(i) : d.days.remove(i);
-        onChanged();
-      })]),
-      const SizedBox(height: 12),
-      Text(l.minPurchaseLabel, style: const TextStyle(fontWeight: FontWeight.w800)),
-      Wrap(spacing: 8, children: [for (final m in minPurchaseOptions) ChoiceChip(key: Key('min_$m'), label: Text(yen(m)), selected: d.minPurchase == m, onSelected: (_) {
-        d.minPurchase = m;
-        onChanged();
-      })]),
     ]);
   }
 }
