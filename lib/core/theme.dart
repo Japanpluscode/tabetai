@@ -21,6 +21,7 @@ class T {
   static const error = Color(0xFFC92A2A);
   static const headerA = Color(0xFFF9D5E8);
   static const headerB = Color(0xFFEDD5F5);
+  static const dotOff = Color(0xFFE3D2DE);
   static const track = Color(0xFFEADCE6);
   // Old names, kept so existing screens keep compiling.
   static const orange = pink;

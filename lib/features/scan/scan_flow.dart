@@ -240,6 +240,8 @@ class _ScanFlowState extends ConsumerState<ScanFlow> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    final dark = _step == _Step.qr || _step == _Step.bill;
+    final stepNo = switch (_step) { _Step.precheck || _Step.qr => 0, _Step.bill => 1, _ => 2 };
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) async {
@@ -247,19 +249,51 @@ class _ScanFlowState extends ConsumerState<ScanFlow> {
         if (await _confirmExit() && context.mounted) context.pop();
       },
       child: Scaffold(
-        appBar: AppBar(
-          leading: IconButton(icon: const Icon(Icons.close), onPressed: () async {
-            if (await _confirmExit() && context.mounted) context.pop();
-          }),
-          title: Text(l.tabScan),
+        backgroundColor: dark ? const Color(0xFF1A1418) : T.bg,
+        body: SafeArea(
+          child: Column(children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+              child: Row(children: [
+                InkWell(
+                  onTap: () async {
+                    if (await _confirmExit() && context.mounted) context.pop();
+                  },
+                  child: Container(
+                    width: 38,
+                    height: 38,
+                    decoration: BoxDecoration(
+                        color: dark ? Colors.white.withValues(alpha: .15) : Colors.white, shape: BoxShape.circle),
+                    child: Icon(Icons.close, size: 20, color: dark ? Colors.white : T.ink),
+                  ),
+                ),
+                Expanded(
+                  child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    for (var i = 0; i < 3; i++)
+                      Container(
+                        width: i == stepNo ? 22 : 8,
+                        height: 8,
+                        margin: const EdgeInsets.symmetric(horizontal: 3),
+                        decoration: BoxDecoration(
+                            color: i == stepNo ? T.pink : (dark ? Colors.white24 : T.dotOff),
+                            borderRadius: BorderRadius.circular(4)),
+                      ),
+                  ]),
+                ),
+                const SizedBox(width: 38),
+              ]),
+            ),
+            Expanded(
+              child: switch (_step) {
+                _Step.precheck => _buildPrecheck(l),
+                _Step.qr => _buildQr(l),
+                _Step.bill => _buildBill(l),
+                _Step.amount => _buildAmount(l),
+                _Step.belowMin => _buildBelowMin(l),
+              },
+            ),
+          ]),
         ),
-        body: switch (_step) {
-          _Step.precheck => _buildPrecheck(l),
-          _Step.qr => _buildQr(l),
-          _Step.bill => _buildBill(l),
-          _Step.amount => _buildAmount(l),
-          _Step.belowMin => _buildBelowMin(l),
-        },
       ),
     );
   }
@@ -333,10 +367,65 @@ class _ScanFlowState extends ConsumerState<ScanFlow> {
     context.pushReplacement('/scan?rid=$_rid&coupon=${c.id}');
   }
 
+  Widget _corner(Alignment al) {
+    final top = al.y < 0, left = al.x < 0;
+    return Align(
+      alignment: al,
+      child: Container(
+        width: 36,
+        height: 36,
+        decoration: BoxDecoration(
+          border: Border(
+            top: top ? const BorderSide(color: Colors.white, width: 3) : BorderSide.none,
+            bottom: top ? BorderSide.none : const BorderSide(color: Colors.white, width: 3),
+            left: left ? const BorderSide(color: Colors.white, width: 3) : BorderSide.none,
+            right: left ? BorderSide.none : const BorderSide(color: Colors.white, width: 3),
+          ),
+          borderRadius: BorderRadius.only(
+            topLeft: top && left ? const Radius.circular(14) : Radius.zero,
+            topRight: top && !left ? const Radius.circular(14) : Radius.zero,
+            bottomLeft: !top && left ? const Radius.circular(14) : Radius.zero,
+            bottomRight: !top && !left ? const Radius.circular(14) : Radius.zero,
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildQr(AppLocalizations l) => Stack(children: [
-        MobileScanner(onDetect: _onQr),
-        Center(child: Container(width: 260, height: 260, decoration: BoxDecoration(border: Border.all(color: Colors.white, width: 3), borderRadius: BorderRadius.circular(24)))),
-        Positioned(left: 0, right: 0, bottom: 48, child: Center(child: Container(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8), decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(12)), child: Text(_error ?? l.scanQrHint, style: const TextStyle(color: Colors.white))))),
+        Positioned.fill(
+          child: Center(
+            child: SizedBox(
+              width: 260,
+              height: 260,
+              child: ClipRRect(borderRadius: BorderRadius.circular(16), child: MobileScanner(onDetect: _onQr)),
+            ),
+          ),
+        ),
+        Positioned.fill(
+          child: Center(
+            child: SizedBox(
+              width: 290,
+              height: 290,
+              child: Stack(children: [
+                _corner(Alignment.topLeft),
+                _corner(Alignment.topRight),
+                _corner(Alignment.bottomLeft),
+                _corner(Alignment.bottomRight),
+              ]),
+            ),
+          ),
+        ),
+        Positioned(
+          left: 20,
+          right: 20,
+          top: 8,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(l.tabScan, style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w900, letterSpacing: -.5)),
+            const SizedBox(height: 6),
+            Text(_error ?? l.scanQrHint, style: const TextStyle(color: Color(0xFFC9BDC4), fontSize: 13)),
+          ]),
+        ),
         if (_busy) const Center(child: CircularProgressIndicator()),
       ]);
 
@@ -362,7 +451,38 @@ class _ScanFlowState extends ConsumerState<ScanFlow> {
     final pct = _visit?.percent ?? 0;
     final saved = (amount * pct / 100).floor();
     final min = _rest?.minPurchase; // display only; the server decides
-    return ListView(padding: const EdgeInsets.all(24), children: [
+    return ListView(padding: const EdgeInsets.all(20), children: [
+      Container(
+        padding: const EdgeInsets.all(22),
+        margin: const EdgeInsets.only(bottom: 16),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(colors: [T.pink, T.pinkLight], begin: Alignment.topLeft, end: Alignment.bottomRight),
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: const [BoxShadow(color: Color(0x4DE8197A), blurRadius: 20, offset: Offset(0, 6))],
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(l.youPay.toUpperCase(), style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 1)),
+          const SizedBox(height: 4),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(yen(amount - saved), style: const TextStyle(color: Colors.white, fontSize: 52, fontWeight: FontWeight.w900, letterSpacing: -1.5)),
+          ),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+              decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(20)),
+              child: Text('${l.billBefore} ${yen(amount)}', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 12)),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+              child: Text('-$pct% · ${l.youSave} ${yen(saved)}', style: const TextStyle(color: T.pink, fontWeight: FontWeight.w800, fontSize: 12)),
+            ),
+          ]),
+        ]),
+      ),
       Text(l.billAmount, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
       const SizedBox(height: 8),
       TextField(

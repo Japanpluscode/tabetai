@@ -83,12 +83,19 @@ class _CashierPageState extends State<CashierPage> {
       },
       child: KeepAwake(
         child: Scaffold(
-          backgroundColor: T.orange,
+          backgroundColor: const Color(0xFF0B8A55),
           body: SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(20),
               child: Column(children: [
-                Text(l.showCashier, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 34, fontWeight: FontWeight.w900, height: 1.15)),
+                Container(
+                  width: 64,
+                  height: 64,
+                  decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                  child: const Icon(Icons.check_rounded, size: 40, color: Color(0xFF0B8A55)),
+                ),
+                const SizedBox(height: 12),
+                Text(l.showCashier, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w900, height: 1.1)),
                 const SizedBox(height: 16),
                 Expanded(
                   child: Container(
@@ -104,7 +111,7 @@ class _CashierPageState extends State<CashierPage> {
                       _line('${l.youSave} (${a.percent}%)', '-${yen(a.result.discountAmount)}'),
                       const Divider(),
                       Text(l.youPay, style: const TextStyle(fontSize: 18, color: T.mute)),
-                      FittedBox(child: Text(yen(a.result.payable), style: const TextStyle(fontSize: 56, fontWeight: FontWeight.w900, color: T.orange))),
+                      FittedBox(child: Text(yen(a.result.payable), style: const TextStyle(fontSize: 56, fontWeight: FontWeight.w900, color: T.ink))),
                     ]),
                   ),
                 ),
