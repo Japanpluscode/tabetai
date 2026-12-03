@@ -3859,6 +3859,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No licence photo uploaded.'**
   String get adminNoLicense;
+
+  /// No description provided for @partnerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner agreement'**
+  String get partnerTitle;
+
+  /// No description provided for @partnerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Who this is between\nThese terms are between Tabetai and the restaurant that applies.\n\n2. The discount\nThe restaurant offers the discount it chose in the application (the percentage, the two days of the week, and the minimum purchase) to every Tabetai customer who shows a verified visit on those days. The restaurant may not refuse, reduce or add conditions to the discount.\n\n3. Changes to the discount\nThe discount can be changed through the app. A change starts on the 1st of the next month and can be made once every 2 months.\n\n4. Accurate information\nThe restaurant confirms that the information, photos and ownership documents it sends are true, and that it is the owner or an authorised representative.\n\n5. Fees\nJoining is free. Tabetai takes no commission on sales. Optional paid plans, if offered, are shown in the app before you choose them.\n\n6. Checks and corrections\nCustomer bills are read automatically. The restaurant reviews flagged transactions and may correct an amount or cancel a transaction in the app, with a reason.\n\n7. Suspension\nTabetai may hide or suspend a restaurant that gives wrong information, refuses the discount, or treats customers unfairly.\n\n8. Leaving\nThe restaurant can stop taking part at any time by contacting support. Discounts already earned by customers must still be honoured.'**
+  String get partnerBody;
+
+  /// No description provided for @partnerDraftNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft text. The final legal text is added before launch.'**
+  String get partnerDraftNote;
+
+  /// No description provided for @draftSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and finish later'**
+  String get draftSave;
+
+  /// No description provided for @draftSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved. Your application is waiting for you.'**
+  String get draftSaved;
+
+  /// No description provided for @resumeApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue application'**
+  String get resumeApplication;
+
+  /// No description provided for @planBenefit1.
+  ///
+  /// In en, this message translates to:
+  /// **'No commission on your sales'**
+  String get planBenefit1;
+
+  /// No description provided for @planBenefit2.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited dishes'**
+  String get planBenefit2;
+
+  /// No description provided for @planBenefit3.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra analytics'**
+  String get planBenefit3;
+
+  /// No description provided for @planItemsIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} menu items included'**
+  String planItemsIncluded(int n);
+
+  /// No description provided for @planItemsUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {max} items used'**
+  String planItemsUsed(int used, int max);
+
+  /// No description provided for @planGetUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Get unlimited items'**
+  String get planGetUnlimited;
+
+  /// No description provided for @planActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get planActive;
+
+  /// No description provided for @planPremiumNoLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} dishes · no limit'**
+  String planPremiumNoLimit(int n);
+
+  /// No description provided for @planYourMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Your menu'**
+  String get planYourMenu;
+
+  /// No description provided for @planManageMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage menu'**
+  String get planManageMenu;
+
+  /// No description provided for @planCurrentPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Current plan'**
+  String get planCurrentPlan;
 }
 
 class _AppLocalizationsDelegate

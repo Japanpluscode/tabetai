@@ -2,6 +2,7 @@ import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tabetai/features/owner/owner_extra_pages.dart';
 import 'package:tabetai/features/owner/owner_pages.dart';
 import 'package:tabetai/features/owner/register_restaurant_page.dart';
@@ -17,6 +18,7 @@ void main() {
   late FakeOwner owner;
   late FakePicker picker;
   setUp(() {
+    SharedPreferences.setMockInitialValues({});
     owner = FakeOwner();
     picker = FakePicker();
   });
@@ -192,6 +194,32 @@ void main() {
       expect(find.text('This is already registered.'), findsOneWidget);
     });
 
+    testWidgets('save and finish later keeps the answers and the step', (t) async {
+      await pumpRouted(t, const RegisterRestaurantPage(), overrides: base());
+      await fillValid(t, upTo: 2);
+      await tapKey(t, 'saveLater');
+      await t.pumpAndSettle();
+      final raw = (await SharedPreferences.getInstance()).getString('restaurant_draft')!;
+      expect(raw, contains('Sushi Shop'));
+      expect(raw, contains('"step":2'));
+      expect(owner.registered, isNull);
+      // opening the application again continues where it stopped
+      await pumpRouted(t, const RegisterRestaurantPage(), overrides: base());
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('useLocation')), findsOneWidget);
+      await tapKey(t, 'regNext');
+      await t.pumpAndSettle();
+      expect(find.text('Set the location first'), findsNothing, reason: 'location was saved too');
+    });
+
+    testWidgets('the review step links to the partner agreement', (t) async {
+      await pumpRouted(t, const RegisterRestaurantPage(), overrides: base(), extraRoutes: ['/partner-agreement']);
+      await fillValid(t);
+      await tapKey(t, 'readPartner');
+      await t.pumpAndSettle();
+      expect(find.text('AT /partner-agreement'), findsOneWidget);
+    });
+
     testWidgets('the review step can jump back to edit a step', (t) async {
       await pumpRouted(t, const RegisterRestaurantPage(), overrides: base());
       await fillValid(t);
@@ -301,9 +329,17 @@ void main() {
     testWidgets('plan page shows the current plan and no purchase button', (t) async {
       await pumpApp(t, const PlanPage(rid: rid), overrides: [...base(), restaurantProvider(rid).overrideWith((_) => Stream.value(testRestaurant(plan: 'free')))]);
       await t.pumpAndSettle();
-      expect(find.text('Your plan'), findsOneWidget);
+      expect(find.text('Current plan'), findsOneWidget);
       expect(find.byKey(const Key('planSoon')), findsOneWidget);
       expect(find.byType(ElevatedButton), findsNothing);
+    });
+
+    testWidgets('premium restaurants get the Premium page', (t) async {
+      await pumpApp(t, const PlanPage(rid: rid), overrides: [...base(), restaurantProvider(rid).overrideWith((_) => Stream.value(testRestaurant(plan: 'premium')))]);
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('premiumPage')), findsOneWidget);
+      expect(find.text('Unlimited dishes'), findsOneWidget);
+      expect(find.byKey(const Key('manageMenu')), findsOneWidget);
     });
 
     testWidgets('premium restaurants do not see the coming-soon note', (t) async {

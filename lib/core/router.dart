@@ -149,6 +149,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/settings', builder: (_, __) => const SettingsPage()),
       GoRoute(path: '/profile/edit', builder: (_, __) => const EditProfilePage()),
       GoRoute(path: '/terms', builder: (_, __) => const LegalPage(privacy: false)),
+      GoRoute(path: '/partner-agreement', builder: (_, __) => const PartnerAgreementPage()),
       GoRoute(path: '/privacy', builder: (_, __) => const LegalPage(privacy: true)),
       GoRoute(path: '/faq', builder: (_, __) => const FaqPage()),
       GoRoute(path: '/support', builder: (_, __) => const SupportPage()),

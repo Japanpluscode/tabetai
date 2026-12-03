@@ -11,6 +11,7 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
+import '../../services/local_prefs.dart';
 import '../../services/providers.dart';
 import '../restaurants/restaurant_card.dart';
 import 'drawer.dart';
@@ -48,6 +49,22 @@ class HomePage extends ConsumerWidget {
                   InkWell(
                     onTap: () => shellKey.currentState?.openDrawer(),
                     child: const Padding(padding: EdgeInsets.all(4), child: _Burger()),
+                  ),
+                  Flexible(
+                    child: InkWell(
+                      key: const Key('cityChip'),
+                      onTap: () => context.push('/location'),
+                      borderRadius: BorderRadius.circular(16),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          const Icn(Ic.pin, size: 14, color: T.pink),
+                          const SizedBox(width: 6),
+                          Flexible(child: Text(ref.watch(cityProvider) ?? l.myLocation, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13))),
+                        ]),
+                      ),
+                    ),
                   ),
                   InkWell(
                     onTap: () => context.push('/notifications'),

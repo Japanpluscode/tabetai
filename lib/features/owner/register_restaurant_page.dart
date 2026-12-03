@@ -1,6 +1,9 @@
+import 'dart:async';
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/errors.dart';
 import '../../core/hours.dart';
 import '../../core/theme.dart';
@@ -28,6 +31,80 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
   void dispose() {
     _d.dispose();
     super.dispose();
+  }
+
+  static const _draftKey = 'restaurant_draft';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadDraft();
+  }
+
+  Future<void> _loadDraft() async {
+    try {
+      final raw = (await SharedPreferences.getInstance()).getString(_draftKey);
+      if (raw == null || !mounted) return;
+      final m = jsonDecode(raw) as Map<String, dynamic>;
+      setState(() {
+        _d.nameJa.text = (m['nameJa'] ?? '') as String;
+        _d.nameEn.text = (m['nameEn'] ?? '') as String;
+        _d.address.text = (m['address'] ?? '') as String;
+        _d.phone.text = (m['phone'] ?? '') as String;
+        final cat = m['category'] as String?;
+        if (cat != null && restaurantCategories.contains(cat)) _d.category = cat;
+        _d.lat = (m['lat'] as num?)?.toDouble();
+        _d.lng = (m['lng'] as num?)?.toDouble();
+        _d.radius = ((m['radius'] ?? 100) as num).toDouble().clamp(50, 150);
+        if (m['hours'] is Map) _d.hours = hoursFromMap(Map<String, dynamic>.from(m['hours'] as Map));
+        _d.percent = ((m['percent'] ?? _d.percent) as num).toInt();
+        _d.days = {for (final x in (m['days'] as List? ?? const [])) (x as num).toInt()};
+        _d.minPurchase = ((m['minPurchase'] ?? _d.minPurchase) as num).toInt();
+        _d.ownerRole = (m['ownerRole'] ?? 'owner') as String;
+        _d.businessName.text = (m['businessName'] ?? '') as String;
+        _d.corporateNumber.text = (m['corporateNumber'] ?? '') as String;
+        _confirmOwner = m['confirmOwner'] == true;
+        _step = ((m['step'] ?? 0) as num).toInt().clamp(0, 6);
+      });
+    } catch (_) {}
+  }
+
+  Future<void> _saveDraftAndLeave() async {
+    final l = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final router = GoRouter.of(context);
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setString(
+          _draftKey,
+          jsonEncode({
+            'step': _step,
+            'nameJa': _d.nameJa.text,
+            'nameEn': _d.nameEn.text,
+            'address': _d.address.text,
+            'phone': _d.phone.text,
+            'category': _d.category,
+            'lat': _d.lat,
+            'lng': _d.lng,
+            'radius': _d.radius,
+            'hours': hoursToMap(_d.hours),
+            'percent': _d.percent,
+            'days': _d.days.toList(),
+            'minPurchase': _d.minPurchase,
+            'ownerRole': _d.ownerRole,
+            'businessName': _d.businessName.text,
+            'corporateNumber': _d.corporateNumber.text,
+            'confirmOwner': _confirmOwner,
+          }));
+    } catch (_) {}
+    messenger.showSnackBar(SnackBar(content: Text(l.draftSaved)));
+    router.canPop() ? router.pop() : router.go('/owner');
+  }
+
+  Future<void> _clearDraft() async {
+    try {
+      await (await SharedPreferences.getInstance()).remove(_draftKey);
+    } catch (_) {}
   }
 
   int _step = 0;
@@ -103,6 +180,7 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
       _d.photoUrls = urls;
       final path = await svc.uploadLicense(_rid!, _d.license!);
       await svc.updateRestaurant(_rid!, {'photos': urls, 'licensePath': path, ..._d.toOwnershipUpdate()});
+      unawaited(_clearDraft());
       ref.invalidate(ownerRestaurantIdProvider);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.applicationSent)));
@@ -220,6 +298,11 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
             onChanged: (v) => setState(() => _agree = v ?? false),
             title: Text(l.agreeAll, style: const TextStyle(fontSize: 13)),
           ),
+          Wrap(children: [
+            TextButton(key: const Key('readTerms'), onPressed: () => context.push('/terms'), child: Text(l.terms)),
+            TextButton(key: const Key('readPrivacy'), onPressed: () => context.push('/privacy'), child: Text(l.privacyPolicy)),
+            TextButton(key: const Key('readPartner'), onPressed: () => context.push('/partner-agreement'), child: Text(l.partnerTitle)),
+          ]),
         ]),
     };
     return Scaffold(
@@ -247,6 +330,7 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
             ElevatedButton(key: const Key('regNext'), onPressed: _next, child: Text(l.regNext))
           else
             ElevatedButton(key: const Key('submitApplication'), onPressed: _busy ? null : _submit, child: Text(l.submitApplication)),
+          TextButton(key: const Key('saveLater'), onPressed: _busy ? null : _saveDraftAndLeave, child: Text(l.draftSave)),
           const SizedBox(height: 32),
         ]),
       ),

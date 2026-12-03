@@ -17,6 +17,23 @@ class LegalPage extends StatelessWidget {
   }
 }
 
+/// What a restaurant agrees to when it applies. Draft text (final legal text before launch).
+class PartnerAgreementPage extends StatelessWidget {
+  const PartnerAgreementPage({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return PageScaffold(
+      title: l.partnerTitle,
+      child: ListView(padding: const EdgeInsets.all(16), children: [
+        Text(l.partnerDraftNote, style: const TextStyle(color: T.mute, fontSize: 12)),
+        const SizedBox(height: 12),
+        Text(l.partnerBody, key: const Key('partnerBody'), style: const TextStyle(height: 1.5)),
+      ]),
+    );
+  }
+}
+
 class FaqPage extends StatelessWidget {
   const FaqPage({super.key});
   @override

@@ -1,4 +1,5 @@
 import 'package:geolocator/geolocator.dart';
+import '../core/cities.dart';
 import '../core/constants.dart';
 import '../models/models.dart';
 
@@ -30,6 +31,14 @@ class LocationService {
     }
     if (last == null) throw AppError('WEAK_GPS');
     throw AppError('WEAK_GPS');
+  }
+
+  /// The city where the phone is now (coarse fix is enough). `city` is null when location is not allowed.
+  static Future<({String? city, LocStatus status})> currentCity() async {
+    final st = await status(request: true);
+    if (st != LocStatus.ok) return (city: null, status: st);
+    final pos = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.low, timeLimit: const Duration(seconds: 12));
+    return (city: nearestCity(pos.latitude, pos.longitude), status: st);
   }
 
   static double distance(double lat1, double lng1, double lat2, double lng2) =>

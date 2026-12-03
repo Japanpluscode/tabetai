@@ -10,6 +10,7 @@ import '../../services/notification_service.dart';
 import '../../services/providers.dart';
 import '../auth/auth_pages.dart';
 import 'owner_discount.dart';
+import 'owner_extra_pages.dart' show ownerTabRequestProvider;
 import 'owner_menu.dart';
 import 'owner_tx.dart';
 import 'register_restaurant_page.dart';
@@ -29,11 +30,17 @@ class _OwnerDashboardState extends ConsumerState<OwnerDashboard> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final rid = ref.watch(ownerRestaurantIdProvider);
+    ref.listen<int?>(ownerTabRequestProvider, (_, v) {
+      if (v != null) {
+        setState(() => _tab = v);
+        ref.read(ownerTabRequestProvider.notifier).state = null;
+      }
+    });
     return rid.when(
       loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
       error: (_, __) => Scaffold(appBar: AppBar(title: Text(l.ownerTitle)), body: EmptyState(icon: Icons.error_outline, text: l.errGeneric, action: l.retry, onAction: () => ref.invalidate(ownerRestaurantIdProvider))),
       data: (id) {
-        if (id == null) return Scaffold(appBar: AppBar(title: Text(l.ownerTitle)), body: EmptyState(icon: Icons.store_outlined, text: l.ownerNoRestaurant));
+        if (id == null) return Scaffold(appBar: AppBar(title: Text(l.ownerTitle)), body: EmptyState(icon: Icons.store_outlined, text: l.ownerNoRestaurant, action: l.resumeApplication, onAction: () => context.push('/owner/register')));
         final r = ref.watch(restaurantProvider(id)).valueOrNull;
         final lang = ref.watch(localeProvider).languageCode;
         final name = r?.name(lang) ?? l.ownerTitle;

@@ -41,6 +41,10 @@
   - Receive and approve restaurant applications (the in-app Settings > Applications screen can be removed then)
 - [ ] Create `config/app` in Firestore (optional; defaults apply without it). See `docs/COST_AND_SETTINGS.md` for every setting, including `geminiModel`.
 
+## 3b. Legal text and plans
+- [ ] The Partner agreement (`partnerBody` in `lib/l10n/app_en.arb` and `app_ja.arb`) is a plain draft. Have a lawyer replace it before launch.
+- [ ] Restaurant Premium: the Premium page exists and shows when a restaurant's `plan` is `premium`, but there is no way to buy it yet (price, store or payment link). Decide how restaurants pay.
+
 ## 4. Decisions I need from you
 - [ ] When a restaurant edits or cancels a visit where a **coupon** was used: should the customer get the coupon back? (now: no, it stays used)
 - [ ] The 6-dish free limit is checked in the app only. Keep, or move dish writes behind a Cloud Function so it cannot be bypassed?

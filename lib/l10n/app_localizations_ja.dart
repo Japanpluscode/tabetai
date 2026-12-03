@@ -1972,4 +1972,62 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get adminNoLicense => '許可証の写真がありません。';
+
+  @override
+  String get partnerTitle => 'パートナー契約';
+
+  @override
+  String get partnerBody =>
+      '1. 契約の当事者\nこの規約は、Tabetaiと申し込みをするお店との間のものです。\n\n2. 割引\nお店は、申込みで選んだ割引（割引率・曜日2日・最低購入額）を、その曜日に確認済みの来店をしたすべてのTabetaiのお客様に提供します。割引を断ったり、減らしたり、条件を追加したりすることはできません。\n\n3. 割引の変更\n割引はアプリから変更できます。変更は翌月1日から有効になり、2か月に1回まで行えます。\n\n4. 正確な情報\nお店は、送信した情報・写真・確認書類が真実であること、およびオーナーまたは正式な代理人であることを確認します。\n\n5. 料金\n参加は無料です。Tabetaiは売上の手数料を取りません。有料プランがある場合は、選ぶ前にアプリに表示されます。\n\n6. 確認と訂正\nお客様のレシートは自動で読み取られます。お店は確認が必要な取引を見直し、理由を添えてアプリ内で金額の訂正や取引の取り消しができます。\n\n7. 停止\n誤った情報の提供、割引の拒否、お客様への不当な扱いがあった場合、Tabetaiはお店を非表示または停止することがあります。\n\n8. 退会\nお店は、サポートに連絡することでいつでも参加をやめられます。すでにお客様が獲得した割引は引き続き提供する必要があります。';
+
+  @override
+  String get partnerDraftNote => '仮の文面です。正式な法的文面は公開前に追加されます。';
+
+  @override
+  String get draftSave => '保存して後で続ける';
+
+  @override
+  String get draftSaved => '下書きを保存しました。申込みは続きから再開できます。';
+
+  @override
+  String get resumeApplication => '申込みを続ける';
+
+  @override
+  String get planBenefit1 => '売上の手数料なし';
+
+  @override
+  String get planBenefit2 => 'メニュー数無制限';
+
+  @override
+  String get planBenefit3 => '追加の分析';
+
+  @override
+  String planItemsIncluded(int n) {
+    return 'メニュー$n品まで無料';
+  }
+
+  @override
+  String planItemsUsed(int used, int max) {
+    return '$used / $max 品を使用中';
+  }
+
+  @override
+  String get planGetUnlimited => '無制限にする';
+
+  @override
+  String get planActive => '有効';
+
+  @override
+  String planPremiumNoLimit(int n) {
+    return '$n品 · 上限なし';
+  }
+
+  @override
+  String get planYourMenu => 'あなたのメニュー';
+
+  @override
+  String get planManageMenu => 'メニューを管理';
+
+  @override
+  String get planCurrentPlan => '現在のプラン';
 }

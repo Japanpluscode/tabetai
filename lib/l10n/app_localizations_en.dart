@@ -2068,4 +2068,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminNoLicense => 'No licence photo uploaded.';
+
+  @override
+  String get partnerTitle => 'Partner agreement';
+
+  @override
+  String get partnerBody =>
+      '1. Who this is between\nThese terms are between Tabetai and the restaurant that applies.\n\n2. The discount\nThe restaurant offers the discount it chose in the application (the percentage, the two days of the week, and the minimum purchase) to every Tabetai customer who shows a verified visit on those days. The restaurant may not refuse, reduce or add conditions to the discount.\n\n3. Changes to the discount\nThe discount can be changed through the app. A change starts on the 1st of the next month and can be made once every 2 months.\n\n4. Accurate information\nThe restaurant confirms that the information, photos and ownership documents it sends are true, and that it is the owner or an authorised representative.\n\n5. Fees\nJoining is free. Tabetai takes no commission on sales. Optional paid plans, if offered, are shown in the app before you choose them.\n\n6. Checks and corrections\nCustomer bills are read automatically. The restaurant reviews flagged transactions and may correct an amount or cancel a transaction in the app, with a reason.\n\n7. Suspension\nTabetai may hide or suspend a restaurant that gives wrong information, refuses the discount, or treats customers unfairly.\n\n8. Leaving\nThe restaurant can stop taking part at any time by contacting support. Discounts already earned by customers must still be honoured.';
+
+  @override
+  String get partnerDraftNote =>
+      'Draft text. The final legal text is added before launch.';
+
+  @override
+  String get draftSave => 'Save and finish later';
+
+  @override
+  String get draftSaved => 'Draft saved. Your application is waiting for you.';
+
+  @override
+  String get resumeApplication => 'Continue application';
+
+  @override
+  String get planBenefit1 => 'No commission on your sales';
+
+  @override
+  String get planBenefit2 => 'Unlimited dishes';
+
+  @override
+  String get planBenefit3 => 'Extra analytics';
+
+  @override
+  String planItemsIncluded(int n) {
+    return '$n menu items included';
+  }
+
+  @override
+  String planItemsUsed(int used, int max) {
+    return '$used of $max items used';
+  }
+
+  @override
+  String get planGetUnlimited => 'Get unlimited items';
+
+  @override
+  String get planActive => 'Active';
+
+  @override
+  String planPremiumNoLimit(int n) {
+    return '$n dishes · no limit';
+  }
+
+  @override
+  String get planYourMenu => 'Your menu';
+
+  @override
+  String get planManageMenu => 'Manage menu';
+
+  @override
+  String get planCurrentPlan => 'Current plan';
 }

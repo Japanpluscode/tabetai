@@ -4,12 +4,12 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/cities.dart';
 import '../../services/location_service.dart';
 import '../../services/notification_service.dart';
 import '../../services/providers.dart';
 
 const tasteOptions = ['Ramen', 'Sushi', 'Yakiniku', 'Tempura', 'Wagyu', 'Izakaya', 'Soba & Udon', 'Tonkatsu', 'Okonomiyaki', 'Cafe', 'Dessert'];
-const cityOptions = ['Tokyo', 'Osaka', 'Kyoto', 'Yokohama', 'Nagoya', 'Sapporo', 'Fukuoka', 'Kobe', 'Sendai', 'Akita', 'Hiroshima', 'Naha'];
 
 /// Steps after the account is created: tastes, location, alerts, how it works. Every step can be skipped.
 /// (Phone verification is not here: it comes only after payment.)
@@ -129,10 +129,17 @@ class _SetupFlowState extends ConsumerState<SetupFlow> {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: InkWell(
             onTap: () async {
-              final st = await LocationService.status(request: true);
+              String? found;
+              var allowed = false;
+              try {
+                final r = await LocationService.currentCity();
+                found = r.city;
+                allowed = r.status == LocStatus.ok;
+              } catch (_) {}
+              if (!mounted) return;
               setState(() {
-                _note = st == LocStatus.ok ? null : l.locBody;
-                if (st == LocStatus.ok) _city = l.locUse;
+                _note = allowed && found != null ? null : l.locBody;
+                if (found != null) _city = found;
               });
             },
             child: Container(
