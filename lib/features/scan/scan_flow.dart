@@ -268,7 +268,8 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
               restaurantName:
                   _rest?.name(ref.read(localeProvider).languageCode) ?? '',
               percent: _visit!.percent,
-              noBill: _noBill));
+              noBill: _noBill,
+              coupon: widget.couponId != null));
     } catch (e) {
       if (e is AppError && e.code == 'BELOW_MINIMUM') {
         // The server read the bill (AI) and it is under the restaurant's minimum.
@@ -581,7 +582,7 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
                     fontWeight: FontWeight.w900,
                     letterSpacing: -.5)),
             const SizedBox(height: 6),
-            Text(_error ?? l.scanQrSub,
+            Text(_error ?? (widget.couponId != null ? l.scanQrCouponSub(_rest?.name(ref.read(localeProvider).languageCode) ?? '') : l.scanQrSub),
                 style: const TextStyle(color: Color(0xFFC9BDC4), fontSize: 13)),
           ]),
         ),
@@ -1150,7 +1151,7 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
             style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(18))),
-            child: Text(l.confirmApply(pct),
+            child: Text((widget.couponId != null ? l.confirmApplyCoupon(pct) : l.confirmApply(pct)),
                 style:
                     const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
           ),
@@ -1408,7 +1409,7 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
             style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(18))),
-            child: Text(l.confirmApply(pct),
+            child: Text((widget.couponId != null ? l.confirmApplyCoupon(pct) : l.confirmApply(pct)),
                 style:
                     const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
           ),

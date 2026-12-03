@@ -1,6 +1,38 @@
+import 'package:flutter/material.dart';
+import 'theme.dart';
+
 /// Built-in avatars. The stored value is the key (users/{uid}.avatar).
 const avatarKeys = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8'];
 const _emoji = {'a1': '🍣', 'a2': '🍜', 'a3': '🍙', 'a4': '🍱', 'a5': '🍛', 'a6': '🍡', 'a7': '🥟', 'a8': '🍵'};
 
 /// Emoji for [key], or null when none is chosen (the UI then shows the name initial).
 String? avatarEmoji(String key) => _emoji[key];
+
+/// Round profile picture with the pink ring: uploaded photo, built-in emoji, or the default silhouette.
+class UserAvatar extends StatelessWidget {
+  final String avatar;
+  final double radius;
+  const UserAvatar({super.key, required this.avatar, this.radius = 24});
+  @override
+  Widget build(BuildContext context) {
+    final inner = radius - 3;
+    final emoji = avatarEmoji(avatar);
+    final Widget face;
+    if (avatar.startsWith('http')) {
+      face = ClipOval(
+        child: Image.network(avatar, width: inner * 2, height: inner * 2, fit: BoxFit.cover, errorBuilder: (_, __, ___) => _silhouette(inner)),
+      );
+    } else if (emoji != null) {
+      face = CircleAvatar(radius: inner, backgroundColor: const Color(0xFFF2DDEA), child: Text(emoji, style: TextStyle(fontSize: inner * .9)));
+    } else {
+      face = _silhouette(inner);
+    }
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: const BoxDecoration(shape: BoxShape.circle, color: T.pink),
+      child: face,
+    );
+  }
+
+  Widget _silhouette(double r) => CircleAvatar(radius: r, backgroundColor: const Color(0xFF4A4A4A), child: Icon(Icons.person, size: r * 1.2, color: const Color(0xFFBDBDBD)));
+}

@@ -2479,4 +2479,107 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rcptReportBtn => '問題を報告・修正を依頼する';
+
+  @override
+  String get cpnOffWhole => 'お会計全体が割引';
+
+  @override
+  String get cpnS1t => 'QRコードをスキャン';
+
+  @override
+  String cpnS1d(String name) {
+    return '$nameのテーブルまたはレジにあります。';
+  }
+
+  @override
+  String get cpnS2t => 'レシートを撮影';
+
+  @override
+  String get cpnS2d => 'カメラでその場で撮影します。レシートがない場合は合計を入力できます。';
+
+  @override
+  String get cpnS3t => '合計を確認';
+
+  @override
+  String cpnS3d(int pct) {
+    return '$pct%が自動で割引されます。';
+  }
+
+  @override
+  String get cpnS4t => '画面を見せて支払い';
+
+  @override
+  String get cpnS4d => 'スマホに表示された新しい金額をお支払いください。';
+
+  @override
+  String get cpnKnow => 'ご注意';
+
+  @override
+  String get cpnNoStampT => 'このクーポンではスタンプは付きません';
+
+  @override
+  String cpnNoStampD(String name) {
+    return '使用しても$nameのスタンプカードにはスタンプが追加されません。';
+  }
+
+  @override
+  String get cpnNoComboT => '毎日の割引とは併用できません';
+
+  @override
+  String cpnNoComboD(String name, int pct) {
+    return '$nameではこれらの曜日に$pct%割引があります。このクーポンはどの曜日でも使えますが、その割引とは併用できません。';
+  }
+
+  @override
+  String get cpnDaysLbl => '割引日：';
+
+  @override
+  String get cpnOnce => '1クーポンにつき1回のみ。';
+
+  @override
+  String cpnOnlyAt(String name) {
+    return '$nameでのみ有効です。';
+  }
+
+  @override
+  String get cpnCheck => 'お店がレシートを確認することがあります。';
+
+  @override
+  String get useCouponNow => '今すぐクーポンを使う';
+
+  @override
+  String scanQrCouponSub(String name) {
+    return '$nameのTabetai QRコードをスキャンしてクーポンを使いましょう。';
+  }
+
+  @override
+  String confirmApplyCoupon(int pct) {
+    return '確認して$pct%クーポンを適用';
+  }
+
+  @override
+  String cashCouponApplied(int pct) {
+    return '$pct%クーポン適用済み · 新しい金額をお支払いください';
+  }
+
+  @override
+  String get prfPhotoTitle => 'プロフィール写真';
+
+  @override
+  String get prfTakePhoto => '写真を撮る';
+
+  @override
+  String get prfTakePhotoSub => 'カメラを使う';
+
+  @override
+  String get prfChoosePhoto => 'ライブラリから選ぶ';
+
+  @override
+  String get prfChoosePhotoSub => '画像をアップロード';
+
+  @override
+  String get prfRemovePhoto => '写真を削除';
+
+  @override
+  String get prfFooter => 'Tabetai v1.0';
 }

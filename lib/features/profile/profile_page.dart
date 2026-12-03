@@ -3,13 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import '../../core/avatars.dart';
+import '../../core/errors.dart';
 import '../../core/badges.dart';
 import '../../core/icons.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
+import '../../services/notification_service.dart';
+import '../auth/auth_pages.dart';
 import '../../services/providers.dart';
+import 'package:firebase_storage/firebase_storage.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 /// No "Preferences" row here (it lives in Settings).
 class ProfilePage extends ConsumerWidget {
@@ -38,11 +43,11 @@ class ProfilePage extends ConsumerWidget {
             ]),
           ),
         );
-    Widget row(IconData i, String t, VoidCallback f, {Color? color, String? trailing}) => InkWell(
+    Widget row(IconData i, String t, VoidCallback f, {Color? color, String? trailing, bool last = false}) => InkWell(
           onTap: f,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: T.border))),
+            decoration: BoxDecoration(border: last ? null : const Border(bottom: BorderSide(color: T.border))),
             child: Row(children: [
               Container(
                 width: 36,
@@ -71,26 +76,19 @@ class ProfilePage extends ConsumerWidget {
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
                 child: Row(children: [
                   InkWell(
-                    onTap: () => context.push('/profile/edit'),
+                    key: const Key('profileAvatar'),
+                    customBorder: const CircleBorder(),
+                    onTap: () => showAvatarSheet(context, ref),
                     child: Stack(clipBehavior: Clip.none, children: [
-                      CircleAvatar(
-                        radius: 38,
-                        backgroundColor: T.pink,
-                        child: CircleAvatar(
-                          radius: 35,
-                          backgroundColor: const Color(0xFFF2DDEA),
-                          child: Text(avatarEmoji(user?.avatar ?? '') ?? ((user?.name ?? '?').characters.firstOrNull ?? '?'),
-                              style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: T.pink)),
-                        ),
-                      ),
+                      UserAvatar(avatar: user?.avatar ?? '', radius: 40),
                       Positioned(
-                        right: -4,
+                        right: -2,
                         bottom: -2,
                         child: Container(
-                          width: 28,
-                          height: 28,
+                          width: 30,
+                          height: 30,
                           decoration: BoxDecoration(color: T.pink, shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 2)),
-                          child: const Icon(Icons.photo_camera_outlined, size: 14, color: Colors.white),
+                          child: const Icon(Icons.photo_camera_outlined, size: 15, color: Colors.white),
                         ),
                       ),
                     ]),
@@ -153,11 +151,22 @@ class ProfilePage extends ConsumerWidget {
                 if (user != null && user.phone.isEmpty) row(Icons.phone_iphone, l.verifyPhoneRow, () => context.push('/verify-phone')),
                 row(Icons.favorite_border, l.menuFavourites, () => context.push('/favourites')),
                 row(Icons.description_outlined, l.menuReport, () => context.push('/monthly')),
-                row(Icons.edit_outlined, l.editProfile, () => context.push('/profile/edit')),
                 row(Icons.translate, l.language, () => context.push('/settings'), trailing: ref.watch(localeProvider).languageCode == 'ja' ? l.languageJa : l.languageEn),
+                row(Icons.logout_rounded, l.logOut, () async {
+                  await NotificationService.removeToken();
+                  await ref.read(authServiceProvider).signOut();
+                }, color: T.error, last: true),
+              ]),
+            ),
+            const SizedBox(height: 12),
+            Container(
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+              clipBehavior: Clip.antiAlias,
+              child: Column(children: [
+                row(Icons.edit_outlined, l.editProfile, () => context.push('/profile/edit')),
                 row(Icons.settings_outlined, l.settings, () => context.push('/settings')),
                 if (user?.role == 'owner') row(Icons.store_outlined, l.ownerTitle, () => context.push('/owner')) else row(Icons.add_business_outlined, l.ownerStart, () => context.push('/owner/register')),
-                row(Icons.support_agent, l.support, () => context.push('/support')),
+                row(Icons.support_agent, l.support, () => context.push('/support'), last: true),
               ]),
             ),
             const SizedBox(height: 12),
@@ -176,10 +185,75 @@ class ProfilePage extends ConsumerWidget {
                 ]),
               ]),
             ),
+            Padding(padding: const EdgeInsets.only(top: 18), child: Center(child: Text(l.prfFooter, style: const TextStyle(fontSize: 11, color: T.muted2)))),
             const SizedBox(height: 28),
           ]),
         ),
       ]),
     );
   }
+}
+
+/// "Profile photo" sheet: camera, library, (remove). The photo is stored under avatars/{uid}.jpg.
+Future<void> showAvatarSheet(BuildContext context, WidgetRef ref) {
+  final l = AppLocalizations.of(context)!;
+  Future<void> pick(BuildContext ctx, bool camera) async {
+    Navigator.pop(ctx);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final f = await ref.read(photoPickerProvider).pick(camera: camera);
+      if (f == null) return;
+      final uid = FirebaseAuth.instance.currentUser!.uid;
+      final r = FirebaseStorage.instance.ref('avatars/$uid.jpg');
+      await r.putFile(f, SettableMetadata(contentType: 'image/jpeg'));
+      final url = await r.getDownloadURL();
+      await ref.read(repoProvider).updateProfile(avatar: url);
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(errorText(context, e))));
+    }
+  }
+
+  Widget option(IconData i, String t, String sub, VoidCallback f, {Key? key}) => InkWell(
+        key: key,
+        onTap: f,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: Row(children: [
+            Container(width: 48, height: 48, decoration: BoxDecoration(color: T.pinkL, borderRadius: BorderRadius.circular(14)), child: Icon(i, color: T.pink)),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(t, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                Text(sub, style: const TextStyle(fontSize: 12, color: T.muted)),
+              ]),
+            ),
+          ]),
+        ),
+      );
+  return showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: Colors.white,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+    builder: (ctx) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 22, 20, 12),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(l.prfPhotoTitle, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20)),
+          const SizedBox(height: 10),
+          option(Icons.photo_camera_outlined, l.prfTakePhoto, l.prfTakePhotoSub, () => pick(ctx, true), key: const Key('avatarCamera')),
+          option(Icons.file_upload_outlined, l.prfChoosePhoto, l.prfChoosePhotoSub, () => pick(ctx, false), key: const Key('avatarLibrary')),
+          const SizedBox(height: 10),
+          SizedBox(
+            width: double.infinity,
+            height: 52,
+            child: OutlinedButton(
+              onPressed: () => Navigator.pop(ctx),
+              style: OutlinedButton.styleFrom(foregroundColor: T.ink, side: const BorderSide(color: T.border), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+              child: Text(l.cancel, style: const TextStyle(fontWeight: FontWeight.w800)),
+            ),
+          ),
+        ]),
+      ),
+    ),
+  );
 }

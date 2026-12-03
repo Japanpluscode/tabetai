@@ -145,16 +145,7 @@ class HomePage extends ConsumerWidget {
                     key: const Key('homeAvatar'),
                     customBorder: const CircleBorder(),
                     onTap: () => context.push('/profile'),
-                    child: Container(
-                      padding: const EdgeInsets.all(2.5),
-                      decoration: const BoxDecoration(shape: BoxShape.circle, color: T.pink),
-                      child: CircleAvatar(
-                        radius: 24,
-                        backgroundColor: const Color(0xFF3A2A33),
-                        child: Text(avatarEmoji(user?.avatar ?? '') ?? (name.characters.firstOrNull ?? '?'),
-                            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Colors.white)),
-                      ),
-                    ),
+                    child: UserAvatar(avatar: user?.avatar ?? '', radius: 27),
                   ),
                   const SizedBox(width: 12),
                   Expanded(

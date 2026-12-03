@@ -12,11 +12,11 @@ import '../../models/models.dart';
 import '../../services/notification_service.dart';
 
 class CashierArgs {
-  final bool noBill;
+  final bool noBill, coupon;
   final String visitId, restaurantName;
   final BillResult result;
   final int percent;
-  CashierArgs({required this.visitId, required this.result, required this.restaurantName, required this.percent, this.noBill = false});
+  CashierArgs({required this.visitId, required this.result, required this.restaurantName, required this.percent, this.noBill = false, this.coupon = false});
 }
 
 /// "Show to the cashier" screen (blueprint 6.9).
@@ -130,7 +130,7 @@ class _CashierPageState extends State<CashierPage> {
                   const SizedBox(height: 14),
                   Text(l.showCashier, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 34, fontWeight: FontWeight.w900, height: 1.05, letterSpacing: -.5)),
                   const SizedBox(height: 8),
-                  Text(l.cashApplied(a.percent), style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
+                  Text(a.coupon ? l.cashCouponApplied(a.percent) : l.cashApplied(a.percent), style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
                   const SizedBox(height: 16),
                   Expanded(
                     child: Container(

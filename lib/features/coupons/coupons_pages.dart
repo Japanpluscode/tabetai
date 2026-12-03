@@ -9,10 +9,6 @@ import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
 import '../../services/providers.dart';
 
-String _d(DateTime d) {
-  final j = d.toUtc().add(const Duration(hours: 9));
-  return '${j.year}/${j.month.toString().padLeft(2, '0')}/${j.day.toString().padLeft(2, '0')}';
-}
 
 class CouponsPage extends ConsumerStatefulWidget {
   const CouponsPage({super.key});
@@ -204,82 +200,196 @@ class CouponDetailPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
+    final lang = ref.watch(localeProvider).languageCode;
     final all = ref.watch(couponsProvider).valueOrNull ?? const <Coupon>[];
     final m = all.where((c) => c.id == id);
     if (m.isEmpty) return Scaffold(appBar: AppBar(), body: const Center(child: CircularProgressIndicator()));
     final c = m.first;
+    final r = (ref.watch(restaurantsProvider).valueOrNull ?? const <Restaurant>[]).where((x) => x.id == c.rid).firstOrNull;
+    final name = r?.name(lang) ?? c.restaurantName;
     final days = c.expiresAt.difference(DateTime.now()).inDays;
-    Widget step(int n, String t) => Padding(
+    final color = days <= 7 ? T.error : T.green;
+    final until = DateFormat(lang == 'ja' ? 'M/d' : 'MMM d', lang).format(c.expiresAt.toUtc().add(const Duration(hours: 9)));
+    Widget step(int n, String t, String d) => Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Row(children: [
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(
-              width: 28,
-              height: 28,
+              width: 30,
+              height: 30,
               decoration: const BoxDecoration(color: T.pinkL, shape: BoxShape.circle),
               alignment: Alignment.center,
-              child: Text('$n', style: const TextStyle(color: T.pink, fontWeight: FontWeight.w800, fontSize: 12)),
+              child: Text('$n', style: const TextStyle(color: T.pink, fontWeight: FontWeight.w900, fontSize: 13)),
             ),
-            const SizedBox(width: 12),
-            Expanded(child: Text(t, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14))),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(t, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                const SizedBox(height: 2),
+                Text(d, style: const TextStyle(color: T.muted, fontSize: 13, height: 1.35)),
+              ]),
+            ),
           ]),
         );
+    Widget bullet(String t) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 3),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Padding(padding: EdgeInsets.only(top: 6), child: Icon(Icons.circle, size: 5, color: T.pink)),
+            const SizedBox(width: 10),
+            Expanded(child: Text(t, style: const TextStyle(fontSize: 13, color: T.muted))),
+          ]),
+        );
+    const amberBg = Color(0xFFFAEBDD), amberFg = Color(0xFF8A4B00);
     return Scaffold(
       backgroundColor: T.bg,
-      body: SafeArea(
-        child: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
-          PageHeader(title: l.coupons, onBack: () => context.canPop() ? context.pop() : context.go('/home')),
-          Container(
-            margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-            padding: const EdgeInsets.all(22),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(24)),
-            child: Column(children: [
-              Text(c.restaurantName.toUpperCase(), style: const TextStyle(fontSize: 12, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: 1.5)),
-              const SizedBox(height: 6),
-              Text.rich(TextSpan(children: [
-                TextSpan(text: '${c.percent}', style: const TextStyle(fontSize: 84, fontWeight: FontWeight.w900, color: T.pink, letterSpacing: -3)),
-                const TextSpan(text: '%', style: TextStyle(fontSize: 36, fontWeight: FontWeight.w900, color: T.pink)),
-              ])),
-              Text(l.cpnWholeBill, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
-              const SizedBox(height: 14),
-              Row(children: [
-                Text(l.cpnDaysLeft(days), style: TextStyle(color: days <= 7 ? T.error : T.green, fontWeight: FontWeight.w800, fontSize: 13)),
-                const Spacer(),
-                Text(l.validUntil(_d(c.expiresAt)), style: const TextStyle(color: T.muted, fontSize: 12)),
-              ]),
-              const SizedBox(height: 6),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(3),
-                child: LinearProgressIndicator(value: (days / 30).clamp(0.0, 1.0), minHeight: 5, color: days <= 7 ? T.error : T.green, backgroundColor: T.card2),
+      body: Column(children: [
+        Expanded(
+          child: ListView(padding: EdgeInsets.zero, children: [
+            Stack(children: [
+              SizedBox(
+                height: 190,
+                width: double.infinity,
+                child: (r == null || r.photo.isEmpty)
+                    ? Container(color: T.pinkDim)
+                    : Image.network(r.photo, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: T.pinkDim)),
+              ),
+              Positioned(
+                left: 16,
+                top: MediaQuery.of(context).padding.top + 8,
+                child: InkWell(
+                  key: const Key('couponBack'),
+                  onTap: () => context.canPop() ? context.pop() : context.go('/home'),
+                  customBorder: const CircleBorder(),
+                  child: Container(
+                    width: 40,
+                    height: 40,
+                    decoration: const BoxDecoration(color: Color(0xE6FFFFFF), shape: BoxShape.circle),
+                    child: const Icon(Icons.arrow_back, size: 20, color: T.ink),
+                  ),
+                ),
               ),
             ]),
-          ),
-          Container(
-            margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(l.cpnHow, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
-              const SizedBox(height: 6),
-              step(1, l.cpnStep1),
-              step(2, l.cpnStep2),
-              step(3, l.cpnStep3),
-              step(4, l.cpnStep4),
-            ]),
-          ),
-          Container(
-            margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(color: const Color(0xFFFAEBDD), borderRadius: BorderRadius.circular(16)),
-            child: Text('${l.cpnNoStamp}\n${l.couponRules}', style: const TextStyle(color: Color(0xFF8A5200), fontSize: 13, height: 1.4)),
-          ),
-          // Same checks as a normal scan except the day rule. Opens the same QR + bill flow.
-          if (c.isAvailable)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: ElevatedButton(onPressed: () => context.push('/scan?rid=${c.rid}&coupon=${c.id}'), child: Text(l.useCoupon)),
+            Transform.translate(
+              offset: const Offset(0, -46),
+              child: Column(children: [
+                Container(
+                  margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(24),
+                    boxShadow: const [BoxShadow(color: Color(0x1AE8197A), blurRadius: 24, offset: Offset(0, 8))],
+                  ),
+                  child: Column(children: [
+                    Text(name.toUpperCase(), style: const TextStyle(fontSize: 13, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: 1.5)),
+                    const SizedBox(height: 2),
+                    Text.rich(TextSpan(children: [
+                      TextSpan(text: '${c.percent}', style: const TextStyle(fontSize: 96, fontWeight: FontWeight.w900, color: T.pink, letterSpacing: -4, height: 1.1)),
+                      const TextSpan(text: '%', style: TextStyle(fontSize: 38, fontWeight: FontWeight.w900, color: T.pink)),
+                    ])),
+                    Text(l.cpnOffWhole, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+                    const SizedBox(height: 16),
+                    Row(children: [
+                      Text(l.cpnDaysLeft(days), style: TextStyle(color: color, fontWeight: FontWeight.w800, fontSize: 14)),
+                      const Spacer(),
+                      Text(l.validUntil(until), style: const TextStyle(color: T.muted, fontSize: 13)),
+                    ]),
+                    const SizedBox(height: 8),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(3),
+                      child: LinearProgressIndicator(value: (days / 30).clamp(0.0, 1.0), minHeight: 6, color: color, backgroundColor: T.card2),
+                    ),
+                  ]),
+                ),
+                Container(
+                  margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+                  width: double.infinity,
+                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(l.cpnHow, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17)),
+                    const SizedBox(height: 6),
+                    step(1, l.cpnS1t, l.cpnS1d(name)),
+                    step(2, l.cpnS2t, l.cpnS2d),
+                    step(3, l.cpnS3t, l.cpnS3d(c.percent)),
+                    step(4, l.cpnS4t, l.cpnS4d),
+                  ]),
+                ),
+                Container(
+                  margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  padding: const EdgeInsets.all(18),
+                  width: double.infinity,
+                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(l.cpnKnow, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
+                    const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(color: amberBg, borderRadius: BorderRadius.circular(14)),
+                      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        const Padding(padding: EdgeInsets.only(top: 2), child: Icon(Icons.block_rounded, size: 20, color: amberFg)),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Text(l.cpnNoStampT, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: amberFg)),
+                            const SizedBox(height: 2),
+                            Text(l.cpnNoStampD(name), style: const TextStyle(fontSize: 13, color: amberFg, height: 1.35)),
+                          ]),
+                        ),
+                      ]),
+                    ),
+                    const SizedBox(height: 10),
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      width: double.infinity,
+                      decoration: BoxDecoration(color: amberBg, borderRadius: BorderRadius.circular(14)),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(l.cpnNoComboT, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: amberFg)),
+                        const SizedBox(height: 2),
+                        Text(l.cpnNoComboD(name, r?.percent ?? 0), style: const TextStyle(fontSize: 13, color: amberFg, height: 1.35)),
+                        if (r != null && r.discountDays.isNotEmpty) ...[
+                          const SizedBox(height: 12),
+                          Row(children: [
+                            Text(l.cpnDaysLbl, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12, color: amberFg)),
+                            const SizedBox(width: 8),
+                            for (final d in r.discountDays)
+                              Container(
+                                margin: const EdgeInsets.only(right: 6),
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                                decoration: BoxDecoration(color: const Color(0xFFF6DCD6), borderRadius: BorderRadius.circular(12), border: Border.all(color: const Color(0xFFEBC4BD))),
+                                child: Text(dayNames(l, [d]), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12, color: Color(0xFF8A4B4B))),
+                              ),
+                          ]),
+                        ],
+                      ]),
+                    ),
+                    const SizedBox(height: 14),
+                    bullet(l.cpnOnce),
+                    bullet(l.cpnOnlyAt(name)),
+                    bullet(l.cpnCheck),
+                  ]),
+                ),
+              ]),
             ),
-        ]),
-      ),
+          ]),
+        ),
+        // Same checks as a normal scan except the day rule. Opens the same QR + bill flow.
+        if (c.isAvailable)
+          Container(
+            decoration: const BoxDecoration(color: T.bg, border: Border(top: BorderSide(color: T.border))),
+            padding: EdgeInsets.fromLTRB(16, 12, 16, 12 + MediaQuery.of(context).padding.bottom),
+            child: SizedBox(
+              width: double.infinity,
+              height: 56,
+              child: ElevatedButton.icon(
+                key: const Key('useCouponNow'),
+                onPressed: () => context.push('/scan?rid=${c.rid}&coupon=${c.id}'),
+                style: ElevatedButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)), elevation: 6, shadowColor: const Color(0x66E8197A)),
+                icon: const Icon(Icons.qr_code_scanner_rounded),
+                label: Text(l.useCouponNow, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+              ),
+            ),
+          ),
+      ]),
     );
   }
 }

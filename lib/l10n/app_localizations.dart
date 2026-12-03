@@ -4813,6 +4813,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Report a problem or ask for a correction'**
   String get rcptReportBtn;
+
+  /// No description provided for @cpnOffWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'off your whole bill'**
+  String get cpnOffWhole;
+
+  /// No description provided for @cpnS1t.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the QR code'**
+  String get cpnS1t;
+
+  /// No description provided for @cpnS1d.
+  ///
+  /// In en, this message translates to:
+  /// **'Find it at the table or the counter of {name}.'**
+  String cpnS1d(String name);
+
+  /// No description provided for @cpnS2t.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo of your bill'**
+  String get cpnS2t;
+
+  /// No description provided for @cpnS2d.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken live with the camera. No bill? You can enter the total yourself.'**
+  String get cpnS2d;
+
+  /// No description provided for @cpnS3t.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the total'**
+  String get cpnS3t;
+
+  /// No description provided for @cpnS3d.
+  ///
+  /// In en, this message translates to:
+  /// **'The {pct}% is taken off automatically.'**
+  String cpnS3d(int pct);
+
+  /// No description provided for @cpnS4t.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the screen and pay'**
+  String get cpnS4t;
+
+  /// No description provided for @cpnS4d.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the new amount shown on your phone.'**
+  String get cpnS4d;
+
+  /// No description provided for @cpnKnow.
+  ///
+  /// In en, this message translates to:
+  /// **'Good to know'**
+  String get cpnKnow;
+
+  /// No description provided for @cpnNoStampT.
+  ///
+  /// In en, this message translates to:
+  /// **'No new stamp with this coupon'**
+  String get cpnNoStampT;
+
+  /// No description provided for @cpnNoStampD.
+  ///
+  /// In en, this message translates to:
+  /// **'Using it does not add a stamp to your card at {name}.'**
+  String cpnNoStampD(String name);
+
+  /// No description provided for @cpnNoComboT.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be combined with the daily discount'**
+  String get cpnNoComboT;
+
+  /// No description provided for @cpnNoComboD.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already gives {pct}% off on these days. You can use this coupon on any day, but not together with that discount.'**
+  String cpnNoComboD(String name, int pct);
+
+  /// No description provided for @cpnDaysLbl.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount days:'**
+  String get cpnDaysLbl;
+
+  /// No description provided for @cpnOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'One use per coupon.'**
+  String get cpnOnce;
+
+  /// No description provided for @cpnOnlyAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid only at {name}.'**
+  String cpnOnlyAt(String name);
+
+  /// No description provided for @cpnCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'The restaurant can check your receipt.'**
+  String get cpnCheck;
+
+  /// No description provided for @useCouponNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Use coupon now'**
+  String get useCouponNow;
+
+  /// No description provided for @scanQrCouponSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the Tabetai QR code at {name} to use your coupon.'**
+  String scanQrCouponSub(String name);
+
+  /// No description provided for @confirmApplyCoupon.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm and apply {pct}% coupon'**
+  String confirmApplyCoupon(int pct);
+
+  /// No description provided for @cashCouponApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% coupon applied · pay the new amount'**
+  String cashCouponApplied(int pct);
+
+  /// No description provided for @prfPhotoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo'**
+  String get prfPhotoTitle;
+
+  /// No description provided for @prfTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get prfTakePhoto;
+
+  /// No description provided for @prfTakePhotoSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the camera'**
+  String get prfTakePhotoSub;
+
+  /// No description provided for @prfChoosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from library'**
+  String get prfChoosePhoto;
+
+  /// No description provided for @prfChoosePhotoSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload an image'**
+  String get prfChoosePhotoSub;
+
+  /// No description provided for @prfRemovePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get prfRemovePhoto;
+
+  /// No description provided for @prfFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabetai v1.0'**
+  String get prfFooter;
 }
 
 class _AppLocalizationsDelegate

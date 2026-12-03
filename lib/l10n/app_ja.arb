@@ -962,5 +962,93 @@
     }
   },
   "cpnRedeemed": "使用済み",
-  "rcptReportBtn": "問題を報告・修正を依頼する"
+  "rcptReportBtn": "問題を報告・修正を依頼する",
+  "cpnOffWhole": "お会計全体が割引",
+  "cpnS1t": "QRコードをスキャン",
+  "cpnS1d": "{name}のテーブルまたはレジにあります。",
+  "@cpnS1d": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cpnS2t": "レシートを撮影",
+  "cpnS2d": "カメラでその場で撮影します。レシートがない場合は合計を入力できます。",
+  "cpnS3t": "合計を確認",
+  "cpnS3d": "{pct}%が自動で割引されます。",
+  "@cpnS3d": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "cpnS4t": "画面を見せて支払い",
+  "cpnS4d": "スマホに表示された新しい金額をお支払いください。",
+  "cpnKnow": "ご注意",
+  "cpnNoStampT": "このクーポンではスタンプは付きません",
+  "cpnNoStampD": "使用しても{name}のスタンプカードにはスタンプが追加されません。",
+  "@cpnNoStampD": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cpnNoComboT": "毎日の割引とは併用できません",
+  "cpnNoComboD": "{name}ではこれらの曜日に{pct}%割引があります。このクーポンはどの曜日でも使えますが、その割引とは併用できません。",
+  "@cpnNoComboD": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "cpnDaysLbl": "割引日：",
+  "cpnOnce": "1クーポンにつき1回のみ。",
+  "cpnOnlyAt": "{name}でのみ有効です。",
+  "@cpnOnlyAt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cpnCheck": "お店がレシートを確認することがあります。",
+  "useCouponNow": "今すぐクーポンを使う",
+  "scanQrCouponSub": "{name}のTabetai QRコードをスキャンしてクーポンを使いましょう。",
+  "@scanQrCouponSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmApplyCoupon": "確認して{pct}%クーポンを適用",
+  "@confirmApplyCoupon": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "cashCouponApplied": "{pct}%クーポン適用済み · 新しい金額をお支払いください",
+  "@cashCouponApplied": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "prfPhotoTitle": "プロフィール写真",
+  "prfTakePhoto": "写真を撮る",
+  "prfTakePhotoSub": "カメラを使う",
+  "prfChoosePhoto": "ライブラリから選ぶ",
+  "prfChoosePhotoSub": "画像をアップロード",
+  "prfRemovePhoto": "写真を削除",
+  "prfFooter": "Tabetai v1.0"
 }

@@ -2614,4 +2614,108 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rcptReportBtn => 'Report a problem or ask for a correction';
+
+  @override
+  String get cpnOffWhole => 'off your whole bill';
+
+  @override
+  String get cpnS1t => 'Scan the QR code';
+
+  @override
+  String cpnS1d(String name) {
+    return 'Find it at the table or the counter of $name.';
+  }
+
+  @override
+  String get cpnS2t => 'Take a photo of your bill';
+
+  @override
+  String get cpnS2d =>
+      'Taken live with the camera. No bill? You can enter the total yourself.';
+
+  @override
+  String get cpnS3t => 'Check the total';
+
+  @override
+  String cpnS3d(int pct) {
+    return 'The $pct% is taken off automatically.';
+  }
+
+  @override
+  String get cpnS4t => 'Show the screen and pay';
+
+  @override
+  String get cpnS4d => 'Pay the new amount shown on your phone.';
+
+  @override
+  String get cpnKnow => 'Good to know';
+
+  @override
+  String get cpnNoStampT => 'No new stamp with this coupon';
+
+  @override
+  String cpnNoStampD(String name) {
+    return 'Using it does not add a stamp to your card at $name.';
+  }
+
+  @override
+  String get cpnNoComboT => 'Cannot be combined with the daily discount';
+
+  @override
+  String cpnNoComboD(String name, int pct) {
+    return '$name already gives $pct% off on these days. You can use this coupon on any day, but not together with that discount.';
+  }
+
+  @override
+  String get cpnDaysLbl => 'Discount days:';
+
+  @override
+  String get cpnOnce => 'One use per coupon.';
+
+  @override
+  String cpnOnlyAt(String name) {
+    return 'Valid only at $name.';
+  }
+
+  @override
+  String get cpnCheck => 'The restaurant can check your receipt.';
+
+  @override
+  String get useCouponNow => 'Use coupon now';
+
+  @override
+  String scanQrCouponSub(String name) {
+    return 'Scan the Tabetai QR code at $name to use your coupon.';
+  }
+
+  @override
+  String confirmApplyCoupon(int pct) {
+    return 'Confirm and apply $pct% coupon';
+  }
+
+  @override
+  String cashCouponApplied(int pct) {
+    return '$pct% coupon applied · pay the new amount';
+  }
+
+  @override
+  String get prfPhotoTitle => 'Profile photo';
+
+  @override
+  String get prfTakePhoto => 'Take a photo';
+
+  @override
+  String get prfTakePhotoSub => 'Use the camera';
+
+  @override
+  String get prfChoosePhoto => 'Choose from library';
+
+  @override
+  String get prfChoosePhotoSub => 'Upload an image';
+
+  @override
+  String get prfRemovePhoto => 'Remove photo';
+
+  @override
+  String get prfFooter => 'Tabetai v1.0';
 }
