@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:latlong2/latlong.dart';
 import '../../core/icons.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
@@ -9,8 +12,7 @@ import '../../services/location_service.dart';
 import '../../services/providers.dart';
 import 'restaurant_card.dart';
 
-/// Restaurants sorted by distance. Replace the list with google_maps_flutter markers
-/// if you want a map (needs a Maps API key); the data and rules stay the same.
+/// Map (OpenStreetMap, no key) plus restaurants sorted by distance.
 class NearbyPage extends ConsumerStatefulWidget {
   const NearbyPage({super.key});
   @override
@@ -93,6 +95,38 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
               child: Text(l.openSettings),
             ),
           ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          child: SizedBox(
+            height: 200,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(18),
+              child: FlutterMap(
+                options: MapOptions(
+                  initialCenter: LatLng(_lat ?? (shown.isNotEmpty ? shown.first.$1.lat : 35.6812), _lng ?? (shown.isNotEmpty ? shown.first.$1.lng : 139.7671)),
+                  initialZoom: 13.5,
+                ),
+                children: [
+                  TileLayer(urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', userAgentPackageName: 'com.tabetaiapp.app'),
+                  MarkerLayer(markers: [
+                    if (_lat != null)
+                      Marker(point: LatLng(_lat!, _lng!), width: 18, height: 18, child: Container(decoration: BoxDecoration(color: const Color(0xFF1E88E5), shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 3)))),
+                    for (final e in shown)
+                      Marker(
+                        point: LatLng(e.$1.lat, e.$1.lng),
+                        width: 40,
+                        height: 40,
+                        child: GestureDetector(
+                          onTap: () => context.push('/restaurant/${e.$1.id}'),
+                          child: const Icon(Icons.location_on, color: T.pink, size: 40),
+                        ),
+                      ),
+                  ]),
+                ],
+              ),
+            ),
+          ),
+        ),
         Expanded(
           child: shown.isEmpty
               ? EmptyState(icon: Icons.near_me, text: l.noRestaurants)
