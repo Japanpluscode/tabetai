@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/errors.dart';
+import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
 import '../../services/auth_service.dart';
@@ -46,7 +47,7 @@ class _SocialButtonsState extends ConsumerState<SocialButtons> {
       OutlinedButton.icon(key: const Key('googleBtn'), onPressed: _busy ? null : () => _go(auth.signInWithGoogle), icon: const Icon(Icons.g_mobiledata, size: 28), label: Text(l.continueGoogle)),
       const SizedBox(height: 8),
       OutlinedButton.icon(key: const Key('appleBtn'), onPressed: _busy ? null : () => _go(auth.signInWithApple), icon: const Icon(Icons.apple), label: Text(l.continueApple)),
-      if (_error != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_error!, key: const Key('socialError'), style: const TextStyle(color: Colors.red))),
+      if (_error != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_error!, key: const Key('socialError'), style: const TextStyle(color: T.error))),
     ]);
   }
 }
@@ -148,9 +149,10 @@ class _SignInPageState extends ConsumerState<SignInPage> {
     return Scaffold(
       body: SafeArea(
         child: ListView(padding: const EdgeInsets.all(24), children: [
-          const SizedBox(height: 40),
-          Text(l.appName, style: Theme.of(context).textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w900)),
-          Text(l.signInBody),
+          const SizedBox(height: 24),
+          Text(l.signInTitle, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900, letterSpacing: -.8)),
+          const SizedBox(height: 8),
+          Text(l.signInBody, style: const TextStyle(color: T.muted, fontSize: 14)),
           const SizedBox(height: 24),
           const SocialButtons(),
           const OrDivider('·'),

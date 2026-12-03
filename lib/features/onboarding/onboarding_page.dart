@@ -31,11 +31,15 @@ class _OnboardingPageState extends State<OnboardingPage> {
     ];
     final last = _i == slides.length - 1;
     return Scaffold(
+      backgroundColor: T.bg,
       body: SafeArea(
         child: Column(children: [
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton(onPressed: _finish, child: Text(l.skip)),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 8, 0),
+            child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text('tabetai', style: logoStyle(size: 22)),
+              TextButton(onPressed: _finish, style: TextButton.styleFrom(foregroundColor: T.muted), child: Text(l.skip)),
+            ]),
           ),
           Expanded(
             child: PageView.builder(
@@ -44,17 +48,16 @@ class _OnboardingPageState extends State<OnboardingPage> {
               onPageChanged: (i) => setState(() => _i = i),
               itemBuilder: (_, i) => Padding(
                 padding: const EdgeInsets.all(32),
-                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Container(
-                    width: 180,
-                    height: 180,
-                    decoration: BoxDecoration(color: T.orange.withOpacity(.12), shape: BoxShape.circle),
-                    child: Icon(slides[i].$1, size: 88, color: T.orange),
+                child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(28),
+                    child: Image.asset('assets/illustrations/customer_benefit_${i + 1}.jpg', height: 260, width: double.infinity, fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => Container(height: 260, color: T.pinkDim, child: Icon(slides[i].$1, size: 88, color: T.pink))),
                   ),
                   const SizedBox(height: 32),
-                  Text(slides[i].$2, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+                  Text(slides[i].$2, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900, letterSpacing: -.8, height: 1.1)),
                   const SizedBox(height: 12),
-                  Text(slides[i].$3, textAlign: TextAlign.center, style: const TextStyle(color: T.mute, fontSize: 16)),
+                  Text(slides[i].$3, style: const TextStyle(color: T.muted, fontSize: 16, height: 1.4)),
                 ]),
               ),
             ),
@@ -65,7 +68,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 margin: const EdgeInsets.all(4),
                 width: i == _i ? 22 : 8,
                 height: 8,
-                decoration: BoxDecoration(color: i == _i ? T.orange : T.mute.withOpacity(.3), borderRadius: BorderRadius.circular(8)),
+                decoration: BoxDecoration(color: i == _i ? T.pink : T.dotOff, borderRadius: BorderRadius.circular(8)),
               ),
           ]),
           Padding(
