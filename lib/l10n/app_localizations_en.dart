@@ -4160,4 +4160,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pmGetUnlimited => 'Get unlimited items';
+
+  @override
+  String get pfVerifiedOwner => 'Verified owner';
+
+  @override
+  String get pfCustomHours => 'Custom hours';
+
+  @override
+  String get pfAbout => 'About';
+
+  @override
+  String get pfSave => 'Save changes';
 }

@@ -7585,6 +7585,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get unlimited items'**
   String get pmGetUnlimited;
+
+  /// No description provided for @pfVerifiedOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified owner'**
+  String get pfVerifiedOwner;
+
+  /// No description provided for @pfCustomHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom hours'**
+  String get pfCustomHours;
+
+  /// No description provided for @pfAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get pfAbout;
+
+  /// No description provided for @pfSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get pfSave;
 }
 
 class _AppLocalizationsDelegate

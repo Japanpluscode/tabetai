@@ -1744,5 +1744,9 @@
   },
   "pmMonthlyPlan": "月額プラン",
   "pmYearlyPlan": "年額プラン",
-  "pmGetUnlimited": "メニューを無制限にする"
+  "pmGetUnlimited": "メニューを無制限にする",
+  "pfVerifiedOwner": "確認済みオーナー",
+  "pfCustomHours": "日によって異なる",
+  "pfAbout": "お店について",
+  "pfSave": "変更を保存"
 }

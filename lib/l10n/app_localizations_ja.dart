@@ -3975,4 +3975,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pmGetUnlimited => 'メニューを無制限にする';
+
+  @override
+  String get pfVerifiedOwner => '確認済みオーナー';
+
+  @override
+  String get pfCustomHours => '日によって異なる';
+
+  @override
+  String get pfAbout => 'お店について';
+
+  @override
+  String get pfSave => '変更を保存';
 }

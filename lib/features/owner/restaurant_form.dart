@@ -75,6 +75,10 @@ class RestaurantDraft {
     radius = r.radiusM.clamp(50, 150).toDouble();
     hours = hoursFromMap(r.hours);
     photoUrls = [...r.photos];
+    cuisines = [...r.cuisines];
+    priceRange = r.priceRange;
+    website.text = r.website;
+    description.text = r.description;
   }
 
   Map<String, dynamic> toRegisterData() {
@@ -123,6 +127,10 @@ class RestaurantDraft {
         'lng': lng,
         'radiusM': radius.round(),
         'hours': hoursToMap(hours),
+        if (cuisines.isNotEmpty) 'cuisines': cuisines,
+        'priceRange': priceRange,
+        'website': website.text.trim(),
+        'description': description.text.trim(),
       };
 
   void dispose() {

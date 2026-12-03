@@ -9,12 +9,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/errors.dart';
 import '../../core/hours.dart';
 import '../../core/theme.dart';
-import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
 import '../../services/providers.dart';
 import 'app_widgets.dart';
 import 'owner_discount.dart';
+import 'owner_qr_page.dart';
 import 'restaurant_form.dart';
 
 typedef PostalLookup = Future<({String prefecture, String city, String street})?> Function(String zip);
@@ -818,9 +818,8 @@ class EditRestaurantPage extends ConsumerStatefulWidget {
 
 class _EditRestaurantPageState extends ConsumerState<EditRestaurantPage> {
   final _d = RestaurantDraft();
-  final _form = GlobalKey<FormState>();
-  bool _loaded = false;
-  bool _busy = false;
+  bool _loaded = false, _busy = false, _tried = false;
+  dynamic _hero; // File picked now
 
   @override
   void dispose() {
@@ -830,7 +829,8 @@ class _EditRestaurantPageState extends ConsumerState<EditRestaurantPage> {
 
   Future<void> _save() async {
     final l = AppLocalizations.of(context)!;
-    if (!_form.currentState!.validate()) return;
+    setState(() => _tried = true);
+    if (_d.nameJa.text.trim().isEmpty) return;
     if (!hasOpenDay(_d.hours)) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.secHours)));
       return;
@@ -839,6 +839,7 @@ class _EditRestaurantPageState extends ConsumerState<EditRestaurantPage> {
     final svc = ref.read(ownerServiceProvider);
     try {
       final urls = [..._d.photoUrls];
+      if (_hero != null) urls.insert(0, await svc.uploadPhoto(widget.rid, _hero));
       for (final f in _d.newPhotos) {
         urls.add(await svc.uploadPhoto(widget.rid, f));
       }
@@ -853,30 +854,131 @@ class _EditRestaurantPageState extends ConsumerState<EditRestaurantPage> {
     }
   }
 
+  /// "11:00 - 22:00" when every open day has the same hours, otherwise "Custom hours".
+  String _hoursText(AppLocalizations l) {
+    final open = [for (var i = 0; i < 7; i++) if (_d.hours[i].open) _d.hours[i]];
+    if (open.isEmpty) return l.closedDay;
+    final first = '${fmtTime(open.first.from)} - ${fmtTime(open.first.to)}';
+    return open.every((h) => '${fmtTime(h.from)} - ${fmtTime(h.to)}' == first) ? first : l.pfCustomHours;
+  }
+
+  Future<void> _editHours() => showOwnerSheet<void>(
+        context,
+        (sc) => StatefulBuilder(
+          builder: (sc, set) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            HoursSection(d: _d, onChanged: () {
+              set(() {});
+              setState(() {});
+            }),
+            const SizedBox(height: 8),
+            SheetButtons(secondary: AppLocalizations.of(sc)!.cancel, onSecondary: () => Navigator.pop(sc), primary: AppLocalizations.of(sc)!.done, primaryKey: const Key('hoursDone'), onPrimary: () => Navigator.pop(sc)),
+          ]),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final r = ref.watch(restaurantProvider(widget.rid)).valueOrNull;
-    if (r == null) return PageScaffold(title: l.restProfile, child: const Center(child: CircularProgressIndicator()));
+    if (r == null) return OwnerPage(title: l.restProfile, child: const Center(child: CircularProgressIndicator()));
     if (!_loaded) {
       _loaded = true;
       _d.load(r);
     }
+    final picker = ref.read(photoPickerProvider);
+    final heroUrl = _d.photoUrls.isNotEmpty ? _d.photoUrls.first : '';
     void ch() => setState(() {});
-    return PageScaffold(
+    return OwnerPage(
       title: l.restProfile,
-      child: Form(
-        key: _form,
-        child: ListView(padding: const EdgeInsets.all(16), children: [
-          InfoSection(d: _d, onChanged: ch),
-          LocationSection(d: _d, onChanged: ch),
-          HoursSection(d: _d, onChanged: ch),
-          PhotosSection(d: _d, onChanged: ch),
-          const SizedBox(height: 16),
-          ElevatedButton(key: const Key('saveRestaurant'), onPressed: _busy ? null : _save, child: Text(l.save)),
-          const SizedBox(height: 32),
-        ]),
-      ),
+      child: ListView(padding: const EdgeInsets.all(16), children: [
+        ACard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
+              Expanded(child: Text(l.apHero, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15))),
+              if (r.status == 'approved') StatusPill(l.pfVerifiedOwner, fg: T.ok, bg: T.okL),
+            ]),
+            const SizedBox(height: 12),
+            DashedBox(
+              boxKey: const Key('addPhoto'),
+              height: 172,
+              onTap: () async {
+                final f = await picker.pick();
+                if (f != null) setState(() => _hero = f);
+              },
+              child: _hero != null
+                  ? ClipRRect(borderRadius: BorderRadius.circular(18), child: Image.file(_hero, fit: BoxFit.cover, width: double.infinity, errorBuilder: (_, __, ___) => const Center(child: Icon(Icons.image, color: T.pink))))
+                  : heroUrl.isNotEmpty
+                      ? ClipRRect(borderRadius: BorderRadius.circular(18), child: Image.network(heroUrl, fit: BoxFit.cover, width: double.infinity, errorBuilder: (_, __, ___) => const Center(child: Icon(Icons.image, color: T.pink))))
+                      : Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                          const Icon(Icons.photo_camera_outlined, color: T.rMut, size: 26),
+                          const SizedBox(height: 8),
+                          Text(l.apAddHero, style: const TextStyle(fontWeight: FontWeight.w900, color: T.rMut, fontSize: 14.5)),
+                          const SizedBox(height: 2),
+                          Text(l.apHeroHint, style: const TextStyle(color: T.rMut, fontSize: 12.5)),
+                        ]),
+            ),
+          ]),
+        ),
+        ACard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            AField(fieldKey: const Key('nameJa'), label: l.apName, hint: l.apNameHint, controller: _d.nameJa, onChanged: (_) => ch(), error: _tried && _d.nameJa.text.trim().isEmpty ? l.apErrName : null),
+            AField(fieldKey: const Key('nameEn'), label: l.nameEnLabel, hint: '', controller: _d.nameEn),
+            Padding(padding: const EdgeInsets.only(bottom: 7), child: Text(l.apCuisine, style: const TextStyle(fontSize: 12, color: T.rMut, fontWeight: FontWeight.w800))),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              for (final c in restaurantCategories)
+                APill(
+                  pillKey: Key('cuisine_$c'),
+                  label: cuisineLabel(context, c),
+                  selected: _d.cuisines.isEmpty ? _d.category == c : _d.cuisines.contains(c),
+                  onTap: () => setState(() {
+                    if (_d.cuisines.isEmpty) _d.cuisines = [_d.category];
+                    if (_d.cuisines.contains(c)) {
+                      if (_d.cuisines.length > 1) _d.cuisines.remove(c);
+                    } else if (_d.cuisines.length < 3) {
+                      _d.cuisines.add(c);
+                    }
+                    _d.category = _d.cuisines.first;
+                  }),
+                ),
+            ]),
+            const SizedBox(height: 16),
+            AField(fieldKey: const Key('address'), label: l.addressLabel, hint: '', controller: _d.address),
+            AField(fieldKey: const Key('shopPhone'), label: l.apShopPhone, hint: '03 1234 5678', controller: _d.phone, keyboardType: TextInputType.phone),
+            Padding(padding: const EdgeInsets.only(bottom: 7), child: Text(l.secHours, style: const TextStyle(fontSize: 12, color: T.rMut, fontWeight: FontWeight.w800))),
+            InkWell(
+              key: const Key('editHours'),
+              borderRadius: BorderRadius.circular(14),
+              onTap: _editHours,
+              child: Container(
+                height: 50,
+                margin: const EdgeInsets.only(bottom: 14),
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                alignment: Alignment.centerLeft,
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: kFieldBorder)),
+                child: Row(children: [Expanded(child: Text(_hoursText(l), style: const TextStyle(fontSize: 15))), const Icon(Icons.schedule, size: 18, color: T.rMut)]),
+              ),
+            ),
+            AField(fieldKey: const Key('website'), label: l.apWeb, note: l.apOptional, hint: l.apWebHint, controller: _d.website, keyboardType: TextInputType.url),
+            AField(fieldKey: const Key('description'), label: l.pfAbout, hint: l.apDescHint, controller: _d.description, maxLines: 3),
+          ]),
+        ),
+        SizedBox(
+          height: 52,
+          child: ElevatedButton(
+            key: const Key('saveRestaurant'),
+            style: ElevatedButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)), textStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15.5)),
+            onPressed: _busy ? null : _save,
+            child: _busy ? const SizedBox(height: 22, width: 22, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)) : Text(l.pfSave),
+          ),
+        ),
+        TextButton.icon(
+          key: const Key('profileQr'),
+          onPressed: () => showQrSheet(context, widget.rid),
+          icon: const Icon(Icons.qr_code_2_rounded, color: T.ink),
+          label: Text(l.rdQr, style: const TextStyle(color: T.ink, fontWeight: FontWeight.w900, fontSize: 15)),
+        ),
+        const SizedBox(height: 24),
+      ]),
     );
   }
 }

@@ -1958,5 +1958,9 @@
   },
   "pmMonthlyPlan": "Monthly plan",
   "pmYearlyPlan": "Yearly plan",
-  "pmGetUnlimited": "Get unlimited items"
+  "pmGetUnlimited": "Get unlimited items",
+  "pfVerifiedOwner": "Verified owner",
+  "pfCustomHours": "Custom hours",
+  "pfAbout": "About",
+  "pfSave": "Save changes"
 }
