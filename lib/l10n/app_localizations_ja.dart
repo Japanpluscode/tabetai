@@ -2294,4 +2294,60 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get noReviews => 'まだレビューがありません';
+
+  @override
+  String get scanQrTitle => 'お店のQRをスキャン';
+
+  @override
+  String get scanQrSub => 'テーブルまたはレジにあるTabetaiのQRコードを探してください。';
+
+  @override
+  String get scanFoundTitle => '現在地';
+
+  @override
+  String get scanOffToday => '本日のお会計が割引になります。';
+
+  @override
+  String get scanTakeBillHint => 'レシートを撮影して割引を適用しましょう。';
+
+  @override
+  String get scanTakeBill => 'レシートを撮影する';
+
+  @override
+  String get billTitle => 'レシートの撮影';
+
+  @override
+  String get billHint => 'レシートを平らに置き、日付と合計金額が見えるようにしてください。';
+
+  @override
+  String get billLive => 'ライブカメラのみ。ギャラリーの写真は使えません。';
+
+  @override
+  String get readingTitle => 'レシートを読み取り中...';
+
+  @override
+  String get readingSub => '日付と合計金額を探しています。';
+
+  @override
+  String get chkTitle => '内容を確認';
+
+  @override
+  String get chkPhoto => '写真を添付済み';
+
+  @override
+  String get chkPhotoHint => '日付と合計金額をレシートと照合してください。タップで編集できます。';
+
+  @override
+  String get retakePhoto => '撮り直す';
+
+  @override
+  String get chkTotal => 'レシートの合計金額';
+
+  @override
+  String get chkDate => 'レシートの日付';
+
+  @override
+  String confirmApply(int pct) {
+    return '確認して$pct%割引を適用';
+  }
 }

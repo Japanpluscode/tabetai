@@ -871,5 +871,30 @@
   "rateStood": "良かった点は？（任意）",
   "detVerifiedVisit": "確認済みの来店",
   "reviewYou": "あなた",
-  "noReviews": "まだレビューがありません"
+  "noReviews": "まだレビューがありません",
+  "scanQrTitle": "お店のQRをスキャン",
+  "scanQrSub": "テーブルまたはレジにあるTabetaiのQRコードを探してください。",
+  "scanFoundTitle": "現在地",
+  "scanOffToday": "本日のお会計が割引になります。",
+  "scanTakeBillHint": "レシートを撮影して割引を適用しましょう。",
+  "scanTakeBill": "レシートを撮影する",
+  "billTitle": "レシートの撮影",
+  "billHint": "レシートを平らに置き、日付と合計金額が見えるようにしてください。",
+  "billLive": "ライブカメラのみ。ギャラリーの写真は使えません。",
+  "readingTitle": "レシートを読み取り中...",
+  "readingSub": "日付と合計金額を探しています。",
+  "chkTitle": "内容を確認",
+  "chkPhoto": "写真を添付済み",
+  "chkPhotoHint": "日付と合計金額をレシートと照合してください。タップで編集できます。",
+  "retakePhoto": "撮り直す",
+  "chkTotal": "レシートの合計金額",
+  "chkDate": "レシートの日付",
+  "confirmApply": "確認して{pct}%割引を適用",
+  "@confirmApply": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  }
 }

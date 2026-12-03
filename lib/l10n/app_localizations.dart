@@ -4477,6 +4477,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No reviews yet'**
   String get noReviews;
+
+  /// No description provided for @scanQrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the restaurant QR'**
+  String get scanQrTitle;
+
+  /// No description provided for @scanQrSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the Tabetai QR code at the table or the counter.'**
+  String get scanQrSub;
+
+  /// No description provided for @scanFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re at'**
+  String get scanFoundTitle;
+
+  /// No description provided for @scanOffToday.
+  ///
+  /// In en, this message translates to:
+  /// **'off your bill today.'**
+  String get scanOffToday;
+
+  /// No description provided for @scanTakeBillHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo of your bill to apply it.'**
+  String get scanTakeBillHint;
+
+  /// No description provided for @scanTakeBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo of the bill'**
+  String get scanTakeBill;
+
+  /// No description provided for @billTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of your bill'**
+  String get billTitle;
+
+  /// No description provided for @billHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Lay the bill flat. Make sure the date and the total are visible.'**
+  String get billHint;
+
+  /// No description provided for @billLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live camera only. Photos from the gallery are not accepted.'**
+  String get billLive;
+
+  /// No description provided for @readingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading your bill...'**
+  String get readingTitle;
+
+  /// No description provided for @readingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for the date and the total amount.'**
+  String get readingSub;
+
+  /// No description provided for @chkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the details'**
+  String get chkTitle;
+
+  /// No description provided for @chkPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo attached'**
+  String get chkPhoto;
+
+  /// No description provided for @chkPhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the date and total against your bill. Tap to edit.'**
+  String get chkPhotoHint;
+
+  /// No description provided for @retakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake photo'**
+  String get retakePhoto;
+
+  /// No description provided for @chkTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'TOTAL AMOUNT ON THE BILL'**
+  String get chkTotal;
+
+  /// No description provided for @chkDate.
+  ///
+  /// In en, this message translates to:
+  /// **'DATE ON THE BILL'**
+  String get chkDate;
+
+  /// No description provided for @confirmApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm and apply {pct}% discount'**
+  String confirmApply(int pct);
 }
 
 class _AppLocalizationsDelegate

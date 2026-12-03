@@ -2422,4 +2422,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noReviews => 'No reviews yet';
+
+  @override
+  String get scanQrTitle => 'Scan the restaurant QR';
+
+  @override
+  String get scanQrSub =>
+      'Find the Tabetai QR code at the table or the counter.';
+
+  @override
+  String get scanFoundTitle => 'You\'re at';
+
+  @override
+  String get scanOffToday => 'off your bill today.';
+
+  @override
+  String get scanTakeBillHint => 'Take a photo of your bill to apply it.';
+
+  @override
+  String get scanTakeBill => 'Take a photo of the bill';
+
+  @override
+  String get billTitle => 'Photo of your bill';
+
+  @override
+  String get billHint =>
+      'Lay the bill flat. Make sure the date and the total are visible.';
+
+  @override
+  String get billLive =>
+      'Live camera only. Photos from the gallery are not accepted.';
+
+  @override
+  String get readingTitle => 'Reading your bill...';
+
+  @override
+  String get readingSub => 'Looking for the date and the total amount.';
+
+  @override
+  String get chkTitle => 'Check the details';
+
+  @override
+  String get chkPhoto => 'Photo attached';
+
+  @override
+  String get chkPhotoHint =>
+      'Check the date and total against your bill. Tap to edit.';
+
+  @override
+  String get retakePhoto => 'Retake photo';
+
+  @override
+  String get chkTotal => 'TOTAL AMOUNT ON THE BILL';
+
+  @override
+  String get chkDate => 'DATE ON THE BILL';
+
+  @override
+  String confirmApply(int pct) {
+    return 'Confirm and apply $pct% discount';
+  }
 }

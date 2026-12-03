@@ -971,5 +971,30 @@
   "rateStood": "WHAT STOOD OUT? (OPTIONAL)",
   "detVerifiedVisit": "Verified visit",
   "reviewYou": "You",
-  "noReviews": "No reviews yet"
+  "noReviews": "No reviews yet",
+  "scanQrTitle": "Scan the restaurant QR",
+  "scanQrSub": "Find the Tabetai QR code at the table or the counter.",
+  "scanFoundTitle": "You're at",
+  "scanOffToday": "off your bill today.",
+  "scanTakeBillHint": "Take a photo of your bill to apply it.",
+  "scanTakeBill": "Take a photo of the bill",
+  "billTitle": "Photo of your bill",
+  "billHint": "Lay the bill flat. Make sure the date and the total are visible.",
+  "billLive": "Live camera only. Photos from the gallery are not accepted.",
+  "readingTitle": "Reading your bill...",
+  "readingSub": "Looking for the date and the total amount.",
+  "chkTitle": "Check the details",
+  "chkPhoto": "Photo attached",
+  "chkPhotoHint": "Check the date and total against your bill. Tap to edit.",
+  "retakePhoto": "Retake photo",
+  "chkTotal": "TOTAL AMOUNT ON THE BILL",
+  "chkDate": "DATE ON THE BILL",
+  "confirmApply": "Confirm and apply {pct}% discount",
+  "@confirmApply": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  }
 }
