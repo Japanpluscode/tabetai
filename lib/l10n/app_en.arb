@@ -518,5 +518,24 @@
         "type": "String"
       }
     }
-  }
+  },
+  "stampsHeader": "MY STAMP CARDS",
+  "stampsRule": "4 stamps at the same restaurant = 25% coupon, valid 30 days",
+  "stampsCounterCoupons": "Coupons",
+  "stampsCounterProgress": "In progress",
+  "stampsCounterRestaurants": "Restaurants",
+  "stampsSearch": "Search restaurants...",
+  "stampsAll": "All",
+  "stampsCouponsReady": "COUPONS READY 🎉",
+  "stampsInProgress": "IN PROGRESS",
+  "stampsCouponTag": "COUPON",
+  "stampsUnlocked": "🎉 25% coupon unlocked",
+  "stampsMoreVisit": "{n, plural, =1{1 more visit this month for a 25% coupon} other{{n} more visits this month for a 25% coupon}}",
+  "rstDiscountOnly": "Discount today only",
+  "rstFilterByDay": "FILTER BY DAY",
+  "rstAll": "All Restaurants",
+  "rstOpenToday": "Open today",
+  "rstOff": "OFF",
+  "rstSearch": "Search restaurants or cuisine",
+  "rstTodayCount": "{n, plural, =1{1 restaurant with discount today} other{{n} restaurants with discount today}}"
 }

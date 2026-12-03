@@ -1273,4 +1273,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String errLoad(String code) {
     return 'Could not load this ($code). Try again.';
   }
+
+  @override
+  String get stampsHeader => 'MY STAMP CARDS';
+
+  @override
+  String get stampsRule =>
+      '4 stamps at the same restaurant = 25% coupon, valid 30 days';
+
+  @override
+  String get stampsCounterCoupons => 'Coupons';
+
+  @override
+  String get stampsCounterProgress => 'In progress';
+
+  @override
+  String get stampsCounterRestaurants => 'Restaurants';
+
+  @override
+  String get stampsSearch => 'Search restaurants...';
+
+  @override
+  String get stampsAll => 'All';
+
+  @override
+  String get stampsCouponsReady => 'COUPONS READY 🎉';
+
+  @override
+  String get stampsInProgress => 'IN PROGRESS';
+
+  @override
+  String get stampsCouponTag => 'COUPON';
+
+  @override
+  String get stampsUnlocked => '🎉 25% coupon unlocked';
+
+  @override
+  String stampsMoreVisit(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more visits this month for a 25% coupon',
+      one: '1 more visit this month for a 25% coupon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rstDiscountOnly => 'Discount today only';
+
+  @override
+  String get rstFilterByDay => 'FILTER BY DAY';
+
+  @override
+  String get rstAll => 'All Restaurants';
+
+  @override
+  String get rstOpenToday => 'Open today';
+
+  @override
+  String get rstOff => 'OFF';
+
+  @override
+  String get rstSearch => 'Search restaurants or cuisine';
+
+  @override
+  String rstTodayCount(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n restaurants with discount today',
+      one: '1 restaurant with discount today',
+    );
+    return '$_temp0';
+  }
 }

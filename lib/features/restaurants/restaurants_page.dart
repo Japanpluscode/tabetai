@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../core/errors.dart';
+import '../../core/icons.dart';
+import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
+import '../../models/models.dart';
 import '../../services/providers.dart';
 import 'restaurant_card.dart';
 
@@ -18,6 +22,8 @@ class _RestaurantsPageState extends ConsumerState<RestaurantsPage> {
   String _q = '';
   String? _category;
   bool _todayOnly = false;
+  int? _day;
+  bool _grid = true;
   SortMode _sort = SortMode.discount;
 
   @override
@@ -26,52 +32,231 @@ class _RestaurantsPageState extends ConsumerState<RestaurantsPage> {
     final lang = ref.watch(localeProvider).languageCode;
     final rests = ref.watch(restaurantsProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(l.tabRestaurants)),
-      body: rests.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => ErrorRetry(message: loadErrorText(context, e), retry: l.retry, onRetry: () => ref.invalidate(restaurantsProvider)),
-        data: (all) {
-          final cats = all.map((r) => r.category).where((c) => c.isNotEmpty).toSet().toList()..sort();
-          final now = jstNow();
-          var list = all.where((r) {
-            if (_q.isNotEmpty && !('${r.nameJa} ${r.nameEn}'.toLowerCase().contains(_q.toLowerCase()))) return false;
-            if (_category != null && r.category != _category) return false;
-            if (_todayOnly && !r.isDiscountDay(now)) return false;
-            return true;
-          }).toList();
-          switch (_sort) {
-            case SortMode.discount:
-              list.sort((a, b) => b.percent.compareTo(a.percent));
-            case SortMode.rated:
-              list.sort((a, b) => b.ratingAvg.compareTo(a.ratingAvg));
-            case SortMode.nearest:
-              break; // distance sort lives in NearbyPage, which has the GPS fix
-          }
-          return Column(children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: TextField(
-                decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: l.search, filled: true, fillColor: Colors.white, border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none)),
-                onChanged: (v) => setState(() => _q = v),
-              ),
-            ),
-            SizedBox(
-              height: 44,
-              child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 12), children: [
-                for (final (label, mode) in [(l.sortDiscount, SortMode.discount), (l.sortRated, SortMode.rated)])
-                  Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: ChoiceChip(label: Text(label), selected: _sort == mode, onSelected: (_) => setState(() => _sort = mode))),
-                Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: FilterChip(label: Text(l.openToday), selected: _todayOnly, onSelected: (v) => setState(() => _todayOnly = v))),
-                for (final c in cats)
-                  Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: FilterChip(label: Text(c), selected: _category == c, onSelected: (v) => setState(() => _category = v ? c : null))),
+      backgroundColor: T.bg,
+      body: SafeArea(
+        child: rests.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => ErrorRetry(message: loadErrorText(context, e), retry: l.retry, onRetry: () => ref.invalidate(restaurantsProvider)),
+          data: (all) {
+            final cats = all.map((r) => r.category).where((c) => c.isNotEmpty).toSet().toList()..sort();
+            final now = jstNow();
+            final todayCount = all.where((r) => r.isDiscountDay(now)).length;
+            var list = all.where((r) {
+              if (_q.isNotEmpty && !('${r.nameJa} ${r.nameEn} ${r.category}'.toLowerCase().contains(_q.toLowerCase()))) return false;
+              if (_category != null && r.category != _category) return false;
+              if (_todayOnly && !r.isDiscountDay(now)) return false;
+              if (_day != null && !r.discountDays.contains(_day)) return false;
+              return true;
+            }).toList();
+            switch (_sort) {
+              case SortMode.discount:
+                list.sort((a, b) => b.percent.compareTo(a.percent));
+              case SortMode.rated:
+                list.sort((a, b) => b.ratingAvg.compareTo(a.ratingAvg));
+              case SortMode.nearest:
+                break;
+            }
+            Widget pill(Widget child, {VoidCallback? onTap, bool on = false}) => InkWell(
+                  onTap: onTap,
+                  borderRadius: BorderRadius.circular(14),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    decoration: BoxDecoration(color: on ? T.pinkL : Colors.white, borderRadius: BorderRadius.circular(14)),
+                    child: child,
+                  ),
+                );
+            return ListView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 16), children: [
+              Row(children: [
+                pill(Row(children: [
+                  const Icn(Ic.pin, size: 16, color: T.pink),
+                  const SizedBox(width: 6),
+                  Text(l.tabRestaurants, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+                ])),
+                const SizedBox(width: 8),
+                pill(const Icon(Icons.grid_view_rounded, size: 18, color: T.pink), on: _grid, onTap: () => setState(() => _grid = true)),
+                const SizedBox(width: 4),
+                pill(const Icon(Icons.view_list_rounded, size: 18, color: T.pink), on: !_grid, onTap: () => setState(() => _grid = false)),
+                const Spacer(),
+                PopupMenuButton<SortMode>(
+                  onSelected: (m) => setState(() => _sort = m),
+                  itemBuilder: (_) => [
+                    PopupMenuItem(value: SortMode.discount, child: Text(l.sortDiscount)),
+                    PopupMenuItem(value: SortMode.rated, child: Text(l.sortRated)),
+                  ],
+                  child: pill(Row(children: [
+                    const Icn(Ic.filter, size: 16, color: T.ink),
+                    const SizedBox(width: 6),
+                    Text(_sort == SortMode.rated ? l.sortRated : l.sortDiscount, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                  ])),
+                ),
               ]),
-            ),
-            Expanded(
-              child: list.isEmpty
-                  ? EmptyState(icon: Icons.restaurant, text: l.noRestaurants)
-                  : ListView.builder(padding: const EdgeInsets.all(16), itemCount: list.length, itemBuilder: (_, i) => RestaurantCard(r: list[i], lang: lang)),
-            ),
-          ]);
-        },
+              const SizedBox(height: 12),
+              TextField(
+                onChanged: (v) => setState(() => _q = v),
+                decoration: InputDecoration(
+                  prefixIcon: const Padding(padding: EdgeInsets.all(14), child: Icn(Ic.search, size: 18)),
+                  hintText: l.rstSearch,
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide.none),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(children: [
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(l.rstDiscountOnly, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+                        Text(l.rstTodayCount(todayCount), style: const TextStyle(fontSize: 11, color: T.muted)),
+                        const SizedBox(height: 4),
+                        Text(l.rstFilterByDay, style: const TextStyle(fontSize: 11, color: T.pink, fontWeight: FontWeight.w800)),
+                      ]),
+                    ),
+                    Switch(value: _todayOnly, activeThumbColor: Colors.white, activeTrackColor: T.pink, onChanged: (v) => setState(() => _todayOnly = v)),
+                  ]),
+                  const SizedBox(height: 10),
+                  Row(children: [
+                    for (var d = 0; d < 7; d++)
+                      Expanded(
+                        child: Padding(
+                          padding: EdgeInsets.only(right: d < 6 ? 6 : 0),
+                          child: InkWell(
+                            onTap: () => setState(() => _day = _day == d ? null : d),
+                            borderRadius: BorderRadius.circular(12),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              decoration: BoxDecoration(
+                                  color: _day == d ? T.pink : T.pinkL,
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(color: _day == d ? T.pink : T.border)),
+                              child: Column(children: [
+                                Text(dayLabel(l, d), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: _day == d ? Colors.white : T.muted)),
+                                Text('${all.where((r) => r.discountDays.contains(d)).length}',
+                                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: _day == d ? Colors.white : T.ink)),
+                              ]),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ]),
+                ]),
+              ),
+              if (cats.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                SizedBox(
+                  height: 34,
+                  child: ListView(scrollDirection: Axis.horizontal, children: [
+                    for (final c in cats)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: InkWell(
+                          onTap: () => setState(() => _category = _category == c ? null : c),
+                          borderRadius: BorderRadius.circular(20),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 14),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                                color: _category == c ? T.pink : Colors.white,
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(color: _category == c ? T.pink : T.border)),
+                            child: Text(c, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: _category == c ? Colors.white : T.ink)),
+                          ),
+                        ),
+                      ),
+                  ]),
+                ),
+              ],
+              Padding(
+                padding: const EdgeInsets.fromLTRB(0, 18, 0, 12),
+                child: Text.rich(TextSpan(children: [
+                  TextSpan(text: l.rstAll, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+                  TextSpan(text: '  (${list.length})', style: const TextStyle(fontSize: 13, color: T.muted)),
+                ])),
+              ),
+              if (list.isEmpty)
+                EmptyState(icon: Icons.restaurant, text: l.noRestaurants)
+              else if (_grid)
+                GridView.count(
+                  crossAxisCount: 2,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  childAspectRatio: .72,
+                  children: [for (final r in list) RestaurantTile(r: r, lang: lang)],
+                )
+              else
+                for (final r in list) RestaurantCard(r: r, lang: lang),
+            ]);
+          },
+        ),
+      ),
+    );
+  }
+}
+
+String dayLabel(AppLocalizations l, int d) => dayNames(l, [d]);
+
+/// Grid card from the mockup: photo, name, category, discount days, percent, pin.
+class RestaurantTile extends StatelessWidget {
+  final Restaurant r;
+  final String lang;
+  const RestaurantTile({super.key, required this.r, required this.lang});
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final today = r.isDiscountDay(jstNow());
+    return InkWell(
+      onTap: () => context.push('/restaurant/${r.id}'),
+      borderRadius: BorderRadius.circular(18),
+      child: Container(
+        decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(18),
+            border: today ? Border.all(color: T.pink.withValues(alpha: .35)) : null),
+        clipBehavior: Clip.antiAlias,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(
+            child: Stack(fit: StackFit.expand, children: [
+              r.photo.isEmpty
+                  ? Container(color: T.pinkDim, child: const Icon(Icons.restaurant, color: T.pink))
+                  : Image.network(r.photo, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: T.pinkDim)),
+              if (today)
+                Positioned(
+                  left: 8,
+                  top: 8,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(color: Colors.white.withValues(alpha: .9), borderRadius: BorderRadius.circular(8)),
+                    child: Text(l.rstOpenToday, style: const TextStyle(color: T.pink, fontSize: 10, fontWeight: FontWeight.w800)),
+                  ),
+                ),
+            ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(r.name(lang), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+              Text(r.category, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: T.muted)),
+              const SizedBox(height: 6),
+              Wrap(spacing: 4, runSpacing: 4, children: [
+                for (final d in r.discountDays.take(4))
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                    decoration: BoxDecoration(
+                        color: d == jstNow().weekday % 7 ? T.pink : T.pinkL, borderRadius: BorderRadius.circular(8)),
+                    child: Text(dayLabel(l, d),
+                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: d == jstNow().weekday % 7 ? Colors.white : T.pink)),
+                  ),
+              ]),
+              const SizedBox(height: 6),
+              Text('${r.percent}% ${l.rstOff}', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: T.muted)),
+            ]),
+          ),
+        ]),
       ),
     );
   }

@@ -1226,4 +1226,65 @@ class AppLocalizationsJa extends AppLocalizations {
   String errLoad(String code) {
     return '読み込めませんでした（$code）。もう一度お試しください。';
   }
+
+  @override
+  String get stampsHeader => 'マイスタンプカード';
+
+  @override
+  String get stampsRule => '同じお店で4スタンプ = 25%クーポン（30日間有効）';
+
+  @override
+  String get stampsCounterCoupons => 'クーポン';
+
+  @override
+  String get stampsCounterProgress => '進行中';
+
+  @override
+  String get stampsCounterRestaurants => 'お店';
+
+  @override
+  String get stampsSearch => 'お店を検索...';
+
+  @override
+  String get stampsAll => 'すべて';
+
+  @override
+  String get stampsCouponsReady => '使えるクーポン 🎉';
+
+  @override
+  String get stampsInProgress => '進行中';
+
+  @override
+  String get stampsCouponTag => 'クーポン';
+
+  @override
+  String get stampsUnlocked => '🎉 25%クーポンが届きました';
+
+  @override
+  String stampsMoreVisit(num n) {
+    return '今月あと$n回の来店で25%クーポン';
+  }
+
+  @override
+  String get rstDiscountOnly => '今日の割引のみ';
+
+  @override
+  String get rstFilterByDay => '曜日で絞り込み';
+
+  @override
+  String get rstAll => 'すべてのお店';
+
+  @override
+  String get rstOpenToday => '本日割引';
+
+  @override
+  String get rstOff => 'OFF';
+
+  @override
+  String get rstSearch => 'お店・ジャンルを検索';
+
+  @override
+  String rstTodayCount(num n) {
+    return '今日割引のお店 $n件';
+  }
 }

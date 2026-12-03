@@ -2443,6 +2443,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load this ({code}). Try again.'**
   String errLoad(String code);
+
+  /// No description provided for @stampsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'MY STAMP CARDS'**
+  String get stampsHeader;
+
+  /// No description provided for @stampsRule.
+  ///
+  /// In en, this message translates to:
+  /// **'4 stamps at the same restaurant = 25% coupon, valid 30 days'**
+  String get stampsRule;
+
+  /// No description provided for @stampsCounterCoupons.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupons'**
+  String get stampsCounterCoupons;
+
+  /// No description provided for @stampsCounterProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get stampsCounterProgress;
+
+  /// No description provided for @stampsCounterRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurants'**
+  String get stampsCounterRestaurants;
+
+  /// No description provided for @stampsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search restaurants...'**
+  String get stampsSearch;
+
+  /// No description provided for @stampsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get stampsAll;
+
+  /// No description provided for @stampsCouponsReady.
+  ///
+  /// In en, this message translates to:
+  /// **'COUPONS READY 🎉'**
+  String get stampsCouponsReady;
+
+  /// No description provided for @stampsInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'IN PROGRESS'**
+  String get stampsInProgress;
+
+  /// No description provided for @stampsCouponTag.
+  ///
+  /// In en, this message translates to:
+  /// **'COUPON'**
+  String get stampsCouponTag;
+
+  /// No description provided for @stampsUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'🎉 25% coupon unlocked'**
+  String get stampsUnlocked;
+
+  /// No description provided for @stampsMoreVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 more visit this month for a 25% coupon} other{{n} more visits this month for a 25% coupon}}'**
+  String stampsMoreVisit(num n);
+
+  /// No description provided for @rstDiscountOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount today only'**
+  String get rstDiscountOnly;
+
+  /// No description provided for @rstFilterByDay.
+  ///
+  /// In en, this message translates to:
+  /// **'FILTER BY DAY'**
+  String get rstFilterByDay;
+
+  /// No description provided for @rstAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All Restaurants'**
+  String get rstAll;
+
+  /// No description provided for @rstOpenToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Open today'**
+  String get rstOpenToday;
+
+  /// No description provided for @rstOff.
+  ///
+  /// In en, this message translates to:
+  /// **'OFF'**
+  String get rstOff;
+
+  /// No description provided for @rstSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search restaurants or cuisine'**
+  String get rstSearch;
+
+  /// No description provided for @rstTodayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 restaurant with discount today} other{{n} restaurants with discount today}}'**
+  String rstTodayCount(num n);
 }
 
 class _AppLocalizationsDelegate

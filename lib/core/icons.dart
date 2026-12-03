@@ -17,6 +17,8 @@ class Ic {
   static const star = 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z';
   static const share = 'M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13';
   static const bell = 'M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0';
+  static const search = 'M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z';
+  static const filter = 'M3 6h18M7 12h10M10 18h4';
   static const back = 'M15 6l-6 6 6 6';
   static const chev = 'M9 6l6 6-6 6';
 }

@@ -418,5 +418,24 @@
         "type": "String"
       }
     }
-  }
+  },
+  "stampsHeader": "マイスタンプカード",
+  "stampsRule": "同じお店で4スタンプ = 25%クーポン（30日間有効）",
+  "stampsCounterCoupons": "クーポン",
+  "stampsCounterProgress": "進行中",
+  "stampsCounterRestaurants": "お店",
+  "stampsSearch": "お店を検索...",
+  "stampsAll": "すべて",
+  "stampsCouponsReady": "使えるクーポン 🎉",
+  "stampsInProgress": "進行中",
+  "stampsCouponTag": "クーポン",
+  "stampsUnlocked": "🎉 25%クーポンが届きました",
+  "stampsMoreVisit": "今月あと{n}回の来店で25%クーポン",
+  "rstDiscountOnly": "今日の割引のみ",
+  "rstFilterByDay": "曜日で絞り込み",
+  "rstAll": "すべてのお店",
+  "rstOpenToday": "本日割引",
+  "rstOff": "OFF",
+  "rstSearch": "お店・ジャンルを検索",
+  "rstTodayCount": "今日割引のお店 {n}件"
 }
