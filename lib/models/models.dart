@@ -85,6 +85,11 @@ class Restaurant {
   final List<int> discountDays; // 0 = Sunday ... 6 = Saturday
   final Map<String, dynamic> hours;
   final Map<String, int> tagCounts;
+  final Map<int, int> dayPercents; // weekday (0 = Sunday) -> percent; empty on old data
+  final List<String> cuisines;
+  final int priceRange; // 1..3
+  final String website, description, postalCode, prefecture, city, street, building, station;
+  final DateTime? createdAt, lastChangeAt, prevChangeAt;
   Restaurant({
     required this.id,
     required this.nameJa,
@@ -109,7 +114,30 @@ class Restaurant {
     this.photos = const [],
     this.pendingChange,
     this.tagCounts = const {},
+    this.dayPercents = const {},
+    this.cuisines = const [],
+    this.priceRange = 2,
+    this.website = '',
+    this.description = '',
+    this.postalCode = '',
+    this.prefecture = '',
+    this.city = '',
+    this.street = '',
+    this.building = '',
+    this.station = '',
+    this.createdAt,
+    this.lastChangeAt,
+    this.prevChangeAt,
   });
+  /// When the current discount started (while a change is waiting, the one before it).
+  DateTime? get discountSince => pendingChange != null ? (prevChangeAt ?? createdAt) : (lastChangeAt ?? createdAt);
+  /// The percent on a weekday (0 = Sunday): its own, or the single old percent.
+  int percentOn(int dow) => dayPercents[dow] ?? percent;
+  /// What to show on a card right now: today's percent on a discount day, else the best one.
+  int percentNow() {
+    final n = DateTime.now().toUtc().add(const Duration(hours: 9));
+    return discountDays.contains(n.weekday % 7) ? percentOn(n.weekday % 7) : percent;
+  }
   String name(String lang) => (lang == 'ja' || nameEn.isEmpty) ? nameJa : nameEn;
 
   /// Display only. The server decides. [jstNow] must already be in JST.
@@ -142,6 +170,20 @@ class Restaurant {
       photos: [for (final p in photos) p as String],
       pendingChange: m['pendingChange'] == null ? null : Map<String, dynamic>.from(m['pendingChange'] as Map),
       tagCounts: {for (final e in ((m['tagCounts'] as Map?) ?? const {}).entries) e.key as String: (e.value as num).toInt()},
+      dayPercents: {for (final e in ((m['dayPercents'] as Map?) ?? const {}).entries) int.parse(e.key.toString()): (e.value as num).toInt()},
+      cuisines: [for (final c in (m['cuisines'] as List? ?? const [])) c as String],
+      priceRange: ((m['priceRange'] ?? 2) as num).toInt(),
+      website: (m['website'] ?? '') as String,
+      description: (m['description'] ?? '') as String,
+      postalCode: (m['postalCode'] ?? '') as String,
+      prefecture: (m['prefecture'] ?? '') as String,
+      city: (m['city'] ?? '') as String,
+      street: (m['street'] ?? '') as String,
+      building: (m['building'] ?? '') as String,
+      station: (m['station'] ?? '') as String,
+      createdAt: m['createdAt'] is Timestamp ? (m['createdAt'] as Timestamp).toDate() : null,
+      lastChangeAt: m['lastDiscountChangeAt'] is Timestamp ? (m['lastDiscountChangeAt'] as Timestamp).toDate() : null,
+      prevChangeAt: m['prevDiscountChangeAt'] is Timestamp ? (m['prevDiscountChangeAt'] as Timestamp).toDate() : null,
     );
   }
 }

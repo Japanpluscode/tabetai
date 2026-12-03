@@ -2880,4 +2880,116 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pp5b => '通知の変更、データの削除、アカウントの停止は設定から行えます。';
+
+  @override
+  String get dc2Sub => '週に2日、それぞれ別の割引を選べます。変更は2か月ごとにでき、変更は必ず月の1日から始まります。';
+
+  @override
+  String get dc2Current => '現在の割引';
+
+  @override
+  String dc2Since(String date) {
+    return '$dateから適用中';
+  }
+
+  @override
+  String get dc2NextTitle => '次の変更';
+
+  @override
+  String dc2NextMsg(String date, String when, String last) {
+    return '**$date**から変更できます（$when）。**$last**まで予約できます。';
+  }
+
+  @override
+  String get dc2WhenToday => '今日';
+
+  @override
+  String get dc2WhenTomorrow => '明日';
+
+  @override
+  String dc2WhenDays(int n) {
+    return 'あと$n日';
+  }
+
+  @override
+  String get dc2Change => '割引を変更';
+
+  @override
+  String get dc2How => '変更のしくみ';
+
+  @override
+  String get dc2Applied => '適用開始';
+
+  @override
+  String get dc2NextCol => '次の変更';
+
+  @override
+  String get dc2LockedCol => '変更不可の期限';
+
+  @override
+  String get dc2Chart => '曜日別の来店数';
+
+  @override
+  String get dc2Last30 => '直近30日';
+
+  @override
+  String get dc2New => '新しい割引';
+
+  @override
+  String dc2Starts(String date) {
+    return '$date開始';
+  }
+
+  @override
+  String dc2Day(int n) {
+    return '$n日目';
+  }
+
+  @override
+  String dc2Preview(int a, String da, int b, String db, String date) {
+    return '$dateから、お客様には**$daは$a%、$dbは$b%**と表示されます。';
+  }
+
+  @override
+  String dc2Lock(String date, String until) {
+    return '$date以降、$untilまで再度変更できません。';
+  }
+
+  @override
+  String get dc2Review => '変更を確認';
+
+  @override
+  String get dc2SheetTitle => 'この変更を予約しますか？';
+
+  @override
+  String dc2Chk1(String date) {
+    return '$dateに開始';
+  }
+
+  @override
+  String dc2Chk2(String date) {
+    return '$dateまで編集・取り消しできます';
+  }
+
+  @override
+  String dc2Chk3(String date, String until) {
+    return '$dateから$untilまで変更不可';
+  }
+
+  @override
+  String get dc2Scheduled => '予約中の変更';
+
+  @override
+  String dc2SchedMsg(String last, String date, String until) {
+    return '$lastまで編集・取り消しできます。$date以降は$untilまで割引を変更できません。';
+  }
+
+  @override
+  String get dc2CancelChange => '変更を取り消す';
+
+  @override
+  String get dc2Edit => '編集';
+
+  @override
+  String get dc2Cancelled => '予約した変更を取り消しました';
 }

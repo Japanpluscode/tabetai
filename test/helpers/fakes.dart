@@ -143,10 +143,17 @@ class FakeOwner extends Fake implements OwnerService {
   }
 
   @override
-  Future<String> scheduleDiscountChange(String rid, int percent, List<int> days, int minPurchase) async {
+  Future<String> scheduleDiscountChange(String rid, Map<int, int> dayPercents, int minPurchase) async {
     if (failWith != null) throw failWith!;
-    calls.add('schedule:$rid:$percent:${days.join(',')}:$minPurchase');
+    final days = dayPercents.keys.toList()..sort();
+    calls.add('schedule:$rid:${days.map((d) => dayPercents[d]).toSet().length == 1 ? dayPercents[days.first] : days.map((d) => '$d=${dayPercents[d]}').join('+')}:${days.join(',')}:$minPurchase');
     return '2027-01-01';
+  }
+
+  @override
+  Future<void> cancelDiscountChange(String rid) async {
+    if (failWith != null) throw failWith!;
+    calls.add('cancelChange:$rid');
   }
 
   int qrVersion = 1;

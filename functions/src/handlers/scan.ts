@@ -1,3 +1,4 @@
+import { percentOn } from '../lib/discount';
 import { Timestamp, Transaction } from 'firebase-admin/firestore';
 import { distanceM, round4 } from '../lib/geo';
 import { AppError, ErrorCode } from '../lib/errors';
@@ -79,7 +80,7 @@ export async function evaluate(deps: Deps, uid: string, i: GeoInput): Promise<Fa
   // 6. discount day, or a valid coupon for this restaurant
   const days = ((r.discountDays as number[]) ?? []).map(Number);
   let kind: 'discount' | 'coupon' = 'discount';
-  let percent = num(r.percent);
+  let percent = percentOn(r, jstWeekday(now));
   if (i.couponId) {
     const c = await db.doc(`coupons/${i.couponId}`).get();
     const cd = c.data();

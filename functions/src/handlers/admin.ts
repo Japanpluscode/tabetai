@@ -31,7 +31,7 @@ export async function listPendingRestaurants(deps: Deps, isAdmin: boolean) {
       rid: d.id,
       nameJa: x.nameJa ?? '', nameEn: x.nameEn ?? '', category: x.category ?? '', address: x.address ?? '', phone: x.phone ?? '',
       lat: x.lat ?? null, lng: x.lng ?? null,
-      percent: x.percent ?? 0, discountDays: x.discountDays ?? [], minPurchase: x.minPurchase ?? 0,
+      percent: x.percent ?? 0, dayPercents: x.dayPercents ?? {}, discountDays: x.discountDays ?? [], minPurchase: x.minPurchase ?? 0,
       ownerUid: x.ownerUid ?? '',
       ownerRole: x.ownerRole ?? '', businessName: x.businessName ?? '', corporateNumber: x.corporateNumber ?? '',
       licensePath: x.licensePath ?? '',

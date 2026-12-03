@@ -125,19 +125,39 @@ describe('scheduleDiscountChange (B3)', () => {
     const r = await sched();
     assert.equal(r.effectiveOn, '2027-01-01');
     const d = (await db.doc('restaurants/r1').get()).data()!;
-    assert.deepEqual(d.pendingChange, { percent: 25, days: [1, 4], minPurchase: 500, effectiveOn: '2027-01-01' });
+    assert.deepEqual(d.pendingChange, { percent: 25, dayPercents: { '1': 25, '4': 25 }, days: [1, 4], minPurchase: 500, effectiveOn: '2027-01-01' });
     assert.equal(d.percent, 20, 'customers keep the old value until the 1st');
     assert.deepEqual(d.discountDays, ALL_DAYS);
   });
-  test('T19/T28 a second change within 2 months is refused with the next allowed date', async () => {
+  test('each day can have its own percent', async () => {
+    await sched({ percent: undefined, dayPercents: { '1': 15, '4': 22 } });
+    const d = (await db.doc('restaurants/r1').get()).data()!;
+    assert.deepEqual(d.pendingChange.dayPercents, { '1': 15, '4': 22 });
+    assert.equal(d.pendingChange.percent, 22);
+  });
+  test('a change can be edited while it is waiting, and keeps its start date', async () => {
     await sched();
-    const c = await code(sched({ percent: 18 }));
-    assert.equal(c.code, 'CHANGE_TOO_SOON');
-    assert.equal(c.details.nextAllowed, '2027-03-01');
-    env.clock.set('2027-02-20T03:00:00Z');
-    assert.equal((await code(sched({ percent: 18 }))).code, 'CHANGE_TOO_SOON');
-    env.clock.set('2027-03-01T00:00:00Z'); // 09:00 JST on the 1st
-    assert.equal((await sched({ percent: 18 })).effectiveOn, '2027-04-01');
+    const r = await sched({ percent: 18 });
+    assert.equal(r.effectiveOn, '2027-01-01');
+    assert.equal((await db.doc('restaurants/r1').get()).get('pendingChange.percent'), 18);
+  });
+  test('after a change starts the next one waits 2 months (starts on the 1st after the lock)', async () => {
+    await seedRestaurant('r1', { lastDiscountChangeAt: Timestamp.fromDate(new Date('2026-10-01T00:00:00+09:00')) });
+    // now is in December 2026: the next 1st is Jan 1, the lock ends Dec 1, so Jan 1 it is
+    assert.equal((await sched()).effectiveOn, '2027-01-01');
+    await seedRestaurant('r1', { lastDiscountChangeAt: Timestamp.fromDate(new Date('2026-12-01T00:00:00+09:00')) });
+    assert.equal((await sched({ percent: 18 })).effectiveOn, '2027-02-01');
+  });
+  test('cancel removes the waiting change and brings the lock back', async () => {
+    const last = Timestamp.fromDate(new Date('2026-12-01T00:00:00+09:00'));
+    await seedRestaurant('r1', { lastDiscountChangeAt: last });
+    await sched();
+    await owner.cancelDiscountChange(env.deps, 'owner1', { rid: 'r1' });
+    const d = (await db.doc('restaurants/r1').get()).data()!;
+    assert.equal(d.pendingChange, undefined);
+    assert.equal(d.lastDiscountChangeAt.toMillis(), last.toMillis());
+    assert.equal((await code(owner.cancelDiscountChange(env.deps, 'owner1', { rid: 'r1' }))).code, 'INVALID_ARGUMENT');
+    assert.equal((await code(owner.cancelDiscountChange(env.deps, 'u1', { rid: 'r1' }))).code, 'FORBIDDEN');
   });
   test('validation: percent, exactly two different days, minimum 500 or 1000', async () => {
     for (const bad of [{ percent: 19 }, { days: [1] }, { days: [1, 2, 3] }, { days: [2, 2] }, { days: [1, 7] }, { minPurchase: 700 }, { percent: 'x' }]) {

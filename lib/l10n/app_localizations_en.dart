@@ -3033,4 +3033,117 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pp5b =>
       'You can change alerts, delete your data or close your account from Settings.';
+
+  @override
+  String get dc2Sub =>
+      'Choose 2 days a week, each with its own discount. You can change them every 2 months, and changes always start on the 1st of a month.';
+
+  @override
+  String get dc2Current => 'Current discount';
+
+  @override
+  String dc2Since(String date) {
+    return 'Active since $date';
+  }
+
+  @override
+  String get dc2NextTitle => 'Next change';
+
+  @override
+  String dc2NextMsg(String date, String when, String last) {
+    return 'A change can start on **$date**, $when. You can schedule it until **$last**.';
+  }
+
+  @override
+  String get dc2WhenToday => 'today';
+
+  @override
+  String get dc2WhenTomorrow => 'tomorrow';
+
+  @override
+  String dc2WhenDays(int n) {
+    return 'in $n days';
+  }
+
+  @override
+  String get dc2Change => 'Change discount';
+
+  @override
+  String get dc2How => 'How changes work';
+
+  @override
+  String get dc2Applied => 'Applied';
+
+  @override
+  String get dc2NextCol => 'Next change';
+
+  @override
+  String get dc2LockedCol => 'Locked until';
+
+  @override
+  String get dc2Chart => 'Visits by weekday';
+
+  @override
+  String get dc2Last30 => 'Last 30 days';
+
+  @override
+  String get dc2New => 'New discount';
+
+  @override
+  String dc2Starts(String date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String dc2Day(int n) {
+    return 'Day $n';
+  }
+
+  @override
+  String dc2Preview(int a, String da, int b, String db, String date) {
+    return 'Customers will see **$a% on $da and $b% on $db** from $date.';
+  }
+
+  @override
+  String dc2Lock(String date, String until) {
+    return 'After $date you cannot change it again until $until.';
+  }
+
+  @override
+  String get dc2Review => 'Review change';
+
+  @override
+  String get dc2SheetTitle => 'Schedule this change?';
+
+  @override
+  String dc2Chk1(String date) {
+    return 'Starts on $date';
+  }
+
+  @override
+  String dc2Chk2(String date) {
+    return 'You can edit or cancel until $date';
+  }
+
+  @override
+  String dc2Chk3(String date, String until) {
+    return 'Locked from $date until $until';
+  }
+
+  @override
+  String get dc2Scheduled => 'Scheduled change';
+
+  @override
+  String dc2SchedMsg(String last, String date, String until) {
+    return 'You can still edit or cancel until $last. After $date the discount is locked until $until.';
+  }
+
+  @override
+  String get dc2CancelChange => 'Cancel change';
+
+  @override
+  String get dc2Edit => 'Edit';
+
+  @override
+  String get dc2Cancelled => 'Scheduled change cancelled';
 }

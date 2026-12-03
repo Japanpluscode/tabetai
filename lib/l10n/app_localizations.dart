@@ -5557,6 +5557,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can change alerts, delete your data or close your account from Settings.'**
   String get pp5b;
+
+  /// No description provided for @dc2Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose 2 days a week, each with its own discount. You can change them every 2 months, and changes always start on the 1st of a month.'**
+  String get dc2Sub;
+
+  /// No description provided for @dc2Current.
+  ///
+  /// In en, this message translates to:
+  /// **'Current discount'**
+  String get dc2Current;
+
+  /// No description provided for @dc2Since.
+  ///
+  /// In en, this message translates to:
+  /// **'Active since {date}'**
+  String dc2Since(String date);
+
+  /// No description provided for @dc2NextTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next change'**
+  String get dc2NextTitle;
+
+  /// No description provided for @dc2NextMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'A change can start on **{date}**, {when}. You can schedule it until **{last}**.'**
+  String dc2NextMsg(String date, String when, String last);
+
+  /// No description provided for @dc2WhenToday.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get dc2WhenToday;
+
+  /// No description provided for @dc2WhenTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'tomorrow'**
+  String get dc2WhenTomorrow;
+
+  /// No description provided for @dc2WhenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'in {n} days'**
+  String dc2WhenDays(int n);
+
+  /// No description provided for @dc2Change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change discount'**
+  String get dc2Change;
+
+  /// No description provided for @dc2How.
+  ///
+  /// In en, this message translates to:
+  /// **'How changes work'**
+  String get dc2How;
+
+  /// No description provided for @dc2Applied.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied'**
+  String get dc2Applied;
+
+  /// No description provided for @dc2NextCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Next change'**
+  String get dc2NextCol;
+
+  /// No description provided for @dc2LockedCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked until'**
+  String get dc2LockedCol;
+
+  /// No description provided for @dc2Chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits by weekday'**
+  String get dc2Chart;
+
+  /// No description provided for @dc2Last30.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get dc2Last30;
+
+  /// No description provided for @dc2New.
+  ///
+  /// In en, this message translates to:
+  /// **'New discount'**
+  String get dc2New;
+
+  /// No description provided for @dc2Starts.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {date}'**
+  String dc2Starts(String date);
+
+  /// No description provided for @dc2Day.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {n}'**
+  String dc2Day(int n);
+
+  /// No description provided for @dc2Preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers will see **{a}% on {da} and {b}% on {db}** from {date}.'**
+  String dc2Preview(int a, String da, int b, String db, String date);
+
+  /// No description provided for @dc2Lock.
+  ///
+  /// In en, this message translates to:
+  /// **'After {date} you cannot change it again until {until}.'**
+  String dc2Lock(String date, String until);
+
+  /// No description provided for @dc2Review.
+  ///
+  /// In en, this message translates to:
+  /// **'Review change'**
+  String get dc2Review;
+
+  /// No description provided for @dc2SheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule this change?'**
+  String get dc2SheetTitle;
+
+  /// No description provided for @dc2Chk1.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts on {date}'**
+  String dc2Chk1(String date);
+
+  /// No description provided for @dc2Chk2.
+  ///
+  /// In en, this message translates to:
+  /// **'You can edit or cancel until {date}'**
+  String dc2Chk2(String date);
+
+  /// No description provided for @dc2Chk3.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked from {date} until {until}'**
+  String dc2Chk3(String date, String until);
+
+  /// No description provided for @dc2Scheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled change'**
+  String get dc2Scheduled;
+
+  /// No description provided for @dc2SchedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still edit or cancel until {last}. After {date} the discount is locked until {until}.'**
+  String dc2SchedMsg(String last, String date, String until);
+
+  /// No description provided for @dc2CancelChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel change'**
+  String get dc2CancelChange;
+
+  /// No description provided for @dc2Edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get dc2Edit;
+
+  /// No description provided for @dc2Cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled change cancelled'**
+  String get dc2Cancelled;
 }
 
 class _AppLocalizationsDelegate

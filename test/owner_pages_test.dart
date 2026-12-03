@@ -99,57 +99,60 @@ void main() {
           restaurantProvider(rid).overrideWith((_) => Stream.value(testRestaurant(pending: pending))),
         ];
 
-    testWidgets('shows current terms and the pending change', (t) async {
-      await pumpApp(t, const OwnerDiscountTab(rid: rid), overrides: ov(pending: {'percent': 25, 'effectiveOn': '2027-01-01'}));
-      await t.pumpAndSettle();
-      expect(find.text('20%'), findsWidgets);
-      expect(find.text('Mon / Thu'), findsOneWidget);
-      expect(find.textContaining('Pending change: 25%'), findsOneWidget);
-    });
-
-    testWidgets('saves percent, exactly two sorted days and the minimum', (t) async {
+    testWidgets('shows each day with its own percent and when the next change can start', (t) async {
       await pumpApp(t, const OwnerDiscountTab(rid: rid), overrides: ov());
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('pct_25')));
-      await t.tap(find.byKey(const Key('day_4'))); // remove Thursday
-      await t.tap(find.byKey(const Key('day_0'))); // add Sunday
-      await t.tap(find.byKey(const Key('min_500')));
-      await t.pump();
-      final btn = find.byKey(const Key('scheduleChange'));
-      await t.ensureVisible(btn);
-      await t.tap(btn);
+      expect(find.text('MON'), findsOneWidget);
+      expect(find.text('THU'), findsOneWidget);
+      expect(find.text('20%'), findsNWidgets(2));
+      expect(find.byKey(const Key('dcChange')), findsOneWidget);
+      expect(find.text('How changes work'), findsOneWidget);
+    });
+
+    testWidgets('a scheduled change can be edited or cancelled', (t) async {
+      await pumpApp(t, const OwnerDiscountTab(rid: rid), overrides: ov(pending: {'percent': 25, 'dayPercents': {'1': 25, '4': 20}, 'days': [1, 4], 'effectiveOn': '2027-01-01'}));
       await t.pumpAndSettle();
-      expect(owner.calls, ['schedule:r1:25:0,1:500']);
+      expect(find.text('Scheduled change'), findsOneWidget);
+      expect(find.text('25%'), findsOneWidget);
+      await t.ensureVisible(find.byKey(const Key('dcCancelChange')));
+      await t.tap(find.byKey(const Key('dcCancelChange')));
+      await t.pumpAndSettle();
+      expect(owner.calls, ['cancelChange:r1']);
+    });
+
+    testWidgets('choose two days, each with its own percent, review and confirm', (t) async {
+      await pumpApp(t, const OwnerDiscountTab(rid: rid), overrides: ov());
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const Key('dcChange')));
+      await t.tap(find.byKey(const Key('dcChange')));
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const Key('dcPct1_25')));
+      await t.tap(find.byKey(const Key('dcPct1_25')));
+      await t.tap(find.byKey(const Key('dcPct2_15')));
+      await t.tap(find.byKey(const Key('dcDay2_0'))); // Thursday -> Sunday
+      await t.pump();
+      expect(find.byKey(const Key('dcPreview')), findsOneWidget);
+      await t.ensureVisible(find.byKey(const Key('dcReview')));
+      await t.tap(find.byKey(const Key('dcReview')));
+      await t.pumpAndSettle();
+      expect(find.text('Schedule this change?'), findsOneWidget);
+      await t.tap(find.byKey(const Key('dcConfirm')));
+      await t.pumpAndSettle();
+      expect(owner.calls, ['schedule:r1:0=15+1=25:0,1:1000']);
       expect(find.text('Change scheduled. It starts on 2027-01-01.'), findsOneWidget);
     });
 
-    testWidgets('save is disabled unless exactly 2 days are chosen', (t) async {
+    testWidgets('review is off until something changes', (t) async {
       await pumpApp(t, const OwnerDiscountTab(rid: rid), overrides: ov());
       await t.pumpAndSettle();
-      Future<bool> enabled() async {
-        final b = find.byKey(const Key('scheduleChange'));
-        await t.ensureVisible(b);
-        return t.widget<ElevatedButton>(b).onPressed != null;
-      }
-      expect(await enabled(), true);
-      await t.tap(find.byKey(const Key('day_4')));
-      await t.pump();
-      expect(await enabled(), false); // 1 day
-      await t.tap(find.byKey(const Key('day_2')));
-      await t.tap(find.byKey(const Key('day_3')));
-      await t.pump();
-      expect(await enabled(), false); // 3 days
-    });
-
-    testWidgets('server refusal shows the next allowed date', (t) async {
-      owner.failWith = AppError('CHANGE_TOO_SOON', {'nextAllowed': '2027-02-01'});
-      await pumpApp(t, const OwnerDiscountTab(rid: rid), overrides: ov());
+      await t.ensureVisible(find.byKey(const Key('dcChange')));
+      await t.tap(find.byKey(const Key('dcChange')));
       await t.pumpAndSettle();
-      final b = find.byKey(const Key('scheduleChange'));
-      await t.ensureVisible(b);
-      await t.tap(b);
-      await t.pumpAndSettle();
-      expect(find.text('You can change the discount again on 2027-02-01.'), findsOneWidget);
+      await t.ensureVisible(find.byKey(const Key('dcReview')));
+      expect(t.widget<ElevatedButton>(find.byKey(const Key('dcReview'))).onPressed, isNull);
+      await t.tap(find.byKey(const Key('dcPct1_22')));
+      await t.pump();
+      expect(t.widget<ElevatedButton>(find.byKey(const Key('dcReview'))).onPressed, isNotNull);
     });
   });
 

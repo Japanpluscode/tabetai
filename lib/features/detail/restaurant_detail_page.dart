@@ -123,7 +123,7 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(color: T.card2, borderRadius: BorderRadius.circular(14), border: Border.all(color: T.border)),
-                  child: Text('${r.percent}% ${l.rstOff}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: T.muted)),
+                  child: Text('${r.percentNow()}% ${l.rstOff}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: T.muted)),
                 ),
               ]),
             ),

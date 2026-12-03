@@ -1,3 +1,4 @@
+import { cleanDiscount, percentOn } from '../lib/discount';
 import { FieldValue, Firestore, Timestamp, Transaction } from 'firebase-admin/firestore';
 import { AppError } from '../lib/errors';
 import { discountFor } from '../lib/money';
@@ -92,10 +93,11 @@ export async function cancelVisit(deps: Deps, uid: string, i: { visitId: string;
 }
 
 /**
- * Owner schedules a new discount (percent, 2 days, minimum purchase). It starts on the 1st of next month
- * and the next change is allowed 2 months after that start (B3).
+ * Owner schedules a new discount (two days, each with its own percent, and the minimum purchase).
+ * It starts on the 1st of next month, or later if the last change is still locked: after a change starts,
+ * the next one can start 2 months later at the earliest. A scheduled change can be edited or cancelled until the day before it starts.
  */
-export async function scheduleDiscountChange(deps: Deps, uid: string, i: { rid: string; percent: number; days: number[]; minPurchase?: number }) {
+export async function scheduleDiscountChange(deps: Deps, uid: string, i: { rid: string; percent?: number; dayPercents?: unknown; days: number[]; minPurchase?: number }) {
   const { db } = deps;
   const now = deps.now();
   const ref = db.doc(`restaurants/${i.rid}`);
@@ -105,23 +107,42 @@ export async function scheduleDiscountChange(deps: Deps, uid: string, i: { rid: 
 
   const days = Array.isArray(i.days) ? [...new Set(i.days.map(Number))].sort((a, b) => a - b) : [];
   const minPurchase = i.minPurchase ?? (s.get('minPurchase') as number);
-  if (!PERCENTS.includes(i.percent) || days.length !== 2 || days.some((d) => !Number.isInteger(d) || d < 0 || d > 6) || !MIN_PURCHASES.includes(minPurchase)) {
+  if (days.length !== 2 || days.some((d) => !Number.isInteger(d) || d < 0 || d > 6) || !MIN_PURCHASES.includes(minPurchase)) {
     throw new AppError('INVALID_ARGUMENT');
   }
-  const last = (s.get('lastDiscountChangeAt') as Timestamp | undefined)?.toDate();
-  if (last) {
-    const nextAllowed = jstFirstOfMonth(last, 2);
-    if (now < jstDateToInstant(nextAllowed)) throw new AppError('CHANGE_TOO_SOON', { nextAllowed });
-  }
+  const disc = cleanDiscount(days, i.percent, i.dayPercents, PERCENTS);
   const cur = ((s.get('discountDays') as number[]) ?? []).map(Number).sort((a, b) => a - b);
-  if (i.percent === s.get('percent') && minPurchase === s.get('minPurchase') && cur.join() === days.join()) throw new AppError('INVALID_ARGUMENT');
+  const curPct = JSON.stringify(Object.fromEntries(cur.map((d) => [String(d), percentOn(s.data() ?? {}, d)])));
+  if (JSON.stringify(disc.dayPercents) === curPct && minPurchase === s.get('minPurchase') && cur.join() === days.join()) throw new AppError('INVALID_ARGUMENT');
 
-  const effectiveOn = jstFirstOfMonth(now, 1);
+  // The last change that really started (while one is waiting, that is the one stored aside).
+  const pending = s.get('pendingChange');
+  const base = (pending ? s.get('prevDiscountChangeAt') : s.get('lastDiscountChangeAt')) as Timestamp | undefined | null;
+  const nextMonth = jstFirstOfMonth(now, 1);
+  const lockEnd = base ? jstFirstOfMonth(base.toDate(), 2) : nextMonth;
+  const effectiveOn = lockEnd > nextMonth ? lockEnd : nextMonth;
   await ref.update({
-    pendingChange: { percent: i.percent, days, minPurchase, effectiveOn },
+    pendingChange: { percent: disc.percent, dayPercents: disc.dayPercents, days, minPurchase, effectiveOn },
     lastDiscountChangeAt: Timestamp.fromDate(jstDateToInstant(effectiveOn)),
+    prevDiscountChangeAt: base ?? FieldValue.delete(),
   });
   return { effectiveOn };
+}
+
+/** Owner cancels the scheduled change (before it starts). The old discount simply goes on. */
+export async function cancelDiscountChange(deps: Deps, uid: string, i: { rid: string }) {
+  const ref = deps.db.doc(`restaurants/${i.rid}`);
+  const s = await ref.get();
+  if (!s.exists) throw new AppError('NOT_FOUND');
+  if (s.get('ownerUid') !== uid) throw new AppError('FORBIDDEN');
+  if (!s.get('pendingChange')) throw new AppError('INVALID_ARGUMENT');
+  const prev = s.get('prevDiscountChangeAt') as Timestamp | undefined | null;
+  await ref.update({
+    pendingChange: FieldValue.delete(),
+    lastDiscountChangeAt: prev ?? FieldValue.delete(),
+    prevDiscountChangeAt: FieldValue.delete(),
+  });
+  return { ok: true };
 }
 
 export { FieldValue };

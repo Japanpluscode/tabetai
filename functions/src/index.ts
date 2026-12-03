@@ -82,6 +82,7 @@ export const cancelStartedVisit = onCall(opts, async (req) => scan.cancelStarted
 export const editVisitAmount = onCall(opts, async (req) => owner.editVisitAmount(await ctx(), uidOf(req), data(req) as any));
 export const cancelVisit = onCall(opts, async (req) => owner.cancelVisit(await ctx(), uidOf(req), data(req) as any));
 export const scheduleDiscountChange = onCall(opts, async (req) => owner.scheduleDiscountChange(await ctx(), uidOf(req), data(req) as any));
+export const cancelDiscountChange = onCall(opts, async (req) => owner.cancelDiscountChange(await ctx(), uidOf(req), data(req) as any));
 export const submitRating = onCall(opts, async (req) => account.submitRating(await ctx(), uidOf(req), data(req) as any));
 export const submitReport = onCall(opts, async (req) => account.submitReport(await ctx(), uidOf(req), data(req) as any));
 export const exportMyData = onCall(opts, async (req) => account.exportMyData(await ctx(), uidOf(req)));

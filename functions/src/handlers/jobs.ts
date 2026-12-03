@@ -1,4 +1,5 @@
-import { Timestamp } from 'firebase-admin/firestore';
+import { percentOn } from '../lib/discount';
+import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { notify, NotifType } from '../lib/notify';
 import { DAY, jstDateKey, jstDayOfMonth, jstFirstOfMonth, jstMinutesOfDay, jstMonthKey, jstWeekday, jstDayStart } from '../lib/time';
 import { Deps } from './deps';
@@ -42,8 +43,8 @@ export async function applyPendingChanges(deps: Deps): Promise<number> {
   const today = ymd(deps.now());
   const q = await deps.db.collection('restaurants').where('pendingChange.effectiveOn', '<=', today).get();
   for (const d of q.docs) {
-    const p = d.get('pendingChange') as { percent: number; days: number[]; minPurchase: number };
-    await d.ref.update({ percent: p.percent, discountDays: p.days, minPurchase: p.minPurchase, pendingChange: null });
+    const p = d.get('pendingChange') as { percent: number; dayPercents?: Record<string, number>; days: number[]; minPurchase: number };
+    await d.ref.update({ percent: p.percent, dayPercents: p.dayPercents ?? Object.fromEntries(p.days.map((x) => [String(x), p.percent])), discountDays: p.days, minPurchase: p.minPurchase, pendingChange: null, prevDiscountChangeAt: FieldValue.delete() });
   }
   return q.size;
 }
@@ -126,7 +127,7 @@ export async function reminderJobs(deps: Deps): Promise<{ n7: number; n8: number
       const done = await db.doc(`users/${uid}/reminderLog/${r.id}_${ymd(now)}`).get();
       if (done.exists) continue;
       await db.doc(`users/${uid}/reminderLog/${r.id}_${ymd(now)}`).set({ at: Timestamp.fromDate(now) });
-      await remind(deps, uid, 'N11', { restaurant: r.get('nameEn') || r.get('nameJa'), percent: r.get('percent') }, `/restaurant/${r.id}`, true);
+      await remind(deps, uid, 'N11', { restaurant: r.get('nameEn') || r.get('nameJa'), percent: percentOn(r.data(), today) }, `/restaurant/${r.id}`, true);
       n11++;
     }
   }

@@ -36,10 +36,12 @@ class OwnerService {
       _call('cancelVisit', {'visitId': visitId, 'reason': reason}, (_) {});
 
   /// Returns the date the change takes effect (the 1st of a month), as the server sends it.
-  Future<String> scheduleDiscountChange(String rid, int percent, List<int> days, int minPurchase) => _call(
+  Future<String> scheduleDiscountChange(String rid, Map<int, int> dayPercents, int minPurchase) => _call(
       'scheduleDiscountChange',
-      {'rid': rid, 'percent': percent, 'days': days, 'minPurchase': minPurchase},
+      {'rid': rid, 'dayPercents': {for (final e in dayPercents.entries) '${e.key}': e.value}, 'days': (dayPercents.keys.toList()..sort()), 'minPurchase': minPurchase},
       (m) => (m['effectiveOn'] ?? '').toString());
+
+  Future<void> cancelDiscountChange(String rid) => _call('cancelDiscountChange', {'rid': rid}, (_) {});
 
   Future<QrInfo> getQr(String rid) => _call('getRestaurantQr', {'rid': rid}, (m) => QrInfo(m['payload'] as String, (m['version'] as num).toInt()));
 

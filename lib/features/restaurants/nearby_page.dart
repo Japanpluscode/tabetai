@@ -134,7 +134,7 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
                 const SizedBox(height: 8),
                 Wrap(runSpacing: 6, children: [
                   for (final d in r.discountDays) dayChip(d, d == todayDay),
-                  offChip(r.percent),
+                  offChip(r.percentNow()),
                 ]),
               ]),
             ),
@@ -156,7 +156,7 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
               Text(r.name(lang), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
               Text('${r.category}${m == null ? '' : ' · ${dist(m)}'}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: T.muted, fontSize: 12)),
               const SizedBox(height: 8),
-              offChip(r.percent),
+              offChip(r.percentNow()),
             ]),
           ),
         );

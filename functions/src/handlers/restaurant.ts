@@ -1,6 +1,7 @@
 import { Timestamp } from 'firebase-admin/firestore';
 import { AppError } from '../lib/errors';
 import { notify } from '../lib/notify';
+import { cleanDiscount } from '../lib/discount';
 import { Deps } from './deps';
 import { MIN_PURCHASES, PERCENTS, canManage } from './owner';
 
@@ -29,7 +30,9 @@ export function cleanHours(h: unknown): Hours {
 
 export interface RegisterRestaurantInput {
   nameJa: string; nameEn?: string; category: string; address: string; phone?: string; lat: number; lng: number;
-  radiusM?: number; hours?: unknown; percent: number; days: number[]; minPurchase?: number;
+  radiusM?: number; hours?: unknown; percent?: number; dayPercents?: unknown; days: number[]; minPurchase?: number;
+  cuisines?: string[]; priceRange?: number; website?: string; description?: string; postalCode?: string; prefecture?: string; city?: string;
+  street?: string; building?: string; station?: string; pinConfirmed?: boolean;
 }
 
 /** Owner applies; the restaurant stays hidden (status pending) until an admin approves it. */
@@ -42,12 +45,20 @@ export async function registerRestaurant(deps: Deps, uid: string, i: RegisterRes
   const days = Array.isArray(i.days) ? [...new Set(i.days.map(Number))].sort((a, b) => a - b) : [];
   const minPurchase = i.minPurchase ?? 1000;
   const radiusM = i.radiusM ?? 100;
-  if (!PERCENTS.includes(i.percent) || days.length !== 2 || days.some((d) => !Number.isInteger(d) || d < 0 || d > 6)
+  if (days.length !== 2 || days.some((d) => !Number.isInteger(d) || d < 0 || d > 6)
     || !MIN_PURCHASES.includes(minPurchase) || !(radiusM >= 50 && radiusM <= 150)
     || !(i.lat >= 20 && i.lat <= 46 && i.lng >= 122 && i.lng <= 154)) throw new AppError('INVALID_ARGUMENT');
+  const disc = cleanDiscount(days, i.percent, i.dayPercents, PERCENTS);
+  const cuisines = Array.isArray(i.cuisines) ? [...new Set(i.cuisines.map((c) => str(c, 30, true)))] : [];
+  if (cuisines.length > 3) throw new AppError('INVALID_ARGUMENT');
+  const priceRange = i.priceRange === undefined ? 2 : Number(i.priceRange);
+  if (![1, 2, 3].includes(priceRange)) throw new AppError('INVALID_ARGUMENT');
   const data = {
+    cuisines, priceRange, website: str(i.website, 200), description: str(i.description, 500), postalCode: str(i.postalCode, 10),
+    prefecture: str(i.prefecture, 40), city: str(i.city, 60), street: str(i.street, 100), building: str(i.building, 100), station: str(i.station, 60),
+    pinConfirmed: i.pinConfirmed === true,
     nameJa: str(i.nameJa, 60, true), nameEn: str(i.nameEn, 60), category: str(i.category, 30, true), address: str(i.address, 200, true),
-    phone: str(i.phone, 30), lat: i.lat, lng: i.lng, radiusM, hours: cleanHours(i.hours), percent: i.percent, discountDays: days, minPurchase,
+    phone: str(i.phone, 30), lat: i.lat, lng: i.lng, radiusM, hours: cleanHours(i.hours), percent: disc.percent, dayPercents: disc.dayPercents, discountDays: days, minPurchase,
   };
   const existing = await db.collection('restaurants').where('ownerUid', '==', uid).limit(1).get();
   if (!existing.empty) throw new AppError('ALREADY_REGISTERED');

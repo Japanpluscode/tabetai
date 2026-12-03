@@ -41,7 +41,7 @@ class RestaurantCard extends StatelessWidget {
               Text(r.category, style: const TextStyle(color: T.mute, fontSize: 12)),
               const SizedBox(height: 6),
               Wrap(spacing: 6, runSpacing: 4, children: [
-                Pill(l.discountPercent(r.percent), color: today ? T.green : T.orange),
+                Pill(l.discountPercent(r.percentNow()), color: today ? T.green : T.orange),
                 Pill(dayNames(l, r.discountDays), color: T.mute),
                 Pill(l.minPurchase(yen(r.minPurchase)), color: T.mute),
               ]),

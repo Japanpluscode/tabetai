@@ -81,7 +81,7 @@ class HomePage extends ConsumerWidget {
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => ErrorRetry(message: errorText(context, e), retry: l.retry, onRetry: () => ref.invalidate(restaurantsProvider)),
           data: (list) {
-            final today = kHomeDemo ? list : (list.where((r) => r.isDiscountDay(now)).toList()..sort((a, b) => b.percent.compareTo(a.percent)));
+            final today = kHomeDemo ? list : (list.where((r) => r.isDiscountDay(now)).toList()..sort((a, b) => b.percentNow().compareTo(a.percentNow())));
             final inProgress = stamps.where((s) => s.count > 0 && s.count < K.stampsForCoupon).toList();
             // Stamp tiles: one per level (3/4, 2/4, 1/4) with how many restaurants are at that level.
             final byLevel = <int, int>{};
@@ -100,7 +100,7 @@ class HomePage extends ConsumerWidget {
             ];
             if (!kHomeDemo && pos != null) near.sort((a, b) => a.$2!.compareTo(b.$2!));
             near.removeRange(near.length < 10 ? near.length : 10, near.length);
-            final bestPct = today.isEmpty ? 0 : today.map((r) => r.percent).reduce((a, b) => a > b ? a : b);
+            final bestPct = today.isEmpty ? 0 : today.map((r) => r.percentNow()).reduce((a, b) => a > b ? a : b);
             final soonest = coupons.isEmpty ? 0 : coupons.map((c) => c.expiresAt.difference(DateTime.now()).inDays).reduce((a, b) => a < b ? a : b);
 
             return ListView(padding: const EdgeInsets.only(bottom: 16), children: [
@@ -446,7 +446,7 @@ class _TodayCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(color: T.pinkDim, borderRadius: BorderRadius.circular(10), border: Border.all(color: T.pink, width: 1)),
-                    child: Text('${r.percent}% OFF', style: const TextStyle(color: T.pink, fontSize: 10, fontWeight: FontWeight.w900)),
+                    child: Text('${r.percentNow()}% OFF', style: const TextStyle(color: T.pink, fontSize: 10, fontWeight: FontWeight.w900)),
                   ),
                   const Spacer(),
                   Container(
@@ -527,7 +527,7 @@ class _NearCard extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
                   decoration: BoxDecoration(color: T.pinkDim, borderRadius: BorderRadius.circular(10), border: Border.all(color: T.pinkM)),
                   child: Text.rich(TextSpan(children: [
-                    TextSpan(text: '${r.percent}%', style: const TextStyle(color: T.pink, fontSize: 11, fontWeight: FontWeight.w900)),
+                    TextSpan(text: '${r.percentNow()}%', style: const TextStyle(color: T.pink, fontSize: 11, fontWeight: FontWeight.w900)),
                     const TextSpan(text: ' OFF', style: TextStyle(color: T.muted, fontSize: 9.5, fontWeight: FontWeight.w800)),
                   ])),
                 ),

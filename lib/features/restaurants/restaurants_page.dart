@@ -577,7 +577,7 @@ class RestaurantTile extends StatelessWidget {
                   ),
               ]),
               const SizedBox(height: 6),
-              Text('${r.percent}% ${l.rstOff}',
+              Text('${r.percentNow()}% ${l.rstOff}',
                   style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w800,

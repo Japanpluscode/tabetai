@@ -1283,5 +1283,142 @@
   "pp4h": "Your location",
   "pp4b": "Used only to show nearby restaurants. You can switch it off any time.",
   "pp5h": "Your choices",
-  "pp5b": "You can change alerts, delete your data or close your account from Settings."
+  "pp5b": "You can change alerts, delete your data or close your account from Settings.",
+  "dc2Sub": "Choose 2 days a week, each with its own discount. You can change them every 2 months, and changes always start on the 1st of a month.",
+  "dc2Current": "Current discount",
+  "dc2Since": "Active since {date}",
+  "@dc2Since": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dc2NextTitle": "Next change",
+  "dc2NextMsg": "A change can start on **{date}**, {when}. You can schedule it until **{last}**.",
+  "@dc2NextMsg": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "dc2WhenToday": "today",
+  "dc2WhenTomorrow": "tomorrow",
+  "dc2WhenDays": "in {n} days",
+  "@dc2WhenDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dc2Change": "Change discount",
+  "dc2How": "How changes work",
+  "dc2Applied": "Applied",
+  "dc2NextCol": "Next change",
+  "dc2LockedCol": "Locked until",
+  "dc2Chart": "Visits by weekday",
+  "dc2Last30": "Last 30 days",
+  "dc2New": "New discount",
+  "dc2Starts": "Starts {date}",
+  "@dc2Starts": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dc2Day": "Day {n}",
+  "@dc2Day": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dc2Preview": "Customers will see **{a}% on {da} and {b}% on {db}** from {date}.",
+  "@dc2Preview": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "da": {
+        "type": "String"
+      },
+      "b": {
+        "type": "int"
+      },
+      "db": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dc2Lock": "After {date} you cannot change it again until {until}.",
+  "@dc2Lock": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "dc2Review": "Review change",
+  "dc2SheetTitle": "Schedule this change?",
+  "dc2Chk1": "Starts on {date}",
+  "@dc2Chk1": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dc2Chk2": "You can edit or cancel until {date}",
+  "@dc2Chk2": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dc2Chk3": "Locked from {date} until {until}",
+  "@dc2Chk3": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "dc2Scheduled": "Scheduled change",
+  "dc2SchedMsg": "You can still edit or cancel until {last}. After {date} the discount is locked until {until}.",
+  "@dc2SchedMsg": {
+    "placeholders": {
+      "last": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "dc2CancelChange": "Cancel change",
+  "dc2Edit": "Edit",
+  "dc2Cancelled": "Scheduled change cancelled"
 }
