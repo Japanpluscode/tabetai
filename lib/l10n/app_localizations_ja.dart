@@ -1537,4 +1537,120 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pwB4 => '実際に行ったお店だけを評価できるので、レビューは安心です。';
+
+  @override
+  String get wlTitle => 'Tabetaiをどう使いますか？';
+
+  @override
+  String get wlSub => 'ひとつ選んで始めましょう。';
+
+  @override
+  String get wlEat => '食べたい';
+
+  @override
+  String get wlEatSub => '毎日の割引があるお店を探して、スタンプとクーポンを貯めましょう。';
+
+  @override
+  String get wlRest => '飲食店です';
+
+  @override
+  String get wlRestSub => '新しい常連さんを増やしましょう。無料・手数料なし。';
+
+  @override
+  String get wlTagline => 'もっと食べて、もっとお得に';
+
+  @override
+  String get wlHave => 'アカウントをお持ちですか？';
+
+  @override
+  String get wlLogin => 'ログイン';
+
+  @override
+  String get wlAgree => '続けることで以下に同意したものとします：';
+
+  @override
+  String get wlAnd => 'と';
+
+  @override
+  String stepOf(int n, int total) {
+    return 'ステップ $n / $total';
+  }
+
+  @override
+  String get stepTastes => '好み';
+
+  @override
+  String get stepLocation => '場所';
+
+  @override
+  String get stepAlerts => '通知';
+
+  @override
+  String get stepHow => '使い方';
+
+  @override
+  String get tastesTitle => '好きな食べ物は？';
+
+  @override
+  String get tastesSub => 'いくつか選んでください。優先して表示します。';
+
+  @override
+  String continueN(int n) {
+    return '続ける（$n）';
+  }
+
+  @override
+  String get locTitle2 => 'どのあたりで外食しますか？';
+
+  @override
+  String get locSub => '近くのお店を表示するために使います。';
+
+  @override
+  String get locUse => '現在地を使う';
+
+  @override
+  String get locSearch => '市区町村・都道府県を検索';
+
+  @override
+  String locContinue(String city) {
+    return '$cityで続ける';
+  }
+
+  @override
+  String get alertsTitle => 'お知らせを受け取る';
+
+  @override
+  String get alertsSub => '受け取る通知を選んでください。';
+
+  @override
+  String get alertsOn => '通知をオンにする';
+
+  @override
+  String get alertsLater => 'あとで';
+
+  @override
+  String get how1 => 'お店のQRをスキャン';
+
+  @override
+  String get how1b => 'テーブルやレジのTabetai QRコードを探します。';
+
+  @override
+  String get how2 => 'レシートを撮影';
+
+  @override
+  String get how2b => 'その場で撮影。合計は自動で読み取ります。';
+
+  @override
+  String get how3 => 'お得に支払い、スタンプを貯める';
+
+  @override
+  String get how3b => '画面をレジで見せます。4スタンプで25%クーポン。';
+
+  @override
+  String welcomeToast(String name) {
+    return 'Tabetaiへようこそ、$nameさん！';
+  }
+
+  @override
+  String get stepAccount => 'アカウント';
 }

@@ -3025,6 +3025,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rate only the places you really visited, so every review can be trusted.'**
   String get pwB4;
+
+  /// No description provided for @wlTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How will you use Tabetai?'**
+  String get wlTitle;
+
+  /// No description provided for @wlSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one to get started.'**
+  String get wlSub;
+
+  /// No description provided for @wlEat.
+  ///
+  /// In en, this message translates to:
+  /// **'I want to eat'**
+  String get wlEat;
+
+  /// No description provided for @wlEatSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Find restaurants with daily discounts, collect stamps and earn coupons.'**
+  String get wlEatSub;
+
+  /// No description provided for @wlRest.
+  ///
+  /// In en, this message translates to:
+  /// **'I am a restaurant'**
+  String get wlRest;
+
+  /// No description provided for @wlRestSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Join Tabetai and bring in new regulars. Free, no commission.'**
+  String get wlRestSub;
+
+  /// No description provided for @wlTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'eat more, pay less'**
+  String get wlTagline;
+
+  /// No description provided for @wlHave.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get wlHave;
+
+  /// No description provided for @wlLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get wlLogin;
+
+  /// No description provided for @wlAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing you agree to our'**
+  String get wlAgree;
+
+  /// No description provided for @wlAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'and'**
+  String get wlAnd;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'STEP {n} OF {total}'**
+  String stepOf(int n, int total);
+
+  /// No description provided for @stepTastes.
+  ///
+  /// In en, this message translates to:
+  /// **'TASTES'**
+  String get stepTastes;
+
+  /// No description provided for @stepLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'LOCATION'**
+  String get stepLocation;
+
+  /// No description provided for @stepAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'ALERTS'**
+  String get stepAlerts;
+
+  /// No description provided for @stepHow.
+  ///
+  /// In en, this message translates to:
+  /// **'HOW IT WORKS'**
+  String get stepHow;
+
+  /// No description provided for @tastesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you like to eat?'**
+  String get tastesTitle;
+
+  /// No description provided for @tastesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a few. We will show these first.'**
+  String get tastesSub;
+
+  /// No description provided for @continueN.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue ({n})'**
+  String continueN(int n);
+
+  /// No description provided for @locTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do you eat out?'**
+  String get locTitle2;
+
+  /// No description provided for @locSub.
+  ///
+  /// In en, this message translates to:
+  /// **'We use this to show restaurants near you.'**
+  String get locSub;
+
+  /// No description provided for @locUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my current location'**
+  String get locUse;
+
+  /// No description provided for @locSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a city or prefecture'**
+  String get locSearch;
+
+  /// No description provided for @locContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with {city}'**
+  String locContinue(String city);
+
+  /// No description provided for @alertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay in the loop'**
+  String get alertsTitle;
+
+  /// No description provided for @alertsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what we may send you.'**
+  String get alertsSub;
+
+  /// No description provided for @alertsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications'**
+  String get alertsOn;
+
+  /// No description provided for @alertsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe later'**
+  String get alertsLater;
+
+  /// No description provided for @how1.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the restaurant QR'**
+  String get how1;
+
+  /// No description provided for @how1b.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the Tabetai QR code at the table or the counter.'**
+  String get how1b;
+
+  /// No description provided for @how2.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph your bill'**
+  String get how2;
+
+  /// No description provided for @how2b.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a live photo. The total is read for you.'**
+  String get how2b;
+
+  /// No description provided for @how3.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay less, collect stamps'**
+  String get how3;
+
+  /// No description provided for @how3b.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the screen to the cashier. Four stamps give a 25% coupon.'**
+  String get how3b;
+
+  /// No description provided for @welcomeToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Tabetai, {name}!'**
+  String welcomeToast(String name);
+
+  /// No description provided for @stepAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'ACCOUNT'**
+  String get stepAccount;
 }
 
 class _AppLocalizationsDelegate

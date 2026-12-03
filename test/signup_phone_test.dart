@@ -20,8 +20,9 @@ void main() {
         routeRedirect(signedIn: signedIn, onboardingDone: done, profileExists: exists, needsPhone: needsPhone, needsDevice: needsDevice, loc: loc);
 
     test('first launch: the intro, only the intro', () {
-      expect(r('/home', signedIn: false, done: false), '/onboarding');
-      expect(r('/register', signedIn: false, done: false), '/onboarding');
+      expect(r('/home', signedIn: false, done: false), '/welcome');
+      expect(r('/register', signedIn: false, done: false), '/welcome');
+      expect(r('/welcome', signedIn: false, done: false), isNull);
       expect(r('/onboarding', signedIn: false, done: false), isNull);
     });
     test('after the intro it never shows again: signed-out users go to sign-up', () {
@@ -165,12 +166,12 @@ void main() {
     });
 
     testWidgets('creates the account with name, email, password and the app language', (t) async {
-      await pumpRouted(t, const RegisterPage(), overrides: [...ov(), localeProvider.overrideWith((_) => LocaleNotifier())], extraRoutes: ['/home', '/signin']);
+      await pumpRouted(t, const RegisterPage(), overrides: [...ov(), localeProvider.overrideWith((_) => LocaleNotifier())], extraRoutes: ['/home', '/setup', '/signin']);
       await fill(t, name: ' Hana ', email: ' h@x.com ');
       await t.tap(find.byKey(const Key('regCreate')));
       await t.pumpAndSettle();
       expect(auth.signUps.single.sublist(0, 3), ['Hana', 'h@x.com', 'secret12']);
-      expect(find.text('AT /home'), findsOneWidget);
+      expect(find.text('AT /setup'), findsOneWidget);
     });
 
     testWidgets('a failure is shown and nothing moves on', (t) async {

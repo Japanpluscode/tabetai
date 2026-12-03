@@ -13,6 +13,8 @@ import '../features/home/home_page.dart';
 import '../features/auth/verify_device_page.dart';
 import '../features/auth/verify_phone_page.dart';
 import '../features/home/shell.dart';
+import '../features/onboarding/welcome_page.dart';
+import '../features/onboarding/setup_flow.dart';
 import '../features/report/monthly_report_page.dart';
 import '../features/notifications/notifications_page.dart';
 import '../features/onboarding/onboarding_page.dart';
@@ -58,7 +60,7 @@ Future<void> setOnboardingDone() async {
   onboardingDone = true;
 }
 
-const _authRoutes = {'/onboarding', '/signin', '/register'};
+const _authRoutes = {'/welcome', '/onboarding', '/signin', '/register'};
 
 /// Where the app should be. Pure so it can be tested:
 /// - signed out: intro once, then sign-up (the "I already have an account" link opens /signin);
@@ -75,7 +77,7 @@ String? routeRedirect({
 }) {
   if (!signedIn) {
     if (loc == '/signin') return null;
-    if (!onboardingDone) return loc == '/onboarding' ? null : '/onboarding';
+    if (!onboardingDone) return (loc == '/welcome' || loc == '/onboarding') ? null : '/welcome';
     return loc == '/register' ? null : '/register';
   }
   if (profileExists == null) return null; // still loading
@@ -105,9 +107,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       loc: state.matchedLocation,
     ),
     routes: [
+      GoRoute(path: '/welcome', builder: (_, __) => const WelcomePage()),
+      GoRoute(path: '/setup', builder: (_, __) => const SetupFlow()),
       GoRoute(path: '/onboarding', builder: (_, __) => const OnboardingPage()),
       GoRoute(path: '/signin', builder: (_, __) => const SignInPage()),
-      GoRoute(path: '/register', builder: (_, __) => const RegisterPage()),
+      GoRoute(path: '/register', builder: (_, s) => RegisterPage(owner: s.uri.queryParameters['role'] == 'owner')),
       GoRoute(path: '/verify-phone', builder: (_, __) => const VerifyPhonePage()),
       GoRoute(path: '/verify-device', builder: (_, __) => const VerifyDevicePage()),
       ShellRoute(

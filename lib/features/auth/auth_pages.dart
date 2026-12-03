@@ -280,7 +280,8 @@ class _EmailLoginState extends ConsumerState<_EmailLogin> {
 }
 
 class RegisterPage extends ConsumerStatefulWidget {
-  const RegisterPage({super.key});
+  final bool owner;
+  const RegisterPage({super.key, this.owner = false});
   @override
   ConsumerState<RegisterPage> createState() => _RegisterPageState();
 }
@@ -321,7 +322,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     try {
       await ref.read(authServiceProvider).signUp(_name.text.trim(), _email.text.trim(), _pass.text, ref.read(localeProvider).languageCode);
       await NotificationService.registerToken().catchError((_) {});
-      if (mounted) context.go('/home');
+      if (mounted) context.go(widget.owner ? '/owner/register' : '/setup');
     } catch (e) {
       // The profile already exists (an earlier attempt worked): there is nothing left to create.
       if (e is AppError && e.code == 'ALREADY_REGISTERED' && ref.read(authServiceProvider).isSignedIn) {
@@ -340,8 +341,17 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     final emailGood = _emailOk.hasMatch(_email.text.trim());
     final ok = _name.text.trim().isNotEmpty && _terms && (_signedIn || (emailGood && _pass.text.length >= 6));
     return Scaffold(
-      appBar: AppBar(title: Text(l.createAccount)),
-      body: ListView(padding: const EdgeInsets.all(24), children: [
+      backgroundColor: T.bg,
+      body: SafeArea(child: ListView(padding: const EdgeInsets.all(24), children: [
+        Row(children: [
+          for (var i = 0; i < 4; i++)
+            Expanded(child: Container(height: 4, margin: EdgeInsets.only(right: i < 3 ? 6 : 0), decoration: BoxDecoration(color: i == 0 ? T.pink : T.dotOff, borderRadius: BorderRadius.circular(2)))),
+        ]),
+        const SizedBox(height: 10),
+        Text('${l.stepOf(1, 4)} · ${l.stepAccount}', style: const TextStyle(fontSize: 11, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: 1)),
+        const SizedBox(height: 14),
+        Text(l.createAccount, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900, letterSpacing: -.8)),
+        const SizedBox(height: 16),
         if (!_signedIn) ...[const SocialButtons(), OrDivider(l.signUpOr)],
         TextField(key: const Key('regName'), controller: _name, onChanged: (_) => setState(() {}), decoration: InputDecoration(labelText: l.nameLabel, border: const OutlineInputBorder())),
         const SizedBox(height: 16),
@@ -361,7 +371,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
         const SizedBox(height: 12),
         ElevatedButton(key: const Key('regCreate'), onPressed: ok && !_busy ? _create : null, child: Text(l.createAccount)),
         TextButton(key: const Key('regHaveAccount'), onPressed: () => context.go('/signin'), child: Text(l.haveAccount)),
-      ]),
+      ])),
     );
   }
 }

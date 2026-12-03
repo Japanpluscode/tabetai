@@ -1618,4 +1618,123 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pwB4 =>
       'Rate only the places you really visited, so every review can be trusted.';
+
+  @override
+  String get wlTitle => 'How will you use Tabetai?';
+
+  @override
+  String get wlSub => 'Choose one to get started.';
+
+  @override
+  String get wlEat => 'I want to eat';
+
+  @override
+  String get wlEatSub =>
+      'Find restaurants with daily discounts, collect stamps and earn coupons.';
+
+  @override
+  String get wlRest => 'I am a restaurant';
+
+  @override
+  String get wlRestSub =>
+      'Join Tabetai and bring in new regulars. Free, no commission.';
+
+  @override
+  String get wlTagline => 'eat more, pay less';
+
+  @override
+  String get wlHave => 'Already have an account?';
+
+  @override
+  String get wlLogin => 'Log in';
+
+  @override
+  String get wlAgree => 'By continuing you agree to our';
+
+  @override
+  String get wlAnd => 'and';
+
+  @override
+  String stepOf(int n, int total) {
+    return 'STEP $n OF $total';
+  }
+
+  @override
+  String get stepTastes => 'TASTES';
+
+  @override
+  String get stepLocation => 'LOCATION';
+
+  @override
+  String get stepAlerts => 'ALERTS';
+
+  @override
+  String get stepHow => 'HOW IT WORKS';
+
+  @override
+  String get tastesTitle => 'What do you like to eat?';
+
+  @override
+  String get tastesSub => 'Pick a few. We will show these first.';
+
+  @override
+  String continueN(int n) {
+    return 'Continue ($n)';
+  }
+
+  @override
+  String get locTitle2 => 'Where do you eat out?';
+
+  @override
+  String get locSub => 'We use this to show restaurants near you.';
+
+  @override
+  String get locUse => 'Use my current location';
+
+  @override
+  String get locSearch => 'Search a city or prefecture';
+
+  @override
+  String locContinue(String city) {
+    return 'Continue with $city';
+  }
+
+  @override
+  String get alertsTitle => 'Stay in the loop';
+
+  @override
+  String get alertsSub => 'Choose what we may send you.';
+
+  @override
+  String get alertsOn => 'Turn on notifications';
+
+  @override
+  String get alertsLater => 'Maybe later';
+
+  @override
+  String get how1 => 'Scan the restaurant QR';
+
+  @override
+  String get how1b => 'Find the Tabetai QR code at the table or the counter.';
+
+  @override
+  String get how2 => 'Photograph your bill';
+
+  @override
+  String get how2b => 'Take a live photo. The total is read for you.';
+
+  @override
+  String get how3 => 'Pay less, collect stamps';
+
+  @override
+  String get how3b =>
+      'Show the screen to the cashier. Four stamps give a 25% coupon.';
+
+  @override
+  String welcomeToast(String name) {
+    return 'Welcome to Tabetai, $name!';
+  }
+
+  @override
+  String get stepAccount => 'ACCOUNT';
 }

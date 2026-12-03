@@ -615,5 +615,72 @@
   "pwB3T": "Badges and monthly report",
   "pwB3": "Track what you save, unlock badges and export your monthly savings report.",
   "pwB4T": "Honest ratings",
-  "pwB4": "Rate only the places you really visited, so every review can be trusted."
+  "pwB4": "Rate only the places you really visited, so every review can be trusted.",
+  "wlTitle": "How will you use Tabetai?",
+  "wlSub": "Choose one to get started.",
+  "wlEat": "I want to eat",
+  "wlEatSub": "Find restaurants with daily discounts, collect stamps and earn coupons.",
+  "wlRest": "I am a restaurant",
+  "wlRestSub": "Join Tabetai and bring in new regulars. Free, no commission.",
+  "wlTagline": "eat more, pay less",
+  "wlHave": "Already have an account?",
+  "wlLogin": "Log in",
+  "wlAgree": "By continuing you agree to our",
+  "wlAnd": "and",
+  "stepOf": "STEP {n} OF {total}",
+  "stepTastes": "TASTES",
+  "stepLocation": "LOCATION",
+  "stepAlerts": "ALERTS",
+  "stepHow": "HOW IT WORKS",
+  "tastesTitle": "What do you like to eat?",
+  "tastesSub": "Pick a few. We will show these first.",
+  "continueN": "Continue ({n})",
+  "locTitle2": "Where do you eat out?",
+  "locSub": "We use this to show restaurants near you.",
+  "locUse": "Use my current location",
+  "locSearch": "Search a city or prefecture",
+  "locContinue": "Continue with {city}",
+  "alertsTitle": "Stay in the loop",
+  "alertsSub": "Choose what we may send you.",
+  "alertsOn": "Turn on notifications",
+  "alertsLater": "Maybe later",
+  "how1": "Scan the restaurant QR",
+  "how1b": "Find the Tabetai QR code at the table or the counter.",
+  "how2": "Photograph your bill",
+  "how2b": "Take a live photo. The total is read for you.",
+  "how3": "Pay less, collect stamps",
+  "how3b": "Show the screen to the cashier. Four stamps give a 25% coupon.",
+  "welcomeToast": "Welcome to Tabetai, {name}!",
+  "@stepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@continueN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@locContinue": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "@welcomeToast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stepAccount": "ACCOUNT"
 }

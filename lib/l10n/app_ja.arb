@@ -515,5 +515,72 @@
   "pwB3T": "バッジと月次レポート",
   "pwB3": "節約額を記録し、バッジを集めて、月ごとのレポートを出力できます。",
   "pwB4T": "信頼できる評価",
-  "pwB4": "実際に行ったお店だけを評価できるので、レビューは安心です。"
+  "pwB4": "実際に行ったお店だけを評価できるので、レビューは安心です。",
+  "wlTitle": "Tabetaiをどう使いますか？",
+  "wlSub": "ひとつ選んで始めましょう。",
+  "wlEat": "食べたい",
+  "wlEatSub": "毎日の割引があるお店を探して、スタンプとクーポンを貯めましょう。",
+  "wlRest": "飲食店です",
+  "wlRestSub": "新しい常連さんを増やしましょう。無料・手数料なし。",
+  "wlTagline": "もっと食べて、もっとお得に",
+  "wlHave": "アカウントをお持ちですか？",
+  "wlLogin": "ログイン",
+  "wlAgree": "続けることで以下に同意したものとします：",
+  "wlAnd": "と",
+  "stepOf": "ステップ {n} / {total}",
+  "stepTastes": "好み",
+  "stepLocation": "場所",
+  "stepAlerts": "通知",
+  "stepHow": "使い方",
+  "tastesTitle": "好きな食べ物は？",
+  "tastesSub": "いくつか選んでください。優先して表示します。",
+  "continueN": "続ける（{n}）",
+  "locTitle2": "どのあたりで外食しますか？",
+  "locSub": "近くのお店を表示するために使います。",
+  "locUse": "現在地を使う",
+  "locSearch": "市区町村・都道府県を検索",
+  "locContinue": "{city}で続ける",
+  "alertsTitle": "お知らせを受け取る",
+  "alertsSub": "受け取る通知を選んでください。",
+  "alertsOn": "通知をオンにする",
+  "alertsLater": "あとで",
+  "how1": "お店のQRをスキャン",
+  "how1b": "テーブルやレジのTabetai QRコードを探します。",
+  "how2": "レシートを撮影",
+  "how2b": "その場で撮影。合計は自動で読み取ります。",
+  "how3": "お得に支払い、スタンプを貯める",
+  "how3b": "画面をレジで見せます。4スタンプで25%クーポン。",
+  "welcomeToast": "Tabetaiへようこそ、{name}さん！",
+  "@stepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@continueN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@locContinue": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "@welcomeToast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stepAccount": "アカウント"
 }
