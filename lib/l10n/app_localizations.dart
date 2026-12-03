@@ -4141,6 +4141,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free to sign up · Takes about a minute'**
   String get bFine;
+
+  /// No description provided for @rk1.
+  ///
+  /// In en, this message translates to:
+  /// **'MORE GUESTS'**
+  String get rk1;
+
+  /// No description provided for @rh1.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill your **quiet days**'**
+  String get rh1;
+
+  /// No description provided for @rp1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick 2 weekdays and set a discount for each. Guests come when you need them most.'**
+  String get rp1;
+
+  /// No description provided for @rk2.
+  ///
+  /// In en, this message translates to:
+  /// **'NO RISK'**
+  String get rk2;
+
+  /// No description provided for @rh2.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to join. **Zero commission.**'**
+  String get rh2;
+
+  /// No description provided for @rp2.
+  ///
+  /// In en, this message translates to:
+  /// **'No fees per customer and no fee per order. You keep every yen of every sale.'**
+  String get rp2;
+
+  /// No description provided for @rk3.
+  ///
+  /// In en, this message translates to:
+  /// **'LOYALTY BUILT IN'**
+  String get rk3;
+
+  /// No description provided for @rh3.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn first visits into **regulars**'**
+  String get rh3;
+
+  /// No description provided for @rp3.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp cards and 25% coupons give guests a reason to come back to you.'**
+  String get rp3;
+
+  /// No description provided for @rk4.
+  ///
+  /// In en, this message translates to:
+  /// **'REAL CUSTOMERS ONLY'**
+  String get rk4;
+
+  /// No description provided for @rh4.
+  ///
+  /// In en, this message translates to:
+  /// **'Every discount is **verified**'**
+  String get rh4;
+
+  /// No description provided for @rp4.
+  ///
+  /// In en, this message translates to:
+  /// **'Guests scan your QR and photograph the bill live. No fake visits, no disputes.'**
+  String get rp4;
+
+  /// No description provided for @rk5.
+  ///
+  /// In en, this message translates to:
+  /// **'YOU STAY IN CONTROL'**
+  String get rk5;
+
+  /// No description provided for @rh5.
+  ///
+  /// In en, this message translates to:
+  /// **'One simple **dashboard**'**
+  String get rh5;
+
+  /// No description provided for @rp5.
+  ///
+  /// In en, this message translates to:
+  /// **'Track visits, sales and reviews, correct any amount and export a monthly report. Applying takes about 5 minutes.'**
+  String get rp5;
+
+  /// No description provided for @rApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply now, it is free'**
+  String get rApply;
+
+  /// No description provided for @rHaveAcct.
+  ///
+  /// In en, this message translates to:
+  /// **'Already a partner?'**
+  String get rHaveAcct;
+
+  /// No description provided for @rFine.
+  ///
+  /// In en, this message translates to:
+  /// **'Free · No card needed · About 5 minutes'**
+  String get rFine;
 }
 
 class _AppLocalizationsDelegate

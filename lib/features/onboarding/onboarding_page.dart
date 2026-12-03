@@ -4,22 +4,87 @@ import '../../core/router.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 
-/// Marketing carousel shown before sign-up: 5 slides, swipe or Next, Skip jumps to the last slide.
-class OnboardingPage extends StatefulWidget {
+/// Customer benefits carousel shown before sign-up.
+class OnboardingPage extends StatelessWidget {
   const OnboardingPage({super.key});
   @override
-  State<OnboardingPage> createState() => _OnboardingPageState();
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return BenefitsCarousel(
+      illustration: 'customer_benefit',
+      kick: [l.bk1, l.bk2, l.bk3, l.bk4, l.bk5],
+      head: [l.bh1, l.bh2, l.bh3, l.bh4, l.bh5],
+      body: [l.bp1, l.bp2, l.bp3, l.bp4, l.bp5],
+      primary: l.bCreate,
+      haveText: l.bHaveAcct,
+      loginText: l.bLogIn,
+      fine: l.bFine,
+      onPrimary: () async {
+        await setOnboardingDone();
+        if (context.mounted) context.go('/register');
+      },
+      onLogin: () async {
+        await setOnboardingDone();
+        if (context.mounted) context.go('/signin');
+      },
+    );
+  }
 }
 
-class _OnboardingPageState extends State<OnboardingPage> {
+/// Restaurant benefits carousel (same component, restaurant copy). "Apply" starts the restaurant sign-up.
+class OwnerOnboardingPage extends StatelessWidget {
+  const OwnerOnboardingPage({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return BenefitsCarousel(
+      illustration: 'restaurant_benefit',
+      kick: [l.rk1, l.rk2, l.rk3, l.rk4, l.rk5],
+      head: [l.rh1, l.rh2, l.rh3, l.rh4, l.rh5],
+      body: [l.rp1, l.rp2, l.rp3, l.rp4, l.rp5],
+      primary: l.rApply,
+      haveText: l.rHaveAcct,
+      loginText: l.bLogIn,
+      fine: l.rFine,
+      onPrimary: () async {
+        await setOnboardingDone();
+        if (context.mounted) context.go('/register?role=owner');
+      },
+      onLogin: () async {
+        await setOnboardingDone();
+        if (context.mounted) context.go('/signin');
+      },
+    );
+  }
+}
+
+/// 5 slides, swipe or Next, Skip jumps to the last slide, dots at the bottom.
+class BenefitsCarousel extends StatefulWidget {
+  final String illustration; // asset prefix: assets/illustrations/<prefix>_1.jpg
+  final List<String> kick, head, body;
+  final String primary, haveText, loginText, fine;
+  final VoidCallback onPrimary, onLogin;
+  const BenefitsCarousel({
+    super.key,
+    required this.illustration,
+    required this.kick,
+    required this.head,
+    required this.body,
+    required this.primary,
+    required this.haveText,
+    required this.loginText,
+    required this.fine,
+    required this.onPrimary,
+    required this.onLogin,
+  });
+  @override
+  State<BenefitsCarousel> createState() => _BenefitsCarouselState();
+}
+
+class _BenefitsCarouselState extends State<BenefitsCarousel> {
   final _c = PageController();
   int _i = 0;
   static const _count = 5;
-
-  Future<void> _signUp() async {
-    await setOnboardingDone();
-    if (mounted) context.go('/register');
-  }
 
   void _goTo(int i) => _c.animateToPage(i, duration: const Duration(milliseconds: 280), curve: Curves.easeOut);
 
@@ -41,9 +106,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final kick = [l.bk1, l.bk2, l.bk3, l.bk4, l.bk5];
-    final head = [l.bh1, l.bh2, l.bh3, l.bh4, l.bh5];
-    final body = [l.bp1, l.bp2, l.bp3, l.bp4, l.bp5];
+    final kick = widget.kick, head = widget.head, body = widget.body;
     final last = _i == _count - 1;
     return Scaffold(
       backgroundColor: T.bg,
@@ -74,7 +137,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 padding: const EdgeInsets.fromLTRB(24, 8, 24, 8),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Image.asset(
-                    'assets/illustrations/customer_benefit_${i + 1}.jpg',
+                    'assets/illustrations/${widget.illustration}_${i + 1}.jpg',
                     width: double.infinity,
                     fit: BoxFit.fitWidth,
                     errorBuilder: (_, __, ___) => Container(height: 240, decoration: BoxDecoration(color: T.pinkDim, borderRadius: BorderRadius.circular(28))),
@@ -118,8 +181,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   shadowColor: const Color(0x66E8197A),
                   textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
                 ),
-                onPressed: last ? _signUp : () => _goTo(_i + 1),
-                child: Text(last ? l.bCreate : l.next),
+                onPressed: last ? widget.onPrimary : () => _goTo(_i + 1),
+                child: Text(last ? widget.primary : l.next),
               ),
             ),
           ),
@@ -128,23 +191,20 @@ class _OnboardingPageState extends State<OnboardingPage> {
               padding: const EdgeInsets.only(top: 8),
               child: InkWell(
                 key: const Key('haveAccount'),
-                onTap: () async {
-                  await setOnboardingDone();
-                  if (context.mounted) context.go('/signin');
-                },
+                onTap: widget.onLogin,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   child: Text.rich(
                     TextSpan(children: [
-                      TextSpan(text: '${l.bHaveAcct} ', style: const TextStyle(color: T.muted)),
-                      TextSpan(text: l.bLogIn, style: const TextStyle(color: T.pink)),
+                      TextSpan(text: '${widget.haveText} ', style: const TextStyle(color: T.muted)),
+                      TextSpan(text: widget.loginText, style: const TextStyle(color: T.pink)),
                     ]),
                     style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
                   ),
                 ),
               ),
             ),
-            Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(l.bFine, style: const TextStyle(fontSize: 12.5, color: T.muted))),
+            Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(widget.fine, style: const TextStyle(fontSize: 12.5, color: T.muted))),
           ] else
             const SizedBox(height: 20),
         ]),

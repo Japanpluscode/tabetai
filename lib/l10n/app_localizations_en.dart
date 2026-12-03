@@ -2224,4 +2224,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bFine => 'Free to sign up · Takes about a minute';
+
+  @override
+  String get rk1 => 'MORE GUESTS';
+
+  @override
+  String get rh1 => 'Fill your **quiet days**';
+
+  @override
+  String get rp1 =>
+      'Pick 2 weekdays and set a discount for each. Guests come when you need them most.';
+
+  @override
+  String get rk2 => 'NO RISK';
+
+  @override
+  String get rh2 => 'Free to join. **Zero commission.**';
+
+  @override
+  String get rp2 =>
+      'No fees per customer and no fee per order. You keep every yen of every sale.';
+
+  @override
+  String get rk3 => 'LOYALTY BUILT IN';
+
+  @override
+  String get rh3 => 'Turn first visits into **regulars**';
+
+  @override
+  String get rp3 =>
+      'Stamp cards and 25% coupons give guests a reason to come back to you.';
+
+  @override
+  String get rk4 => 'REAL CUSTOMERS ONLY';
+
+  @override
+  String get rh4 => 'Every discount is **verified**';
+
+  @override
+  String get rp4 =>
+      'Guests scan your QR and photograph the bill live. No fake visits, no disputes.';
+
+  @override
+  String get rk5 => 'YOU STAY IN CONTROL';
+
+  @override
+  String get rh5 => 'One simple **dashboard**';
+
+  @override
+  String get rp5 =>
+      'Track visits, sales and reviews, correct any amount and export a monthly report. Applying takes about 5 minutes.';
+
+  @override
+  String get rApply => 'Apply now, it is free';
+
+  @override
+  String get rHaveAcct => 'Already a partner?';
+
+  @override
+  String get rFine => 'Free · No card needed · About 5 minutes';
 }

@@ -64,7 +64,7 @@ class WelcomePage extends StatelessWidget {
             Text(l.wlSub, style: const TextStyle(color: T.muted, fontSize: 14)),
             const SizedBox(height: 22),
             card('🍜', l.wlEat, l.wlEatSub, true, 'welcomeEat', () => context.go('/onboarding')),
-            card('🏪', l.wlRest, l.wlRestSub, false, 'welcomeRestaurant', () => context.go('/register?role=owner')),
+            card('🏪', l.wlRest, l.wlRestSub, false, 'welcomeRestaurant', () => context.go('/owner-intro')),
             const SizedBox(height: 4),
             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               Text(l.wlHave, style: const TextStyle(color: T.muted, fontSize: 14)),

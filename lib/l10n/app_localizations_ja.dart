@@ -2120,4 +2120,58 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get bFine => '登録無料 · 約1分で完了';
+
+  @override
+  String get rk1 => 'お客様を増やす';
+
+  @override
+  String get rh1 => '**空いている曜日**を満席に';
+
+  @override
+  String get rp1 => '曜日を2つ選んで、それぞれに割引を設定。お店が必要な日にお客様が来ます。';
+
+  @override
+  String get rk2 => 'リスクなし';
+
+  @override
+  String get rh2 => '参加無料。**手数料ゼロ。**';
+
+  @override
+  String get rp2 => 'お客様ごと・注文ごとの手数料はありません。売上はすべてお店のものです。';
+
+  @override
+  String get rk3 => 'リピーター作りも';
+
+  @override
+  String get rh3 => '初来店を**常連**に変える';
+
+  @override
+  String get rp3 => 'スタンプカードと25%クーポンで、お客様がまた来る理由をつくります。';
+
+  @override
+  String get rk4 => '本物のお客様だけ';
+
+  @override
+  String get rh4 => 'すべての割引は**確認済み**';
+
+  @override
+  String get rp4 => 'お客様はQRをスキャンし、その場でレシートを撮影します。偽の来店もトラブルもありません。';
+
+  @override
+  String get rk5 => 'すべて把握できる';
+
+  @override
+  String get rh5 => 'シンプルな**ダッシュボード**';
+
+  @override
+  String get rp5 => '来店数・売上・レビューを確認し、金額の訂正や月次レポートの出力もできます。申し込みは約5分です。';
+
+  @override
+  String get rApply => '今すぐ無料で申し込む';
+
+  @override
+  String get rHaveAcct => 'すでにパートナーですか？';
+
+  @override
+  String get rFine => '無料 · カード不要 · 約5分';
 }

@@ -114,6 +114,25 @@ void main() {
       expect((await SharedPreferences.getInstance()).getBool('tabetai_onboarding_done'), true);
     });
 
+    testWidgets('restaurant carousel: copy, last slide applies as a restaurant', (t) async {
+      await pumpRouted(t, const OwnerOnboardingPage(), extraRoutes: ['/register']);
+      expect(find.text('MORE GUESTS'), findsOneWidget);
+      await t.tap(find.byKey(const Key('skip')));
+      await t.pumpAndSettle();
+      expect(find.text('YOU STAY IN CONTROL'), findsOneWidget);
+      expect(find.text('Free · No card needed · About 5 minutes'), findsOneWidget);
+      expect(find.textContaining('Already a partner?', findRichText: true), findsOneWidget);
+      await t.tap(find.text('Apply now, it is free'));
+      await t.pumpAndSettle();
+      expect(find.text('AT /register'), findsOneWidget);
+      expect(onboardingDone, true, reason: 'otherwise the router sends a new owner back to /welcome');
+    });
+
+    test('a signed-out visitor can open the restaurant intro on a fresh install', () {
+      expect(routeRedirect(signedIn: false, onboardingDone: false, profileExists: null, needsPhone: false, loc: '/owner-intro'), isNull);
+      expect(routeRedirect(signedIn: false, onboardingDone: true, profileExists: null, needsPhone: false, loc: '/owner-intro'), isNull);
+    });
+
     testWidgets('Skip jumps to the last slide (and is hidden there)', (t) async {
       await pumpRouted(t, const OnboardingPage(), extraRoutes: ['/register']);
       await t.tap(find.byKey(const Key('skip')));
