@@ -1893,4 +1893,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stNeedsChanges => 'Needs changes';
+
+  @override
+  String mnDishesUsed(int n, int max) {
+    return '$n of $max dishes';
+  }
+
+  @override
+  String get mnGetPremium => 'Get Premium: unlimited dishes';
+
+  @override
+  String get dcCurrent => 'CURRENT DISCOUNT';
+
+  @override
+  String get rvAverage => 'Average rating';
+
+  @override
+  String rvCount(int n) {
+    return '$n reviews';
+  }
+
+  @override
+  String get txDetail => 'Transaction';
+
+  @override
+  String get txPaid => 'CUSTOMER PAID';
+
+  @override
+  String get txBill => 'Bill';
+
+  @override
+  String get txDiscount => 'Discount';
+
+  @override
+  String get txStamp => 'Stamp';
+
+  @override
+  String get txHistory => 'History';
+
+  @override
+  String get txCorrect => 'The amount is correct';
+
+  @override
+  String get mrTitle2 => 'Monthly report';
+
+  @override
+  String get mrOwnerSub => 'How Tabetai worked for you this month';
+
+  @override
+  String get mrNewCustomers => 'Visits';
+
+  @override
+  String get mrDiscountMonth => 'Discount this month';
+
+  @override
+  String get mrCancelled => 'Cancelled';
+
+  @override
+  String get mrCorrected => 'Corrected';
 }

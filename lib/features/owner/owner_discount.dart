@@ -45,7 +45,12 @@ class _OwnerDiscountTabState extends ConsumerState<OwnerDiscountTab> {
     final dayLabels = [l.days_0, l.days_1, l.days_2, l.days_3, l.days_4, l.days_5, l.days_6];
     final canSave = !_busy && _days!.length == 2;
     return ListView(padding: const EdgeInsets.all(16), children: [
+      Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Text(l.ownerDiscount, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, letterSpacing: -.5)),
+      ),
       AppCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(l.dcCurrent, style: const TextStyle(fontSize: 11, color: T.rMut, fontWeight: FontWeight.w800, letterSpacing: 1)),
         Text('${r.percent}%', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 28, color: T.orange)),
         Text(dayNames(l, r.discountDays)),
         Text('${l.minPurchaseSetting}: ${yen(r.minPurchase)}'),

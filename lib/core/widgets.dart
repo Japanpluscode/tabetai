@@ -188,3 +188,29 @@ class PageHeader extends StatelessWidget {
     );
   }
 }
+
+/// Page with the mockup header (Back, big title) above [child].
+class PageScaffold extends StatelessWidget {
+  final String title;
+  final String? sub;
+  final Widget child;
+  final Widget? fab;
+  final Widget? trailing;
+  const PageScaffold({super.key, required this.title, required this.child, this.sub, this.fab, this.trailing});
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        backgroundColor: T.bg,
+        floatingActionButton: fab,
+        body: SafeArea(
+          child: Column(children: [
+            PageHeader(
+              title: title,
+              sub: sub,
+              trailing: trailing,
+              onBack: () => Navigator.of(context).canPop() ? Navigator.of(context).pop() : null,
+            ),
+            Expanded(child: child),
+          ]),
+        ),
+      );
+}

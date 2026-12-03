@@ -49,10 +49,10 @@ class StaffPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
     final staff = ref.watch(ownerStaffProvider(rid)).valueOrNull ?? const <OwnerStaff>[];
-    return Scaffold(
-      appBar: AppBar(title: Text(l.staffTitle)),
-      floatingActionButton: FloatingActionButton.extended(key: const Key('inviteStaff'), onPressed: () => _invite(context, ref), icon: const Icon(Icons.person_add), label: Text(l.inviteStaff)),
-      body: staff.isEmpty
+    return PageScaffold(
+      title: l.staffTitle,
+      fab: FloatingActionButton.extended(key: const Key('inviteStaff'), onPressed: () => _invite(context, ref), icon: const Icon(Icons.person_add), label: Text(l.inviteStaff)),
+      child: staff.isEmpty
           ? EmptyState(icon: Icons.group_outlined, text: l.staffNone)
           : ListView(padding: const EdgeInsets.all(16), children: [
               for (final s in staff)
@@ -85,9 +85,9 @@ class PlanPage extends ConsumerWidget {
             Text(body),
           ]),
         );
-    return Scaffold(
-      appBar: AppBar(title: Text(l.planTitle)),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
+    return PageScaffold(
+      title: l.planTitle,
+      child: ListView(padding: const EdgeInsets.all(16), children: [
         card(l.planFree, l.planFreeBody, plan == 'free'),
         card(l.planPremium, l.planPremiumBody, plan == 'premium'),
         if (plan != 'premium') Padding(padding: const EdgeInsets.all(8), child: Center(child: Text(l.planSoon, key: const Key('planSoon'), style: const TextStyle(color: T.mute)))),

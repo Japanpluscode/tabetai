@@ -1801,4 +1801,62 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get stNeedsChanges => '修正が必要です';
+
+  @override
+  String mnDishesUsed(int n, int max) {
+    return '$n / $max 品';
+  }
+
+  @override
+  String get mnGetPremium => 'プレミアムで品数無制限に';
+
+  @override
+  String get dcCurrent => '現在の割引';
+
+  @override
+  String get rvAverage => '平均評価';
+
+  @override
+  String rvCount(int n) {
+    return '$n件のレビュー';
+  }
+
+  @override
+  String get txDetail => '取引';
+
+  @override
+  String get txPaid => 'お客さまのお支払い';
+
+  @override
+  String get txBill => '会計';
+
+  @override
+  String get txDiscount => '割引';
+
+  @override
+  String get txStamp => 'スタンプ';
+
+  @override
+  String get txHistory => '履歴';
+
+  @override
+  String get txCorrect => '金額は正しいです';
+
+  @override
+  String get mrTitle2 => '月次レポート';
+
+  @override
+  String get mrOwnerSub => '今月のTabetaiの成果';
+
+  @override
+  String get mrNewCustomers => '来店';
+
+  @override
+  String get mrDiscountMonth => '今月の割引額';
+
+  @override
+  String get mrCancelled => 'キャンセル';
+
+  @override
+  String get mrCorrected => '修正';
 }

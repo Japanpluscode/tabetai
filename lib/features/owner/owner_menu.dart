@@ -50,6 +50,30 @@ class OwnerMenuTab extends ConsumerWidget {
             body: dishes.isEmpty
                 ? EmptyState(icon: Icons.restaurant_menu, text: l.addedDishFirst)
                 : ReorderableListView.builder(
+                    header: Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(l.ownerMenu, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, letterSpacing: -.5)),
+                        if (plan == 'free') ...[
+                          const SizedBox(height: 10),
+                          Container(
+                            padding: const EdgeInsets.all(14),
+                            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              Row(children: [
+                                Expanded(child: Text(l.mnDishesUsed(dishes.length, freeDishLimit), style: const TextStyle(fontWeight: FontWeight.w800))),
+                                Text(l.mnGetPremium, style: const TextStyle(color: T.pink, fontWeight: FontWeight.w800, fontSize: 12)),
+                              ]),
+                              const SizedBox(height: 8),
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(3),
+                                child: LinearProgressIndicator(value: (dishes.length / freeDishLimit).clamp(0.0, 1.0), minHeight: 5, color: T.pink, backgroundColor: T.track),
+                              ),
+                            ]),
+                          ),
+                        ],
+                      ]),
+                    ),
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
                     itemCount: dishes.length,
                     onReorder: (o, n) => ref.read(ownerServiceProvider).reorderDishes(rid, reorderedIds([for (final d in dishes) d.id], o, n)),

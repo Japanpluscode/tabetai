@@ -193,6 +193,7 @@ class OwnerDrawer extends ConsumerWidget {
               row(Icons.qr_code_2_rounded, l.rdQr, '/owner/qr?rid=$rid'),
               row(Icons.groups_outlined, l.rdStaff, '/owner/staff?rid=$rid'),
               row(Icons.credit_card_outlined, l.rdPlan, '/owner/plan?rid=$rid'),
+              row(Icons.bar_chart_rounded, l.mrTitle2, '/owner/report?rid=$rid'),
               line(),
               row(Icons.settings_outlined, l.settings, '/settings'),
               row(Icons.help_outline, l.rdHelp, '/faq'),
@@ -456,7 +457,23 @@ class OwnerReviewsTab extends ConsumerWidget {
           data: (list) {
             final shown = list.where((r) => !r.hidden).toList();
             if (shown.isEmpty) return EmptyState(icon: Icons.star_border, text: l.noItems);
+            final avg = shown.fold<int>(0, (a, r) => a + r.stars) / shown.length;
             return ListView(padding: const EdgeInsets.all(16), children: [
+              Text(l.ownerReviews, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, letterSpacing: -.5)),
+              const SizedBox(height: 12),
+              Container(
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+                child: Row(children: [
+                  Text(avg.toStringAsFixed(1), style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w900, height: 1)),
+                  const SizedBox(width: 16),
+                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Row(children: [for (var i = 1; i <= 5; i++) Icon(Icons.star_rounded, size: 18, color: i <= avg.round() ? T.gold : T.track)]),
+                    Text(l.rvCount(shown.length), style: const TextStyle(color: T.rMut, fontSize: 12)),
+                  ]),
+                ]),
+              ),
               for (final r in shown)
                 AppCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Row(children: [

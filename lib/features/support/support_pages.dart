@@ -13,9 +13,9 @@ class SupportPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    return Scaffold(
-      appBar: AppBar(title: Text(l.support)),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
+    return PageScaffold(
+      title: l.support,
+      child: ListView(padding: const EdgeInsets.all(16), children: [
         AppCard(onTap: () => context.push('/report'), child: Row(children: [const Icon(Icons.flag_outlined, color: T.orange), const SizedBox(width: 12), Expanded(child: Text(l.reportProblem, style: const TextStyle(fontWeight: FontWeight.w700))), const Icon(Icons.chevron_right)])),
         AppCard(onTap: () => context.push('/faq'), child: Row(children: [const Icon(Icons.help_outline, color: T.orange), const SizedBox(width: 12), Expanded(child: Text(l.faq, style: const TextStyle(fontWeight: FontWeight.w700))), const Icon(Icons.chevron_right)])),
         AppCard(onTap: () => context.push('/terms'), child: Row(children: [Expanded(child: Text(l.terms)), const Icon(Icons.chevron_right)])),
@@ -55,9 +55,9 @@ class _ReportPageState extends ConsumerState<ReportPage> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    return Scaffold(
-      appBar: AppBar(title: Text(l.reportProblem)),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
+    return PageScaffold(
+      title: l.reportProblem,
+      child: ListView(padding: const EdgeInsets.all(16), children: [
         DropdownButtonFormField<String>(
           value: _cat,
           decoration: InputDecoration(labelText: l.reportCategory, border: const OutlineInputBorder()),

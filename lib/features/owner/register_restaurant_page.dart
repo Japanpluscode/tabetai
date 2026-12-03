@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/errors.dart';
 import '../../core/hours.dart';
 import '../../core/theme.dart';
+import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
 import '../../services/providers.dart';
@@ -161,15 +162,15 @@ class _EditRestaurantPageState extends ConsumerState<EditRestaurantPage> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final r = ref.watch(restaurantProvider(widget.rid)).valueOrNull;
-    if (r == null) return Scaffold(appBar: AppBar(title: Text(l.restProfile)), body: const Center(child: CircularProgressIndicator()));
+    if (r == null) return PageScaffold(title: l.restProfile, child: const Center(child: CircularProgressIndicator()));
     if (!_loaded) {
       _loaded = true;
       _d.load(r);
     }
     void ch() => setState(() {});
-    return Scaffold(
-      appBar: AppBar(title: Text(l.restProfile)),
-      body: Form(
+    return PageScaffold(
+      title: l.restProfile,
+      child: Form(
         key: _form,
         child: ListView(padding: const EdgeInsets.all(16), children: [
           InfoSection(d: _d, onChanged: ch),

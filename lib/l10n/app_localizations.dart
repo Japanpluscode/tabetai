@@ -3529,6 +3529,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Needs changes'**
   String get stNeedsChanges;
+
+  /// No description provided for @mnDishesUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {max} dishes'**
+  String mnDishesUsed(int n, int max);
+
+  /// No description provided for @mnGetPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Premium: unlimited dishes'**
+  String get mnGetPremium;
+
+  /// No description provided for @dcCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'CURRENT DISCOUNT'**
+  String get dcCurrent;
+
+  /// No description provided for @rvAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average rating'**
+  String get rvAverage;
+
+  /// No description provided for @rvCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} reviews'**
+  String rvCount(int n);
+
+  /// No description provided for @txDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction'**
+  String get txDetail;
+
+  /// No description provided for @txPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'CUSTOMER PAID'**
+  String get txPaid;
+
+  /// No description provided for @txBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill'**
+  String get txBill;
+
+  /// No description provided for @txDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get txDiscount;
+
+  /// No description provided for @txStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp'**
+  String get txStamp;
+
+  /// No description provided for @txHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get txHistory;
+
+  /// No description provided for @txCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount is correct'**
+  String get txCorrect;
+
+  /// No description provided for @mrTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly report'**
+  String get mrTitle2;
+
+  /// No description provided for @mrOwnerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'How Tabetai worked for you this month'**
+  String get mrOwnerSub;
+
+  /// No description provided for @mrNewCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits'**
+  String get mrNewCustomers;
+
+  /// No description provided for @mrDiscountMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount this month'**
+  String get mrDiscountMonth;
+
+  /// No description provided for @mrCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get mrCancelled;
+
+  /// No description provided for @mrCorrected.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected'**
+  String get mrCorrected;
 }
 
 class _AppLocalizationsDelegate

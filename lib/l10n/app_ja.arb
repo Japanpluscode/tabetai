@@ -644,5 +644,40 @@
   "stStep2": "審査中",
   "stStep3": "承認",
   "stStep4": "公開",
-  "stNeedsChanges": "修正が必要です"
+  "stNeedsChanges": "修正が必要です",
+  "mnDishesUsed": "{n} / {max} 品",
+  "mnGetPremium": "プレミアムで品数無制限に",
+  "dcCurrent": "現在の割引",
+  "rvAverage": "平均評価",
+  "rvCount": "{n}件のレビュー",
+  "txDetail": "取引",
+  "txPaid": "お客さまのお支払い",
+  "txBill": "会計",
+  "txDiscount": "割引",
+  "txStamp": "スタンプ",
+  "txHistory": "履歴",
+  "txCorrect": "金額は正しいです",
+  "mrTitle2": "月次レポート",
+  "mrOwnerSub": "今月のTabetaiの成果",
+  "mrNewCustomers": "来店",
+  "mrDiscountMonth": "今月の割引額",
+  "mrCancelled": "キャンセル",
+  "mrCorrected": "修正",
+  "@mnDishesUsed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@rvCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

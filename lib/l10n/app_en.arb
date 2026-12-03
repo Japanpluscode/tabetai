@@ -744,5 +744,40 @@
   "stStep2": "Under review",
   "stStep3": "Approved",
   "stStep4": "Go live",
-  "stNeedsChanges": "Needs changes"
+  "stNeedsChanges": "Needs changes",
+  "mnDishesUsed": "{n} of {max} dishes",
+  "mnGetPremium": "Get Premium: unlimited dishes",
+  "dcCurrent": "CURRENT DISCOUNT",
+  "rvAverage": "Average rating",
+  "rvCount": "{n} reviews",
+  "txDetail": "Transaction",
+  "txPaid": "CUSTOMER PAID",
+  "txBill": "Bill",
+  "txDiscount": "Discount",
+  "txStamp": "Stamp",
+  "txHistory": "History",
+  "txCorrect": "The amount is correct",
+  "mrTitle2": "Monthly report",
+  "mrOwnerSub": "How Tabetai worked for you this month",
+  "mrNewCustomers": "Visits",
+  "mrDiscountMonth": "Discount this month",
+  "mrCancelled": "Cancelled",
+  "mrCorrected": "Corrected",
+  "@mnDishesUsed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@rvCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

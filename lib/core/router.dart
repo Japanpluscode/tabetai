@@ -13,6 +13,7 @@ import '../features/home/home_page.dart';
 import '../features/auth/verify_device_page.dart';
 import '../features/auth/verify_phone_page.dart';
 import '../features/home/shell.dart';
+import '../features/owner/owner_detail_pages.dart';
 import '../features/onboarding/welcome_page.dart';
 import '../features/onboarding/setup_flow.dart';
 import '../features/report/monthly_report_page.dart';
@@ -150,6 +151,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/owner', builder: (_, __) => const OwnerDashboard()),
       GoRoute(path: '/owner/register', builder: (_, __) => const RegisterRestaurantPage()),
       GoRoute(path: '/owner/profile', builder: (_, s) => EditRestaurantPage(rid: s.uri.queryParameters['rid'] ?? '')),
+      GoRoute(path: '/owner/tx', builder: (_, s) => OwnerTxDetailPage(rid: s.uri.queryParameters['rid'] ?? '', id: s.uri.queryParameters['id'] ?? '')),
+      GoRoute(path: '/owner/report', builder: (_, s) => OwnerReportPage(rid: s.uri.queryParameters['rid'] ?? '')),
       GoRoute(path: '/owner/staff', builder: (_, s) => StaffPage(rid: s.uri.queryParameters['rid'] ?? '')),
       GoRoute(path: '/owner/plan', builder: (_, s) => PlanPage(rid: s.uri.queryParameters['rid'] ?? '')),
       GoRoute(path: '/owner/qr', builder: (_, s) => OwnerQrPage(rid: s.uri.queryParameters['rid'] ?? '')),
