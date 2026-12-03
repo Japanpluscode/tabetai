@@ -80,7 +80,7 @@ String? routeRedirect({
   required String loc,
 }) {
   if (!signedIn) {
-    if (loc == '/signin') return null;
+    if (loc == '/signin' || loc == '/welcome' || loc == '/terms' || loc == '/privacy') return null;
     if (loc == '/owner-intro') return null;
     if (!onboardingDone) return (loc == '/welcome' || loc == '/onboarding') ? null : '/welcome';
     return loc == '/register' ? null : '/register';

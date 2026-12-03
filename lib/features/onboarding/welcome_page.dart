@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/icons.dart';
 import '../../core/theme.dart';
+import '../../core/router.dart';
 import '../../l10n/app_localizations.dart';
 
 /// "How will you use Tabetai?" chooser.
@@ -47,14 +48,18 @@ class WelcomePage extends StatelessWidget {
       body: Column(children: [
         Container(
           width: double.infinity,
+          clipBehavior: Clip.hardEdge,
           padding: EdgeInsets.fromLTRB(26, MediaQuery.of(context).padding.top + 44, 26, 36),
           decoration: const BoxDecoration(
             gradient: LinearGradient(colors: [T.pink, T.pinkLight], begin: Alignment(-.34, -.94), end: Alignment(.34, .94)),
             borderRadius: BorderRadius.vertical(bottom: Radius.circular(36)),
           ),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('tabetai', style: logoStyle(size: 44, color: Colors.white)),
-            Text(l.wlTagline, style: const TextStyle(color: Colors.white, fontSize: 15)),
+          child: Stack(clipBehavior: Clip.none, children: [
+            Positioned(right: -34, top: -26, child: Opacity(opacity: .22, child: Transform.rotate(angle: -.2, child: const Text('🍜', style: TextStyle(fontSize: 150))))),
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('tabetai', style: logoStyle(size: 44, color: Colors.white)),
+              Text(l.wlTagline, style: const TextStyle(color: Colors.white, fontSize: 15)),
+            ]),
           ]),
         ),
         Expanded(
@@ -63,7 +68,10 @@ class WelcomePage extends StatelessWidget {
             const SizedBox(height: 8),
             Text(l.wlSub, style: const TextStyle(color: T.muted, fontSize: 14)),
             const SizedBox(height: 22),
-            card('🍜', l.wlEat, l.wlEatSub, true, 'welcomeEat', () => context.go('/onboarding')),
+            card('🍜', l.wlEat, l.wlEatSub, true, 'welcomeEat', () async {
+              await setOnboardingDone();
+              if (context.mounted) context.go('/register');
+            }),
             card('🏪', l.wlRest, l.wlRestSub, false, 'welcomeRestaurant', () => context.go('/owner-intro')),
             const SizedBox(height: 4),
             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -80,9 +88,9 @@ class WelcomePage extends StatelessWidget {
             const SizedBox(height: 6),
             Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, children: [
               Text('${l.wlAgree} ', style: const TextStyle(fontSize: 12, color: T.muted)),
-              InkWell(onTap: () => context.push('/terms'), child: Text(l.terms, style: const TextStyle(fontSize: 12, color: T.pink, fontWeight: FontWeight.w800))),
+              InkWell(onTap: () => context.push('/terms'), child: Text(l.legalTermsTitle, style: const TextStyle(fontSize: 12, color: T.pink, fontWeight: FontWeight.w800))),
               Text(' ${l.wlAnd} ', style: const TextStyle(fontSize: 12, color: T.muted)),
-              InkWell(onTap: () => context.push('/privacy'), child: Text(l.privacyPolicy, style: const TextStyle(fontSize: 12, color: T.pink, fontWeight: FontWeight.w800))),
+              InkWell(onTap: () => context.push('/privacy'), child: Text(l.legalPrivacyTitle, style: const TextStyle(fontSize: 12, color: T.pink, fontWeight: FontWeight.w800))),
             ]),
           ]),
         ),

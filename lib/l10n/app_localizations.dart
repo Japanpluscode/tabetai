@@ -3125,13 +3125,13 @@ abstract class AppLocalizations {
   /// No description provided for @tastesTitle.
   ///
   /// In en, this message translates to:
-  /// **'What do you like to eat?'**
+  /// **'What do you love to eat?'**
   String get tastesTitle;
 
   /// No description provided for @tastesSub.
   ///
   /// In en, this message translates to:
-  /// **'Pick a few. We will show these first.'**
+  /// **'Pick a few and we show those restaurants first. You can change this later.'**
   String get tastesSub;
 
   /// No description provided for @continueN.
@@ -3143,13 +3143,13 @@ abstract class AppLocalizations {
   /// No description provided for @locTitle2.
   ///
   /// In en, this message translates to:
-  /// **'Where do you eat out?'**
+  /// **'Where are you eating?'**
   String get locTitle2;
 
   /// No description provided for @locSub.
   ///
   /// In en, this message translates to:
-  /// **'We use this to show restaurants near you.'**
+  /// **'We use your location to show restaurants and discounts near you.'**
   String get locSub;
 
   /// No description provided for @locUse.
@@ -3173,13 +3173,13 @@ abstract class AppLocalizations {
   /// No description provided for @alertsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Stay in the loop'**
+  /// **'Never miss a discount'**
   String get alertsTitle;
 
   /// No description provided for @alertsSub.
   ///
   /// In en, this message translates to:
-  /// **'Choose what we may send you.'**
+  /// **'Get a push notification and an in-app message for the things you care about.'**
   String get alertsSub;
 
   /// No description provided for @alertsOn.
@@ -3203,7 +3203,7 @@ abstract class AppLocalizations {
   /// No description provided for @how1b.
   ///
   /// In en, this message translates to:
-  /// **'Find the Tabetai QR code at the table or the counter.'**
+  /// **'At the table, scan the Tabetai code. Only guests who are at the restaurant can use a discount.'**
   String get how1b;
 
   /// No description provided for @how2.
@@ -3215,7 +3215,7 @@ abstract class AppLocalizations {
   /// No description provided for @how2b.
   ///
   /// In en, this message translates to:
-  /// **'Take a live photo. The total is read for you.'**
+  /// **'Take a live photo of the bill (no gallery photos). We read the total for you and you confirm it.'**
   String get how2b;
 
   /// No description provided for @how3.
@@ -3227,7 +3227,7 @@ abstract class AppLocalizations {
   /// No description provided for @how3b.
   ///
   /// In en, this message translates to:
-  /// **'Show the screen to the cashier. Four stamps give a 25% coupon.'**
+  /// **'The discount applies right away. Four stamps at one restaurant earn a 25% coupon, and your savings unlock badges.'**
   String get how3b;
 
   /// No description provided for @welcomeToast.
@@ -5209,6 +5209,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Filter'**
   String get fltFilter;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get loginTitle;
+
+  /// No description provided for @loginSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in to see your stamps, coupons and savings.'**
+  String get loginSub;
+
+  /// No description provided for @loginOrEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'or with email'**
+  String get loginOrEmail;
+
+  /// No description provided for @loginIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or phone number'**
+  String get loginIdLabel;
+
+  /// No description provided for @loginIdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'you@email.com or 090 1234 5678'**
+  String get loginIdHint;
+
+  /// No description provided for @loginPassHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password'**
+  String get loginPassHint;
+
+  /// No description provided for @pwShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get pwShow;
+
+  /// No description provided for @pwHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get pwHide;
+
+  /// No description provided for @loginNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New to Tabetai?'**
+  String get loginNew;
+
+  /// No description provided for @loginCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get loginCreate;
+
+  /// No description provided for @errLoginId.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email or mobile number'**
+  String get errLoginId;
+
+  /// No description provided for @errLoginPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get errLoginPass;
+
+  /// No description provided for @socGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get socGoogle;
+
+  /// No description provided for @socApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple'**
+  String get socApple;
+
+  /// No description provided for @suSub.
+  ///
+  /// In en, this message translates to:
+  /// **'It takes a minute. Then start saving at your first restaurant.'**
+  String get suSub;
+
+  /// No description provided for @suName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get suName;
+
+  /// No description provided for @suEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get suEmail;
+
+  /// No description provided for @suPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get suPass;
+
+  /// No description provided for @suPassHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get suPassHint;
+
+  /// No description provided for @errName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get errName;
+
+  /// No description provided for @errEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get errEmail;
+
+  /// No description provided for @errPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters'**
+  String get errPass;
+
+  /// No description provided for @errTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the Terms of use and Privacy policy'**
+  String get errTerms;
+
+  /// No description provided for @suAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the **Terms of use** and have read the **Privacy policy**'**
+  String get suAgree;
+
+  /// No description provided for @suTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Send me discount tips and offers (optional)'**
+  String get suTips;
+
+  /// No description provided for @locGps.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS'**
+  String get locGps;
+
+  /// No description provided for @locOr.
+  ///
+  /// In en, this message translates to:
+  /// **'OR SEARCH A CITY OR PREFECTURE'**
+  String get locOr;
+
+  /// No description provided for @locSearchEg.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Akita, Kyoto, Hokkaido'**
+  String get locSearchEg;
+
+  /// No description provided for @alDiscSub.
+  ///
+  /// In en, this message translates to:
+  /// **'When a restaurant you like has a discount today'**
+  String get alDiscSub;
+
+  /// No description provided for @alCouponSub.
+  ///
+  /// In en, this message translates to:
+  /// **'When a coupon is ready or about to expire'**
+  String get alCouponSub;
+
+  /// No description provided for @alRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate your visit'**
+  String get alRate;
+
+  /// No description provided for @alRateSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder after each visit, so ratings stay honest'**
+  String get alRateSub;
+
+  /// No description provided for @alNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change these any time in Settings.'**
+  String get alNote;
+
+  /// No description provided for @legalTermsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get legalTermsTitle;
+
+  /// No description provided for @legalPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get legalPrivacyTitle;
+
+  /// No description provided for @legalUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated November 1, 2026'**
+  String get legalUpdated;
+
+  /// No description provided for @tu1h.
+  ///
+  /// In en, this message translates to:
+  /// **'Using Tabetai'**
+  String get tu1h;
+
+  /// No description provided for @tu1b.
+  ///
+  /// In en, this message translates to:
+  /// **'You need an account to collect stamps, coupons and badges. Keep your login private and give us accurate details.'**
+  String get tu1b;
+
+  /// No description provided for @tu2h.
+  ///
+  /// In en, this message translates to:
+  /// **'Discounts and stamps'**
+  String get tu2h;
+
+  /// No description provided for @tu2b.
+  ///
+  /// In en, this message translates to:
+  /// **'Discounts apply only after you scan the restaurant QR code and photograph your bill with the live camera. Each real visit earns one stamp. Four stamps at one restaurant earn a 25% coupon, valid for 30 days.'**
+  String get tu2b;
+
+  /// No description provided for @tu3h.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair use'**
+  String get tu3h;
+
+  /// No description provided for @tu3b.
+  ///
+  /// In en, this message translates to:
+  /// **'Fake bills, edited photos or copied codes are not allowed. We may remove a discount or suspend an account after a review.'**
+  String get tu3b;
+
+  /// No description provided for @tu4h.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrections'**
+  String get tu4h;
+
+  /// No description provided for @tu4b.
+  ///
+  /// In en, this message translates to:
+  /// **'If an amount is wrong, ask the restaurant to fix it from your receipt. Receipts that need a review are marked clearly.'**
+  String get tu4b;
+
+  /// No description provided for @tu5h.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings'**
+  String get tu5h;
+
+  /// No description provided for @tu5b.
+  ///
+  /// In en, this message translates to:
+  /// **'Only customers with a real receipt can rate a restaurant, once per visit, within 14 days.'**
+  String get tu5b;
+
+  /// No description provided for @tu6h.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending your account'**
+  String get tu6h;
+
+  /// No description provided for @tu6b.
+  ///
+  /// In en, this message translates to:
+  /// **'You can delete your account any time in Settings. Your stamps, coupons and badges are then removed.'**
+  String get tu6b;
+
+  /// No description provided for @pp1h.
+  ///
+  /// In en, this message translates to:
+  /// **'What we collect'**
+  String get pp1h;
+
+  /// No description provided for @pp1b.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name and email, the visits and bills you submit, your ratings and, if you allow it, your location.'**
+  String get pp1b;
+
+  /// No description provided for @pp2h.
+  ///
+  /// In en, this message translates to:
+  /// **'How we use it'**
+  String get pp2h;
+
+  /// No description provided for @pp2b.
+  ///
+  /// In en, this message translates to:
+  /// **'To apply discounts, count stamps, show restaurants near you and send the alerts you turn on.'**
+  String get pp2b;
+
+  /// No description provided for @pp3h.
+  ///
+  /// In en, this message translates to:
+  /// **'What restaurants see'**
+  String get pp3h;
+
+  /// No description provided for @pp3b.
+  ///
+  /// In en, this message translates to:
+  /// **'A restaurant sees your first name and the details of your visit to that restaurant. Nothing else.'**
+  String get pp3b;
+
+  /// No description provided for @pp4h.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location'**
+  String get pp4h;
+
+  /// No description provided for @pp4b.
+  ///
+  /// In en, this message translates to:
+  /// **'Used only to show nearby restaurants. You can switch it off any time.'**
+  String get pp4b;
+
+  /// No description provided for @pp5h.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choices'**
+  String get pp5h;
+
+  /// No description provided for @pp5b.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change alerts, delete your data or close your account from Settings.'**
+  String get pp5b;
 }
 
 class _AppLocalizationsDelegate

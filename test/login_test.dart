@@ -21,7 +21,7 @@ void main() {
       expect(find.byKey(const Key('appleBtn')), findsOneWidget);
       expect(find.byKey(const Key('loginEmail')), findsOneWidget);
       expect(find.byKey(const Key('loginPassword')), findsOneWidget);
-      expect(find.byKey(const Key('signInPhone')), findsOneWidget);
+      expect(find.text('Email or phone number'), findsOneWidget);
     });
 
     testWidgets('Google and Apple buttons call their sign-in', (t) async {
@@ -83,8 +83,8 @@ void main() {
 
     testWidgets('phone sign-in is still there and uses sign-in mode (not link mode)', (t) async {
       await pumpRouted(t, const SignInPage(), overrides: ov());
-      await t.enterText(find.byKey(const Key('signInPhone')), '09012345678');
-      await t.tap(find.widgetWithText(ElevatedButton, 'Send code'));
+      await t.enterText(find.byKey(const Key('loginEmail')), '09012345678');
+      await t.tap(find.byKey(const Key('loginEmailBtn')));
       await t.pumpAndSettle();
       expect(auth.sent, true);
       expect(auth.lastSendWasLink, false);
@@ -92,8 +92,19 @@ void main() {
 
     testWidgets('Japanese labels', (t) async {
       await pumpRouted(t, const SignInPage(), overrides: ov(), lang: 'ja');
-      expect(find.text('Googleで続ける'), findsOneWidget);
-      expect(find.text('Appleで続ける'), findsOneWidget);
+      expect(find.text('おかえりなさい'), findsOneWidget);
+      expect(find.text('メールアドレスまたは電話番号'), findsOneWidget);
+    });
+  });
+
+  group('login page checks', () {
+    testWidgets('empty fields show both messages and nothing is sent', (t) async {
+      await pumpRouted(t, const SignInPage(), overrides: ov());
+      await t.tap(find.byKey(const Key('loginEmailBtn')));
+      await t.pump();
+      expect(find.text('Enter a valid email or mobile number'), findsOneWidget);
+      expect(find.text('Enter your password'), findsOneWidget);
+      expect(auth.sent, false);
     });
   });
 

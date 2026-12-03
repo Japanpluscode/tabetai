@@ -1672,10 +1672,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stepHow => 'HOW IT WORKS';
 
   @override
-  String get tastesTitle => 'What do you like to eat?';
+  String get tastesTitle => 'What do you love to eat?';
 
   @override
-  String get tastesSub => 'Pick a few. We will show these first.';
+  String get tastesSub =>
+      'Pick a few and we show those restaurants first. You can change this later.';
 
   @override
   String continueN(int n) {
@@ -1683,10 +1684,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get locTitle2 => 'Where do you eat out?';
+  String get locTitle2 => 'Where are you eating?';
 
   @override
-  String get locSub => 'We use this to show restaurants near you.';
+  String get locSub =>
+      'We use your location to show restaurants and discounts near you.';
 
   @override
   String get locUse => 'Use my current location';
@@ -1700,10 +1702,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get alertsTitle => 'Stay in the loop';
+  String get alertsTitle => 'Never miss a discount';
 
   @override
-  String get alertsSub => 'Choose what we may send you.';
+  String get alertsSub =>
+      'Get a push notification and an in-app message for the things you care about.';
 
   @override
   String get alertsOn => 'Turn on notifications';
@@ -1715,20 +1718,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get how1 => 'Scan the restaurant QR';
 
   @override
-  String get how1b => 'Find the Tabetai QR code at the table or the counter.';
+  String get how1b =>
+      'At the table, scan the Tabetai code. Only guests who are at the restaurant can use a discount.';
 
   @override
   String get how2 => 'Photograph your bill';
 
   @override
-  String get how2b => 'Take a live photo. The total is read for you.';
+  String get how2b =>
+      'Take a live photo of the bill (no gallery photos). We read the total for you and you confirm it.';
 
   @override
   String get how3 => 'Pay less, collect stamps';
 
   @override
   String get how3b =>
-      'Show the screen to the cashier. Four stamps give a 25% coupon.';
+      'The discount applies right away. Four stamps at one restaurant earn a 25% coupon, and your savings unlock badges.';
 
   @override
   String welcomeToast(String name) {
@@ -2841,4 +2846,191 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fltFilter => 'Filter';
+
+  @override
+  String get loginTitle => 'Welcome back';
+
+  @override
+  String get loginSub => 'Log in to see your stamps, coupons and savings.';
+
+  @override
+  String get loginOrEmail => 'or with email';
+
+  @override
+  String get loginIdLabel => 'Email or phone number';
+
+  @override
+  String get loginIdHint => 'you@email.com or 090 1234 5678';
+
+  @override
+  String get loginPassHint => 'Your password';
+
+  @override
+  String get pwShow => 'Show';
+
+  @override
+  String get pwHide => 'Hide';
+
+  @override
+  String get loginNew => 'New to Tabetai?';
+
+  @override
+  String get loginCreate => 'Create an account';
+
+  @override
+  String get errLoginId => 'Enter a valid email or mobile number';
+
+  @override
+  String get errLoginPass => 'Enter your password';
+
+  @override
+  String get socGoogle => 'Google';
+
+  @override
+  String get socApple => 'Apple';
+
+  @override
+  String get suSub =>
+      'It takes a minute. Then start saving at your first restaurant.';
+
+  @override
+  String get suName => 'Your name';
+
+  @override
+  String get suEmail => 'Email';
+
+  @override
+  String get suPass => 'Password';
+
+  @override
+  String get suPassHint => 'At least 8 characters';
+
+  @override
+  String get errName => 'Enter your name';
+
+  @override
+  String get errEmail => 'Enter a valid email address';
+
+  @override
+  String get errPass => 'Use at least 8 characters';
+
+  @override
+  String get errTerms => 'Please accept the Terms of use and Privacy policy';
+
+  @override
+  String get suAgree =>
+      'I agree to the **Terms of use** and have read the **Privacy policy**';
+
+  @override
+  String get suTips => 'Send me discount tips and offers (optional)';
+
+  @override
+  String get locGps => 'GPS';
+
+  @override
+  String get locOr => 'OR SEARCH A CITY OR PREFECTURE';
+
+  @override
+  String get locSearchEg => 'e.g. Akita, Kyoto, Hokkaido';
+
+  @override
+  String get alDiscSub => 'When a restaurant you like has a discount today';
+
+  @override
+  String get alCouponSub => 'When a coupon is ready or about to expire';
+
+  @override
+  String get alRate => 'Rate your visit';
+
+  @override
+  String get alRateSub => 'A reminder after each visit, so ratings stay honest';
+
+  @override
+  String get alNote => 'You can change these any time in Settings.';
+
+  @override
+  String get legalTermsTitle => 'Terms of use';
+
+  @override
+  String get legalPrivacyTitle => 'Privacy policy';
+
+  @override
+  String get legalUpdated => 'Last updated November 1, 2026';
+
+  @override
+  String get tu1h => 'Using Tabetai';
+
+  @override
+  String get tu1b =>
+      'You need an account to collect stamps, coupons and badges. Keep your login private and give us accurate details.';
+
+  @override
+  String get tu2h => 'Discounts and stamps';
+
+  @override
+  String get tu2b =>
+      'Discounts apply only after you scan the restaurant QR code and photograph your bill with the live camera. Each real visit earns one stamp. Four stamps at one restaurant earn a 25% coupon, valid for 30 days.';
+
+  @override
+  String get tu3h => 'Fair use';
+
+  @override
+  String get tu3b =>
+      'Fake bills, edited photos or copied codes are not allowed. We may remove a discount or suspend an account after a review.';
+
+  @override
+  String get tu4h => 'Corrections';
+
+  @override
+  String get tu4b =>
+      'If an amount is wrong, ask the restaurant to fix it from your receipt. Receipts that need a review are marked clearly.';
+
+  @override
+  String get tu5h => 'Ratings';
+
+  @override
+  String get tu5b =>
+      'Only customers with a real receipt can rate a restaurant, once per visit, within 14 days.';
+
+  @override
+  String get tu6h => 'Ending your account';
+
+  @override
+  String get tu6b =>
+      'You can delete your account any time in Settings. Your stamps, coupons and badges are then removed.';
+
+  @override
+  String get pp1h => 'What we collect';
+
+  @override
+  String get pp1b =>
+      'Your name and email, the visits and bills you submit, your ratings and, if you allow it, your location.';
+
+  @override
+  String get pp2h => 'How we use it';
+
+  @override
+  String get pp2b =>
+      'To apply discounts, count stamps, show restaurants near you and send the alerts you turn on.';
+
+  @override
+  String get pp3h => 'What restaurants see';
+
+  @override
+  String get pp3b =>
+      'A restaurant sees your first name and the details of your visit to that restaurant. Nothing else.';
+
+  @override
+  String get pp4h => 'Your location';
+
+  @override
+  String get pp4b =>
+      'Used only to show nearby restaurants. You can switch it off any time.';
+
+  @override
+  String get pp5h => 'Your choices';
+
+  @override
+  String get pp5b =>
+      'You can change alerts, delete your data or close your account from Settings.';
 }

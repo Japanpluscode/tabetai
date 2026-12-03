@@ -130,10 +130,13 @@ void main() {
   });
 
   group('legal and faq', () {
-    testWidgets('terms and privacy show a placeholder', (t) async {
+    testWidgets('terms and privacy show their draft text', (t) async {
       await pumpLocalized(t, const LegalPage(privacy: false));
-      expect(find.text('Terms'), findsWidgets);
-      expect(find.textContaining('before launch'), findsOneWidget);
+      expect(find.text('Terms of use'), findsOneWidget);
+      expect(find.text('Fair use'), findsOneWidget);
+      await pumpLocalized(t, const LegalPage(privacy: true));
+      expect(find.text('Privacy policy'), findsOneWidget);
+      expect(find.text('Your location'), findsOneWidget);
     });
 
     testWidgets('faq opens an answer', (t) async {

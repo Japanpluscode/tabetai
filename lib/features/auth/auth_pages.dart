@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/errors.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
@@ -9,10 +11,11 @@ import '../../models/models.dart';
 import '../../services/auth_service.dart';
 import '../../services/notification_service.dart';
 import '../../services/providers.dart';
+import 'auth_widgets.dart';
 
 final authServiceProvider = Provider<AuthService>((_) => AuthService());
 
-/// "Continue with Google / Apple". The router moves on by itself: home if the profile exists, sign-up if not.
+/// "Google" / "Apple" buttons side by side. The router moves on by itself: home if the profile exists, sign-up if not.
 class SocialButtons extends ConsumerStatefulWidget {
   const SocialButtons({super.key});
   @override
@@ -43,10 +46,20 @@ class _SocialButtonsState extends ConsumerState<SocialButtons> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final auth = ref.read(authServiceProvider);
+    ButtonStyle st() => OutlinedButton.styleFrom(
+          backgroundColor: Colors.white,
+          foregroundColor: T.ink,
+          side: BorderSide.none,
+          minimumSize: const Size.fromHeight(52),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+        );
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      OutlinedButton.icon(key: const Key('googleBtn'), onPressed: _busy ? null : () => _go(auth.signInWithGoogle), icon: const Icon(Icons.g_mobiledata, size: 28), label: Text(l.continueGoogle)),
-      const SizedBox(height: 8),
-      OutlinedButton.icon(key: const Key('appleBtn'), onPressed: _busy ? null : () => _go(auth.signInWithApple), icon: const Icon(Icons.apple), label: Text(l.continueApple)),
+      Row(children: [
+        Expanded(child: OutlinedButton(key: const Key('googleBtn'), style: st(), onPressed: _busy ? null : () => _go(auth.signInWithGoogle), child: Text(l.socGoogle))),
+        const SizedBox(width: 12),
+        Expanded(child: OutlinedButton(key: const Key('appleBtn'), style: st(), onPressed: _busy ? null : () => _go(auth.signInWithApple), child: Text(l.socApple))),
+      ]),
       if (_error != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_error!, key: const Key('socialError'), style: const TextStyle(color: T.error))),
     ]);
   }
@@ -57,11 +70,20 @@ class OrDivider extends StatelessWidget {
   const OrDivider(this.text, {super.key});
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        child: Row(children: [const Expanded(child: Divider()), Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: Text(text)), const Expanded(child: Divider())]),
+        padding: const EdgeInsets.symmetric(vertical: 18),
+        child: Row(children: [
+          const Expanded(child: Divider(height: 1, color: T.border)),
+          Padding(padding: const EdgeInsets.symmetric(horizontal: 14), child: Text(text, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: T.muted))),
+          const Expanded(child: Divider(height: 1, color: T.border)),
+        ]),
       );
 }
 
+final _emailOk = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+final _phoneOk = RegExp(r'^(\+81|0)\d{9,10}$');
+bool _isPhone(String s) => _phoneOk.hasMatch(s.replaceAll(RegExp(r'[\s-]'), ''));
+
+/// Log in with email + password, or with a mobile number (a code is sent by SMS), or with Google / Apple.
 class SignInPage extends ConsumerStatefulWidget {
   const SignInPage({super.key});
   @override
@@ -69,17 +91,19 @@ class SignInPage extends ConsumerStatefulWidget {
 }
 
 class _SignInPageState extends ConsumerState<SignInPage> {
-  final _phone = TextEditingController();
+  final _id = TextEditingController();
+  final _pass = TextEditingController();
   final _code = TextEditingController();
-  bool _sent = false, _busy = false;
-  String? _error;
+  bool _sent = false, _busy = false, _tried = false, _isError = true;
+  String? _msg;
   int _wait = 0;
   Timer? _timer;
 
   @override
   void dispose() {
     _timer?.cancel();
-    _phone.dispose();
+    _id.dispose();
+    _pass.dispose();
     _code.dispose();
     super.dispose();
   }
@@ -94,13 +118,22 @@ class _SignInPageState extends ConsumerState<SignInPage> {
     });
   }
 
+  void _fail(Object e) {
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _isError = true;
+      _msg = errorText(context, e is AppError ? e : AppError('GENERIC'));
+    });
+  }
+
   Future<void> _send() async {
     setState(() {
       _busy = true;
-      _error = null;
+      _msg = null;
     });
     await ref.read(authServiceProvider).sendCode(
-      _phone.text,
+      _id.text.trim(),
       onAuto: (_) => ref.read(authServiceProvider).confirmDevice().catchError((_) {}),
       onSent: () {
         if (!mounted) return;
@@ -110,20 +143,14 @@ class _SignInPageState extends ConsumerState<SignInPage> {
         });
         _startWait();
       },
-      onError: (e) {
-        if (!mounted) return;
-        setState(() {
-          _busy = false;
-          _error = errorText(context, e);
-        });
-      },
+      onError: _fail,
     );
   }
 
   Future<void> _verify() async {
     setState(() {
       _busy = true;
-      _error = null;
+      _msg = null;
     });
     try {
       final exists = await ref.read(authServiceProvider).verify(_code.text.trim());
@@ -137,109 +164,47 @@ class _SignInPageState extends ConsumerState<SignInPage> {
         context.go('/register');
       }
     } catch (e) {
-      if (mounted) setState(() => _error = errorText(context, e));
+      _fail(e);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    return Scaffold(
-      body: SafeArea(
-        child: ListView(padding: const EdgeInsets.all(24), children: [
-          const SizedBox(height: 24),
-          Text(l.signInTitle, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900, letterSpacing: -.8)),
-          const SizedBox(height: 8),
-          Text(l.signInBody, style: const TextStyle(color: T.muted, fontSize: 14)),
-          const SizedBox(height: 24),
-          const SocialButtons(),
-          const OrDivider('·'),
-          Text(l.signInEmail, style: const TextStyle(fontWeight: FontWeight.w800)),
-          const SizedBox(height: 8),
-          const _EmailLogin(),
-          const OrDivider('·'),
-          Text(l.signInPhoneTitle, style: const TextStyle(fontWeight: FontWeight.w800)),
-          const SizedBox(height: 8),
-          TextField(
-            key: const Key('signInPhone'),
-            controller: _phone,
-            enabled: !_sent,
-            keyboardType: TextInputType.phone,
-            decoration: InputDecoration(labelText: l.phoneLabel, prefixText: '+81  ', border: const OutlineInputBorder()),
-          ),
-          if (_sent) ...[
-            const SizedBox(height: 16),
-            TextField(
-              key: const Key('signInCode'),
-              controller: _code,
-              keyboardType: TextInputType.number,
-              maxLength: 6,
-              decoration: InputDecoration(labelText: l.codeLabel, border: const OutlineInputBorder()),
-            ),
-          ],
-          if (_error != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_error!, style: const TextStyle(color: Colors.red))),
-          const SizedBox(height: 16),
-          ElevatedButton(
-            onPressed: _busy ? null : (_sent ? _verify : _send),
-            child: _busy ? const SizedBox(height: 22, width: 22, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)) : Text(_sent ? l.verify : l.sendCode),
-          ),
-          if (_sent)
-            TextButton(
-              onPressed: _wait == 0 && !_busy ? _send : null,
-              child: Text(_wait == 0 ? l.sendCode : l.resendIn(_wait)),
-            ),
-        ]),
-      ),
-    );
-  }
-}
-
-/// Email and password sign-in for accounts that have one.
-class _EmailLogin extends ConsumerStatefulWidget {
-  const _EmailLogin();
-  @override
-  ConsumerState<_EmailLogin> createState() => _EmailLoginState();
-}
-
-class _EmailLoginState extends ConsumerState<_EmailLogin> {
-  final _email = TextEditingController();
-  final _pass = TextEditingController();
-  bool _busy = false;
-  String? _msg;
-  bool _isError = true;
-
-  @override
-  void dispose() {
-    _email.dispose();
-    _pass.dispose();
-    super.dispose();
-  }
-
-  Future<void> _login() async {
+  Future<void> _loginEmail() async {
     setState(() {
       _busy = true;
       _msg = null;
     });
     try {
-      await ref.read(authServiceProvider).signInWithEmail(_email.text, _pass.text);
+      await ref.read(authServiceProvider).signInWithEmail(_id.text, _pass.text);
       await NotificationService.registerToken().catchError((_) {});
     } catch (e) {
-      if (mounted) {
-        setState(() {
-          _isError = true;
-          _msg = errorText(context, e is AppError ? e : AppError('GENERIC'));
-        });
-      }
+      _fail(e);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 
+  void _submit() {
+    if (_sent) {
+      unawaited(_verify());
+      return;
+    }
+    final id = _id.text.trim();
+    final phone = _isPhone(id), mail = _emailOk.hasMatch(id);
+    setState(() => _tried = true);
+    if (!phone && !mail) return;
+    if (phone) {
+      unawaited(_send());
+      return;
+    }
+    if (_pass.text.isEmpty) return;
+    unawaited(_loginEmail());
+  }
+
   Future<void> _reset() async {
     final l = AppLocalizations.of(context)!;
-    if (_email.text.trim().isEmpty) {
+    if (!_emailOk.hasMatch(_id.text.trim())) {
       setState(() {
         _isError = true;
         _msg = l.enterEmailFirst;
@@ -247,7 +212,7 @@ class _EmailLoginState extends ConsumerState<_EmailLogin> {
       return;
     }
     try {
-      await ref.read(authServiceProvider).sendPasswordReset(_email.text);
+      await ref.read(authServiceProvider).sendPasswordReset(_id.text);
       if (mounted) {
         setState(() {
           _isError = false;
@@ -255,27 +220,75 @@ class _EmailLoginState extends ConsumerState<_EmailLogin> {
         });
       }
     } catch (e) {
-      if (mounted) {
-        setState(() {
-          _isError = true;
-          _msg = errorText(context, e);
-        });
-      }
+      _fail(e);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      TextField(key: const Key('loginEmail'), controller: _email, keyboardType: TextInputType.emailAddress, autofillHints: const [AutofillHints.email], decoration: InputDecoration(labelText: l.emailLabel, border: const OutlineInputBorder())),
-      const SizedBox(height: 12),
-      TextField(key: const Key('loginPassword'), controller: _pass, obscureText: true, autofillHints: const [AutofillHints.password], decoration: InputDecoration(labelText: l.passwordLabel, border: const OutlineInputBorder())),
-      if (_msg != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_msg!, key: const Key('emailMsg'), style: TextStyle(color: _isError ? Colors.red : Colors.green))),
-      const SizedBox(height: 12),
-      ElevatedButton(key: const Key('loginEmailBtn'), onPressed: _busy ? null : _login, child: Text(l.signInTitle)),
-      TextButton(key: const Key('forgotBtn'), onPressed: _busy ? null : _reset, child: Text(l.forgotPassword)),
-    ]);
+    final id = _id.text.trim();
+    final phone = _isPhone(id), mail = _emailOk.hasMatch(id);
+    final idErr = _tried && !phone && !mail ? l.errLoginId : null;
+    final passErr = _tried && !phone && _pass.text.isEmpty ? l.errLoginPass : null;
+    return Scaffold(
+      backgroundColor: T.bg,
+      body: SafeArea(
+        child: Column(children: [
+          Expanded(
+            child: ListView(padding: const EdgeInsets.fromLTRB(20, 16, 20, 20), children: [
+              Align(alignment: Alignment.centerLeft, child: BackChip(onTap: () => context.canPop() ? context.pop() : context.go('/welcome'))),
+              const SizedBox(height: 26),
+              Text(l.loginTitle, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, letterSpacing: -.8)),
+              const SizedBox(height: 10),
+              Text(l.loginSub, style: const TextStyle(color: T.muted, fontSize: 14, height: 1.4)),
+              const SizedBox(height: 20),
+              const SocialButtons(),
+              OrDivider(l.loginOrEmail),
+              AuthField(
+                fieldKey: const Key('loginEmail'),
+                label: l.loginIdLabel,
+                hint: l.loginIdHint,
+                controller: _id,
+                enabled: !_sent,
+                keyboardType: TextInputType.emailAddress,
+                autofillHints: const [AutofillHints.email],
+                error: idErr,
+                onChanged: (_) => setState(() {}),
+              ),
+              const SizedBox(height: 14),
+              if (_sent)
+                AuthField(fieldKey: const Key('signInCode'), label: l.codeLabel, hint: '123456', controller: _code, keyboardType: TextInputType.number, onChanged: (_) => setState(() {}))
+              else
+                AuthField(
+                  fieldKey: const Key('loginPassword'),
+                  label: l.passwordLabel,
+                  hint: l.loginPassHint,
+                  controller: _pass,
+                  password: true,
+                  autofillHints: const [AutofillHints.password],
+                  error: passErr,
+                  onChanged: (_) => setState(() {}),
+                ),
+              if (_msg != null) Padding(padding: const EdgeInsets.only(top: 10), child: Text(_msg!, key: const Key('emailMsg'), style: TextStyle(color: _isError ? T.error : T.green, fontSize: 13, fontWeight: FontWeight.w600))),
+              Align(
+                alignment: Alignment.centerRight,
+                child: _sent
+                    ? TextButton(onPressed: _wait == 0 && !_busy ? _send : null, child: Text(_wait == 0 ? l.sendCode : l.resendIn(_wait), style: const TextStyle(fontWeight: FontWeight.w900)))
+                    : TextButton(key: const Key('forgotBtn'), onPressed: _busy ? null : _reset, child: Text(l.forgotPassword, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5))),
+              ),
+            ]),
+          ),
+          AuthBottom(
+            buttonKey: const Key('loginEmailBtn'),
+            label: _sent ? l.verify : l.wlLogin,
+            busy: _busy,
+            onTap: _submit,
+            below: AuthSwitchLine(key: const Key('loginCreate'), text: l.loginNew, link: l.loginCreate, onTap: () => context.go('/register')),
+          ),
+        ]),
+      ),
+    );
   }
 }
 
@@ -286,13 +299,12 @@ class RegisterPage extends ConsumerStatefulWidget {
   ConsumerState<RegisterPage> createState() => _RegisterPageState();
 }
 
-final _emailOk = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
-
 class _RegisterPageState extends ConsumerState<RegisterPage> {
   final _name = TextEditingController();
   final _email = TextEditingController();
   final _pass = TextEditingController();
-  bool _terms = false, _busy = false;
+  final _taps = <TapGestureRecognizer>[];
+  bool _terms = false, _tips = false, _busy = false, _tried = false;
   String? _error;
   // Already signed in (Google, Apple or SMS) and only finishing the profile: no password needed.
   late final bool _signedIn = ref.read(authServiceProvider).isSignedIn;
@@ -308,6 +320,9 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
 
   @override
   void dispose() {
+    for (final t in _taps) {
+      t.dispose();
+    }
     _name.dispose();
     _email.dispose();
     _pass.dispose();
@@ -315,12 +330,19 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   }
 
   Future<void> _create() async {
+    final emailGood = _emailOk.hasMatch(_email.text.trim());
+    final good = _name.text.trim().isNotEmpty && _terms && (_signedIn ? (_email.text.trim().isEmpty || emailGood) : (emailGood && _pass.text.length >= 8));
+    setState(() => _tried = true);
+    if (!good) return;
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
       await ref.read(authServiceProvider).signUp(_name.text.trim(), _email.text.trim(), _pass.text, ref.read(localeProvider).languageCode);
+      try {
+        (await SharedPreferences.getInstance()).setBool('tips_optin', _tips);
+      } catch (_) {}
       await NotificationService.registerToken().catchError((_) {});
       if (mounted) context.go(widget.owner ? '/owner/register' : '/setup');
     } catch (e) {
@@ -335,43 +357,98 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     }
   }
 
+  List<InlineSpan> _agree(String s) {
+    final parts = s.split('**');
+    return [
+      for (var i = 0; i < parts.length; i++)
+        if (parts[i].isNotEmpty)
+          if (i.isOdd)
+            TextSpan(
+              text: parts[i],
+              style: const TextStyle(color: T.pink, fontWeight: FontWeight.w900),
+              recognizer: (TapGestureRecognizer()..onTap = () => context.push(i == 1 ? '/terms' : '/privacy')).also(_taps.add),
+            )
+          else
+            TextSpan(text: parts[i]),
+    ];
+  }
+
+  Widget _check(Key? key, bool v, VoidCallback tap) => GestureDetector(
+        key: key,
+        behavior: HitTestBehavior.opaque,
+        onTap: tap,
+        child: Container(
+          width: 22,
+          height: 22,
+          margin: const EdgeInsets.only(top: 1),
+          decoration: BoxDecoration(color: v ? T.pink : Colors.white, borderRadius: BorderRadius.circular(6), border: Border.all(color: v ? T.pink : const Color(0xFFC9BFC6), width: 1.5)),
+          child: v ? const Icon(Icons.check_rounded, size: 16, color: Colors.white) : null,
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    for (final t in _taps) {
+      t.dispose();
+    }
+    _taps.clear();
     final emailGood = _emailOk.hasMatch(_email.text.trim());
-    final ok = _name.text.trim().isNotEmpty && _terms && (_signedIn || (emailGood && _pass.text.length >= 6));
+    final emailBad = _signedIn ? _email.text.trim().isNotEmpty && !emailGood : !emailGood;
     return Scaffold(
       backgroundColor: T.bg,
-      body: SafeArea(child: ListView(padding: const EdgeInsets.all(24), children: [
-        Row(children: [
-          for (var i = 0; i < 4; i++)
-            Expanded(child: Container(height: 4, margin: EdgeInsets.only(right: i < 3 ? 6 : 0), decoration: BoxDecoration(color: i == 0 ? T.pink : T.dotOff, borderRadius: BorderRadius.circular(2)))),
+      body: SafeArea(
+        child: Column(children: [
+          Expanded(
+            child: ListView(padding: const EdgeInsets.fromLTRB(20, 16, 20, 20), children: [
+              StepBar(step: 1, total: 5, onBack: () => context.canPop() ? context.pop() : context.go('/welcome')),
+              const SizedBox(height: 22),
+              StepLabel('${l.stepOf(1, 5)} · ${l.stepAccount}'),
+              const SizedBox(height: 14),
+              Text(l.createAccount, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, letterSpacing: -.8)),
+              const SizedBox(height: 10),
+              Text(l.suSub, style: const TextStyle(color: T.muted, fontSize: 14, height: 1.4)),
+              const SizedBox(height: 20),
+              if (!_signedIn) ...[const SocialButtons(), OrDivider(l.loginOrEmail)],
+              AuthField(fieldKey: const Key('regName'), label: l.suName, hint: Localizations.localeOf(context).languageCode == 'ja' ? '田中 春人' : 'Haruto Tanaka', controller: _name, onChanged: (_) => setState(() {}), error: _tried && _name.text.trim().isEmpty ? l.errName : null),
+              const SizedBox(height: 14),
+              AuthField(fieldKey: const Key('regEmail'), label: l.suEmail, hint: 'you@email.com', controller: _email, keyboardType: TextInputType.emailAddress, onChanged: (_) => setState(() {}), error: _tried && emailBad ? l.errEmail : null),
+              if (!_signedIn) ...[
+                const SizedBox(height: 14),
+                AuthField(fieldKey: const Key('regPassword'), label: l.suPass, hint: l.suPassHint, controller: _pass, password: true, onChanged: (_) => setState(() {}), error: _tried && _pass.text.length < 8 ? l.errPass : null),
+              ],
+              const SizedBox(height: 18),
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                _check(const Key('regTerms'), _terms, () => setState(() => _terms = !_terms)),
+                const SizedBox(width: 12),
+                Expanded(child: Text.rich(TextSpan(children: _agree(l.suAgree)), style: const TextStyle(fontSize: 14, height: 1.4, color: T.ink))),
+              ]),
+              if (_tried && !_terms) Padding(padding: const EdgeInsets.only(top: 6, left: 34), child: Text(l.errTerms, key: const Key('termsError'), style: const TextStyle(color: T.error, fontSize: 12, fontWeight: FontWeight.w600))),
+              const SizedBox(height: 12),
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                _check(const Key('regTips'), _tips, () => setState(() => _tips = !_tips)),
+                const SizedBox(width: 12),
+                Expanded(child: Text(l.suTips, style: const TextStyle(fontSize: 14, height: 1.4, color: T.ink))),
+              ]),
+              if (_error != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(_error!, key: const Key('regError'), style: const TextStyle(color: T.error, fontSize: 13, fontWeight: FontWeight.w600))),
+            ]),
+          ),
+          AuthBottom(
+            buttonKey: const Key('regCreate'),
+            label: l.createAccount,
+            busy: _busy,
+            onTap: _create,
+            below: AuthSwitchLine(linkKey: const Key('regHaveAccount'), text: l.wlHave, link: l.wlLogin, onTap: () => context.go('/signin')),
+          ),
         ]),
-        const SizedBox(height: 10),
-        Text('${l.stepOf(1, 4)} · ${l.stepAccount}', style: const TextStyle(fontSize: 11, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: 1)),
-        const SizedBox(height: 14),
-        Text(l.createAccount, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900, letterSpacing: -.8)),
-        const SizedBox(height: 16),
-        if (!_signedIn) ...[const SocialButtons(), OrDivider(l.signUpOr)],
-        TextField(key: const Key('regName'), controller: _name, onChanged: (_) => setState(() {}), decoration: InputDecoration(labelText: l.nameLabel, border: const OutlineInputBorder())),
-        const SizedBox(height: 16),
-        TextField(
-          key: const Key('regEmail'),
-          controller: _email,
-          keyboardType: TextInputType.emailAddress,
-          onChanged: (_) => setState(() {}),
-          decoration: InputDecoration(labelText: l.emailLabel, border: const OutlineInputBorder(), errorText: !_signedIn && _email.text.isNotEmpty && !emailGood ? l.emailRequired : null),
-        ),
-        if (!_signedIn) ...[
-          const SizedBox(height: 16),
-          TextField(key: const Key('regPassword'), controller: _pass, obscureText: true, onChanged: (_) => setState(() {}), decoration: InputDecoration(labelText: l.passwordLabel, helperText: l.passwordHint, border: const OutlineInputBorder())),
-        ],
-        CheckboxListTile(key: const Key('regTerms'), contentPadding: EdgeInsets.zero, value: _terms, onChanged: (v) => setState(() => _terms = v ?? false), title: Text(l.acceptTerms)),
-        if (_error != null) Text(_error!, key: const Key('regError'), style: const TextStyle(color: Colors.red)),
-        const SizedBox(height: 12),
-        ElevatedButton(key: const Key('regCreate'), onPressed: ok && !_busy ? _create : null, child: Text(l.createAccount)),
-        TextButton(key: const Key('regHaveAccount'), onPressed: () => context.go('/signin'), child: Text(l.haveAccount)),
-      ])),
+      ),
     );
+  }
+}
+
+extension _Also<T> on T {
+  T also(void Function(T) f) {
+    f(this);
+    return this;
   }
 }

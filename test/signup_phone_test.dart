@@ -25,6 +25,13 @@ void main() {
       expect(r('/welcome', signedIn: false, done: false), isNull);
       expect(r('/onboarding', signedIn: false, done: false), isNull);
     });
+    test('terms and privacy can be read while signed out', () {
+      for (final loc in ['/terms', '/privacy']) {
+        expect(r(loc, signedIn: false, done: false), isNull, reason: loc);
+        expect(r(loc, signedIn: false), isNull, reason: loc);
+      }
+      expect(r('/welcome', signedIn: false), isNull);
+    });
     test('after the intro it never shows again: signed-out users go to sign-up', () {
       expect(r('/home', signedIn: false), '/register');
       expect(r('/onboarding', signedIn: false), '/register');
@@ -162,34 +169,47 @@ void main() {
       await t.enterText(find.byKey(const Key('regName')), name);
       await t.enterText(find.byKey(const Key('regEmail')), email);
       await t.enterText(find.byKey(const Key('regPassword')), pass);
-      if (terms) await t.tap(find.byKey(const Key('regTerms')));
+      if (terms) {
+        await t.ensureVisible(find.byKey(const Key('regTerms')));
+        await t.tap(find.byKey(const Key('regTerms')));
+      }
       await t.pump();
     }
 
-    bool enabled(WidgetTester t) => t.widget<ElevatedButton>(find.byKey(const Key('regCreate'))).onPressed != null;
-
-    testWidgets('has no phone field; needs name, a valid email, a 6+ character password and the terms', (t) async {
-      await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/home', '/signin']);
-      expect(find.text('Phone number'), findsNothing);
+    testWidgets('has no phone field; needs name, a valid email, an 8+ character password and the terms', (t) async {
+      await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/home', '/setup', '/signin']);
+      expect(find.text('Mobile phone number'), findsNothing);
       expect(find.textContaining('+81'), findsNothing);
-      expect(enabled(t), false);
+      expect(find.text('STEP 1 OF 5 · ACCOUNT'), findsOneWidget);
+      Future<void> tryCreate() async {
+        await t.ensureVisible(find.byKey(const Key('regCreate')));
+        await t.tap(find.byKey(const Key('regCreate')));
+        await t.pump();
+      }
+
+      await tryCreate();
+      expect(find.text('Enter your name'), findsOneWidget);
+      expect(find.text('Enter a valid email address'), findsOneWidget);
+      expect(find.text('Use at least 8 characters'), findsOneWidget);
+      expect(find.byKey(const Key('termsError')), findsOneWidget);
       await fill(t, terms: false);
-      expect(enabled(t), false, reason: 'terms not accepted');
+      await tryCreate();
+      expect(find.byKey(const Key('termsError')), findsOneWidget, reason: 'terms not accepted');
+      expect(auth.signUps, isEmpty);
+      await t.ensureVisible(find.byKey(const Key('regTerms')));
       await t.tap(find.byKey(const Key('regTerms')));
-      await t.pump();
-      expect(enabled(t), true);
-      await t.enterText(find.byKey(const Key('regPassword')), '12345');
-      await t.pump();
-      expect(enabled(t), false, reason: 'password too short');
+      await t.enterText(find.byKey(const Key('regPassword')), '1234567');
+      await tryCreate();
+      expect(find.text('Use at least 8 characters'), findsOneWidget, reason: 'password too short');
       await t.enterText(find.byKey(const Key('regPassword')), 'secret12');
       await t.enterText(find.byKey(const Key('regEmail')), 'not-an-email');
-      await t.pump();
-      expect(enabled(t), false, reason: 'bad email');
-      expect(find.text('Enter a valid email'), findsOneWidget);
+      await tryCreate();
+      expect(find.text('Enter a valid email address'), findsOneWidget, reason: 'bad email');
       await t.enterText(find.byKey(const Key('regEmail')), 'h@x.com');
       await t.enterText(find.byKey(const Key('regName')), '  ');
-      await t.pump();
-      expect(enabled(t), false, reason: 'no name');
+      await tryCreate();
+      expect(find.text('Enter your name'), findsOneWidget, reason: 'no name');
+      expect(auth.signUps, isEmpty);
     });
 
     testWidgets('creates the account with name, email, password and the app language', (t) async {
@@ -217,6 +237,7 @@ void main() {
         ..failWith = 'ALREADY_REGISTERED';
       await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/home']);
       await t.enterText(find.byKey(const Key('regName')), 'Ken');
+      await t.ensureVisible(find.byKey(const Key('regTerms')));
       await t.tap(find.byKey(const Key('regTerms')));
       await t.pump();
       await t.tap(find.byKey(const Key('regCreate')));
@@ -240,9 +261,9 @@ void main() {
       expect(find.byKey(const Key('regPassword')), findsNothing);
       expect(find.byKey(const Key('googleBtn')), findsNothing);
       await t.enterText(find.byKey(const Key('regName')), 'Ken');
+      await t.ensureVisible(find.byKey(const Key('regTerms')));
       await t.tap(find.byKey(const Key('regTerms')));
       await t.pump();
-      expect(enabled(t), true);
       await t.tap(find.byKey(const Key('regCreate')));
       await t.pumpAndSettle();
       expect(auth.signUps.single.sublist(0, 3), ['Ken', '', '']);

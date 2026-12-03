@@ -139,11 +139,11 @@ void main() {
     testWidgets('after the SMS login the phone is confirmed without a second code', (t) async {
       final auth = FakeAuth();
       await pumpRouted(t, const SignInPage(), overrides: [authServiceProvider.overrideWithValue(auth)], extraRoutes: ['/home']);
-      await t.enterText(find.byKey(const Key('signInPhone')), '09012345678');
-      await t.tap(find.widgetWithText(ElevatedButton, 'Send code'));
+      await t.enterText(find.byKey(const Key('loginEmail')), '09012345678');
+      await t.tap(find.byKey(const Key('loginEmailBtn')));
       await t.pumpAndSettle();
       await t.enterText(find.byKey(const Key('signInCode')), '123456');
-      await t.tap(find.widgetWithText(ElevatedButton, 'Verify'));
+      await t.tap(find.byKey(const Key('loginEmailBtn')));
       await t.pumpAndSettle();
       expect(auth.deviceConfirms, 1);
       expect(find.text('AT /home'), findsOneWidget);

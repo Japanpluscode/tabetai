@@ -1592,7 +1592,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tastesTitle => '好きな食べ物は？';
 
   @override
-  String get tastesSub => 'いくつか選んでください。優先して表示します。';
+  String get tastesSub => 'いくつか選ぶと、そのお店を先に表示します。あとで変更できます。';
 
   @override
   String continueN(int n) {
@@ -1600,10 +1600,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get locTitle2 => 'どのあたりで外食しますか？';
+  String get locTitle2 => 'どこで食べますか？';
 
   @override
-  String get locSub => '近くのお店を表示するために使います。';
+  String get locSub => '現在地をもとに、近くのお店と割引を表示します。';
 
   @override
   String get locUse => '現在地を使う';
@@ -1617,10 +1617,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get alertsTitle => 'お知らせを受け取る';
+  String get alertsTitle => '割引を見逃さない';
 
   @override
-  String get alertsSub => '受け取る通知を選んでください。';
+  String get alertsSub => '気になる情報をプッシュ通知とアプリ内メッセージでお届けします。';
 
   @override
   String get alertsOn => '通知をオンにする';
@@ -1632,19 +1632,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get how1 => 'お店のQRをスキャン';
 
   @override
-  String get how1b => 'テーブルやレジのTabetai QRコードを探します。';
+  String get how1b => 'テーブルでTabetaiのコードをスキャン。お店にいる方だけが割引を使えます。';
 
   @override
   String get how2 => 'レシートを撮影';
 
   @override
-  String get how2b => 'その場で撮影。合計は自動で読み取ります。';
+  String get how2b => 'その場でお会計を撮影（ギャラリーの写真は不可）。合計を読み取るので、内容を確認してください。';
 
   @override
   String get how3 => 'お得に支払い、スタンプを貯める';
 
   @override
-  String get how3b => '画面をレジで見せます。4スタンプで25%クーポン。';
+  String get how3b => '割引はすぐに適用。同じお店で4スタンプ貯めると25%クーポン、節約額でバッジも解除されます。';
 
   @override
   String welcomeToast(String name) {
@@ -2703,4 +2703,181 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get fltFilter => '絞り込み';
+
+  @override
+  String get loginTitle => 'おかえりなさい';
+
+  @override
+  String get loginSub => 'ログインしてスタンプ、クーポン、節約額を確認しましょう。';
+
+  @override
+  String get loginOrEmail => 'またはメールで';
+
+  @override
+  String get loginIdLabel => 'メールアドレスまたは電話番号';
+
+  @override
+  String get loginIdHint => 'you@email.com または 090 1234 5678';
+
+  @override
+  String get loginPassHint => 'パスワード';
+
+  @override
+  String get pwShow => '表示';
+
+  @override
+  String get pwHide => '非表示';
+
+  @override
+  String get loginNew => 'Tabetaiは初めてですか？';
+
+  @override
+  String get loginCreate => 'アカウントを作成';
+
+  @override
+  String get errLoginId => '有効なメールアドレスまたは携帯電話番号を入力してください';
+
+  @override
+  String get errLoginPass => 'パスワードを入力してください';
+
+  @override
+  String get socGoogle => 'Google';
+
+  @override
+  String get socApple => 'Apple';
+
+  @override
+  String get suSub => '1分で完了。最初のお店からお得に始めましょう。';
+
+  @override
+  String get suName => 'お名前';
+
+  @override
+  String get suEmail => 'メールアドレス';
+
+  @override
+  String get suPass => 'パスワード';
+
+  @override
+  String get suPassHint => '8文字以上';
+
+  @override
+  String get errName => 'お名前を入力してください';
+
+  @override
+  String get errEmail => '有効なメールアドレスを入力してください';
+
+  @override
+  String get errPass => '8文字以上で入力してください';
+
+  @override
+  String get errTerms => '利用規約とプライバシーポリシーに同意してください';
+
+  @override
+  String get suAgree => '**利用規約**に同意し、**プライバシーポリシー**を読みました';
+
+  @override
+  String get suTips => '割引のヒントやお得情報を受け取る（任意）';
+
+  @override
+  String get locGps => 'GPS';
+
+  @override
+  String get locOr => 'または市区町村・都道府県を検索';
+
+  @override
+  String get locSearchEg => '例：秋田、京都、北海道';
+
+  @override
+  String get alDiscSub => '気になるお店が今日割引のとき';
+
+  @override
+  String get alCouponSub => 'クーポンが使えるとき、または期限が近いとき';
+
+  @override
+  String get alRate => '来店を評価';
+
+  @override
+  String get alRateSub => '来店後にお知らせし、評価を正直に保ちます';
+
+  @override
+  String get alNote => 'いつでも設定から変更できます。';
+
+  @override
+  String get legalTermsTitle => '利用規約';
+
+  @override
+  String get legalPrivacyTitle => 'プライバシーポリシー';
+
+  @override
+  String get legalUpdated => '最終更新日：2026年11月1日';
+
+  @override
+  String get tu1h => 'Tabetaiのご利用';
+
+  @override
+  String get tu1b =>
+      'スタンプ、クーポン、バッジを集めるにはアカウントが必要です。ログイン情報は他人に教えず、正確な情報をご登録ください。';
+
+  @override
+  String get tu2h => '割引とスタンプ';
+
+  @override
+  String get tu2b =>
+      '割引は、お店のQRコードをスキャンし、ライブカメラでお会計を撮影した後にのみ適用されます。実際の来店ごとにスタンプが1つ貯まります。同じお店で4スタンプ貯めると、30日間有効の25%クーポンがもらえます。';
+
+  @override
+  String get tu3h => '公正な利用';
+
+  @override
+  String get tu3b =>
+      '偽の会計書、加工した写真、コピーしたコードは禁止です。確認の結果、割引の取り消しやアカウントの停止を行うことがあります。';
+
+  @override
+  String get tu4h => '金額の訂正';
+
+  @override
+  String get tu4b => '金額が違う場合は、レシートをもとにお店へ修正を依頼してください。確認が必要なレシートは分かりやすく表示されます。';
+
+  @override
+  String get tu5h => '評価';
+
+  @override
+  String get tu5b => '本物のレシートがあるお客様のみ、来店ごとに1回、14日以内にお店を評価できます。';
+
+  @override
+  String get tu6h => 'アカウントの削除';
+
+  @override
+  String get tu6b => 'アカウントは設定からいつでも削除できます。スタンプ、クーポン、バッジはすべて削除されます。';
+
+  @override
+  String get pp1h => '収集する情報';
+
+  @override
+  String get pp1b => 'お名前とメールアドレス、送信した来店とお会計、評価、そして許可した場合は位置情報です。';
+
+  @override
+  String get pp2h => '利用目的';
+
+  @override
+  String get pp2b => '割引の適用、スタンプの集計、近くのお店の表示、オンにした通知の送信のために使います。';
+
+  @override
+  String get pp3h => 'お店に見える情報';
+
+  @override
+  String get pp3b => 'お店には、お名前（名）と、そのお店への来店の詳細のみが表示されます。それ以外は表示されません。';
+
+  @override
+  String get pp4h => '位置情報';
+
+  @override
+  String get pp4b => '近くのお店の表示にのみ使います。いつでもオフにできます。';
+
+  @override
+  String get pp5h => 'お客様の選択';
+
+  @override
+  String get pp5b => '通知の変更、データの削除、アカウントの停止は設定から行えます。';
 }

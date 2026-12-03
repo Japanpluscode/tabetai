@@ -52,3 +52,12 @@ String nearestCity(double lat, double lng) {
   });
   return best;
 }
+
+/// Prefecture of each known city (shown under the city name when choosing one).
+const cityPrefecture = <String, String>{
+  'Tokyo': 'Tokyo', 'Osaka': 'Osaka', 'Kyoto': 'Kyoto', 'Yokohama': 'Kanagawa', 'Nagoya': 'Aichi',
+  'Sapporo': 'Hokkaido', 'Fukuoka': 'Fukuoka', 'Kobe': 'Hyogo', 'Sendai': 'Miyagi', 'Akita': 'Akita',
+  'Hiroshima': 'Hiroshima', 'Naha': 'Okinawa', 'Saitama': 'Saitama', 'Chiba': 'Chiba', 'Kawasaki': 'Kanagawa',
+  'Nara': 'Nara', 'Kanazawa': 'Ishikawa', 'Niigata': 'Niigata', 'Shizuoka': 'Shizuoka', 'Okayama': 'Okayama',
+  'Kumamoto': 'Kumamoto', 'Kagoshima': 'Kagoshima', 'Matsuyama': 'Ehime', 'Nagano': 'Nagano', 'Takamatsu': 'Kagawa',
+};

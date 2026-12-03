@@ -20,7 +20,7 @@
 - [ ] Logo (app icon + splash) and your images.
 - [ ] Final subscription prices and store accounts (Google Play, Apple). Create the two subscription products and tell me their IDs (now placeholders `tabetai_monthly`, `tabetai_yearly`).
 - [ ] Store credentials so I can finish receipt checking: Apple (App Store Server API key + issuer + key ID) and Google (service account with Play access). Until then `verifyPurchase` refuses everything (`NOT_CONFIGURED`), so nobody can subscribe.
-- [ ] Terms, Privacy and FAQ final text (JA + EN); the Privacy Policy must mention that bill photos are stored on Google servers in the US; legal entity name and address (特定商取引法 page). Pages show a placeholder now.
+- [ ] Terms, Privacy and FAQ final text (JA + EN); the Privacy Policy must mention that bill photos are stored on Google servers in the US; legal entity name and address (特定商取引法 page). Pages show short draft text now (dated November 1, 2026): replace it with the final text.
 - [ ] Support email.
 - [ ] iOS App Store URL for the update screen (`K.iosStoreUrl` in `lib/core/constants.dart`).
 - [ ] Firebase Remote Config: add string `minVersion` (e.g. `1.0.0`). Raise it to force an update.
