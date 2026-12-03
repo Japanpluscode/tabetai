@@ -896,5 +896,31 @@
         "type": "int"
       }
     }
-  }
+  },
+  "scanNoBill": "レシートがありません",
+  "billNoBillBtn": "レシートなし",
+  "nbTitle2": "レシートがなくても大丈夫",
+  "nbSub1": "スタッフに合計金額を聞いて入力してください。お店が確認するまでこの来店は",
+  "nbSub2": "要確認",
+  "nbSub3": "になります。",
+  "nbConfirm": "日付と金額が正しいことを確認しました。お店が確認する場合があることを理解しています。",
+  "cashPaid": "新しい金額をお支払いください",
+  "cashApplied": "{pct}%割引適用済み · 新しい金額をお支払いください",
+  "@cashApplied": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "cashDate": "日付",
+  "cashPay": "お支払い",
+  "cashSave": "割引額",
+  "cashReceipt": "レシート番号",
+  "cashAi": "AIがレシートを確認",
+  "cashNoBill": "レシートなし",
+  "cashVerified": "確認済み",
+  "cashReview": "要確認",
+  "cashValid": "有効時間",
+  "cashNote": "店員が画面を確認してから閉じてください"
 }

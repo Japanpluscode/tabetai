@@ -2350,4 +2350,63 @@ class AppLocalizationsJa extends AppLocalizations {
   String confirmApply(int pct) {
     return '確認して$pct%割引を適用';
   }
+
+  @override
+  String get scanNoBill => 'レシートがありません';
+
+  @override
+  String get billNoBillBtn => 'レシートなし';
+
+  @override
+  String get nbTitle2 => 'レシートがなくても大丈夫';
+
+  @override
+  String get nbSub1 => 'スタッフに合計金額を聞いて入力してください。お店が確認するまでこの来店は';
+
+  @override
+  String get nbSub2 => '要確認';
+
+  @override
+  String get nbSub3 => 'になります。';
+
+  @override
+  String get nbConfirm => '日付と金額が正しいことを確認しました。お店が確認する場合があることを理解しています。';
+
+  @override
+  String get cashPaid => '新しい金額をお支払いください';
+
+  @override
+  String cashApplied(int pct) {
+    return '$pct%割引適用済み · 新しい金額をお支払いください';
+  }
+
+  @override
+  String get cashDate => '日付';
+
+  @override
+  String get cashPay => 'お支払い';
+
+  @override
+  String get cashSave => '割引額';
+
+  @override
+  String get cashReceipt => 'レシート番号';
+
+  @override
+  String get cashAi => 'AIがレシートを確認';
+
+  @override
+  String get cashNoBill => 'レシートなし';
+
+  @override
+  String get cashVerified => '確認済み';
+
+  @override
+  String get cashReview => '要確認';
+
+  @override
+  String get cashValid => '有効時間';
+
+  @override
+  String get cashNote => '店員が画面を確認してから閉じてください';
 }

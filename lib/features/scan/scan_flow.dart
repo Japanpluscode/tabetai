@@ -16,7 +16,7 @@ import '../../services/paywall_service.dart';
 import '../../services/providers.dart';
 import 'cashier_page.dart';
 
-enum _Step { precheck, qr, found, bill, amount, reading, belowMin }
+enum _Step { precheck, qr, found, bill, amount, noBill, reading, belowMin }
 
 /// Full-screen scan flow. Blueprint 3.1 (pre-check), 3.3 (QR), 3.4 (bill), 3.5 (result).
 /// The camera for QR only opens after the server confirms every pre-check.
@@ -46,6 +46,8 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
   final _amount = TextEditingController();
   bool _busy = false;
   bool _handled = false;
+  bool _noBill = false;
+  bool _agreed = false;
   // pre-check progress: 0 location, 1 day, 2 restaurant
   int _progress = 0;
   List<Restaurant> _choices = const [];
@@ -233,8 +235,12 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
   // ---- Amount + submit ----
   Future<void> _confirm() async {
     final amount = int.tryParse(_amount.text.replaceAll(RegExp(r'[^0-9]'), ''));
-    if (amount == null || amount <= 0 || _photo == null || _visit == null)
+    if (amount == null ||
+        amount <= 0 ||
+        (_photo == null && !_noBill) ||
+        _visit == null) {
       return;
+    }
     setState(() {
       _busy = true;
       _error = null;
@@ -243,7 +249,7 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
     try {
       final res = await ref
           .read(scanServiceProvider)
-          .submitBill(_visit!.visitId, _photo!, amount);
+          .submitBill(_visit!.visitId, _photo, amount, noBill: _noBill);
       if (!mounted) return;
       context.pushReplacement('/cashier',
           extra: CashierArgs(
@@ -251,7 +257,8 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
               result: res,
               restaurantName:
                   _rest?.name(ref.read(localeProvider).languageCode) ?? '',
-              percent: _visit!.percent));
+              percent: _visit!.percent,
+              noBill: _noBill));
     } catch (e) {
       if (e is AppError && e.code == 'BELOW_MINIMUM') {
         // The server read the bill (AI) and it is under the restaurant's minimum.
@@ -264,7 +271,8 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
         });
         return;
       }
-      if (mounted) setState(() => _step = _Step.amount);
+      if (mounted)
+        setState(() => _step = _noBill ? _Step.noBill : _Step.amount);
       _fail(e);
     }
   }
@@ -307,6 +315,11 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
       switch (_step) {
         case _Step.bill:
           setState(() => _step = _Step.found);
+        case _Step.noBill:
+          setState(() {
+            _noBill = false;
+            _step = _Step.found;
+          });
         case _Step.amount:
           setState(() {
             _photo = null;
@@ -379,6 +392,7 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
                 _Step.found => _buildFound(l),
                 _Step.bill => _buildBill(l),
                 _Step.amount => _buildAmount(l),
+                _Step.noBill => _buildNoBill(l),
                 _Step.reading => _buildReading(l),
                 _Step.belowMin => _buildBelowMin(l),
               },
@@ -681,7 +695,12 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
           height: 56,
           child: ElevatedButton(
             key: const Key('takeBillPhoto'),
-            onPressed: _busy ? null : _openBillCamera,
+            onPressed: _busy
+                ? null
+                : () {
+                    _noBill = false;
+                    _openBillCamera();
+                  },
             style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(18)),
@@ -696,6 +715,26 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
                 : Text(l.scanTakeBill,
                     style: const TextStyle(
                         fontWeight: FontWeight.w800, fontSize: 16)),
+          ),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+        child: SizedBox(
+          width: double.infinity,
+          height: 52,
+          child: ElevatedButton(
+            key: const Key('noBillBtn'),
+            onPressed: _busy ? null : _goNoBill,
+            style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: T.ink,
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16))),
+            child: Text(l.scanNoBill,
+                style:
+                    const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
           ),
         ),
       ),
@@ -782,23 +821,45 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
         ),
       ),
       if (_photo == null)
-        Center(
-          child: GestureDetector(
-            key: const Key('shutter'),
-            onTap: _take,
-            child: Container(
-              width: 76,
-              height: 76,
-              padding: const EdgeInsets.all(4),
-              decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: T.pink, width: 4)),
+        Stack(alignment: Alignment.center, children: [
+          Center(
+            child: GestureDetector(
+              key: const Key('shutter'),
+              onTap: _take,
               child: Container(
-                  decoration: const BoxDecoration(
-                      color: Colors.white, shape: BoxShape.circle)),
+                width: 76,
+                height: 76,
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: T.pink, width: 4)),
+                child: Container(
+                    decoration: const BoxDecoration(
+                        color: Colors.white, shape: BoxShape.circle)),
+              ),
             ),
           ),
-        )
+          Positioned(
+            right: 24,
+            child: InkWell(
+              key: const Key('noBillPill'),
+              onTap: _goNoBill,
+              borderRadius: BorderRadius.circular(20),
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+                decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: .15),
+                    borderRadius: BorderRadius.circular(20)),
+                child: Text(l.billNoBillBtn,
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 14)),
+              ),
+            ),
+          ),
+        ])
       else
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -1073,6 +1134,160 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
           child: ElevatedButton(
             key: const Key('confirmBill'),
             onPressed: amount > 0 && !_busy ? _confirm : null,
+            style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18))),
+            child: Text(l.confirmApply(pct),
+                style:
+                    const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+          ),
+        ),
+      ),
+    ]);
+  }
+
+  void _goNoBill() => setState(() {
+        _noBill = true;
+        _agreed = false;
+        _amount.clear();
+        _step = _Step.noBill;
+      });
+
+  Widget _buildNoBill(AppLocalizations l) {
+    final amount =
+        int.tryParse(_amount.text.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
+    final pct = _visit?.percent ?? 0;
+    final today = jstNow();
+    final date =
+        '${today.month.toString().padLeft(2, '0')}/${today.day.toString().padLeft(2, '0')}/${today.year}';
+    Widget label(String t) => Text(t,
+        style: const TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w800,
+            color: T.muted,
+            letterSpacing: 1));
+    return Column(children: [
+      Expanded(
+        child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 0, 4, 6),
+                child: Text(l.nbTitle2,
+                    style: const TextStyle(
+                        fontSize: 26,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: -.5)),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 0, 4, 14),
+                child: Text.rich(TextSpan(
+                    style: const TextStyle(
+                        fontSize: 13, color: T.muted, height: 1.4),
+                    children: [
+                      TextSpan(text: l.nbSub1),
+                      TextSpan(
+                          text: l.nbSub2,
+                          style: const TextStyle(fontWeight: FontWeight.w800)),
+                      TextSpan(text: l.nbSub3),
+                    ])),
+              ),
+              Container(
+                padding: const EdgeInsets.all(18),
+                margin: const EdgeInsets.only(bottom: 12),
+                decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20)),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      label(l.chkTotal),
+                      const SizedBox(height: 6),
+                      Row(children: [
+                        const Text('¥ ',
+                            style: TextStyle(
+                                fontSize: 34, fontWeight: FontWeight.w900)),
+                        Expanded(
+                          child: TextField(
+                            key: const Key('noBillAmount'),
+                            controller: _amount,
+                            keyboardType: TextInputType.number,
+                            onChanged: (_) => setState(() {}),
+                            decoration: const InputDecoration(
+                                hintText: '0',
+                                border: InputBorder.none,
+                                isCollapsed: true,
+                                filled: false),
+                            style: const TextStyle(
+                                fontSize: 44,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: -1),
+                          ),
+                        ),
+                      ]),
+                    ]),
+              ),
+              Container(
+                padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+                margin: const EdgeInsets.only(bottom: 12),
+                decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20)),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      label(l.chkDate),
+                      const SizedBox(height: 4),
+                      Row(children: [
+                        Expanded(
+                            child: Text(date,
+                                style: const TextStyle(
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.w900))),
+                        const Icon(Icons.calendar_today_outlined, size: 22),
+                      ]),
+                    ]),
+              ),
+              InkWell(
+                key: const Key('noBillAgree'),
+                onTap: () => setState(() => _agreed = !_agreed),
+                borderRadius: BorderRadius.circular(20),
+                child: Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20)),
+                  child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                            _agreed
+                                ? Icons.check_box
+                                : Icons.check_box_outline_blank,
+                            color: _agreed ? T.pink : T.ink,
+                            size: 26),
+                        const SizedBox(width: 12),
+                        Expanded(
+                            child: Text(l.nbConfirm,
+                                style: const TextStyle(
+                                    fontSize: 14, height: 1.4))),
+                      ]),
+                ),
+              ),
+              if (_error != null)
+                Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Text(_error!, style: const TextStyle(color: T.red))),
+            ]),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+        child: SizedBox(
+          width: double.infinity,
+          height: 56,
+          child: ElevatedButton(
+            key: const Key('confirmNoBill'),
+            onPressed: amount > 0 && _agreed && !_busy ? _confirm : null,
             style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(18))),

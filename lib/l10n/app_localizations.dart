@@ -4585,6 +4585,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm and apply {pct}% discount'**
   String confirmApply(int pct);
+
+  /// No description provided for @scanNoBill.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t have a bill'**
+  String get scanNoBill;
+
+  /// No description provided for @billNoBillBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'No bill'**
+  String get billNoBillBtn;
+
+  /// No description provided for @nbTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'No bill? That\'s fine'**
+  String get nbTitle2;
+
+  /// No description provided for @nbSub1.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the staff for the total and type it here. This visit will be marked '**
+  String get nbSub1;
+
+  /// No description provided for @nbSub2.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs review'**
+  String get nbSub2;
+
+  /// No description provided for @nbSub3.
+  ///
+  /// In en, this message translates to:
+  /// **' until the restaurant checks it.'**
+  String get nbSub3;
+
+  /// No description provided for @nbConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm that the date and amount are correct. I understand the restaurant may check them.'**
+  String get nbConfirm;
+
+  /// No description provided for @cashPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'pay the new amount'**
+  String get cashPaid;
+
+  /// No description provided for @cashApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% discount applied · pay the new amount'**
+  String cashApplied(int pct);
+
+  /// No description provided for @cashDate.
+  ///
+  /// In en, this message translates to:
+  /// **'DATE'**
+  String get cashDate;
+
+  /// No description provided for @cashPay.
+  ///
+  /// In en, this message translates to:
+  /// **'PAY'**
+  String get cashPay;
+
+  /// No description provided for @cashSave.
+  ///
+  /// In en, this message translates to:
+  /// **'you save'**
+  String get cashSave;
+
+  /// No description provided for @cashReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get cashReceipt;
+
+  /// No description provided for @cashAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill read by AI'**
+  String get cashAi;
+
+  /// No description provided for @cashNoBill.
+  ///
+  /// In en, this message translates to:
+  /// **'No bill provided'**
+  String get cashNoBill;
+
+  /// No description provided for @cashVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get cashVerified;
+
+  /// No description provided for @cashReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs review'**
+  String get cashReview;
+
+  /// No description provided for @cashValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid for'**
+  String get cashValid;
+
+  /// No description provided for @cashNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Close only after the cashier has seen this screen'**
+  String get cashNote;
 }
 
 class _AppLocalizationsDelegate

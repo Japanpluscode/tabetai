@@ -996,5 +996,31 @@
         "type": "int"
       }
     }
-  }
+  },
+  "scanNoBill": "I don't have a bill",
+  "billNoBillBtn": "No bill",
+  "nbTitle2": "No bill? That's fine",
+  "nbSub1": "Ask the staff for the total and type it here. This visit will be marked ",
+  "nbSub2": "Needs review",
+  "nbSub3": " until the restaurant checks it.",
+  "nbConfirm": "I confirm that the date and amount are correct. I understand the restaurant may check them.",
+  "cashPaid": "pay the new amount",
+  "cashApplied": "{pct}% discount applied · pay the new amount",
+  "@cashApplied": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "cashDate": "DATE",
+  "cashPay": "PAY",
+  "cashSave": "you save",
+  "cashReceipt": "Receipt",
+  "cashAi": "Bill read by AI",
+  "cashNoBill": "No bill provided",
+  "cashVerified": "Verified",
+  "cashReview": "Needs review",
+  "cashValid": "Valid for",
+  "cashNote": "Close only after the cashier has seen this screen"
 }

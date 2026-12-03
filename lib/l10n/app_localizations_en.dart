@@ -2482,4 +2482,65 @@ class AppLocalizationsEn extends AppLocalizations {
   String confirmApply(int pct) {
     return 'Confirm and apply $pct% discount';
   }
+
+  @override
+  String get scanNoBill => 'I don\'t have a bill';
+
+  @override
+  String get billNoBillBtn => 'No bill';
+
+  @override
+  String get nbTitle2 => 'No bill? That\'s fine';
+
+  @override
+  String get nbSub1 =>
+      'Ask the staff for the total and type it here. This visit will be marked ';
+
+  @override
+  String get nbSub2 => 'Needs review';
+
+  @override
+  String get nbSub3 => ' until the restaurant checks it.';
+
+  @override
+  String get nbConfirm =>
+      'I confirm that the date and amount are correct. I understand the restaurant may check them.';
+
+  @override
+  String get cashPaid => 'pay the new amount';
+
+  @override
+  String cashApplied(int pct) {
+    return '$pct% discount applied · pay the new amount';
+  }
+
+  @override
+  String get cashDate => 'DATE';
+
+  @override
+  String get cashPay => 'PAY';
+
+  @override
+  String get cashSave => 'you save';
+
+  @override
+  String get cashReceipt => 'Receipt';
+
+  @override
+  String get cashAi => 'Bill read by AI';
+
+  @override
+  String get cashNoBill => 'No bill provided';
+
+  @override
+  String get cashVerified => 'Verified';
+
+  @override
+  String get cashReview => 'Needs review';
+
+  @override
+  String get cashValid => 'Valid for';
+
+  @override
+  String get cashNote => 'Close only after the cashier has seen this screen';
 }

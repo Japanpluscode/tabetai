@@ -54,10 +54,12 @@ class ScanService {
   /// Throws AppError('BELOW_MINIMUM', {billTotal, minPurchase}) when the server's bill reading is
   /// under the restaurant minimum. The visit is not consumed and no stamp is added.
   /// Step 3: upload the live bill photo, then ask the server to read and apply it.
-  Future<BillResult> submitBill(String visitId, File photo, int amount) async {
+  Future<BillResult> submitBill(String visitId, File? photo, int amount, {bool noBill = false}) async {
     final path = 'visits/$visitId/bill.jpg';
-    await FirebaseStorage.instance.ref(path).putFile(photo, SettableMetadata(contentType: 'image/jpeg'));
-    return _call('submitBill', {'visitId': visitId, 'amount': amount, 'billPath': path}, (m) => BillResult(
+    if (!noBill && photo != null) {
+      await FirebaseStorage.instance.ref(path).putFile(photo, SettableMetadata(contentType: 'image/jpeg'));
+    }
+    return _call('submitBill', {'visitId': visitId, 'amount': amount, 'billPath': noBill ? '' : path, 'noBill': noBill}, (m) => BillResult(
           (m['billTotal'] as num).toInt(),
           (m['discountAmount'] as num).toInt(),
           (m['payable'] as num).toInt(),

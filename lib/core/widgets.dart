@@ -99,12 +99,12 @@ class _HoldToCloseState extends State<HoldToClose> with SingleTickerProviderStat
         child: AnimatedBuilder(
           animation: _c,
           builder: (_, __) => Container(
-            height: 56,
-            decoration: BoxDecoration(color: T.ink.withOpacity(.08), borderRadius: BorderRadius.circular(16)),
+            height: 58,
+            decoration: BoxDecoration(color: Colors.white.withValues(alpha: .12), borderRadius: BorderRadius.circular(18), border: Border.all(color: Colors.white.withValues(alpha: .4))),
             clipBehavior: Clip.antiAlias,
             child: Stack(children: [
-              FractionallySizedBox(widthFactor: _c.value, child: Container(color: T.orange.withOpacity(.35))),
-              Center(child: Text(widget.label, style: const TextStyle(fontWeight: FontWeight.w700))),
+              FractionallySizedBox(widthFactor: _c.value, child: Container(color: Colors.white.withValues(alpha: .3))),
+              Center(child: Text(widget.label, style: const TextStyle(fontWeight: FontWeight.w800, color: Colors.white, fontSize: 16))),
             ]),
           ),
         ),

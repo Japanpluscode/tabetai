@@ -172,7 +172,7 @@ export async function cancelStartedVisit(deps: Deps, uid: string, visitId: strin
   return { ok: true };
 }
 
-export interface BillInput { visitId: string; amount: number; billPath: string }
+export interface BillInput { visitId: string; amount: number; billPath: string; noBill?: boolean }
 
 export async function submitBill(deps: Deps, uid: string, i: BillInput) {
   const { db } = deps;
@@ -185,57 +185,64 @@ export async function submitBill(deps: Deps, uid: string, i: BillInput) {
   // Safe retry: an already approved visit returns its stored result.
   if (v.status === 'approved' || v.status === 'edited' || v.status === 'held') return resultOf(deps, i.visitId, v);
   if (v.status !== 'started' || (v.expiresAt as Timestamp).toDate() <= now) throw new AppError('VISIT_EXPIRED');
-  if (i.billPath !== `visits/${i.visitId}/bill.jpg`) throw new AppError('INVALID_ARGUMENT');
+  const noBill = i.noBill === true; // customer has no bill: typed total, marked "needs review", no photo
+  if (!noBill && i.billPath !== `visits/${i.visitId}/bill.jpg`) throw new AppError('INVALID_ARGUMENT');
   if (!Number.isInteger(i.amount) || i.amount < LIMITS.minBill) throw new AppError('AMOUNT_INVALID');
 
-  let image: Buffer;
-  try {
-    image = await deps.bills.read(i.billPath);
-  } catch {
-    throw new AppError('BILL_INVALID');
-  }
-
-  // Photo must be fresh (EXIF) and never seen before (hash).
   const flags: string[] = [...((v.flags as string[]) ?? [])];
-  const taken = await deps.exif(image);
-  if (taken === null) flags.push('no_exif');
-  else if (Math.abs(now.getTime() - taken.getTime()) > LIMITS.exifMaxAgeMs) {
-    await deps.bills.delete(i.billPath);
-    throw new AppError('BILL_INVALID');
-  }
-  const hash = sha256(image);
-  const dup = await db.doc(`billHashes/${hash}`).get();
-  if (dup.exists) {
-    await deps.bills.delete(i.billPath);
-    await addStrike(deps, uid, 'bill_duplicate');
-    throw new AppError('BILL_DUPLICATE');
-  }
-
-  // Read the bill.
   const retakes = (v.retakes as number) ?? 0;
   let ocrFails = (v.ocrFails as number) ?? 0;
-  const reading = await deps.reader.read(image);
-  const ocrTotal = reading?.total ?? null;
-  if (ocrTotal === null) {
-    ocrFails += 1;
-    if (ocrFails < 2) {
-      await vref.update({ ocrFails });
-      await deps.bills.delete(i.billPath);
-      throw new AppError('BILL_UNREADABLE', { retakesLeft: 2 - ocrFails });
+  let ocrTotal: number | null = null;
+  let hash: string | null = null;
+  if (!noBill) {
+    let image: Buffer;
+    try {
+      image = await deps.bills.read(i.billPath);
+    } catch {
+      throw new AppError('BILL_INVALID');
     }
-    flags.push('ocr_failed', 'manual_amount'); // second failure: typed amount accepted, flagged
-  } else if (Math.abs(i.amount - ocrTotal) / ocrTotal > LIMITS.ocrMismatch) {
-    flags.push('ocr_mismatch');
-  }
+
+    // Photo must be fresh (EXIF) and never seen before (hash).
+    const taken = await deps.exif(image);
+    if (taken === null) flags.push('no_exif');
+    else if (Math.abs(now.getTime() - taken.getTime()) > LIMITS.exifMaxAgeMs) {
+      await deps.bills.delete(i.billPath);
+      throw new AppError('BILL_INVALID');
+    }
+    hash = sha256(image);
+    const dup = await db.doc(`billHashes/${hash}`).get();
+    if (dup.exists) {
+      await deps.bills.delete(i.billPath);
+      await addStrike(deps, uid, 'bill_duplicate');
+      throw new AppError('BILL_DUPLICATE');
+    }
+
+    // Read the bill.
+    const reading = await deps.reader.read(image);
+    ocrTotal = reading?.total ?? null;
+    if (ocrTotal === null) {
+      ocrFails += 1;
+      if (ocrFails < 2) {
+        await vref.update({ ocrFails });
+        await deps.bills.delete(i.billPath);
+        throw new AppError('BILL_UNREADABLE', { retakesLeft: 2 - ocrFails });
+      }
+      flags.push('ocr_failed', 'manual_amount'); // second failure: typed amount accepted, flagged
+    } else if (Math.abs(i.amount - ocrTotal!) / ocrTotal! > LIMITS.ocrMismatch) {
+      flags.push('ocr_mismatch');
+    }
+
+
+  } else flags.push('no_bill');
 
   // Minimum purchase: decided from the server's reading of the photo (typed amount only after 2 retakes).
-  const manual = retakes >= LIMITS.maxRetakes || ocrTotal === null;
+  const manual = noBill || retakes >= LIMITS.maxRetakes || ocrTotal === null;
   const checked = manual ? i.amount : ocrTotal!;
-  if (manual && retakes >= LIMITS.maxRetakes) flags.push('manual_amount');
+  if (!noBill && manual && retakes >= LIMITS.maxRetakes) flags.push('manual_amount');
   const minPurchase = v.minPurchase as number;
   if (checked < minPurchase) {
     await belowMin(deps, uid, i.visitId, retakes + 1);
-    await deps.bills.delete(i.billPath);
+    if (!noBill) await deps.bills.delete(i.billPath);
     throw new AppError('BELOW_MINIMUM', { billTotal: checked, minPurchase, retakesLeft: Math.max(0, LIMITS.maxRetakes - (retakes + 1)) });
   }
 
@@ -248,8 +255,8 @@ export async function submitBill(deps: Deps, uid: string, i: BillInput) {
   const out = await db.runTransaction(async (tx) => {
     const cur = await tx.get(vref);
     if (cur.get('status') !== 'started') throw new AppError('VISIT_EXPIRED');
-    const hashRef = db.doc(`billHashes/${hash}`);
-    if ((await tx.get(hashRef)).exists) throw new AppError('BILL_DUPLICATE');
+    const hashRef = hash ? db.doc(`billHashes/${hash}`) : null;
+    if (hashRef && (await tx.get(hashRef)).exists) throw new AppError('BILL_DUPLICATE');
 
     let stampCount = 0, couponCreated = false, couponExpires: Date | null = null, createdCouponId: string | null = null;
     const month = jstMonthKey(now);
@@ -259,8 +266,8 @@ export async function submitBill(deps: Deps, uid: string, i: BillInput) {
     const couponSnap = couponRef ? await tx.get(couponRef) : null;
     if (couponSnap && couponSnap.get('status') !== 'available') throw new AppError('COUPON_INVALID');
 
-    tx.set(hashRef, { visitId: i.visitId, uid, at: Timestamp.fromDate(now) });
-    tx.update(vref, { status, billTotal: i.amount, ocrTotal, discountAmount, payable, billPath: i.billPath, billHash: hash, flags, approvedAt: Timestamp.fromDate(now), ocrFails });
+    if (hashRef) tx.set(hashRef, { visitId: i.visitId, uid, at: Timestamp.fromDate(now) });
+    tx.update(vref, { status, billTotal: i.amount, ocrTotal, discountAmount, payable, ...(noBill ? { needsReview: true } : { billPath: i.billPath, billHash: hash }), flags, approvedAt: Timestamp.fromDate(now), ocrFails });
     tx.set(vref.collection('audit').doc(), { actor: uid, action: held ? 'held' : 'approved', old: null, new: { billTotal: i.amount }, reason: '', at: Timestamp.fromDate(now) });
 
     if (stampSnap) {

@@ -64,7 +64,7 @@ export async function editVisitAmount(deps: Deps, uid: string, i: { visitId: str
     const parts = await readStampParts(tx, deps, cur.data()!);
     const { discountAmount, payable } = belowMin ? { discountAmount: 0, payable: i.newAmount } : discountFor(i.newAmount, v.percent);
     const removeStamp = belowMin && cur.get('stamped') === true;
-    tx.update(ref, { status: 'edited', billTotal: i.newAmount, discountAmount, payable, ...(removeStamp ? { stamped: false } : {}), editedAt: Timestamp.fromDate(now) });
+    tx.update(ref, { status: 'edited', needsReview: false, billTotal: i.newAmount, discountAmount, payable, ...(removeStamp ? { stamped: false } : {}), editedAt: Timestamp.fromDate(now) });
     tx.set(ref.collection('audit').doc(), { actor: uid, action: 'edit', old: { billTotal: v.billTotal, discountAmount: v.discountAmount }, new: { billTotal: i.newAmount, discountAmount }, reason, at: Timestamp.fromDate(now) });
     if (removeStamp && parts.stamp) stampRemoval(tx, deps, v, parts.stamp, parts.coupon, i.visitId);
   });

@@ -264,6 +264,21 @@ describe('submitBill', () => {
     assert.equal(env.pusher.sent.find((p) => p.uid === 'u1')!.body, 'You saved ¥476 at Tower Diner.');
     assert.equal((await db.collection('users/owner1/notifications').get()).docs[0].get('type'), 'R1');
   });
+  test('no bill: typed total accepted, marked needs review, no photo or hash', async () => {
+    const a = await start(env);
+    const r = await scan.submitBill(env.deps, 'u1', { visitId: a.visitId, amount: 2000, billPath: '', noBill: true });
+    assert.equal(r.status, 'approved');
+    assert.equal(r.discountAmount, 400);
+    const v = (await db.doc(`visits/${a.visitId}`).get()).data()!;
+    assert.equal(v.needsReview, true);
+    assert.ok((v.flags as string[]).includes('no_bill'));
+    assert.equal((await db.collection('billHashes').get()).size, 0);
+    assert.equal((await db.doc('stamps/u1_r1_202612').get()).get('count'), 1);
+  });
+  test('no bill below the minimum is refused', async () => {
+    const a = await start(env);
+    assert.equal((await code(scan.submitBill(env.deps, 'u1', { visitId: a.visitId, amount: 500, billPath: '', noBill: true }))).code, 'BELOW_MINIMUM');
+  });
   test('push language follows the user', async () => {
     await seedUser('u1', { lang: 'ja' });
     const a = await start(env);
