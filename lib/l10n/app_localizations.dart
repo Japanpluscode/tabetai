@@ -3961,6 +3961,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Current plan'**
   String get planCurrentPlan;
+
+  /// No description provided for @rdStampsGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamps given'**
+  String get rdStampsGiven;
+
+  /// No description provided for @planBuyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get unlimited dishes'**
+  String get planBuyTitle;
+
+  /// No description provided for @planMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get planMonthly;
+
+  /// No description provided for @planYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get planYearly;
+
+  /// No description provided for @planUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade'**
+  String get planUpgrade;
+
+  /// No description provided for @planRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchase'**
+  String get planRestore;
+
+  /// No description provided for @planStoreOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The store is not available right now. Try again later.'**
+  String get planStoreOff;
+
+  /// No description provided for @planManageBilling.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage billing'**
+  String get planManageBilling;
+
+  /// No description provided for @planRenews.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews on'**
+  String get planRenews;
+
+  /// No description provided for @planPlanLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get planPlanLabel;
+
+  /// No description provided for @planPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received. Your Premium will appear in a moment.'**
+  String get planPending;
 }
 
 class _AppLocalizationsDelegate

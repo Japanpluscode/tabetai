@@ -2,6 +2,8 @@ import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:tabetai/services/paywall_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tabetai/features/owner/owner_extra_pages.dart';
 import 'package:tabetai/features/owner/owner_pages.dart';
@@ -13,6 +15,16 @@ import 'helpers/fakes.dart';
 import 'helpers/pump.dart';
 
 const rid = 'r1';
+
+class _FakeStore extends PaywallService {
+  final bought = <String>[];
+  final items = [
+    ProductDetails(id: 'tabetai_restaurant_monthly', title: 'm', description: '', price: '¥980', rawPrice: 980, currencyCode: 'JPY'),
+    ProductDetails(id: 'tabetai_restaurant_yearly', title: 'y', description: '', price: '¥9,800', rawPrice: 9800, currencyCode: 'JPY'),
+  ];
+  @override
+  Future<void> buy(ProductDetails p) async => bought.add(p.id);
+}
 
 void main() {
   late FakeOwner owner;
@@ -326,8 +338,8 @@ void main() {
   });
 
   group('plan, pause, status, reviews', () {
-    testWidgets('plan page shows the current plan and no purchase button', (t) async {
-      await pumpApp(t, const PlanPage(rid: rid), overrides: [...base(), restaurantProvider(rid).overrideWith((_) => Stream.value(testRestaurant(plan: 'free')))]);
+    testWidgets('plan page shows the current plan and no purchase button when the store is off', (t) async {
+      await pumpApp(t, const PlanPage(rid: rid), overrides: [...base(), restaurantProductsProvider.overrideWith((_) async => <ProductDetails>[]), restaurantProvider(rid).overrideWith((_) => Stream.value(testRestaurant(plan: 'free')))]);
       await t.pumpAndSettle();
       expect(find.text('Current plan'), findsOneWidget);
       expect(find.byKey(const Key('planSoon')), findsOneWidget);
@@ -340,6 +352,50 @@ void main() {
       expect(find.byKey(const Key('premiumPage')), findsOneWidget);
       expect(find.text('Unlimited dishes'), findsOneWidget);
       expect(find.byKey(const Key('manageMenu')), findsOneWidget);
+    });
+
+    testWidgets('a free restaurant can buy Premium from the store', (t) async {
+      final store = _FakeStore();
+      await pumpApp(t, const PlanPage(rid: rid), overrides: [
+        ...base(),
+        restaurantProvider(rid).overrideWith((_) => Stream.value(testRestaurant(plan: 'free'))),
+        paywallServiceProvider.overrideWithValue(store),
+        restaurantProductsProvider.overrideWith((_) async => store.items),
+      ]);
+      await t.pumpAndSettle();
+      expect(find.text('¥9,800'), findsOneWidget);
+      expect(find.byKey(const Key('planSoon')), findsNothing);
+      await t.tap(find.byKey(const Key('plan_tabetai_restaurant_monthly')));
+      await t.pump();
+      await t.tap(find.byKey(const Key('upgradeBuy')));
+      await t.pumpAndSettle();
+      expect(store.bought, ['tabetai_restaurant_monthly']);
+    });
+
+    testWidgets('the Premium page shows the plan and the renewal date', (t) async {
+      final r = Restaurant(id: rid, nameJa: '店', nameEn: '', category: '', address: '', photo: '', status: 'approved', lat: 0, lng: 0, radiusM: 100, ratingAvg: 0, percent: 20, ratingCount: 0, minPurchase: 1000, discountDays: const [1, 2], hours: const {}, plan: 'premium', premiumPlan: 'monthly', premiumExpires: DateTime(2027, 1, 2));
+      await pumpApp(t, const PlanPage(rid: rid), overrides: [...base(), restaurantProvider(rid).overrideWith((_) => Stream.value(r))]);
+      await t.pumpAndSettle();
+      expect(find.text('Monthly'), findsOneWidget);
+      expect(find.text('Jan 2, 2027'), findsOneWidget);
+      expect(find.byKey(const Key('manageBilling')), findsOneWidget);
+    });
+
+    testWidgets('overview counts stamps given and coupons used', (t) async {
+      final now = DateTime.now().toUtc();
+      await pumpApp(t, const OwnerOverview(rid: rid), overrides: [
+        ...base(),
+        restaurantProvider(rid).overrideWith((_) => Stream.value(testRestaurant())),
+        ownerVisitsProvider(rid).overrideWith((_) => Stream.value([
+              OwnerVisit('a', 'approved', 'discount', 2000, 400, false, now),
+              OwnerVisit('b', 'approved', 'discount', 1000, 200, false, now),
+              OwnerVisit('c', 'approved', 'coupon', 1000, 250, false, now),
+            ])),
+      ]);
+      await t.pumpAndSettle();
+      await t.scrollUntilVisible(find.text('Stamps given'), 300, scrollable: find.byType(Scrollable).first);
+      expect(find.text('Stamps given'), findsOneWidget);
+      expect(find.text('Coupons used'), findsOneWidget);
     });
 
     testWidgets('premium restaurants do not see the coming-soon note', (t) async {

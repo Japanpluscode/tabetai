@@ -27,7 +27,7 @@ service cloud.firestore {
       allow read: if signedIn() && (resource.data.status == 'approved' || isOwnerOf(rid) || isStaffOf(rid));
       // Discount fields change only through scheduleDiscountChange (Cloud Function).
       allow update: if isOwnerOf(rid)
-        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['percent','minPurchase','discountDays','pendingChange','lastDiscountChangeAt','status','ownerUid','ratingAvg','ratingCount','plan','qrVersion']);
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['percent','minPurchase','discountDays','pendingChange','lastDiscountChangeAt','status','ownerUid','ratingAvg','ratingCount','plan','premium','qrVersion']);
       match /dishes/{id} { allow read: if signedIn(); allow write: if isOwnerOf(rid) || isStaffOf(rid); }
       match /staff/{id} { allow read: if isOwnerOf(rid); allow write: if false; }
     }

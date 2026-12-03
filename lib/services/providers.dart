@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../models/models.dart';
@@ -16,6 +17,7 @@ import 'scan_service.dart';
 
 final repoProvider = Provider<Repo>((_) => Repo());
 final scanServiceProvider = Provider<ScanService>((_) => ScanService());
+final restaurantProductsProvider = FutureProvider.autoDispose<List<ProductDetails>>((ref) => ref.watch(paywallServiceProvider).restaurantProducts());
 final paywallServiceProvider = Provider<PaywallService>((_) => PaywallService());
 
 class LocaleNotifier extends StateNotifier<Locale> {

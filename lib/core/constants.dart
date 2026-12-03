@@ -15,4 +15,7 @@ class K {
   // Placeholders. Real prices come from the store (product.price).
   static const monthlyProductId = 'tabetai_monthly';
   static const yearlyProductId = 'tabetai_yearly';
+  // Restaurant Premium (create both in Google Play and App Store Connect).
+  static const restaurantMonthlyProductId = 'tabetai_restaurant_monthly';
+  static const restaurantYearlyProductId = 'tabetai_restaurant_yearly';
 }

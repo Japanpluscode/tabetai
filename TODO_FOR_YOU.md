@@ -43,7 +43,9 @@
 
 ## 3b. Legal text and plans
 - [ ] The Partner agreement (`partnerBody` in `lib/l10n/app_en.arb` and `app_ja.arb`) is a plain draft. Have a lawyer replace it before launch.
-- [ ] Restaurant Premium: the Premium page exists and shows when a restaurant's `plan` is `premium`, but there is no way to buy it yet (price, store or payment link). Decide how restaurants pay.
+- [ ] Restaurant Premium is bought in Google Play and the App Store. In both stores create two subscriptions with these exact IDs: `tabetai_restaurant_monthly` and `tabetai_restaurant_yearly` (separate from the customer ones). Set your prices there. The in-app page shows the store price.
+- [ ] Store receipt checking (same credentials as the customer plan, section 2) also activates restaurant Premium. Until it is set up, a purchase is refused and the restaurant stays on Free.
+- [ ] Deploy: `firebase deploy --only functions,firestore:rules --project tabetai-61cd5`
 
 ## 4. Decisions I need from you
 - [ ] When a restaurant edits or cancels a visit where a **coupon** was used: should the customer get the coupon back? (now: no, it stays used)

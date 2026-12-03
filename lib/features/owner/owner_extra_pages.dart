@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/constants.dart';
 import '../../core/errors.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
@@ -76,6 +80,84 @@ class StaffPage extends ConsumerWidget {
 /// Request to open a dashboard tab (0 overview, 1 menu, 2 discount, 3 transactions, 4 reviews).
 final ownerTabRequestProvider = StateProvider<int?>((_) => null);
 
+Widget _kv(String a, String b) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text(a, style: const TextStyle(color: T.muted)), Text(b, style: const TextStyle(fontWeight: FontWeight.w800))]),
+    );
+
+/// Buy Premium in the store (Google Play / App Store). The server verifies the purchase and sets the plan.
+class _Upgrade extends ConsumerStatefulWidget {
+  @override
+  ConsumerState<_Upgrade> createState() => _UpgradeState();
+}
+
+class _UpgradeState extends ConsumerState<_Upgrade> {
+  String _selected = K.restaurantYearlyProductId;
+  bool _busy = false;
+  bool _pending = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final products = ref.watch(restaurantProductsProvider);
+    return products.when(
+      loading: () => const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator())),
+      error: (_, __) => _off(l),
+      data: (list) {
+        if (list.isEmpty) return _off(l);
+        ProductDetails? find(String id) => list.where((p) => p.id == id).firstOrNull;
+        Widget card(String id, String label) {
+          final p = find(id);
+          if (p == null) return const SizedBox.shrink();
+          final on = _selected == id;
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: InkWell(
+              key: Key('plan_$id'),
+              borderRadius: BorderRadius.circular(18),
+              onTap: () => setState(() => _selected = id),
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), border: Border.all(color: on ? T.pink : T.border, width: on ? 2 : 1)),
+                child: Row(children: [
+                  Expanded(child: Text(label, style: const TextStyle(fontWeight: FontWeight.w800))),
+                  Text(p.price, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
+                ]),
+              ),
+            ),
+          );
+        }
+
+        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          const SizedBox(height: 8),
+          Text(l.planBuyTitle, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
+          const SizedBox(height: 10),
+          card(K.restaurantYearlyProductId, l.planYearly),
+          card(K.restaurantMonthlyProductId, l.planMonthly),
+          ElevatedButton(
+            key: const Key('upgradeBuy'),
+            onPressed: _busy || find(_selected) == null
+                ? null
+                : () async {
+                    setState(() => _busy = true);
+                    try {
+                      await ref.read(paywallServiceProvider).buy(find(_selected)!);
+                      if (mounted) setState(() => _pending = true);
+                    } catch (_) {}
+                    if (mounted) setState(() => _busy = false);
+                  },
+            child: Text(l.planUpgrade),
+          ),
+          if (_pending) Padding(padding: const EdgeInsets.only(top: 8), child: Text(l.planPending, style: const TextStyle(color: T.muted, fontSize: 12))),
+          TextButton(key: const Key('upgradeRestore'), onPressed: () => ref.read(paywallServiceProvider).restore().catchError((_) {}), child: Text(l.planRestore)),
+        ]);
+      },
+    );
+  }
+
+  Widget _off(AppLocalizations l) => Padding(padding: const EdgeInsets.all(8), child: Center(child: Text(l.planStoreOff, key: const Key('planSoon'), style: const TextStyle(color: T.mute))));
+}
+
 class PlanPage extends ConsumerWidget {
   final String rid;
   const PlanPage({super.key, required this.rid});
@@ -83,7 +165,8 @@ class PlanPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
-    final plan = ref.watch(restaurantProvider(rid)).valueOrNull?.plan ?? 'free';
+    final restaurant = ref.watch(restaurantProvider(rid)).valueOrNull;
+    final plan = restaurant?.plan ?? 'free';
     final dishes = ref.watch(ownerDishesProvider(rid)).valueOrNull ?? const [];
     Widget check(String t) => Padding(
           padding: const EdgeInsets.symmetric(vertical: 5),
@@ -112,6 +195,14 @@ class PlanPage extends ConsumerWidget {
             ]),
           ),
           const SizedBox(height: 12),
+          if (restaurant != null && (restaurant.premiumPlan.isNotEmpty || restaurant.premiumExpires != null))
+            AppCard(
+              child: Column(children: [
+                if (restaurant.premiumPlan.isNotEmpty)
+                  _kv(l.planPlanLabel, restaurant.premiumPlan == 'yearly' ? l.planYearly : l.planMonthly),
+                if (restaurant.premiumExpires != null) _kv(l.planRenews, DateFormat.yMMMd(Localizations.localeOf(context).languageCode).format(restaurant.premiumExpires!)),
+              ]),
+            ),
           AppCard(
             child: Row(children: [
               Expanded(child: Text(l.planYourMenu, style: const TextStyle(fontWeight: FontWeight.w900))),
@@ -127,6 +218,14 @@ class PlanPage extends ConsumerWidget {
               context.canPop() ? context.pop() : context.go('/owner');
             },
             child: Text(l.planManageMenu),
+          ),
+          TextButton(
+            key: const Key('manageBilling'),
+            onPressed: () => launchUrl(
+              Uri.parse(Theme.of(context).platform == TargetPlatform.iOS ? 'https://apps.apple.com/account/subscriptions' : 'https://play.google.com/store/account/subscriptions'),
+              mode: LaunchMode.externalApplication,
+            ),
+            child: Text(l.planManageBilling),
           ),
         ]),
       );
@@ -153,7 +252,7 @@ class PlanPage extends ConsumerWidget {
             Text(l.planItemsUsed(dishes.length, limit), style: const TextStyle(color: T.muted, fontSize: 12)),
           ]),
         ),
-        Padding(padding: const EdgeInsets.all(8), child: Center(child: Text(l.planSoon, key: const Key('planSoon'), style: const TextStyle(color: T.mute)))),
+        _Upgrade(),
       ]),
     );
   }

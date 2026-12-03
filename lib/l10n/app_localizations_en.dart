@@ -2127,4 +2127,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planCurrentPlan => 'Current plan';
+
+  @override
+  String get rdStampsGiven => 'Stamps given';
+
+  @override
+  String get planBuyTitle => 'Get unlimited dishes';
+
+  @override
+  String get planMonthly => 'Monthly';
+
+  @override
+  String get planYearly => 'Yearly';
+
+  @override
+  String get planUpgrade => 'Upgrade';
+
+  @override
+  String get planRestore => 'Restore purchase';
+
+  @override
+  String get planStoreOff =>
+      'The store is not available right now. Try again later.';
+
+  @override
+  String get planManageBilling => 'Manage billing';
+
+  @override
+  String get planRenews => 'Renews on';
+
+  @override
+  String get planPlanLabel => 'Plan';
+
+  @override
+  String get planPending =>
+      'Payment received. Your Premium will appear in a moment.';
 }

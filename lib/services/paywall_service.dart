@@ -10,7 +10,7 @@ import '../core/constants.dart';
 /// - "Not now" dismisses for this app session only.
 class PaywallService {
   static bool dismissedThisSession = false; // reset on every cold start
-  final _fn = FirebaseFunctions.instanceFor(region: K.region);
+  late final _fn = FirebaseFunctions.instanceFor(region: K.region);
 
   /// Called when a restaurant detail screen opens. Returns true if the wall must show.
   Future<bool> registerView(String rid) async {
@@ -43,6 +43,16 @@ class PaywallService {
     return r.productDetails;
   }
 
+  Future<List<ProductDetails>> restaurantProducts() async {
+    try {
+      if (!await InAppPurchase.instance.isAvailable()) return [];
+      final r = await InAppPurchase.instance.queryProductDetails({K.restaurantMonthlyProductId, K.restaurantYearlyProductId});
+      return r.productDetails;
+    } catch (_) {
+      return [];
+    }
+  }
+
   Future<void> buy(ProductDetails p) async {
     await InAppPurchase.instance.buyNonConsumable(purchaseParam: PurchaseParam(productDetails: p));
   }
@@ -55,7 +65,8 @@ class PaywallService {
       for (final p in list) {
         if (p.status == PurchaseStatus.purchased || p.status == PurchaseStatus.restored) {
           try {
-            await _fn.httpsCallable('verifyPurchase').call({
+            final restaurant = p.productID == K.restaurantMonthlyProductId || p.productID == K.restaurantYearlyProductId;
+            await _fn.httpsCallable(restaurant ? 'verifyRestaurantPurchase' : 'verifyPurchase').call({
               'store': p.verificationData.source,
               'productId': p.productID,
               'receipt': p.verificationData.serverVerificationData,

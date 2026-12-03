@@ -2030,4 +2030,37 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get planCurrentPlan => '現在のプラン';
+
+  @override
+  String get rdStampsGiven => '付与したスタンプ';
+
+  @override
+  String get planBuyTitle => 'メニュー数を無制限に';
+
+  @override
+  String get planMonthly => '月額';
+
+  @override
+  String get planYearly => '年額';
+
+  @override
+  String get planUpgrade => 'アップグレード';
+
+  @override
+  String get planRestore => '購入を復元';
+
+  @override
+  String get planStoreOff => '現在ストアを利用できません。後でもう一度お試しください。';
+
+  @override
+  String get planManageBilling => 'お支払いの管理';
+
+  @override
+  String get planRenews => '次回更新日';
+
+  @override
+  String get planPlanLabel => 'プラン';
+
+  @override
+  String get planPending => 'お支払いを確認しました。まもなくプレミアムが反映されます。';
 }

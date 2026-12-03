@@ -153,6 +153,24 @@ describe('subscriptions (P7, P9)', () => {
   const purchase = { store: 'app_store', productId: 'tabetai_monthly', receipt: 'r' };
   const verified = () => ({ status: 'active' as const, plan: 'monthly' as const, expiresAt: new Date('2027-01-02T00:00:00Z'), originalTransactionId: 'tx1' });
 
+  test('restaurant Premium: a verified purchase flips the owner\'s restaurant, and a store event can end it', async () => {
+    await db.doc('restaurants/rp').set({ ownerUid: 'own1', status: 'approved', plan: 'free' });
+    env.verifier.result = verified();
+    const buy = { store: 'app_store', productId: 'tabetai_restaurant_monthly', receipt: 'r' };
+    assert.equal((await code(billing.verifyRestaurantPurchase(env.deps, 'nobody', buy))).code, 'NOT_FOUND');
+    assert.equal((await code(billing.verifyRestaurantPurchase(env.deps, 'own1', { ...buy, productId: 'tabetai_monthly' }))).code, 'INVALID_ARGUMENT');
+    await billing.verifyRestaurantPurchase(env.deps, 'own1', buy);
+    assert.equal((await db.doc('restaurants/rp').get()).get('plan'), 'premium');
+    assert.equal((await db.doc('restaurants/rp').get()).get('premium.plan'), 'monthly');
+    await db.doc('restaurants/other').set({ ownerUid: 'own2', status: 'approved', plan: 'free' });
+    assert.equal((await code(billing.verifyRestaurantPurchase(env.deps, 'own2', buy))).code, 'FORBIDDEN');
+    await billing.applyStoreEvent(env.deps, { originalTransactionId: 'tx1', status: 'expired', expiresAt: new Date('2027-01-02T00:00:00Z') });
+    assert.equal((await db.doc('restaurants/rp').get()).get('plan'), 'free');
+  });
+  test('customer verification refuses restaurant products', async () => {
+    env.verifier.result = verified();
+    assert.equal((await code(billing.verifyPurchase(env.deps, 'u1', { store: 'app_store', productId: 'tabetai_restaurant_yearly', receipt: 'r' }))).code, 'INVALID_ARGUMENT');
+  });
   test('unconfigured stores refuse everything (no accidental access)', async () => {
     assert.equal((await code(billing.verifyPurchase(env.deps, 'u1', purchase))).code, 'NOT_CONFIGURED');
     assert.deepEqual((await db.doc('users/u1').get()).get('subscription'), { status: 'active' });

@@ -26,8 +26,12 @@ export const unconfiguredVerifier: StoreVerifier = {
   },
 };
 
+/** Store products that give a RESTAURANT its Premium plan (customer products are separate). Create these in both stores. */
+export const RESTAURANT_PRODUCT_IDS = ['tabetai_restaurant_monthly', 'tabetai_restaurant_yearly'];
+
 export async function verifyPurchase(deps: Deps, uid: string, i: { store: string; productId: string; receipt: string }) {
   if (typeof i.receipt !== 'string' || !i.receipt || typeof i.productId !== 'string') throw new AppError('INVALID_ARGUMENT');
+  if (RESTAURANT_PRODUCT_IDS.includes(i.productId)) throw new AppError('INVALID_ARGUMENT');
   const p = await deps.verifier.verify({ store: String(i.store), productId: i.productId, receipt: i.receipt });
   const { db } = deps;
   await db.runTransaction(async (tx) => {
@@ -52,6 +56,29 @@ export async function verifyPurchase(deps: Deps, uid: string, i: { store: string
   return { status: p.status, plan: p.plan, expiresAt: p.expiresAt.getTime() };
 }
 
+const PREMIUM_ON: SubStatus[] = ['active', 'grace', 'cancelled_active_until_period_end'];
+
+/** A restaurant owner bought Premium in the store. The owner's (single) restaurant gets `plan: premium` while the subscription is live. */
+export async function verifyRestaurantPurchase(deps: Deps, uid: string, i: { store: string; productId: string; receipt: string }) {
+  if (typeof i.receipt !== 'string' || !i.receipt || !RESTAURANT_PRODUCT_IDS.includes(i.productId)) throw new AppError('INVALID_ARGUMENT');
+  const { db } = deps;
+  const mine = await db.collection('restaurants').where('ownerUid', '==', uid).limit(1).get();
+  if (mine.empty) throw new AppError('NOT_FOUND');
+  const rref = mine.docs[0].ref;
+  const p = await deps.verifier.verify({ store: String(i.store), productId: i.productId, receipt: i.receipt });
+  await db.runTransaction(async (tx) => {
+    const link = db.doc(`subscriptions/${p.originalTransactionId}`);
+    const cur = await tx.get(link);
+    if (cur.exists && cur.get('rid') !== rref.id) throw new AppError('FORBIDDEN');
+    tx.set(link, { rid: rref.id, uid, store: i.store, updatedAt: Timestamp.fromDate(deps.now()) }, { merge: true });
+    tx.update(rref, {
+      plan: PREMIUM_ON.includes(p.status) ? 'premium' : 'free',
+      premium: { status: p.status, plan: p.plan, expiresAt: Timestamp.fromDate(p.expiresAt), store: i.store, originalTransactionId: p.originalTransactionId },
+    });
+  });
+  return { status: p.status, plan: p.plan, expiresAt: p.expiresAt.getTime() };
+}
+
 /** Store server notification (App Store v2 / Google RTDN), already authenticated by the caller. */
 export async function applyStoreEvent(
   deps: Deps, e: { originalTransactionId: string; status: SubStatus; expiresAt: Date },
@@ -59,6 +86,13 @@ export async function applyStoreEvent(
   const { db } = deps;
   const link = await db.doc(`subscriptions/${e.originalTransactionId}`).get();
   if (!link.exists) return { applied: false };
+  if (link.get('rid')) {
+    await db.doc(`restaurants/${link.get('rid')}`).set({
+      plan: PREMIUM_ON.includes(e.status) ? 'premium' : 'free',
+      premium: { status: e.status, expiresAt: Timestamp.fromDate(e.expiresAt) },
+    }, { merge: true });
+    return { applied: true };
+  }
   const uid = link.get('uid') as string;
   const now = deps.now();
   await db.doc(`users/${uid}`).set({ subscription: { status: e.status, expiresAt: Timestamp.fromDate(e.expiresAt) } }, { merge: true });

@@ -838,5 +838,16 @@
   "planCurrentPlan": "Current plan",
   "@planItemsIncluded": {"placeholders": {"n": {"type": "int"}}},
   "@planItemsUsed": {"placeholders": {"used": {"type": "int"}, "max": {"type": "int"}}},
-  "@planPremiumNoLimit": {"placeholders": {"n": {"type": "int"}}}
+  "@planPremiumNoLimit": {"placeholders": {"n": {"type": "int"}}},
+  "rdStampsGiven": "Stamps given",
+  "planBuyTitle": "Get unlimited dishes",
+  "planMonthly": "Monthly",
+  "planYearly": "Yearly",
+  "planUpgrade": "Upgrade",
+  "planRestore": "Restore purchase",
+  "planStoreOff": "The store is not available right now. Try again later.",
+  "planManageBilling": "Manage billing",
+  "planRenews": "Renews on",
+  "planPlanLabel": "Plan",
+  "planPending": "Payment received. Your Premium will appear in a moment."
 }

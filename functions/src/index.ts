@@ -86,6 +86,7 @@ export const submitRating = onCall(opts, async (req) => account.submitRating(awa
 export const submitReport = onCall(opts, async (req) => account.submitReport(await ctx(), uidOf(req), data(req) as any));
 export const exportMyData = onCall(opts, async (req) => account.exportMyData(await ctx(), uidOf(req)));
 export const deleteAccount = onCall(opts, async (req) => account.deleteAccount(await ctx(), uidOf(req), req.auth?.token.auth_time));
+export const verifyRestaurantPurchase = onCall(opts, async (req) => billing.verifyRestaurantPurchase(await ctx(), uidOf(req), data(req) as any));
 export const verifyPurchase = onCall(opts, async (req) => billing.verifyPurchase(await ctx(), uidOf(req), data(req) as any));
 
 export const registerRestaurant = onCall(opts, async (req) => rest.registerRestaurant(await ctx(), uidOf(req), data(req) as any));

@@ -262,6 +262,7 @@ class _OwnerOverviewState extends ConsumerState<OwnerOverview> {
         final avg = inRange.isEmpty ? 0 : (revenue / inRange.length).round();
         final flagged = list.where((v) => v.flagged && v.counts).length;
         final coupons = inRange.where((v) => v.kind == 'coupon').length;
+        final stampsGiven = inRange.where((v) => v.kind == 'discount').length;
         final byDow = List<int>.filled(7, 0);
         for (final v in inRange) {
           byDow[toJst(v.createdAt).weekday % 7]++;
@@ -411,7 +412,7 @@ class _OwnerOverviewState extends ConsumerState<OwnerOverview> {
               Align(alignment: Alignment.centerLeft, child: Text(l.rdStampsCoupons, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15))),
               const SizedBox(height: 12),
               Row(children: [
-                for (final (v, t) in [('${inRange.length}', l.rdVisitsCol), ('$coupons', l.rdCouponsUsed)])
+                for (final (v, t) in [('${inRange.length}', l.rdVisitsCol), ('$stampsGiven', l.rdStampsGiven), ('$coupons', l.rdCouponsUsed)])
                   Expanded(child: Column(children: [Text(v, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 24)), Text(t, style: const TextStyle(fontSize: 12, color: T.rMut))])),
               ]),
             ]),
