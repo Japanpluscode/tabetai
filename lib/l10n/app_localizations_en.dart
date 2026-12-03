@@ -2050,4 +2050,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get corpInvalid => 'The corporate number must have 13 digits.';
+
+  @override
+  String get adminTitle => 'Applications';
+
+  @override
+  String get adminNone => 'No applications waiting.';
+
+  @override
+  String get adminApprove => 'Approve';
+
+  @override
+  String get adminReject => 'Reject';
+
+  @override
+  String get adminReason => 'Reason (the owner sees it)';
+
+  @override
+  String get adminNoLicense => 'No licence photo uploaded.';
 }

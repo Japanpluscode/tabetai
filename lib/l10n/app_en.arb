@@ -812,5 +812,11 @@
   "bizNameLabel": "Registered business name",
   "bizNameNeeded": "Business name is required.",
   "corpLabel": "Corporate number (13 digits, optional)",
-  "corpInvalid": "The corporate number must have 13 digits."
+  "corpInvalid": "The corporate number must have 13 digits.",
+  "adminTitle": "Applications",
+  "adminNone": "No applications waiting.",
+  "adminApprove": "Approve",
+  "adminReject": "Reject",
+  "adminReason": "Reason (the owner sees it)",
+  "adminNoLicense": "No licence photo uploaded."
 }

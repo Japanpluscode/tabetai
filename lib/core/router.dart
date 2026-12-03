@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../features/admin/admin_page.dart';
 import '../features/favourites/favourites_page.dart';
 import '../features/settings/location_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -144,6 +145,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/notifications', builder: (_, __) => const NotificationsPage()),
       GoRoute(path: '/favourites', builder: (_, __) => const FavouritesPage()),
       GoRoute(path: '/location', builder: (_, __) => const LocationPage()),
+      GoRoute(path: '/admin', builder: (_, __) => const AdminPage()),
       GoRoute(path: '/settings', builder: (_, __) => const SettingsPage()),
       GoRoute(path: '/profile/edit', builder: (_, __) => const EditProfilePage()),
       GoRoute(path: '/terms', builder: (_, __) => const LegalPage(privacy: false)),

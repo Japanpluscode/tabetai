@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../admin/admin_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/errors.dart';
@@ -101,6 +102,7 @@ class SettingsPage extends ConsumerWidget {
               }
             }),
           ]),
+          if (ref.watch(isAdminProvider).valueOrNull == true) ...[group(l.adminTitle), card([item(l.adminTitle, onTap: () => context.push('/admin'))])],
           group(l.stSupport),
           card([item(l.support, onTap: () => context.push('/support')), item(l.faq, onTap: () => context.push('/faq'))]),
           group(l.stLegal),

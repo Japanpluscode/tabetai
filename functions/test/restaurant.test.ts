@@ -70,6 +70,18 @@ describe('admin approval', () => {
     assert.equal((await db.collection('users/own/notifications').get()).docs.find((d) => d.get('type') === 'R4')!.get('body'), 'Your restaurant is live.');
     assert.equal((await code(admin.approveRestaurant(env.deps, true, rid))).code, 'INVALID_ARGUMENT');
   });
+  test('pending list shows the ownership details and only to admins', async () => {
+    const { rid } = await rest.registerRestaurant(env.deps, 'own', input());
+    await db.doc(`restaurants/${rid}`).update({ ownerRole: 'manager', businessName: 'Sushi KK', corporateNumber: '1234567890123', licensePath: `restaurant-private/${rid}/license.jpg` });
+    assert.equal((await code(admin.listPendingRestaurants(env.deps, false))).code, 'FORBIDDEN');
+    const { items } = await admin.listPendingRestaurants(env.deps, true);
+    assert.equal(items.length, 1);
+    assert.equal(items[0].ownerRole, 'manager');
+    assert.equal(items[0].businessName, 'Sushi KK');
+    assert.equal(items[0].corporateNumber, '1234567890123');
+    await admin.approveRestaurant(env.deps, true, rid);
+    assert.equal((await admin.listPendingRestaurants(env.deps, true)).items.length, 0);
+  });
   test('reject keeps it hidden and gives the reason', async () => {
     const { rid } = await rest.registerRestaurant(env.deps, 'own', input());
     assert.equal((await code(admin.rejectRestaurant(env.deps, true, { rid, reason: ' ' }))).code, 'INVALID_ARGUMENT');

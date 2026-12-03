@@ -21,6 +21,26 @@ export async function approveRestaurant(deps: Deps, isAdmin: boolean, rid: strin
   return { ok: true };
 }
 
+/** Applications waiting for a decision, with what the admin needs to check (ownership details, licence path). */
+export async function listPendingRestaurants(deps: Deps, isAdmin: boolean) {
+  need(isAdmin);
+  const snap = await deps.db.collection('restaurants').where('status', '==', 'pending').limit(100).get();
+  const items = snap.docs.map((d) => {
+    const x = d.data();
+    return {
+      rid: d.id,
+      nameJa: x.nameJa ?? '', nameEn: x.nameEn ?? '', category: x.category ?? '', address: x.address ?? '', phone: x.phone ?? '',
+      lat: x.lat ?? null, lng: x.lng ?? null,
+      percent: x.percent ?? 0, discountDays: x.discountDays ?? [], minPurchase: x.minPurchase ?? 0,
+      ownerUid: x.ownerUid ?? '',
+      ownerRole: x.ownerRole ?? '', businessName: x.businessName ?? '', corporateNumber: x.corporateNumber ?? '',
+      licensePath: x.licensePath ?? '',
+      photos: Array.isArray(x.photos) ? x.photos : [],
+    };
+  });
+  return { items };
+}
+
 export async function rejectRestaurant(deps: Deps, isAdmin: boolean, i: { rid: string; reason: string }) {
   need(isAdmin);
   const reason = (i.reason ?? '').trim();

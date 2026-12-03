@@ -1954,4 +1954,22 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get corpInvalid => '法人番号は13桁で入力してください。';
+
+  @override
+  String get adminTitle => '申請一覧';
+
+  @override
+  String get adminNone => '承認待ちの申請はありません。';
+
+  @override
+  String get adminApprove => '承認';
+
+  @override
+  String get adminReject => '却下';
+
+  @override
+  String get adminReason => '理由（オーナーに表示されます）';
+
+  @override
+  String get adminNoLicense => '許可証の写真がありません。';
 }

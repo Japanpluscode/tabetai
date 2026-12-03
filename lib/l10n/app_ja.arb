@@ -712,5 +712,11 @@
   "bizNameLabel": "登録事業者名",
   "bizNameNeeded": "事業者名を入力してください。",
   "corpLabel": "法人番号（13桁・任意）",
-  "corpInvalid": "法人番号は13桁で入力してください。"
+  "corpInvalid": "法人番号は13桁で入力してください。",
+  "adminTitle": "申請一覧",
+  "adminNone": "承認待ちの申請はありません。",
+  "adminApprove": "承認",
+  "adminReject": "却下",
+  "adminReason": "理由（オーナーに表示されます）",
+  "adminNoLicense": "許可証の写真がありません。"
 }

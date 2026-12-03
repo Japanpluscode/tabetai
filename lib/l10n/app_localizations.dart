@@ -3823,6 +3823,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The corporate number must have 13 digits.'**
   String get corpInvalid;
+
+  /// No description provided for @adminTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Applications'**
+  String get adminTitle;
+
+  /// No description provided for @adminNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No applications waiting.'**
+  String get adminNone;
+
+  /// No description provided for @adminApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get adminApprove;
+
+  /// No description provided for @adminReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get adminReject;
+
+  /// No description provided for @adminReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (the owner sees it)'**
+  String get adminReason;
+
+  /// No description provided for @adminNoLicense.
+  ///
+  /// In en, this message translates to:
+  /// **'No licence photo uploaded.'**
+  String get adminNoLicense;
 }
 
 class _AppLocalizationsDelegate

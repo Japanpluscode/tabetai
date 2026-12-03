@@ -3,6 +3,7 @@ import { getAuth } from 'firebase-admin/auth';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { setGlobalOptions } from 'firebase-functions/v2';
 import { getFirestore } from 'firebase-admin/firestore';
+import { getStorage } from 'firebase-admin/storage';
 import { CallableRequest, HttpsError, onCall } from 'firebase-functions/v2/https';
 import { defineSecret } from 'firebase-functions/params';
 import { adminBillStore, exifCaptureTime } from './lib/bill';
@@ -97,6 +98,20 @@ export const reportReview = onCall(opts, async (req) => rest.reportReview(await 
 /** Admin actions: need the `admin` claim on the signed-in account. */
 const isAdmin = (req: CallableRequest) => { uidOf(req); return req.auth?.token.admin === true; };
 export const adminApproveRestaurant = onCall(opts, async (req) => admin.approveRestaurant(await ctx(), isAdmin(req), String(data(req).rid ?? '')));
+export const adminListPendingRestaurants = onCall(opts, async (req) => {
+  const out = await admin.listPendingRestaurants(await ctx(), isAdmin(req));
+  const bucket = getStorage().bucket();
+  const items = await Promise.all(out.items.map(async (it) => {
+    let licenseUrl = '';
+    if (it.licensePath) {
+      try {
+        [licenseUrl] = await bucket.file(it.licensePath).getSignedUrl({ action: 'read', expires: Date.now() + 15 * 60_000 });
+      } catch { /* licence missing or not readable: the admin sees no photo */ }
+    }
+    return { ...it, licenseUrl };
+  }));
+  return { items };
+});
 export const adminRejectRestaurant = onCall(opts, async (req) => admin.rejectRestaurant(await ctx(), isAdmin(req), data(req) as any));
 export const adminSetRestaurantSuspended = onCall(opts, async (req) => admin.setRestaurantSuspended(await ctx(), isAdmin(req), data(req) as any));
 export const adminHideRating = onCall(opts, async (req) => admin.hideRating(await ctx(), isAdmin(req), data(req) as any));

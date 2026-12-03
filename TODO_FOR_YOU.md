@@ -29,7 +29,7 @@
 
 ## 3. Admin work (you, in the Firebase console)
 - [ ] Make yourself admin: `GOOGLE_CLOUD_PROJECT=<project-id> node tools/set-admin.mjs <your-uid>` (sign out and in after).
-- [ ] There is no admin screen. Admin actions exist as functions: `adminApproveRestaurant`, `adminRejectRestaurant`, `adminSetRestaurantSuspended`, `adminHideRating`, `adminResolveReport`, `adminReviewHeldVisit`. Tell me if you want an admin screen in the app or a small web page.
+- [ ] Admin screen: sign in with your admin account, open Settings > Applications. It lists pending applications with role, business name, corporate number and licence photo, with Approve and Reject. Other admin actions (`adminHideRating`, `adminResolveReport`, `adminReviewHeldVisit`, `adminSetRestaurantSuspended`) are still functions only. Deploy functions for the new `adminListPendingRestaurants`.
 - [ ] New restaurants stay hidden until approved. The business license photo is at Storage `restaurant-private/<restaurantId>/license.jpg` (readable only in the console).
 - [ ] Create `config/app` in Firestore (optional; defaults apply without it). See `docs/COST_AND_SETTINGS.md` for every setting, including `geminiModel`.
 
