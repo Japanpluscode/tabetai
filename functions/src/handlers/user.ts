@@ -4,13 +4,13 @@ import { makeQrToken, qrPayload } from '../lib/qr';
 import { notify } from '../lib/notify';
 import { Deps } from './deps';
 import { addTrustedDevice, validDeviceId } from './device';
-import { applyStaffInvites } from './restaurant';
+import { applyStaffInvites, applyStaffInvitesByEmail } from './restaurant';
 
 export async function hasProfile(deps: Deps, uid: string) {
   return { exists: (await deps.db.doc(`users/${uid}`).get()).exists };
 }
 
-export async function registerUser(deps: Deps, uid: string, phone: string | undefined, i: { name: string; email?: string; lang?: string }) {
+export async function registerUser(deps: Deps, uid: string, phone: string | undefined, i: { name: string; email?: string; lang?: string }, verifiedEmail?: string) {
   const name = (i.name ?? '').trim();
   const email = (i.email ?? '').trim();
   // The phone is optional here: new users register first and verify the phone after paying (see completePhone).
@@ -28,6 +28,7 @@ export async function registerUser(deps: Deps, uid: string, phone: string | unde
     });
   });
   if (phone) await applyStaffInvites(deps, uid, phone, name);
+  if (verifiedEmail) await applyStaffInvitesByEmail(deps, uid, verifiedEmail, name);
   await notify(deps.db, deps.pusher, uid, 'N19', {}, '/home', now, false);
   return { uid, name, email, lang, phone };
 }

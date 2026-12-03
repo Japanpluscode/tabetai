@@ -45,7 +45,7 @@ class _OwnerTxDetailPageState extends ConsumerState<OwnerTxDetailPage> {
     final lang = Localizations.localeOf(context).languageCode;
     final list = ref.watch(ownerVisitsProvider(widget.rid)).valueOrNull ?? const <OwnerVisit>[];
     final m = list.where((v) => v.id == widget.id);
-    if (m.isEmpty) return PageScaffold(title: l.txDetail, child: const Center(child: CircularProgressIndicator()));
+    if (m.isEmpty) return OwnerPage(title: l.txDetail, child: const Center(child: CircularProgressIndicator()));
     final v = m.first;
     final b = visitBadge(l, v);
     final paid = v.billTotal - v.discountAmount;
@@ -96,7 +96,7 @@ class _OwnerTxDetailPageState extends ConsumerState<OwnerTxDetailPage> {
     if (asked) history.add((v.createdAt.add(const Duration(seconds: 1)), l.txHAsked(short(v.createdAt))));
     history.sort((a, c) => c.$1.compareTo(a.$1));
 
-    return PageScaffold(
+    return OwnerPage(
       title: l.txDetail,
       child: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
         card(

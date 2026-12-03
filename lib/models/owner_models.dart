@@ -6,13 +6,13 @@ class OwnerDish {
   final String id, name;
   final int price, order;
   final bool hidden;
-  final String description, category;
-  const OwnerDish(this.id, this.name, this.price, this.order, this.hidden, {this.description = '', this.category = 'main'});
+  final String description, category, photo;
+  const OwnerDish(this.id, this.name, this.price, this.order, this.hidden, {this.description = '', this.category = 'main', this.photo = ''});
   factory OwnerDish.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
     final m = d.data() ?? {};
     return OwnerDish(d.id, (m['name'] ?? '') as String, ((m['price'] ?? 0) as num).toInt(),
         ((m['order'] ?? 0) as num).toInt(), (m['hidden'] ?? false) as bool,
-        description: (m['description'] ?? '') as String, category: (m['category'] ?? 'main') as String);
+        description: (m['description'] ?? '') as String, category: (m['category'] ?? 'main') as String, photo: (m['photo'] ?? '') as String);
   }
 }
 
@@ -55,14 +55,15 @@ class OwnerVisit {
 }
 
 class OwnerReview {
-  final String id, comment, reply;
+  final String id, comment, reply, who; // who = first and last initial only
   final int stars;
   final bool hidden;
-  const OwnerReview(this.id, this.stars, this.comment, this.hidden, {this.reply = ''});
+  final DateTime? createdAt;
+  const OwnerReview(this.id, this.stars, this.comment, this.hidden, {this.reply = '', this.who = '', this.createdAt});
   factory OwnerReview.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
     final m = d.data() ?? {};
     return OwnerReview(d.id, ((m['stars'] ?? 0) as num).toInt(), (m['comment'] ?? '') as String, (m['hidden'] ?? false) as bool,
-        reply: (m['ownerReply'] ?? '') as String);
+        reply: (m['ownerReply'] ?? '') as String, who: (m['initials'] ?? '') as String, createdAt: (m['createdAt'] as Timestamp?)?.toDate());
   }
 }
 

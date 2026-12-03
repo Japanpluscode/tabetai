@@ -7195,6 +7195,396 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You will need to sign in again to use the dashboard.'**
   String get rdLogoutSub;
+
+  /// No description provided for @mnSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The dishes customers see on your restaurant page.'**
+  String get mnSub;
+
+  /// No description provided for @mnFreePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Free plan'**
+  String get mnFreePlan;
+
+  /// No description provided for @mnLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} free dish left.'**
+  String mnLeft(String n);
+
+  /// No description provided for @mnLeftMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} free dishes left.'**
+  String mnLeftMany(String n);
+
+  /// No description provided for @mnFull.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used all free dishes.'**
+  String get mnFull;
+
+  /// No description provided for @mnPremiumPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium plan'**
+  String get mnPremiumPlan;
+
+  /// No description provided for @mnNoLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} dishes · no limit'**
+  String mnNoLimit(String n);
+
+  /// No description provided for @dsAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get dsAddPhoto;
+
+  /// No description provided for @dsNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Miso Ramen'**
+  String get dsNameHint;
+
+  /// No description provided for @dsCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get dsCategory;
+
+  /// No description provided for @dsDescHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Short description customers will read'**
+  String get dsDescHint;
+
+  /// No description provided for @dsPriceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'1000'**
+  String get dsPriceHint;
+
+  /// No description provided for @dsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save dish'**
+  String get dsSave;
+
+  /// No description provided for @dsRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get dsRemove;
+
+  /// No description provided for @dsDescLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get dsDescLabel;
+
+  /// No description provided for @dsName2.
+  ///
+  /// In en, this message translates to:
+  /// **'Dish name'**
+  String get dsName2;
+
+  /// No description provided for @upTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited menu items'**
+  String get upTitle;
+
+  /// No description provided for @upSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The free plan includes 6 items. Upgrade to add as many as you want.'**
+  String get upSub;
+
+  /// No description provided for @upChk1.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited menu items'**
+  String get upChk1;
+
+  /// No description provided for @upChk2.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel anytime'**
+  String get upChk2;
+
+  /// No description provided for @upAnnual.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual'**
+  String get upAnnual;
+
+  /// No description provided for @upAnnualSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Billed once a year'**
+  String get upAnnualSub;
+
+  /// No description provided for @upMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get upMonthly;
+
+  /// No description provided for @upMonthlySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Billed every month'**
+  String get upMonthlySub;
+
+  /// No description provided for @upPerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'per year'**
+  String get upPerYear;
+
+  /// No description provided for @upPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'per month'**
+  String get upPerMonth;
+
+  /// No description provided for @upFree2.
+  ///
+  /// In en, this message translates to:
+  /// **'2 months free'**
+  String get upFree2;
+
+  /// No description provided for @upBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade · {price} / year'**
+  String upBtn(String price);
+
+  /// No description provided for @upBtnM.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade · {price} / month'**
+  String upBtnM(String price);
+
+  /// No description provided for @stInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'**Owner** manages plan and discount. **Manager** fixes transactions and edits the menu. **Staff** can only view transactions.'**
+  String get stInfo;
+
+  /// No description provided for @stYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get stYou;
+
+  /// No description provided for @stOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get stOwner;
+
+  /// No description provided for @stInviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite staff'**
+  String get stInviteTitle;
+
+  /// No description provided for @stEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get stEmail;
+
+  /// No description provided for @stEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'name@email.com'**
+  String get stEmailHint;
+
+  /// No description provided for @stRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get stRole;
+
+  /// No description provided for @stSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send invite'**
+  String get stSend;
+
+  /// No description provided for @stRemoveQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String stRemoveQ(String name);
+
+  /// No description provided for @stRemoveSub.
+  ///
+  /// In en, this message translates to:
+  /// **'They will lose access to the dashboard.'**
+  String get stRemoveSub;
+
+  /// No description provided for @stInvitedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited'**
+  String get stInvitedName;
+
+  /// No description provided for @rvSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Only customers with a verified visit can rate you.'**
+  String get rvSub;
+
+  /// No description provided for @rvVerifiedRatings.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} verified ratings'**
+  String rvVerifiedRatings(String n);
+
+  /// No description provided for @rvRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent reviews'**
+  String get rvRecent;
+
+  /// No description provided for @rvVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified visit'**
+  String get rvVerified;
+
+  /// No description provided for @rvYourReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reply'**
+  String get rvYourReply;
+
+  /// No description provided for @rvReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get rvReply;
+
+  /// No description provided for @rvReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get rvReport;
+
+  /// No description provided for @rvReplyTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to {name}'**
+  String rvReplyTo(String name);
+
+  /// No description provided for @rvReplySub.
+  ///
+  /// In en, this message translates to:
+  /// **'You can reply once. Keep it short and friendly.'**
+  String get rvReplySub;
+
+  /// No description provided for @rvSendReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reply'**
+  String get rvSendReply;
+
+  /// No description provided for @rvAgo0.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get rvAgo0;
+
+  /// No description provided for @rvAgoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days ago'**
+  String rvAgoDays(String n);
+
+  /// No description provided for @rvAgoDay.
+  ///
+  /// In en, this message translates to:
+  /// **'1 day ago'**
+  String get rvAgoDay;
+
+  /// No description provided for @rvAgoWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'1 week ago'**
+  String get rvAgoWeek;
+
+  /// No description provided for @rvAgoWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} weeks ago'**
+  String rvAgoWeeks(String n);
+
+  /// No description provided for @rvAgoMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} months ago'**
+  String rvAgoMonths(String n);
+
+  /// No description provided for @pmStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get pmStarted;
+
+  /// No description provided for @pmRenewsMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews monthly on'**
+  String get pmRenewsMonthly;
+
+  /// No description provided for @pmRenewsYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews yearly on'**
+  String get pmRenewsYearly;
+
+  /// No description provided for @pmPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get pmPrice;
+
+  /// No description provided for @pmPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / month'**
+  String pmPerMonth(String price);
+
+  /// No description provided for @pmPerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / year'**
+  String pmPerYear(String price);
+
+  /// No description provided for @pmMonthlyPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly plan'**
+  String get pmMonthlyPlan;
+
+  /// No description provided for @pmYearlyPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly plan'**
+  String get pmYearlyPlan;
+
+  /// No description provided for @pmGetUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Get unlimited items'**
+  String get pmGetUnlimited;
 }
 
 class _AppLocalizationsDelegate

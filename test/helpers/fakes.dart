@@ -186,11 +186,14 @@ class FakeOwner extends Fake implements OwnerService {
   }
 
   @override
-  Future<void> addDish(String rid, String name, int price, int order, {String description = '', String category = 'main'}) async => calls.add('add:$name:$price:$order');
+  Future<void> addDish(String rid, String name, int price, int order, {String description = '', String category = 'main', String photo = ''}) async => calls.add('add:$name:$price:$order:$category:$photo');
 
   @override
-  Future<void> updateDish(String rid, String id, {String? name, int? price, bool? hidden, String? description, String? category}) async =>
-      calls.add('update:$id:$name:$price:$hidden');
+  Future<void> deleteDish(String rid, String id) async => calls.add('deleteDish:$id');
+
+  @override
+  Future<void> updateDish(String rid, String id, {String? name, int? price, bool? hidden, String? description, String? category, String? photo}) async =>
+      calls.add('update:$id:$name:$price:$category');
 
   Map<String, dynamic>? registered;
   bool failNextUpload = false;
@@ -228,9 +231,9 @@ class FakeOwner extends Fake implements OwnerService {
   Future<void> setPaused(String rid, bool paused) async => calls.add('paused:$paused');
 
   @override
-  Future<String> inviteStaff(String rid, String phone, String role) async {
+  Future<String> inviteStaff(String rid, String email, String role) async {
     if (failWith != null) throw failWith!;
-    calls.add('invite:$phone:$role');
+    calls.add('invite:$email:$role');
     return inviteResult;
   }
 

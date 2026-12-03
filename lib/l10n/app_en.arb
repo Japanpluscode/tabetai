@@ -1802,5 +1802,161 @@
   "qrSheetSub": "Customers scan it at your table to start a visit.",
   "qrSaveImage": "Save image",
   "rdLogoutQ": "Log out?",
-  "rdLogoutSub": "You will need to sign in again to use the dashboard."
+  "rdLogoutSub": "You will need to sign in again to use the dashboard.",
+  "mnSub": "The dishes customers see on your restaurant page.",
+  "mnFreePlan": "Free plan",
+  "mnLeft": "{n} free dish left.",
+  "@mnLeft": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mnLeftMany": "{n} free dishes left.",
+  "@mnLeftMany": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mnFull": "You have used all free dishes.",
+  "mnPremiumPlan": "Premium plan",
+  "mnNoLimit": "{n} dishes · no limit",
+  "@mnNoLimit": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "dsAddPhoto": "Add photo",
+  "dsNameHint": "Miso Ramen",
+  "dsCategory": "Category",
+  "dsDescHint": "Short description customers will read",
+  "dsPriceHint": "1000",
+  "dsSave": "Save dish",
+  "dsRemove": "Remove",
+  "dsDescLabel": "Description",
+  "dsName2": "Dish name",
+  "upTitle": "Unlimited menu items",
+  "upSub": "The free plan includes 6 items. Upgrade to add as many as you want.",
+  "upChk1": "Unlimited menu items",
+  "upChk2": "Cancel anytime",
+  "upAnnual": "Annual",
+  "upAnnualSub": "Billed once a year",
+  "upMonthly": "Monthly",
+  "upMonthlySub": "Billed every month",
+  "upPerYear": "per year",
+  "upPerMonth": "per month",
+  "upFree2": "2 months free",
+  "upBtn": "Upgrade · {price} / year",
+  "@upBtn": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "upBtnM": "Upgrade · {price} / month",
+  "@upBtnM": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "stInfo": "**Owner** manages plan and discount. **Manager** fixes transactions and edits the menu. **Staff** can only view transactions.",
+  "stYou": "You",
+  "stOwner": "Owner",
+  "stInviteTitle": "Invite staff",
+  "stEmail": "Email",
+  "stEmailHint": "name@email.com",
+  "stRole": "Role",
+  "stSend": "Send invite",
+  "stRemoveQ": "Remove {name}?",
+  "@stRemoveQ": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stRemoveSub": "They will lose access to the dashboard.",
+  "stInvitedName": "Invited",
+  "rvSub": "Only customers with a verified visit can rate you.",
+  "rvVerifiedRatings": "{n} verified ratings",
+  "@rvVerifiedRatings": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rvRecent": "Recent reviews",
+  "rvVerified": "Verified visit",
+  "rvYourReply": "Your reply",
+  "rvReply": "Reply",
+  "rvReport": "Report",
+  "rvReplyTo": "Reply to {name}",
+  "@rvReplyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rvReplySub": "You can reply once. Keep it short and friendly.",
+  "rvSendReply": "Send reply",
+  "rvAgo0": "Today",
+  "rvAgoDays": "{n} days ago",
+  "@rvAgoDays": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rvAgoDay": "1 day ago",
+  "rvAgoWeek": "1 week ago",
+  "rvAgoWeeks": "{n} weeks ago",
+  "@rvAgoWeeks": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rvAgoMonths": "{n} months ago",
+  "@rvAgoMonths": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "pmStarted": "Started",
+  "pmRenewsMonthly": "Renews monthly on",
+  "pmRenewsYearly": "Renews yearly on",
+  "pmPrice": "Price",
+  "pmPerMonth": "{price} / month",
+  "@pmPerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pmPerYear": "{price} / year",
+  "@pmPerYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pmMonthlyPlan": "Monthly plan",
+  "pmYearlyPlan": "Yearly plan",
+  "pmGetUnlimited": "Get unlimited items"
 }

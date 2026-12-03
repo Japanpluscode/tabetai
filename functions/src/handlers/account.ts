@@ -1,3 +1,4 @@
+import { initialsOf } from './scan';
 import { FieldValue, Firestore, Timestamp } from 'firebase-admin/firestore';
 import { AppError } from '../lib/errors';
 import { notify } from '../lib/notify';
@@ -32,7 +33,7 @@ export async function submitRating(deps: Deps, uid: string, i: { visitId: string
     for (const t of tags) tagInc[`tagCounts.${t}`] = FieldValue.increment(1);
     tx.update(rref, { ratingCount: count, ratingAvg: avg, ...tagInc });
     tx.update(vref, { ratedAt: Timestamp.fromDate(now) });
-    tx.set(db.doc(`ratings/${i.visitId}`), { uid, rid, name, stars: i.stars, comment, tags, discountOk: i.discountOk === false ? false : true, createdAt: Timestamp.fromDate(now), hidden: false });
+    tx.set(db.doc(`ratings/${i.visitId}`), { uid, rid, name, initials: initialsOf(u.get('name') as string | undefined), stars: i.stars, comment, tags, discountOk: i.discountOk === false ? false : true, createdAt: Timestamp.fromDate(now), hidden: false });
   });
   const owner = (await db.doc(`restaurants/${rid}`).get()).get('ownerUid') as string | undefined;
   if (owner) await notify(db, deps.pusher, owner, 'R3', { stars: i.stars }, '/owner', now).catch(() => {});

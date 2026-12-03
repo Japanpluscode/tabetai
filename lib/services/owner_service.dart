@@ -61,11 +61,14 @@ class OwnerService {
   CollectionReference<Map<String, dynamic>> _dishes(String rid) =>
       _db.collection('restaurants').doc(rid).collection('dishes');
 
-  Future<void> addDish(String rid, String name, int price, int order, {String description = '', String category = 'main'}) =>
-      _dishes(rid).add({'name': name, 'price': price, 'hidden': false, 'order': order, 'description': description, 'category': category});
+  Future<void> addDish(String rid, String name, int price, int order, {String description = '', String category = 'main', String photo = ''}) =>
+      _dishes(rid).add({'name': name, 'price': price, 'hidden': false, 'order': order, 'description': description, 'category': category, 'photo': photo});
 
-  Future<void> updateDish(String rid, String id, {String? name, int? price, bool? hidden, String? description, String? category}) {
+  Future<void> deleteDish(String rid, String id) => _dishes(rid).doc(id).delete();
+
+  Future<void> updateDish(String rid, String id, {String? name, int? price, bool? hidden, String? description, String? category, String? photo}) {
     final m = <String, dynamic>{};
+    if (photo != null) m['photo'] = photo;
     if (description != null) m['description'] = description;
     if (category != null) m['category'] = category;
     if (name != null) m['name'] = name;
@@ -88,8 +91,8 @@ class OwnerService {
   Future<void> setPaused(String rid, bool paused) => _call('setRestaurantPaused', {'rid': rid, 'paused': paused}, (_) {});
 
   /// Returns 'added' (already a user) or 'invited' (starts at sign-up).
-  Future<String> inviteStaff(String rid, String phone, String role) =>
-      _call('inviteStaff', {'rid': rid, 'phone': phone, 'role': role}, (m) => (m['status'] ?? '') as String);
+  Future<String> inviteStaff(String rid, String email, String role) =>
+      _call('inviteStaff', {'rid': rid, 'email': email, 'role': role}, (m) => (m['status'] ?? '') as String);
 
   Future<void> removeStaff(String rid, String staffUid) => _call('removeStaff', {'rid': rid, 'staffUid': staffUid}, (_) {});
 

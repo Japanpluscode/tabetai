@@ -137,6 +137,17 @@ describe('staff (7.9)', () => {
     assert.equal((await db.doc('restaurants/r1/staff/new1').get()).get('role'), 'staff');
     assert.equal((await db.collection('staffInvites').get()).size, 0);
   });
+  test('invite by email: existing account is added; others wait for a verified sign-up', async () => {
+    await seedUser('s2', { email: 'ken@x.jp', name: 'Ken' });
+    assert.deepEqual(await rest.inviteStaff(env.deps, 'own', { rid: 'r1', email: ' Ken@X.jp ', role: 'manager' }), { status: 'added' });
+    assert.equal((await db.doc('restaurants/r1/staff/s2').get()).get('role'), 'manager');
+    assert.deepEqual(await rest.inviteStaff(env.deps, 'own', { rid: 'r1', email: 'mika@x.jp', role: 'staff' }), { status: 'invited' });
+    await user.registerUser(env.deps, 'n1', undefined, { name: 'Mika', email: 'mika@x.jp' });
+    assert.equal((await db.doc('restaurants/r1/staff/n1').get()).exists, false, 'unverified email does not get access');
+    await user.registerUser(env.deps, 'n2', undefined, { name: 'Mika', email: 'mika@x.jp' }, 'mika@x.jp');
+    assert.equal((await db.doc('restaurants/r1/staff/n2').get()).get('role'), 'staff');
+    assert.equal((await code(rest.inviteStaff(env.deps, 'own', { rid: 'r1', email: 'nope', role: 'staff' }))).code, 'INVALID_ARGUMENT');
+  });
   test('max 5 (staff and pending invites together)', async () => {
     for (let n = 0; n < 5; n++) await rest.inviteStaff(env.deps, 'own', { rid: 'r1', phone: `+81900000000${n}`, role: 'staff' });
     assert.equal((await code(rest.inviteStaff(env.deps, 'own', { rid: 'r1', phone: '+819099999999', role: 'staff' }))).code, 'STAFF_LIMIT');

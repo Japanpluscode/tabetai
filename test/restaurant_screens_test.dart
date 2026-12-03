@@ -299,18 +299,19 @@ void main() {
   group('staff', () {
     List<Override> ov(List<OwnerStaff> s) => [...base(), ownerStaffProvider(rid).overrideWith((_) => Stream.value(s))];
 
-    testWidgets('empty list message; invite sends phone and role', (t) async {
+    testWidgets('only you at first; invite sends email and role', (t) async {
       await pumpApp(t, const StaffPage(rid: rid), overrides: ov([]));
       await t.pumpAndSettle();
-      expect(find.text('No staff yet (max 5)'), findsOneWidget);
+      expect(find.text('You'), findsOneWidget);
+      expect(find.text('Owner'), findsWidgets);
       await t.tap(find.byKey(const Key('inviteStaff')));
       await t.pumpAndSettle();
-      await t.enterText(find.byKey(const Key('staffPhone')), '+819011112222');
+      await t.enterText(find.byKey(const Key('staffEmail')), 'ken@x.jp');
       await t.tap(find.byKey(const Key('roleManager')));
       await t.pump();
       await t.tap(find.byKey(const Key('sendInvite')));
       await t.pumpAndSettle();
-      expect(owner.calls, ['invite:+819011112222:manager']);
+      expect(owner.calls, ['invite:ken@x.jp:manager']);
       expect(find.text('Invite saved. It starts when they sign up.'), findsOneWidget);
     });
 
@@ -320,11 +321,11 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('inviteStaff')));
       await t.pumpAndSettle();
-      await t.enterText(find.byKey(const Key('staffPhone')), '+819011112222');
+      await t.enterText(find.byKey(const Key('staffEmail')), 'ken@x.jp');
       await t.tap(find.byKey(const Key('sendInvite')));
       await t.pumpAndSettle();
       expect(find.text('Staff added'), findsOneWidget);
-      expect(owner.calls.single, 'invite:+819011112222:staff');
+      expect(owner.calls.single, 'invite:ken@x.jp:staff');
     });
 
     testWidgets('limit error is shown', (t) async {
@@ -333,7 +334,7 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('inviteStaff')));
       await t.pumpAndSettle();
-      await t.enterText(find.byKey(const Key('staffPhone')), '+819011112222');
+      await t.enterText(find.byKey(const Key('staffEmail')), 'ken@x.jp');
       await t.tap(find.byKey(const Key('sendInvite')));
       await t.pumpAndSettle();
       expect(find.text('You reached the limit of 5 staff.'), findsOneWidget);
@@ -343,9 +344,11 @@ void main() {
       await pumpApp(t, const StaffPage(rid: rid), overrides: ov(const [OwnerStaff('s1', 'manager', 'Ken', '2222'), OwnerStaff('s2', 'staff', '', '9999')]));
       await t.pumpAndSettle();
       expect(find.text('Ken'), findsOneWidget);
-      expect(find.text('•••• 9999'), findsOneWidget);
+      expect(find.text('Invited'), findsOneWidget);
+      await t.tap(find.byKey(const Key('staff_s1')));
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('remove_s1')));
-      await t.pump();
+      await t.pumpAndSettle();
       expect(owner.calls, ['removeStaff:s1']);
     });
   });
@@ -355,11 +358,16 @@ void main() {
       await pumpApp(t, const PlanPage(rid: rid), overrides: [...base(), restaurantProductsProvider.overrideWith((_) async => <ProductDetails>[]), restaurantProvider(rid).overrideWith((_) => Stream.value(testRestaurant(plan: 'free')))]);
       await t.pumpAndSettle();
       expect(find.text('Current plan'), findsOneWidget);
+      await t.tap(find.byKey(const Key('planGetUnlimited')));
+      await t.pumpAndSettle();
       expect(find.byKey(const Key('planSoon')), findsOneWidget);
-      expect(find.byType(ElevatedButton), findsNothing);
+      expect(find.byKey(const Key('upgradeBuy')), findsNothing);
     });
 
     testWidgets('premium restaurants get the Premium page', (t) async {
+      t.view.physicalSize = const Size(800, 3600);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
       await pumpApp(t, const PlanPage(rid: rid), overrides: [...base(), restaurantProvider(rid).overrideWith((_) => Stream.value(testRestaurant(plan: 'premium')))]);
       await t.pumpAndSettle();
       expect(find.byKey(const Key('premiumPage')), findsOneWidget);
@@ -376,7 +384,10 @@ void main() {
         restaurantProductsProvider.overrideWith((_) async => store.items),
       ]);
       await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('planGetUnlimited')));
+      await t.pumpAndSettle();
       expect(find.text('¥9,800'), findsOneWidget);
+      expect(find.text('Upgrade · ¥9,800 / year'), findsOneWidget);
       expect(find.byKey(const Key('planSoon')), findsNothing);
       await t.tap(find.byKey(const Key('plan_tabetai_restaurant_monthly')));
       await t.pump();
@@ -386,11 +397,15 @@ void main() {
     });
 
     testWidgets('the Premium page shows the plan and the renewal date', (t) async {
+      t.view.physicalSize = const Size(800, 3600);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
       final r = Restaurant(id: rid, nameJa: '店', nameEn: '', category: '', address: '', photo: '', status: 'approved', lat: 0, lng: 0, radiusM: 100, ratingAvg: 0, percent: 20, ratingCount: 0, minPurchase: 1000, discountDays: const [1, 2], hours: const {}, plan: 'premium', premiumPlan: 'monthly', premiumExpires: DateTime(2027, 1, 2));
       await pumpApp(t, const PlanPage(rid: rid), overrides: [...base(), restaurantProvider(rid).overrideWith((_) => Stream.value(r))]);
       await t.pumpAndSettle();
-      expect(find.text('Monthly'), findsOneWidget);
+      expect(find.text('Monthly plan'), findsOneWidget);
       expect(find.text('Jan 2, 2027'), findsOneWidget);
+      expect(find.text('Dec 2, 2026'), findsOneWidget);
       expect(find.byKey(const Key('manageBilling')), findsOneWidget);
     });
 
@@ -445,41 +460,55 @@ void main() {
     List<Override> ovReviews(List<OwnerReview> l) => [...base(), ownerReviewsProvider(rid).overrideWith((_) => Stream.value(l))];
 
     testWidgets('reply to a review once', (t) async {
+      t.view.physicalSize = const Size(800, 3600);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
       await pumpApp(t, const OwnerReviewsTab(rid: rid), overrides: ovReviews(const [OwnerReview('v1', 2, 'meh', false), OwnerReview('v2', 5, 'great', false, reply: 'Thanks!')]));
       await t.pumpAndSettle();
       expect(find.byKey(const Key('replyBtn_v2')), findsNothing);
-      expect(find.text('Your reply: Thanks!'), findsOneWidget);
+      expect(find.text('Thanks!'), findsOneWidget);
+      expect(find.text('Your reply'), findsOneWidget);
       await t.tap(find.byKey(const Key('replyBtn_v1')));
       await t.pumpAndSettle();
       await t.enterText(find.byKey(const Key('askText')), 'Sorry');
+      await t.pump();
       await t.tap(find.byKey(const Key('askSend')));
       await t.pumpAndSettle();
       expect(owner.calls, ['reply:v1:Sorry']);
     });
 
     testWidgets('empty reply is not sent; server refusal is shown', (t) async {
+      t.view.physicalSize = const Size(800, 3600);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
       await pumpApp(t, const OwnerReviewsTab(rid: rid), overrides: ovReviews(const [OwnerReview('v1', 2, 'meh', false)]));
       await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('replyBtn_v1')));
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('askSend')));
+      expect(t.widget<TextButton>(find.byKey(const Key('askSend'))).onPressed, isNull, reason: 'empty reply cannot be sent');
+      await t.tap(find.byKey(const Key('askCancel')));
       await t.pumpAndSettle();
       expect(owner.calls, isEmpty);
       owner.failWith = AppError('ALREADY_REPLIED');
       await t.tap(find.byKey(const Key('replyBtn_v1')));
       await t.pumpAndSettle();
       await t.enterText(find.byKey(const Key('askText')), 'x');
+      await t.pump();
       await t.tap(find.byKey(const Key('askSend')));
       await t.pumpAndSettle();
       expect(find.text('You already replied to this review.'), findsOneWidget);
     });
 
     testWidgets('report an abusive review', (t) async {
+      t.view.physicalSize = const Size(800, 3600);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
       await pumpApp(t, const OwnerReviewsTab(rid: rid), overrides: ovReviews(const [OwnerReview('v1', 1, 'rude', false)]));
       await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('report_v1')));
       await t.pumpAndSettle();
       await t.enterText(find.byKey(const Key('askText')), 'insults');
+      await t.pump();
       await t.tap(find.byKey(const Key('askSend')));
       await t.pumpAndSettle();
       expect(owner.calls, ['reportReview:v1:insults']);

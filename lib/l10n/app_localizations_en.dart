@@ -3937,4 +3937,227 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rdLogoutSub =>
       'You will need to sign in again to use the dashboard.';
+
+  @override
+  String get mnSub => 'The dishes customers see on your restaurant page.';
+
+  @override
+  String get mnFreePlan => 'Free plan';
+
+  @override
+  String mnLeft(String n) {
+    return '$n free dish left.';
+  }
+
+  @override
+  String mnLeftMany(String n) {
+    return '$n free dishes left.';
+  }
+
+  @override
+  String get mnFull => 'You have used all free dishes.';
+
+  @override
+  String get mnPremiumPlan => 'Premium plan';
+
+  @override
+  String mnNoLimit(String n) {
+    return '$n dishes · no limit';
+  }
+
+  @override
+  String get dsAddPhoto => 'Add photo';
+
+  @override
+  String get dsNameHint => 'Miso Ramen';
+
+  @override
+  String get dsCategory => 'Category';
+
+  @override
+  String get dsDescHint => 'Short description customers will read';
+
+  @override
+  String get dsPriceHint => '1000';
+
+  @override
+  String get dsSave => 'Save dish';
+
+  @override
+  String get dsRemove => 'Remove';
+
+  @override
+  String get dsDescLabel => 'Description';
+
+  @override
+  String get dsName2 => 'Dish name';
+
+  @override
+  String get upTitle => 'Unlimited menu items';
+
+  @override
+  String get upSub =>
+      'The free plan includes 6 items. Upgrade to add as many as you want.';
+
+  @override
+  String get upChk1 => 'Unlimited menu items';
+
+  @override
+  String get upChk2 => 'Cancel anytime';
+
+  @override
+  String get upAnnual => 'Annual';
+
+  @override
+  String get upAnnualSub => 'Billed once a year';
+
+  @override
+  String get upMonthly => 'Monthly';
+
+  @override
+  String get upMonthlySub => 'Billed every month';
+
+  @override
+  String get upPerYear => 'per year';
+
+  @override
+  String get upPerMonth => 'per month';
+
+  @override
+  String get upFree2 => '2 months free';
+
+  @override
+  String upBtn(String price) {
+    return 'Upgrade · $price / year';
+  }
+
+  @override
+  String upBtnM(String price) {
+    return 'Upgrade · $price / month';
+  }
+
+  @override
+  String get stInfo =>
+      '**Owner** manages plan and discount. **Manager** fixes transactions and edits the menu. **Staff** can only view transactions.';
+
+  @override
+  String get stYou => 'You';
+
+  @override
+  String get stOwner => 'Owner';
+
+  @override
+  String get stInviteTitle => 'Invite staff';
+
+  @override
+  String get stEmail => 'Email';
+
+  @override
+  String get stEmailHint => 'name@email.com';
+
+  @override
+  String get stRole => 'Role';
+
+  @override
+  String get stSend => 'Send invite';
+
+  @override
+  String stRemoveQ(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get stRemoveSub => 'They will lose access to the dashboard.';
+
+  @override
+  String get stInvitedName => 'Invited';
+
+  @override
+  String get rvSub => 'Only customers with a verified visit can rate you.';
+
+  @override
+  String rvVerifiedRatings(String n) {
+    return '$n verified ratings';
+  }
+
+  @override
+  String get rvRecent => 'Recent reviews';
+
+  @override
+  String get rvVerified => 'Verified visit';
+
+  @override
+  String get rvYourReply => 'Your reply';
+
+  @override
+  String get rvReply => 'Reply';
+
+  @override
+  String get rvReport => 'Report';
+
+  @override
+  String rvReplyTo(String name) {
+    return 'Reply to $name';
+  }
+
+  @override
+  String get rvReplySub => 'You can reply once. Keep it short and friendly.';
+
+  @override
+  String get rvSendReply => 'Send reply';
+
+  @override
+  String get rvAgo0 => 'Today';
+
+  @override
+  String rvAgoDays(String n) {
+    return '$n days ago';
+  }
+
+  @override
+  String get rvAgoDay => '1 day ago';
+
+  @override
+  String get rvAgoWeek => '1 week ago';
+
+  @override
+  String rvAgoWeeks(String n) {
+    return '$n weeks ago';
+  }
+
+  @override
+  String rvAgoMonths(String n) {
+    return '$n months ago';
+  }
+
+  @override
+  String get pmStarted => 'Started';
+
+  @override
+  String get pmRenewsMonthly => 'Renews monthly on';
+
+  @override
+  String get pmRenewsYearly => 'Renews yearly on';
+
+  @override
+  String get pmPrice => 'Price';
+
+  @override
+  String pmPerMonth(String price) {
+    return '$price / month';
+  }
+
+  @override
+  String pmPerYear(String price) {
+    return '$price / year';
+  }
+
+  @override
+  String get pmMonthlyPlan => 'Monthly plan';
+
+  @override
+  String get pmYearlyPlan => 'Yearly plan';
+
+  @override
+  String get pmGetUnlimited => 'Get unlimited items';
 }

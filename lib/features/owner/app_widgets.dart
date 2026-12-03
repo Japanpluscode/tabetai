@@ -323,9 +323,9 @@ class SheetTitle extends StatelessWidget {
 class SheetButtons extends StatelessWidget {
   final String secondary, primary;
   final VoidCallback? onSecondary, onPrimary;
-  final bool danger, busy;
+  final bool danger, busy, secondaryDanger;
   final Key? primaryKey, secondaryKey;
-  const SheetButtons({super.key, required this.secondary, required this.primary, this.onSecondary, this.onPrimary, this.danger = false, this.busy = false, this.primaryKey, this.secondaryKey});
+  const SheetButtons({super.key, required this.secondary, required this.primary, this.onSecondary, this.onPrimary, this.danger = false, this.busy = false, this.secondaryDanger = false, this.primaryKey, this.secondaryKey});
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(top: 6),
@@ -335,7 +335,7 @@ class SheetButtons extends StatelessWidget {
               height: 52,
               child: TextButton(
                 key: secondaryKey,
-                style: TextButton.styleFrom(backgroundColor: T.bg, foregroundColor: T.ink, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)), textStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5)),
+                style: TextButton.styleFrom(backgroundColor: secondaryDanger ? const Color(0xFFFDE4E8) : T.bg, foregroundColor: secondaryDanger ? T.error : T.ink, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)), textStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5)),
                 onPressed: onSecondary,
                 child: Text(secondary, textAlign: TextAlign.center),
               ),
@@ -390,5 +390,37 @@ class StatusPill extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
         decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(9)),
         child: Text(text, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: fg)),
+      );
+}
+
+/// A restaurant-app page: white bar with a square back button and the title, then [child].
+class OwnerPage extends StatelessWidget {
+  final String title;
+  final Widget child;
+  final Widget? trailing;
+  const OwnerPage({super.key, required this.title, required this.child, this.trailing});
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        backgroundColor: T.bg,
+        body: SafeArea(
+          child: Column(children: [
+            Container(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+              decoration: const BoxDecoration(color: Colors.white, border: Border(bottom: BorderSide(color: T.rLine))),
+              child: Row(children: [
+                InkWell(
+                  key: const Key('pageBack'),
+                  onTap: () => Navigator.of(context).canPop() ? Navigator.of(context).pop() : null,
+                  borderRadius: BorderRadius.circular(12),
+                  child: Container(width: 42, height: 42, decoration: BoxDecoration(color: T.bg, borderRadius: BorderRadius.circular(12)), child: const Icon(Icons.chevron_left_rounded, size: 26)),
+                ),
+                const SizedBox(width: 14),
+                Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18))),
+                if (trailing != null) trailing!,
+              ]),
+            ),
+            Expanded(child: child),
+          ]),
+        ),
       );
 }

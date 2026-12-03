@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../core/errors.dart';
 import '../../core/jst.dart';
+import '../../core/labels.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -491,98 +492,160 @@ class OwnerReviewsTab extends ConsumerWidget {
   final String rid;
   const OwnerReviewsTab({super.key, required this.rid});
 
-  Future<String?> _ask(BuildContext context, String title, String hint, int max) async {
-    final l = AppLocalizations.of(context)!;
+  /// Reply or report: a title, a hint and a text box in a bottom sheet. Returns the trimmed text, or null.
+  Future<String?> _ask(BuildContext context, {required String title, required String sub, required String button, required int max}) async {
     final c = TextEditingController();
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (d) => AlertDialog(
-        title: Text(title),
-        content: TextField(key: const Key('askText'), controller: c, maxLength: max, maxLines: 3, decoration: InputDecoration(hintText: hint, border: const OutlineInputBorder())),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(d, false), child: Text(l.cancel)),
-          TextButton(key: const Key('askSend'), onPressed: () => Navigator.pop(d, true), child: Text(l.submit)),
-        ],
+    final text = await showOwnerSheet<String>(
+      context,
+      (sc) => StatefulBuilder(
+        builder: (sc, set) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          SheetTitle(title, sub: sub),
+          TextField(
+            key: const Key('askText'),
+            controller: c,
+            maxLength: max,
+            maxLines: 4,
+            onChanged: (_) => set(() {}),
+            decoration: InputDecoration(counterText: '', filled: true, fillColor: Colors.white, contentPadding: const EdgeInsets.all(14), enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: kFieldBorder)), focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: T.pink))),
+          ),
+          const SizedBox(height: 12),
+          SheetButtons(
+            secondary: AppLocalizations.of(sc)!.cancel,
+            secondaryKey: const Key('askCancel'),
+            onSecondary: () => Navigator.pop(sc),
+            primary: button,
+            primaryKey: const Key('askSend'),
+            onPrimary: c.text.trim().isEmpty ? null : () => Navigator.pop(sc, c.text.trim()),
+          ),
+        ]),
       ),
     );
-    // Not disposed here: the dialog is still animating out. Without listeners it is garbage collected.
-    final t = c.text.trim();
-    return ok == true && t.isNotEmpty ? t : null;
+    return text == null || text.isEmpty ? null : text;
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
+    final r = ref.watch(restaurantProvider(rid)).valueOrNull;
     return ref.watch(ownerReviewsProvider(rid)).when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (_, __) => EmptyState(icon: Icons.error_outline, text: l.errGeneric, action: l.retry, onAction: () => ref.invalidate(ownerReviewsProvider(rid))),
           data: (list) {
-            final shown = list.where((r) => !r.hidden).toList();
-            if (shown.isEmpty) return EmptyState(icon: Icons.star_border, text: l.noItems);
-            final avg = shown.fold<int>(0, (a, r) => a + r.stars) / shown.length;
-            return ListView(padding: const EdgeInsets.all(16), children: [
-              Text(l.ownerReviews, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, letterSpacing: -.5)),
-              const SizedBox(height: 12),
-              Container(
-                margin: const EdgeInsets.only(bottom: 12),
-                padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+            final shown = list.where((x) => !x.hidden).toList();
+            final count = r != null && r.ratingCount > 0 ? r.ratingCount : shown.length;
+            final avg = r != null && r.ratingCount > 0 ? r.ratingAvg : (shown.isEmpty ? 0.0 : shown.fold<int>(0, (a, x) => a + x.stars) / shown.length);
+            final now = DateTime.now();
+            Widget bar(String tag) {
+              final n = r?.tagCounts[tag] ?? 0;
+              final pct = count == 0 ? 0 : (n * 100 / count).round().clamp(0, 100);
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5),
                 child: Row(children: [
-                  Text(avg.toStringAsFixed(1), style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w900, height: 1)),
-                  const SizedBox(width: 16),
-                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Row(children: [for (var i = 1; i <= 5; i++) Icon(Icons.star_rounded, size: 18, color: i <= avg.round() ? T.gold : T.track)]),
-                    Text(l.rvCount(shown.length), style: const TextStyle(color: T.rMut, fontSize: 12)),
+                  SizedBox(width: 108, child: Text(ratingTagLabel(l, tag), style: const TextStyle(color: T.rMut, fontSize: 13.5))),
+                  Expanded(child: ClipRRect(borderRadius: BorderRadius.circular(5), child: LinearProgressIndicator(value: pct / 100, minHeight: 8, color: T.pink, backgroundColor: T.bg))),
+                  SizedBox(width: 44, child: Text('$pct%', textAlign: TextAlign.right, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13.5))),
+                ]),
+              );
+            }
+
+            Widget action(String label, VoidCallback onTap, {bool pink = false, Key? k}) => InkWell(
+                  key: k,
+                  onTap: onTap,
+                  child: Padding(padding: const EdgeInsets.only(right: 16, top: 6, bottom: 4), child: Text(label, style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13.5, color: pink ? T.pink : T.rMut))),
+                );
+            return ListView(padding: const EdgeInsets.all(16), children: [
+              const SizedBox(height: 4),
+              Text(l.ownerReviews, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, letterSpacing: -.5)),
+              const SizedBox(height: 4),
+              Text(l.rvSub, style: const TextStyle(color: T.rMut, fontSize: 13.5)),
+              const SizedBox(height: 14),
+              Container(
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)),
+                child: Column(children: [
+                  Row(children: [
+                    Text(avg.toStringAsFixed(1), key: const Key('ratingAvg'), style: const TextStyle(fontSize: 48, fontWeight: FontWeight.w900, height: 1, letterSpacing: -1.5)),
+                    const SizedBox(width: 16),
+                    Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Row(children: [for (var i = 1; i <= 5; i++) Icon(Icons.star_rounded, size: 17, color: i <= avg.round() ? T.gold : T.track)]),
+                      const SizedBox(height: 2),
+                      Text(l.rvVerifiedRatings('$count'), style: const TextStyle(color: T.rMut, fontSize: 13)),
+                    ]),
                   ]),
+                  const SizedBox(height: 12),
+                  for (final tag in const ['great_food', 'good_value', 'fast_service', 'friendly_staff']) bar(tag),
                 ]),
               ),
-              for (final r in shown)
-                AppCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Row(children: [
-                    for (var i = 0; i < r.stars; i++) const Icon(Icons.star_rounded, color: Colors.amber, size: 18),
-                    const Spacer(),
-                    IconButton(
-                      key: Key('report_${r.id}'),
-                      tooltip: l.reportReview,
-                      icon: const Icon(Icons.flag_outlined, size: 20),
-                      onPressed: () async {
-                        final messenger = ScaffoldMessenger.of(context);
-                        final t = await _ask(context, l.reportReview, l.reportReviewHint, 300);
-                        if (t == null) return;
-                        try {
-                          await ref.read(ownerServiceProvider).reportReview(r.id, t);
-                          messenger.showSnackBar(SnackBar(content: Text(l.reportReviewSent)));
-                        } catch (e) {
-                          if (context.mounted) messenger.showSnackBar(SnackBar(content: Text(errorText(context, e))));
-                        }
-                      },
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(l.rvRecent, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
+                  const SizedBox(height: 10),
+                  if (shown.isEmpty) Padding(padding: const EdgeInsets.symmetric(vertical: 16), child: Text(l.noItems, style: const TextStyle(color: T.rMut))),
+                  for (var i = 0; i < shown.length; i++)
+                    Container(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      decoration: const BoxDecoration(border: Border(top: BorderSide(color: T.rLine))),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Row(children: [
+                          Text(shown[i].who.isEmpty ? '·' : shown[i].who, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15.5)),
+                          const SizedBox(width: 8),
+                          StatusPill(l.rvVerified, fg: T.ok, bg: T.okL),
+                          const Spacer(),
+                          if (shown[i].createdAt != null) Text(timeAgo(l, shown[i].createdAt!, now), style: const TextStyle(color: T.rMut, fontSize: 13)),
+                        ]),
+                        const SizedBox(height: 6),
+                        Row(children: [for (var s = 1; s <= 5; s++) Icon(Icons.star_rounded, size: 17, color: s <= shown[i].stars ? T.gold : T.track)]),
+                        if (shown[i].comment.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(shown[i].comment, style: const TextStyle(fontSize: 14.5, height: 1.35))),
+                        if (shown[i].reply.isNotEmpty)
+                          Container(
+                            key: Key('reply_${shown[i].id}'),
+                            width: double.infinity,
+                            margin: const EdgeInsets.only(top: 10),
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(color: T.bg, borderRadius: BorderRadius.circular(14)),
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              Text(l.rvYourReply, style: const TextStyle(color: T.rMut, fontWeight: FontWeight.w900, fontSize: 12.5)),
+                              const SizedBox(height: 2),
+                              Text(shown[i].reply, style: const TextStyle(fontSize: 14)),
+                            ]),
+                          ),
+                        Row(children: [
+                          if (shown[i].reply.isEmpty)
+                            action(l.rvReply, () async {
+                              final messenger = ScaffoldMessenger.of(context);
+                              final t = await _ask(context, title: l.rvReplyTo(shown[i].who.isEmpty ? '' : shown[i].who), sub: l.rvReplySub, button: l.rvSendReply, max: 200);
+                              if (t == null) return;
+                              try {
+                                await ref.read(ownerServiceProvider).replyToReview(shown[i].id, t);
+                              } catch (e) {
+                                if (context.mounted) messenger.showSnackBar(SnackBar(content: Text(errorText(context, e))));
+                              }
+                            }, pink: true, k: Key('replyBtn_${shown[i].id}')),
+                          action(l.rvReport, () async {
+                            final messenger = ScaffoldMessenger.of(context);
+                            final t = await _ask(context, title: l.reportReview, sub: l.reportReviewHint, button: l.submit, max: 300);
+                            if (t == null) return;
+                            try {
+                              await ref.read(ownerServiceProvider).reportReview(shown[i].id, t);
+                              messenger.showSnackBar(SnackBar(content: Text(l.reportReviewSent)));
+                            } catch (e) {
+                              if (context.mounted) messenger.showSnackBar(SnackBar(content: Text(errorText(context, e))));
+                            }
+                          }, k: Key('report_${shown[i].id}')),
+                        ]),
+                      ]),
                     ),
-                  ]),
-                  if (r.comment.isNotEmpty) Text(r.comment),
-                  if (r.reply.isNotEmpty)
-                    Padding(padding: const EdgeInsets.only(top: 8), child: Text('${l.yourReply}: ${r.reply}', key: Key('reply_${r.id}'), style: const TextStyle(color: T.mute)))
-                  else
-                    TextButton(
-                      key: Key('replyBtn_${r.id}'),
-                      onPressed: () async {
-                        final messenger = ScaffoldMessenger.of(context);
-                        final t = await _ask(context, l.replyReview, l.replyHint, 200);
-                        if (t == null) return;
-                        try {
-                          await ref.read(ownerServiceProvider).replyToReview(r.id, t);
-                        } catch (e) {
-                          if (context.mounted) messenger.showSnackBar(SnackBar(content: Text(errorText(context, e))));
-                        }
-                      },
-                      child: Text(l.replyReview),
-                    ),
-                ])),
+                ]),
+              ),
+              const SizedBox(height: 8),
             ]);
           },
         );
   }
 }
-
 
 /// Application status: shown instead of the dashboard until the restaurant is approved.
 class OwnerStatusPage extends ConsumerWidget {

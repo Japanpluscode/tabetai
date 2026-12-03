@@ -28,7 +28,14 @@ void main() {
           restaurantProvider(rid).overrideWith((_) => Stream.value(testRestaurant(plan: plan))),
         ];
 
+    Future<void> tall(WidgetTester t) async {
+      t.view.physicalSize = const Size(800, 3600);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+    }
+
     testWidgets('shows dishes with prices', (t) async {
+      await tall(t);
       await pumpApp(t, const OwnerMenuTab(rid: rid), overrides: ov(2));
       await t.pumpAndSettle();
       expect(find.text('Dish 0'), findsOneWidget);
@@ -36,12 +43,14 @@ void main() {
     });
 
     testWidgets('empty menu invites the first dish', (t) async {
+      await tall(t);
       await pumpApp(t, const OwnerMenuTab(rid: rid), overrides: ov(0));
       await t.pumpAndSettle();
       expect(find.text('Add your first dish'), findsOneWidget);
     });
 
     testWidgets('adds a dish at the end of the order', (t) async {
+      await tall(t);
       await pumpApp(t, const OwnerMenuTab(rid: rid), overrides: ov(2));
       await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('addDish')));
@@ -50,10 +59,11 @@ void main() {
       await t.enterText(find.byKey(const Key('dishPrice')), '650');
       await t.tap(find.byKey(const Key('saveDish')));
       await t.pumpAndSettle();
-      expect(owner.calls, ['add:Gyoza:650:2']);
+      expect(owner.calls, ['add:Gyoza:650:2:main:']);
     });
 
     testWidgets('rejects empty name and non-positive price', (t) async {
+      await tall(t);
       await pumpApp(t, const OwnerMenuTab(rid: rid), overrides: ov(1));
       await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('addDish')));
@@ -66,6 +76,7 @@ void main() {
     });
 
     testWidgets('free plan: the 7th dish shows the Premium upsell', (t) async {
+      await tall(t);
       await pumpApp(t, const OwnerMenuTab(rid: rid), overrides: ov(6));
       await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('addDish')));
@@ -75,6 +86,7 @@ void main() {
     });
 
     testWidgets('premium plan may exceed 6 dishes', (t) async {
+      await tall(t);
       await pumpApp(t, const OwnerMenuTab(rid: rid), overrides: ov(6, plan: 'premium'));
       await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('addDish')));
@@ -82,15 +94,29 @@ void main() {
       expect(find.byKey(const Key('dishName')), findsOneWidget);
     });
 
-    testWidgets('edit a dish and hide it', (t) async {
+    testWidgets('edit a dish: change the category, then remove another', (t) async {
+      await tall(t);
       await pumpApp(t, const OwnerMenuTab(rid: rid), overrides: ov(2));
       await t.pumpAndSettle();
       await t.tap(find.text('Dish 1'));
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('dishHidden')));
+      await t.tap(find.byKey(const Key('dishCat_dessert')));
       await t.tap(find.byKey(const Key('saveDish')));
       await t.pumpAndSettle();
-      expect(owner.calls, ['update:d1:Dish 1:501:true']);
+      expect(owner.calls, ['update:d1:Dish 1:501:dessert']);
+      await t.tap(find.text('Dish 0'));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('dishRemove')));
+      await t.pumpAndSettle();
+      expect(owner.calls.last, 'deleteDish:d0');
+    });
+
+    testWidgets('free plan card: count, left, and the upgrade sheet', (t) async {
+      await tall(t);
+      await pumpApp(t, const OwnerMenuTab(rid: rid), overrides: ov(5));
+      await t.pumpAndSettle();
+      expect(find.text('5 of 6 dishes'), findsOneWidget);
+      expect(find.text('1 free dish left.'), findsOneWidget);
     });
   });
 

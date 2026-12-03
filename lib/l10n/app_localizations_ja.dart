@@ -3753,4 +3753,226 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rdLogoutSub => 'ダッシュボードを使うには、もう一度サインインが必要です。';
+
+  @override
+  String get mnSub => 'お客様がお店のページで見る料理です。';
+
+  @override
+  String get mnFreePlan => '無料プラン';
+
+  @override
+  String mnLeft(String n) {
+    return '無料の料理はあと$n品です。';
+  }
+
+  @override
+  String mnLeftMany(String n) {
+    return '無料の料理はあと$n品です。';
+  }
+
+  @override
+  String get mnFull => '無料の料理をすべて使いました。';
+
+  @override
+  String get mnPremiumPlan => 'プレミアムプラン';
+
+  @override
+  String mnNoLimit(String n) {
+    return '$n品 · 上限なし';
+  }
+
+  @override
+  String get dsAddPhoto => '写真を追加';
+
+  @override
+  String get dsNameHint => '味噌ラーメン';
+
+  @override
+  String get dsCategory => 'カテゴリ';
+
+  @override
+  String get dsDescHint => 'お客様が読む短い説明';
+
+  @override
+  String get dsPriceHint => '1000';
+
+  @override
+  String get dsSave => '料理を保存';
+
+  @override
+  String get dsRemove => '削除';
+
+  @override
+  String get dsDescLabel => '説明';
+
+  @override
+  String get dsName2 => '料理名';
+
+  @override
+  String get upTitle => 'メニュー数が無制限';
+
+  @override
+  String get upSub => '無料プランは6品まで。アップグレードすると好きなだけ追加できます。';
+
+  @override
+  String get upChk1 => 'メニュー数が無制限';
+
+  @override
+  String get upChk2 => 'いつでも解約OK';
+
+  @override
+  String get upAnnual => '年払い';
+
+  @override
+  String get upAnnualSub => '年に1回のお支払い';
+
+  @override
+  String get upMonthly => '月払い';
+
+  @override
+  String get upMonthlySub => '毎月のお支払い';
+
+  @override
+  String get upPerYear => '年';
+
+  @override
+  String get upPerMonth => '月';
+
+  @override
+  String get upFree2 => '2か月分無料';
+
+  @override
+  String upBtn(String price) {
+    return 'アップグレード · $price / 年';
+  }
+
+  @override
+  String upBtnM(String price) {
+    return 'アップグレード · $price / 月';
+  }
+
+  @override
+  String get stInfo =>
+      '**オーナー**はプランと割引を管理。**マネージャー**は取引の修正とメニュー編集。**スタッフ**は取引の閲覧のみ。';
+
+  @override
+  String get stYou => 'あなた';
+
+  @override
+  String get stOwner => 'オーナー';
+
+  @override
+  String get stInviteTitle => 'スタッフを招待';
+
+  @override
+  String get stEmail => 'メールアドレス';
+
+  @override
+  String get stEmailHint => 'name@email.com';
+
+  @override
+  String get stRole => '役割';
+
+  @override
+  String get stSend => '招待を送る';
+
+  @override
+  String stRemoveQ(String name) {
+    return '$nameを削除しますか？';
+  }
+
+  @override
+  String get stRemoveSub => 'ダッシュボードにアクセスできなくなります。';
+
+  @override
+  String get stInvitedName => '招待済み';
+
+  @override
+  String get rvSub => '来店が確認されたお客様だけが評価できます。';
+
+  @override
+  String rvVerifiedRatings(String n) {
+    return '確認済み評価 $n件';
+  }
+
+  @override
+  String get rvRecent => '最近のレビュー';
+
+  @override
+  String get rvVerified => '来店確認済み';
+
+  @override
+  String get rvYourReply => 'お店の返信';
+
+  @override
+  String get rvReply => '返信';
+
+  @override
+  String get rvReport => '報告';
+
+  @override
+  String rvReplyTo(String name) {
+    return '$nameさんに返信';
+  }
+
+  @override
+  String get rvReplySub => '返信は1回だけです。短く、親しみやすく。';
+
+  @override
+  String get rvSendReply => '返信を送る';
+
+  @override
+  String get rvAgo0 => '今日';
+
+  @override
+  String rvAgoDays(String n) {
+    return '$n日前';
+  }
+
+  @override
+  String get rvAgoDay => '1日前';
+
+  @override
+  String get rvAgoWeek => '1週間前';
+
+  @override
+  String rvAgoWeeks(String n) {
+    return '$n週間前';
+  }
+
+  @override
+  String rvAgoMonths(String n) {
+    return '$nか月前';
+  }
+
+  @override
+  String get pmStarted => '開始日';
+
+  @override
+  String get pmRenewsMonthly => '毎月の更新日';
+
+  @override
+  String get pmRenewsYearly => '毎年の更新日';
+
+  @override
+  String get pmPrice => '料金';
+
+  @override
+  String pmPerMonth(String price) {
+    return '$price / 月';
+  }
+
+  @override
+  String pmPerYear(String price) {
+    return '$price / 年';
+  }
+
+  @override
+  String get pmMonthlyPlan => '月額プラン';
+
+  @override
+  String get pmYearlyPlan => '年額プラン';
+
+  @override
+  String get pmGetUnlimited => 'メニューを無制限にする';
 }

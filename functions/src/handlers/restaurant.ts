@@ -88,22 +88,25 @@ const normPhone = (p: unknown) => {
 };
 
 /** Owner invites staff by phone (max 5). Not signed up yet -> the invite waits and applies at sign-up. */
-export async function inviteStaff(deps: Deps, uid: string, i: { rid: string; phone: string; role: string }) {
+export async function inviteStaff(deps: Deps, uid: string, i: { rid: string; phone?: string; email?: string; role: string }) {
   const { db } = deps;
-  const phone = normPhone(i.phone);
+  const email = typeof i.email === 'string' ? i.email.trim().toLowerCase() : '';
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new AppError('INVALID_ARGUMENT');
+  const phone = email ? '' : normPhone(i.phone as string);
   if (i.role !== 'manager' && i.role !== 'staff') throw new AppError('INVALID_ARGUMENT');
   const r = await db.doc(`restaurants/${i.rid}`).get();
   if (!r.exists) throw new AppError('NOT_FOUND');
   if (r.get('ownerUid') !== uid) throw new AppError('FORBIDDEN');
   const [staff, pending] = await Promise.all([db.collection(`restaurants/${i.rid}/staff`).get(), db.collection('staffInvites').where('rid', '==', i.rid).get()]);
   if (staff.size + pending.size >= MAX_STAFF) throw new AppError('STAFF_LIMIT');
-  const u = await db.collection('users').where('phone', '==', phone).limit(1).get();
+  const u = await db.collection('users').where(email ? 'email' : 'phone', '==', email || phone).limit(1).get();
   if (!u.empty) {
     if (u.docs[0].id === uid) throw new AppError('INVALID_ARGUMENT');
-    await db.doc(`restaurants/${i.rid}/staff/${u.docs[0].id}`).set({ role: i.role, name: u.docs[0].get('name') ?? '', phoneLast4: phone.slice(-4) });
+    await db.doc(`restaurants/${i.rid}/staff/${u.docs[0].id}`).set({ role: i.role, name: u.docs[0].get('name') ?? '', phoneLast4: ((u.docs[0].get('phone') as string) ?? phone).slice(-4) });
     return { status: 'added' };
   }
-  await db.doc(`staffInvites/${i.rid}_${phone}`).set({ rid: i.rid, phone, role: i.role, phoneLast4: phone.slice(-4), at: Timestamp.fromDate(deps.now()) });
+  const key = email || phone;
+  await db.doc(`staffInvites/${i.rid}_${key}`).set({ rid: i.rid, ...(email ? { email } : { phone, phoneLast4: phone.slice(-4) }), role: i.role, at: Timestamp.fromDate(deps.now()) });
   return { status: 'invited' };
 }
 
@@ -115,6 +118,16 @@ export async function removeStaff(deps: Deps, uid: string, i: { rid: string; sta
   if (i.staffUid) await db.doc(`restaurants/${i.rid}/staff/${i.staffUid}`).delete();
   if (i.phone) await db.doc(`staffInvites/${i.rid}_${normPhone(i.phone)}`).delete();
   return { ok: true };
+}
+
+/** Invites sent to a verified email address become staff access when that email signs up. */
+export async function applyStaffInvitesByEmail(deps: Deps, uid: string, email: string, name: string) {
+  const { db } = deps;
+  const inv = await db.collection('staffInvites').where('email', '==', email.trim().toLowerCase()).get();
+  for (const d of inv.docs) {
+    await db.doc(`restaurants/${d.get('rid')}/staff/${uid}`).set({ role: d.get('role'), name, phoneLast4: '' });
+    await d.ref.delete();
+  }
 }
 
 /** Called at sign-up: invites sent to this phone number become real staff access. */

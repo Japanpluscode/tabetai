@@ -1588,5 +1588,161 @@
   "qrSheetSub": "お客様はテーブルでスキャンして来店を始めます。",
   "qrSaveImage": "画像を保存",
   "rdLogoutQ": "ログアウトしますか？",
-  "rdLogoutSub": "ダッシュボードを使うには、もう一度サインインが必要です。"
+  "rdLogoutSub": "ダッシュボードを使うには、もう一度サインインが必要です。",
+  "mnSub": "お客様がお店のページで見る料理です。",
+  "mnFreePlan": "無料プラン",
+  "mnLeft": "無料の料理はあと{n}品です。",
+  "@mnLeft": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mnLeftMany": "無料の料理はあと{n}品です。",
+  "@mnLeftMany": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mnFull": "無料の料理をすべて使いました。",
+  "mnPremiumPlan": "プレミアムプラン",
+  "mnNoLimit": "{n}品 · 上限なし",
+  "@mnNoLimit": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "dsAddPhoto": "写真を追加",
+  "dsNameHint": "味噌ラーメン",
+  "dsCategory": "カテゴリ",
+  "dsDescHint": "お客様が読む短い説明",
+  "dsPriceHint": "1000",
+  "dsSave": "料理を保存",
+  "dsRemove": "削除",
+  "dsDescLabel": "説明",
+  "dsName2": "料理名",
+  "upTitle": "メニュー数が無制限",
+  "upSub": "無料プランは6品まで。アップグレードすると好きなだけ追加できます。",
+  "upChk1": "メニュー数が無制限",
+  "upChk2": "いつでも解約OK",
+  "upAnnual": "年払い",
+  "upAnnualSub": "年に1回のお支払い",
+  "upMonthly": "月払い",
+  "upMonthlySub": "毎月のお支払い",
+  "upPerYear": "年",
+  "upPerMonth": "月",
+  "upFree2": "2か月分無料",
+  "upBtn": "アップグレード · {price} / 年",
+  "@upBtn": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "upBtnM": "アップグレード · {price} / 月",
+  "@upBtnM": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "stInfo": "**オーナー**はプランと割引を管理。**マネージャー**は取引の修正とメニュー編集。**スタッフ**は取引の閲覧のみ。",
+  "stYou": "あなた",
+  "stOwner": "オーナー",
+  "stInviteTitle": "スタッフを招待",
+  "stEmail": "メールアドレス",
+  "stEmailHint": "name@email.com",
+  "stRole": "役割",
+  "stSend": "招待を送る",
+  "stRemoveQ": "{name}を削除しますか？",
+  "@stRemoveQ": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stRemoveSub": "ダッシュボードにアクセスできなくなります。",
+  "stInvitedName": "招待済み",
+  "rvSub": "来店が確認されたお客様だけが評価できます。",
+  "rvVerifiedRatings": "確認済み評価 {n}件",
+  "@rvVerifiedRatings": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rvRecent": "最近のレビュー",
+  "rvVerified": "来店確認済み",
+  "rvYourReply": "お店の返信",
+  "rvReply": "返信",
+  "rvReport": "報告",
+  "rvReplyTo": "{name}さんに返信",
+  "@rvReplyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rvReplySub": "返信は1回だけです。短く、親しみやすく。",
+  "rvSendReply": "返信を送る",
+  "rvAgo0": "今日",
+  "rvAgoDays": "{n}日前",
+  "@rvAgoDays": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rvAgoDay": "1日前",
+  "rvAgoWeek": "1週間前",
+  "rvAgoWeeks": "{n}週間前",
+  "@rvAgoWeeks": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rvAgoMonths": "{n}か月前",
+  "@rvAgoMonths": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "pmStarted": "開始日",
+  "pmRenewsMonthly": "毎月の更新日",
+  "pmRenewsYearly": "毎年の更新日",
+  "pmPrice": "料金",
+  "pmPerMonth": "{price} / 月",
+  "@pmPerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pmPerYear": "{price} / 年",
+  "@pmPerYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pmMonthlyPlan": "月額プラン",
+  "pmYearlyPlan": "年額プラン",
+  "pmGetUnlimited": "メニューを無制限にする"
 }
