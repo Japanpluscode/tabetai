@@ -33,6 +33,8 @@ import '../features/restaurants/nearby_page.dart';
 import '../features/scan/cashier_page.dart';
 import '../features/scan/scan_flow.dart';
 import '../features/settings/settings_page.dart';
+import '../features/owner/owner_support_pages.dart';
+import '../features/owner/owner_report_page.dart';
 import '../features/stamps/stamps_page.dart';
 import '../features/support/legal_pages.dart';
 import '../features/support/support_pages.dart';
@@ -150,7 +152,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/settings', builder: (_, __) => const SettingsPage()),
       GoRoute(path: '/profile/edit', builder: (_, __) => const EditProfilePage()),
       GoRoute(path: '/terms', builder: (_, __) => const LegalPage(privacy: false)),
-      GoRoute(path: '/partner-agreement', builder: (_, __) => const PartnerAgreementPage()),
+      GoRoute(path: '/partner-agreement', builder: (_, __) => const OwnerLegalPage(OwnerLegal.partner)),
+      GoRoute(path: '/owner/settings', builder: (_, __) => const OwnerSettingsPage()),
+      GoRoute(path: '/owner/help', builder: (_, __) => const OwnerHelpPage()),
+      GoRoute(path: '/owner/contact', builder: (_, __) => const OwnerContactPage()),
+      GoRoute(path: '/owner/privacy', builder: (_, __) => const OwnerLegalPage(OwnerLegal.privacy)),
+      GoRoute(path: '/owner/terms', builder: (_, __) => const OwnerLegalPage(OwnerLegal.terms)),
       GoRoute(path: '/privacy', builder: (_, __) => const LegalPage(privacy: true)),
       GoRoute(path: '/faq', builder: (_, __) => const FaqPage()),
       GoRoute(path: '/support', builder: (_, __) => const SupportPage()),

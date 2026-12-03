@@ -17,7 +17,7 @@ const T: Record<NotifType, { channel: string; en: [string, string]; ja: [string,
   N11: { channel: 'reminders', en: ['Discount day today', '{restaurant} gives {percent}% off today.'], ja: ['今日は割引日です', '{restaurant}は本日{percent}%オフです。'] },
   N15: { channel: 'account', en: ['Payment problem', 'Update your payment method to keep using Tabetai.'], ja: ['お支払いに問題があります', '引き続きご利用いただくには、お支払い方法を更新してください。'] },
   N16: { channel: 'account', en: ['Subscription ended', 'Subscribe to keep your discounts.'], ja: ['定期購読が終了しました', '割引を続けるには再度ご登録ください。'] },
-  R3: { channel: 'visits', en: ['New rating', 'New {stars}-star rating'], ja: ['新しい評価', '{stars}つ星の評価が届きました'] },
+  R3: { channel: 'reviews', en: ['New rating', 'New {stars}-star rating'], ja: ['新しい評価', '{stars}つ星の評価が届きました'] },
   R5: { channel: 'reminders', en: ['Discount changes tomorrow', 'Your new discount starts tomorrow.'], ja: ['割引が明日変わります', '新しい割引が明日から始まります。'] },
   R6: { channel: 'visits', en: ['A customer reported a problem', 'Check your transactions.'], ja: ['お客様から報告があります', '取引をご確認ください。'] },
   N10: { channel: 'visits', en: ['Visit cancelled', '{restaurant} cancelled your visit. Reason: {reason}.'], ja: ['来店が取り消されました', '{restaurant}が来店を取り消しました。理由: {reason}'] },
@@ -27,7 +27,7 @@ const T: Record<NotifType, { channel: string; en: [string, string]; ja: [string,
   N18: { channel: 'account', en: ['Scanning paused', 'Scanning is paused until {date}.'], ja: ['スキャンを一時停止中', '{date}までスキャンできません。'] },
   N19: { channel: 'account', en: ['Welcome to Tabetai', 'Eat more, pay less. Find a restaurant near you.'], ja: ['Tabetaiへようこそ', 'たくさん食べて、おトクに。近くのお店を探しましょう。'] },
   R1: { channel: 'visits', en: ['New customer visit', 'New visit ¥{amount}'], ja: ['新しい来店', '新しい来店 ¥{amount}'] },
-  R2: { channel: 'visits', en: ['Check this bill', 'A bill was flagged for review.'], ja: ['会計を確認してください', '要確認の会計があります。'] },
+  R2: { channel: 'receipts', en: ['Check this bill', 'A bill was flagged for review.'], ja: ['会計を確認してください', '要確認の会計があります。'] },
 };
 
 const fill = (s: string, p: Params) => s.replace(/\{(\w+)\}/g, (_, k) => String(p[k] ?? ''));

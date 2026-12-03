@@ -3987,4 +3987,351 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pfSave => '変更を保存';
+
+  @override
+  String get owsNotif => '通知';
+
+  @override
+  String get owsVisits => '新しい来店';
+
+  @override
+  String get owsVisitsSub => 'お客様が割引を利用したとき';
+
+  @override
+  String get owsReceipts => '確認が必要な会計';
+
+  @override
+  String get owsReceiptsSub => '来店の確認が必要なとき';
+
+  @override
+  String get owsReviews => '新しいレビュー';
+
+  @override
+  String get owsReviewsSub => 'お客様が評価したとき';
+
+  @override
+  String get owsReminders => '割引のお知らせ';
+
+  @override
+  String get owsRemindersSub => '予約した変更が始まる前';
+
+  @override
+  String get owsLanguage => '言語';
+
+  @override
+  String get owsAccount => 'アカウント';
+
+  @override
+  String get owsChangePw => 'パスワードを変更';
+
+  @override
+  String owsPwSent(String email) {
+    return '$email にリセット用リンクを送りました。';
+  }
+
+  @override
+  String get owsPwNone => 'このアカウントにはメールがありません。';
+
+  @override
+  String get owsDeleteQ => 'アカウントを削除しますか？';
+
+  @override
+  String get owsDeleteSub => 'お店のページ、メニュー、レビューが削除されます。元に戻せません。';
+
+  @override
+  String get owsKeep => '削除しない';
+
+  @override
+  String get owsDelete => '削除';
+
+  @override
+  String get ohTitle => 'ヘルプセンター';
+
+  @override
+  String get ohStill => '解決しない場合は お問い合わせ';
+
+  @override
+  String get ohQ1 => '割引のしくみは？';
+
+  @override
+  String get ohA1 =>
+      'お客様は、あなたが選んだ2日間に割引を受けられます。お店でスタンプを4つ集めると、30日間いつでも使える25%クーポンがもらえます。';
+
+  @override
+  String get ohQ2 => '割引を変更できないのはなぜ？';
+
+  @override
+  String get ohA2 => '変更は2か月に1回で、必ず1日から始まります。始まる前日までは編集や取り消しができます。';
+
+  @override
+  String get ohQ3 => '間違った取引を直すには？';
+
+  @override
+  String get ohA3 => '取引を開いて「金額を修正」または「取り消し」を選び、理由を選びます。お客様には変更が通知されます。';
+
+  @override
+  String get ohQ4 => 'メニューは何品まで追加できる？';
+
+  @override
+  String get ohA4 => '無料プランは6品までです。無制限にするには月額または年額プランが必要です。';
+
+  @override
+  String get ohQ5 => 'お客様が違うお店を選んでしまったら？';
+
+  @override
+  String get ohA5 => '理由「お店を間違えた」で取引を取り消してください。お客様に通知され、もう一度スキャンできます。';
+
+  @override
+  String get ohQ6 => 'QRコードはどこ？';
+
+  @override
+  String get ohA6 => 'メニューを開いて「QRコード」をタップします。保存したり、カウンター用ポスターを印刷できます。';
+
+  @override
+  String get ocTitle => 'お問い合わせ';
+
+  @override
+  String get ocAbout => '内容を選んでください';
+
+  @override
+  String get ocQuestion => '質問';
+
+  @override
+  String get ocProblem => '問題を報告';
+
+  @override
+  String get ocSuggestion => 'ご提案';
+
+  @override
+  String get ocMessage => 'メッセージ';
+
+  @override
+  String get ocHint => 'メッセージを入力';
+
+  @override
+  String get ocSend => '送信';
+
+  @override
+  String ocSent(String ref) {
+    return '送信しました。受付番号 $ref。';
+  }
+
+  @override
+  String get olUpdated => '最終更新日 2026年11月1日';
+
+  @override
+  String get olPartnerTitle => '加盟店パートナー規約';
+
+  @override
+  String get olPrivacyTitle => 'プライバシーポリシー';
+
+  @override
+  String get olTermsTitle => '利用規約';
+
+  @override
+  String get olPr1h => '収集する情報';
+
+  @override
+  String get olPr1 => 'お店の情報、メニュー、スタッフアカウント、お客様があなたのお店で行った来店・レシート・評価。';
+
+  @override
+  String get olPr2h => '利用目的';
+
+  @override
+  String get olPr2 => '割引、スタンプ、クーポン、評価の運用、来店の確認、ダッシュボードやレポートの表示のため。';
+
+  @override
+  String get olPr3h => 'お客様に見える情報';
+
+  @override
+  String get olPr3 =>
+      'お客様にはお店の公開ページ、メニュー、評価が表示されます。あなたに表示されるのはお客様のイニシャルと来店情報のみです。';
+
+  @override
+  String get olPr4h => '共有';
+
+  @override
+  String get olPr4 =>
+      'データを販売することはありません。Tabetaiの運営を支援する事業者と、法令で求められる場合にのみ共有します。';
+
+  @override
+  String get olPr5h => '選択できること';
+
+  @override
+  String get olPr5 => '設定またはお問い合わせから、プロフィールの編集、データの書き出し、アカウント削除の依頼ができます。';
+
+  @override
+  String get olT1h => 'Tabetaiのご利用';
+
+  @override
+  String get olT1 => 'お店を代表する権限があること、提供する情報が正確であることを確認していただきます。';
+
+  @override
+  String get olT2h => '割引とクーポン';
+
+  @override
+  String get olT2 => '選んだ日に公開した割引を必ず提供してください。割引の変更は2か月に1回で、1日から始まります。';
+
+  @override
+  String get olT3h => 'プラン';
+
+  @override
+  String get olT3 => '無料プランはメニュー6品まで、手数料はありません。無制限にするには月額または年額プランが必要です。';
+
+  @override
+  String get olT4h => '取引';
+
+  @override
+  String get olT4 => '間違っている取引は金額の修正や取り消しができます。お客様には変更が通知されます。';
+
+  @override
+  String get olT5h => 'アカウントの終了';
+
+  @override
+  String get olT5 => 'Tabetaiはいつでも利用をやめられます。規約に違反したアカウントは停止することがあります。';
+
+  @override
+  String get olT6h => '変更';
+
+  @override
+  String get olT6 => '規約を更新することがあります。重要な変更は事前にお知らせします。';
+
+  @override
+  String get olA1h => '参加は無料';
+
+  @override
+  String get olA1 =>
+      'Tabetaiへの参加は無料で、売上の手数料もありません。無料プランはメニュー6品まで。無制限にするには有料プランが必要です。';
+
+  @override
+  String get olA2h => 'あなたの割引';
+
+  @override
+  String get olA2 =>
+      '週に2日、それぞれ15%・18%・20%・22%・25%から選びます。その日に有効な来店を示したお客様全員に提供してください。';
+
+  @override
+  String get olA3h => '割引の変更';
+
+  @override
+  String get olA3 => '割引は2か月に1回変更でき、必ず1日から始まります。割引日に合わせて来店を計画するお客様を守るためです。';
+
+  @override
+  String get olA4h => 'スタンプとクーポン';
+
+  @override
+  String get olA4 =>
+      'お店でスタンプを4つ集めると、30日間いつでも使える25%クーポンがもらえます。クーポンの来店ではスタンプは付かず、毎日の割引とは併用できません。';
+
+  @override
+  String get olA5h => '正確な情報';
+
+  @override
+  String get olA5 =>
+      '住所、営業時間、メニュー、写真は正確で、あなた自身のものである必要があります。誤解を招く内容は削除することがあります。';
+
+  @override
+  String get olA6h => '所有権';
+
+  @override
+  String get olA6 => 'お店の所有者または代理権があることを確認していただきます。追加書類をお願いすることがあります。';
+
+  @override
+  String get olA7h => '契約の終了';
+
+  @override
+  String get olA7 => 'どちらからもいつでも終了できます。進行中の来店とクーポンは30日間引き続き対応してください。';
+
+  @override
+  String get rpExport => 'PDFを書き出す';
+
+  @override
+  String rpPeriod(String from, String to) {
+    return '$from - $to';
+  }
+
+  @override
+  String get rpInProgress => '（月の途中）';
+
+  @override
+  String get rpCustomers => 'お客様';
+
+  @override
+  String get rpRevenue => 'Tabetai経由の売上';
+
+  @override
+  String get rpDiscountGiven => '割引額';
+
+  @override
+  String get rpAvgBill => '平均会計';
+
+  @override
+  String get rpPerWeek => '週ごとの来店';
+
+  @override
+  String rpBillTotal(String amount) {
+    return '会計合計 $amount';
+  }
+
+  @override
+  String rpWk(String n) {
+    return '第$n週';
+  }
+
+  @override
+  String get rpByWeekday => '曜日ごとの来店';
+
+  @override
+  String get rpDiscountDay => '割引日';
+
+  @override
+  String get rpOtherDay => 'その他の日';
+
+  @override
+  String get rpNew => '新規';
+
+  @override
+  String get rpReturning => 'リピート';
+
+  @override
+  String get rpReturnRate => 'リピート率';
+
+  @override
+  String get rpStampsCoupons => 'スタンプとクーポン';
+
+  @override
+  String get rpStamps => 'スタンプ付与';
+
+  @override
+  String get rpIssued => 'クーポン発行';
+
+  @override
+  String get rpUsed => 'クーポン利用';
+
+  @override
+  String get rpRatings => '評価';
+
+  @override
+  String get rpAverage => '平均';
+
+  @override
+  String get rpNewRatings => '新しい評価';
+
+  @override
+  String get rpTransactions => '取引';
+
+  @override
+  String get rpFixes => '修正';
+
+  @override
+  String get rpCorrected => '修正済み';
+
+  @override
+  String get rpCancelled => '取り消し';
+
+  @override
+  String get rpUnchanged => '変更なし';
+
+  @override
+  String get rpDiscountMonth => '今月の割引';
 }

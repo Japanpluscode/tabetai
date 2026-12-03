@@ -1962,5 +1962,153 @@
   "pfVerifiedOwner": "Verified owner",
   "pfCustomHours": "Custom hours",
   "pfAbout": "About",
-  "pfSave": "Save changes"
+  "pfSave": "Save changes",
+  "owsNotif": "Notifications",
+  "owsVisits": "New visits",
+  "owsVisitsSub": "When a customer uses a discount",
+  "owsReceipts": "Receipts to review",
+  "owsReceiptsSub": "When a visit needs your decision",
+  "owsReviews": "New reviews",
+  "owsReviewsSub": "When a customer rates you",
+  "owsReminders": "Discount reminders",
+  "owsRemindersSub": "Before a scheduled change starts",
+  "owsLanguage": "Language",
+  "owsAccount": "Account",
+  "owsChangePw": "Change password",
+  "owsPwSent": "We sent a reset link to {email}.",
+  "@owsPwSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "owsPwNone": "No email on this account.",
+  "owsDeleteQ": "Delete account?",
+  "owsDeleteSub": "Your restaurant page, menu and reviews will be removed. This cannot be undone.",
+  "owsKeep": "Keep account",
+  "owsDelete": "Delete",
+  "ohTitle": "Help center",
+  "ohStill": "Still need help? Contact us",
+  "ohQ1": "How does the discount work?",
+  "ohA1": "Customers get your discount on the 2 days you choose. Four stamps at your restaurant give them a 25% coupon, valid any day for 30 days.",
+  "ohQ2": "Why can't I change my discount?",
+  "ohA2": "A change can be made every 2 months and always starts on the 1st of a month. Until the day before it starts, you can still edit or cancel it.",
+  "ohQ3": "How do I fix a wrong transaction?",
+  "ohA3": "Open the transaction and tap Edit amount or Cancel. Pick a reason. The customer is notified of every change.",
+  "ohQ4": "How many menu items can I add?",
+  "ohA4": "The free plan includes 6 menu dishes. Unlimited dishes need a paid monthly or annual plan.",
+  "ohQ5": "What if a customer entered the wrong restaurant?",
+  "ohA5": "Cancel the transaction with the reason Wrong restaurant. The customer is told and can scan again.",
+  "ohQ6": "Where is my QR code?",
+  "ohA6": "Open the menu and tap QR code. You can save it, or print a poster for your counter.",
+  "ocTitle": "Contact us",
+  "ocAbout": "What is it about?",
+  "ocQuestion": "Question",
+  "ocProblem": "Report a problem",
+  "ocSuggestion": "Suggestion",
+  "ocMessage": "Message",
+  "ocHint": "Write your message",
+  "ocSend": "Send message",
+  "ocSent": "Message sent. Reference {ref}.",
+  "@ocSent": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "olUpdated": "Last updated November 1, 2026",
+  "olPartnerTitle": "Restaurant partner agreement",
+  "olPrivacyTitle": "Privacy policy",
+  "olTermsTitle": "Terms & conditions",
+  "olPr1h": "What we collect",
+  "olPr1": "Your restaurant details, menu, staff accounts, and the visits, receipts and ratings customers create at your restaurant.",
+  "olPr2h": "How we use it",
+  "olPr2": "To run discounts, stamps, coupons and ratings, to verify visits, and to show you your dashboard and reports.",
+  "olPr3h": "What customers see",
+  "olPr3": "Customers see your public restaurant page, menu and ratings. You only see customers' initials and visit details.",
+  "olPr4h": "Sharing",
+  "olPr4": "We do not sell your data. We share it only with service providers that help us run Tabetai, or when the law requires it.",
+  "olPr5h": "Your choices",
+  "olPr5": "You can edit your profile, export your data, or ask us to delete your account from Settings or by contacting us.",
+  "olT1h": "Using Tabetai",
+  "olT1": "You confirm you are authorised to represent the restaurant and that the information you give us is accurate.",
+  "olT2h": "Discounts and coupons",
+  "olT2": "You must honour the discounts you publish on the days you choose. Discount changes start on the 1st of a month and can be made every 2 months.",
+  "olT3h": "Plans",
+  "olT3": "The free plan includes 6 menu items and no commission. Unlimited items require a paid monthly or annual plan.",
+  "olT4h": "Transactions",
+  "olT4": "You can correct the amount of a transaction or cancel it when it is wrong. Customers are notified of every change.",
+  "olT5h": "Ending your account",
+  "olT5": "You can stop using Tabetai at any time. We may suspend accounts that break these terms.",
+  "olT6h": "Changes",
+  "olT6": "We may update these terms and will tell you before important changes take effect.",
+  "olA1h": "Free to join",
+  "olA1": "Joining Tabetai is free and Tabetai takes no commission on your sales. The free plan includes 6 menu dishes. Unlimited dishes need a paid plan.",
+  "olA2h": "Your discount",
+  "olA2": "You choose 2 days a week, each with a discount of 15%, 18%, 20%, 22% or 25%. You must honour it for every customer who shows a valid Tabetai visit on those days.",
+  "olA3h": "Changing your discount",
+  "olA3": "The discount can be changed every 2 months and always starts on the 1st of a month. This protects customers who plan visits around your discount days.",
+  "olA4h": "Stamps and coupons",
+  "olA4": "Four stamps at your restaurant earn a 25% coupon, valid any day for 30 days. Coupon visits do not earn a stamp and cannot be combined with your daily discount.",
+  "olA5h": "Accurate information",
+  "olA5": "Your address, hours, menu and photos must be accurate and belong to you. We may remove content that is misleading.",
+  "olA6h": "Ownership",
+  "olA6": "You confirm you own the restaurant or are authorised to act for it. We may ask for more documents at any time.",
+  "olA7h": "Ending the agreement",
+  "olA7": "Either side can end this agreement at any time. Open visits and coupons must still be honoured for 30 days.",
+  "rpExport": "Export PDF",
+  "rpPeriod": "{from} - {to}",
+  "@rpPeriod": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "rpInProgress": "(month in progress)",
+  "rpCustomers": "Customers",
+  "rpRevenue": "Revenue via Tabetai",
+  "rpDiscountGiven": "Discount given",
+  "rpAvgBill": "Average bill",
+  "rpPerWeek": "Visits per week",
+  "rpBillTotal": "Bill total {amount}",
+  "@rpBillTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rpWk": "Wk {n}",
+  "@rpWk": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rpByWeekday": "Visits by weekday",
+  "rpDiscountDay": "Discount day",
+  "rpOtherDay": "Other day",
+  "rpNew": "New",
+  "rpReturning": "Returning",
+  "rpReturnRate": "Return rate",
+  "rpStampsCoupons": "Stamps & coupons",
+  "rpStamps": "Stamps given",
+  "rpIssued": "Coupons issued",
+  "rpUsed": "Coupons used",
+  "rpRatings": "Ratings",
+  "rpAverage": "Average",
+  "rpNewRatings": "New ratings",
+  "rpTransactions": "Transactions",
+  "rpFixes": "Fixes",
+  "rpCorrected": "Corrected",
+  "rpCancelled": "Cancelled",
+  "rpUnchanged": "Unchanged",
+  "rpDiscountMonth": "Discount this month"
 }

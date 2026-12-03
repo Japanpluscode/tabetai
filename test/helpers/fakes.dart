@@ -110,14 +110,22 @@ class FakeAuth extends Fake implements AuthService {
 
 class FakeScan extends Fake implements ScanService {
   String? deletedWith;
+  final reports = <String>[];
   @override
   Future<void> deleteAccount(String smsCode) async => deletedWith = smsCode;
+  @override
+  Future<String> submitReport(String? visitId, String category, String text) async {
+    reports.add('$visitId:$category:$text');
+    return 'R000001';
+  }
 }
 
 class FakeRepo extends Fake implements Repo {
   final updates = <Map<String, String?>>[];
+  final prefsSaved = <Map<String, dynamic>>[];
   @override
   Future<void> updateProfile({String? name, String? email, String? avatar, String? lang, Map<String, dynamic>? notifPrefs}) async {
+    if (notifPrefs != null) prefsSaved.add(notifPrefs);
     updates.add({'name': name, 'email': email, 'avatar': avatar});
   }
 }

@@ -7609,6 +7609,666 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save changes'**
   String get pfSave;
+
+  /// No description provided for @owsNotif.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get owsNotif;
+
+  /// No description provided for @owsVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'New visits'**
+  String get owsVisits;
+
+  /// No description provided for @owsVisitsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'When a customer uses a discount'**
+  String get owsVisitsSub;
+
+  /// No description provided for @owsReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts to review'**
+  String get owsReceipts;
+
+  /// No description provided for @owsReceiptsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'When a visit needs your decision'**
+  String get owsReceiptsSub;
+
+  /// No description provided for @owsReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'New reviews'**
+  String get owsReviews;
+
+  /// No description provided for @owsReviewsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'When a customer rates you'**
+  String get owsReviewsSub;
+
+  /// No description provided for @owsReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount reminders'**
+  String get owsReminders;
+
+  /// No description provided for @owsRemindersSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Before a scheduled change starts'**
+  String get owsRemindersSub;
+
+  /// No description provided for @owsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get owsLanguage;
+
+  /// No description provided for @owsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get owsAccount;
+
+  /// No description provided for @owsChangePw.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get owsChangePw;
+
+  /// No description provided for @owsPwSent.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a reset link to {email}.'**
+  String owsPwSent(String email);
+
+  /// No description provided for @owsPwNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No email on this account.'**
+  String get owsPwNone;
+
+  /// No description provided for @owsDeleteQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account?'**
+  String get owsDeleteQ;
+
+  /// No description provided for @owsDeleteSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your restaurant page, menu and reviews will be removed. This cannot be undone.'**
+  String get owsDeleteSub;
+
+  /// No description provided for @owsKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep account'**
+  String get owsKeep;
+
+  /// No description provided for @owsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get owsDelete;
+
+  /// No description provided for @ohTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help center'**
+  String get ohTitle;
+
+  /// No description provided for @ohStill.
+  ///
+  /// In en, this message translates to:
+  /// **'Still need help? Contact us'**
+  String get ohStill;
+
+  /// No description provided for @ohQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'How does the discount work?'**
+  String get ohQ1;
+
+  /// No description provided for @ohA1.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers get your discount on the 2 days you choose. Four stamps at your restaurant give them a 25% coupon, valid any day for 30 days.'**
+  String get ohA1;
+
+  /// No description provided for @ohQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'Why can\'t I change my discount?'**
+  String get ohQ2;
+
+  /// No description provided for @ohA2.
+  ///
+  /// In en, this message translates to:
+  /// **'A change can be made every 2 months and always starts on the 1st of a month. Until the day before it starts, you can still edit or cancel it.'**
+  String get ohA2;
+
+  /// No description provided for @ohQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I fix a wrong transaction?'**
+  String get ohQ3;
+
+  /// No description provided for @ohA3.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the transaction and tap Edit amount or Cancel. Pick a reason. The customer is notified of every change.'**
+  String get ohA3;
+
+  /// No description provided for @ohQ4.
+  ///
+  /// In en, this message translates to:
+  /// **'How many menu items can I add?'**
+  String get ohQ4;
+
+  /// No description provided for @ohA4.
+  ///
+  /// In en, this message translates to:
+  /// **'The free plan includes 6 menu dishes. Unlimited dishes need a paid monthly or annual plan.'**
+  String get ohA4;
+
+  /// No description provided for @ohQ5.
+  ///
+  /// In en, this message translates to:
+  /// **'What if a customer entered the wrong restaurant?'**
+  String get ohQ5;
+
+  /// No description provided for @ohA5.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the transaction with the reason Wrong restaurant. The customer is told and can scan again.'**
+  String get ohA5;
+
+  /// No description provided for @ohQ6.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is my QR code?'**
+  String get ohQ6;
+
+  /// No description provided for @ohA6.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the menu and tap QR code. You can save it, or print a poster for your counter.'**
+  String get ohA6;
+
+  /// No description provided for @ocTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact us'**
+  String get ocTitle;
+
+  /// No description provided for @ocAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'What is it about?'**
+  String get ocAbout;
+
+  /// No description provided for @ocQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get ocQuestion;
+
+  /// No description provided for @ocProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get ocProblem;
+
+  /// No description provided for @ocSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestion'**
+  String get ocSuggestion;
+
+  /// No description provided for @ocMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get ocMessage;
+
+  /// No description provided for @ocHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your message'**
+  String get ocHint;
+
+  /// No description provided for @ocSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get ocSend;
+
+  /// No description provided for @ocSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Message sent. Reference {ref}.'**
+  String ocSent(String ref);
+
+  /// No description provided for @olUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated November 1, 2026'**
+  String get olUpdated;
+
+  /// No description provided for @olPartnerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant partner agreement'**
+  String get olPartnerTitle;
+
+  /// No description provided for @olPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get olPrivacyTitle;
+
+  /// No description provided for @olTermsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms & conditions'**
+  String get olTermsTitle;
+
+  /// No description provided for @olPr1h.
+  ///
+  /// In en, this message translates to:
+  /// **'What we collect'**
+  String get olPr1h;
+
+  /// No description provided for @olPr1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your restaurant details, menu, staff accounts, and the visits, receipts and ratings customers create at your restaurant.'**
+  String get olPr1;
+
+  /// No description provided for @olPr2h.
+  ///
+  /// In en, this message translates to:
+  /// **'How we use it'**
+  String get olPr2h;
+
+  /// No description provided for @olPr2.
+  ///
+  /// In en, this message translates to:
+  /// **'To run discounts, stamps, coupons and ratings, to verify visits, and to show you your dashboard and reports.'**
+  String get olPr2;
+
+  /// No description provided for @olPr3h.
+  ///
+  /// In en, this message translates to:
+  /// **'What customers see'**
+  String get olPr3h;
+
+  /// No description provided for @olPr3.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers see your public restaurant page, menu and ratings. You only see customers\' initials and visit details.'**
+  String get olPr3;
+
+  /// No description provided for @olPr4h.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing'**
+  String get olPr4h;
+
+  /// No description provided for @olPr4.
+  ///
+  /// In en, this message translates to:
+  /// **'We do not sell your data. We share it only with service providers that help us run Tabetai, or when the law requires it.'**
+  String get olPr4;
+
+  /// No description provided for @olPr5h.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choices'**
+  String get olPr5h;
+
+  /// No description provided for @olPr5.
+  ///
+  /// In en, this message translates to:
+  /// **'You can edit your profile, export your data, or ask us to delete your account from Settings or by contacting us.'**
+  String get olPr5;
+
+  /// No description provided for @olT1h.
+  ///
+  /// In en, this message translates to:
+  /// **'Using Tabetai'**
+  String get olT1h;
+
+  /// No description provided for @olT1.
+  ///
+  /// In en, this message translates to:
+  /// **'You confirm you are authorised to represent the restaurant and that the information you give us is accurate.'**
+  String get olT1;
+
+  /// No description provided for @olT2h.
+  ///
+  /// In en, this message translates to:
+  /// **'Discounts and coupons'**
+  String get olT2h;
+
+  /// No description provided for @olT2.
+  ///
+  /// In en, this message translates to:
+  /// **'You must honour the discounts you publish on the days you choose. Discount changes start on the 1st of a month and can be made every 2 months.'**
+  String get olT2;
+
+  /// No description provided for @olT3h.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get olT3h;
+
+  /// No description provided for @olT3.
+  ///
+  /// In en, this message translates to:
+  /// **'The free plan includes 6 menu items and no commission. Unlimited items require a paid monthly or annual plan.'**
+  String get olT3;
+
+  /// No description provided for @olT4h.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get olT4h;
+
+  /// No description provided for @olT4.
+  ///
+  /// In en, this message translates to:
+  /// **'You can correct the amount of a transaction or cancel it when it is wrong. Customers are notified of every change.'**
+  String get olT4;
+
+  /// No description provided for @olT5h.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending your account'**
+  String get olT5h;
+
+  /// No description provided for @olT5.
+  ///
+  /// In en, this message translates to:
+  /// **'You can stop using Tabetai at any time. We may suspend accounts that break these terms.'**
+  String get olT5;
+
+  /// No description provided for @olT6h.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes'**
+  String get olT6h;
+
+  /// No description provided for @olT6.
+  ///
+  /// In en, this message translates to:
+  /// **'We may update these terms and will tell you before important changes take effect.'**
+  String get olT6;
+
+  /// No description provided for @olA1h.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to join'**
+  String get olA1h;
+
+  /// No description provided for @olA1.
+  ///
+  /// In en, this message translates to:
+  /// **'Joining Tabetai is free and Tabetai takes no commission on your sales. The free plan includes 6 menu dishes. Unlimited dishes need a paid plan.'**
+  String get olA1;
+
+  /// No description provided for @olA2h.
+  ///
+  /// In en, this message translates to:
+  /// **'Your discount'**
+  String get olA2h;
+
+  /// No description provided for @olA2.
+  ///
+  /// In en, this message translates to:
+  /// **'You choose 2 days a week, each with a discount of 15%, 18%, 20%, 22% or 25%. You must honour it for every customer who shows a valid Tabetai visit on those days.'**
+  String get olA2;
+
+  /// No description provided for @olA3h.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing your discount'**
+  String get olA3h;
+
+  /// No description provided for @olA3.
+  ///
+  /// In en, this message translates to:
+  /// **'The discount can be changed every 2 months and always starts on the 1st of a month. This protects customers who plan visits around your discount days.'**
+  String get olA3;
+
+  /// No description provided for @olA4h.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamps and coupons'**
+  String get olA4h;
+
+  /// No description provided for @olA4.
+  ///
+  /// In en, this message translates to:
+  /// **'Four stamps at your restaurant earn a 25% coupon, valid any day for 30 days. Coupon visits do not earn a stamp and cannot be combined with your daily discount.'**
+  String get olA4;
+
+  /// No description provided for @olA5h.
+  ///
+  /// In en, this message translates to:
+  /// **'Accurate information'**
+  String get olA5h;
+
+  /// No description provided for @olA5.
+  ///
+  /// In en, this message translates to:
+  /// **'Your address, hours, menu and photos must be accurate and belong to you. We may remove content that is misleading.'**
+  String get olA5;
+
+  /// No description provided for @olA6h.
+  ///
+  /// In en, this message translates to:
+  /// **'Ownership'**
+  String get olA6h;
+
+  /// No description provided for @olA6.
+  ///
+  /// In en, this message translates to:
+  /// **'You confirm you own the restaurant or are authorised to act for it. We may ask for more documents at any time.'**
+  String get olA6;
+
+  /// No description provided for @olA7h.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending the agreement'**
+  String get olA7h;
+
+  /// No description provided for @olA7.
+  ///
+  /// In en, this message translates to:
+  /// **'Either side can end this agreement at any time. Open visits and coupons must still be honoured for 30 days.'**
+  String get olA7;
+
+  /// No description provided for @rpExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export PDF'**
+  String get rpExport;
+
+  /// No description provided for @rpPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} - {to}'**
+  String rpPeriod(String from, String to);
+
+  /// No description provided for @rpInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'(month in progress)'**
+  String get rpInProgress;
+
+  /// No description provided for @rpCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get rpCustomers;
+
+  /// No description provided for @rpRevenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Revenue via Tabetai'**
+  String get rpRevenue;
+
+  /// No description provided for @rpDiscountGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount given'**
+  String get rpDiscountGiven;
+
+  /// No description provided for @rpAvgBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Average bill'**
+  String get rpAvgBill;
+
+  /// No description provided for @rpPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits per week'**
+  String get rpPerWeek;
+
+  /// No description provided for @rpBillTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill total {amount}'**
+  String rpBillTotal(String amount);
+
+  /// No description provided for @rpWk.
+  ///
+  /// In en, this message translates to:
+  /// **'Wk {n}'**
+  String rpWk(String n);
+
+  /// No description provided for @rpByWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits by weekday'**
+  String get rpByWeekday;
+
+  /// No description provided for @rpDiscountDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount day'**
+  String get rpDiscountDay;
+
+  /// No description provided for @rpOtherDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Other day'**
+  String get rpOtherDay;
+
+  /// No description provided for @rpNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get rpNew;
+
+  /// No description provided for @rpReturning.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning'**
+  String get rpReturning;
+
+  /// No description provided for @rpReturnRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Return rate'**
+  String get rpReturnRate;
+
+  /// No description provided for @rpStampsCoupons.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamps & coupons'**
+  String get rpStampsCoupons;
+
+  /// No description provided for @rpStamps.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamps given'**
+  String get rpStamps;
+
+  /// No description provided for @rpIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupons issued'**
+  String get rpIssued;
+
+  /// No description provided for @rpUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupons used'**
+  String get rpUsed;
+
+  /// No description provided for @rpRatings.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings'**
+  String get rpRatings;
+
+  /// No description provided for @rpAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get rpAverage;
+
+  /// No description provided for @rpNewRatings.
+  ///
+  /// In en, this message translates to:
+  /// **'New ratings'**
+  String get rpNewRatings;
+
+  /// No description provided for @rpTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get rpTransactions;
+
+  /// No description provided for @rpFixes.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixes'**
+  String get rpFixes;
+
+  /// No description provided for @rpCorrected.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected'**
+  String get rpCorrected;
+
+  /// No description provided for @rpCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get rpCancelled;
+
+  /// No description provided for @rpUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Unchanged'**
+  String get rpUnchanged;
+
+  /// No description provided for @rpDiscountMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount this month'**
+  String get rpDiscountMonth;
 }
 
 class _AppLocalizationsDelegate

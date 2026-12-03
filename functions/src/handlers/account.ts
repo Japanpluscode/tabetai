@@ -40,7 +40,7 @@ export async function submitRating(deps: Deps, uid: string, i: { visitId: string
   return { ok: true };
 }
 
-const CATEGORIES = ['wrong_amount', 'wrong_date', 'wrong_discount', 'refused', 'bill', 'other'];
+const CATEGORIES = ['wrong_amount', 'wrong_date', 'wrong_discount', 'refused', 'bill', 'other', 'question', 'problem', 'suggestion'];
 
 export async function submitReport(deps: Deps, uid: string, i: { visitId?: string | null; category: string; text: string; photoPath?: string | null }) {
   const text = (typeof i.text === 'string' ? i.text : '').trim();

@@ -22,12 +22,13 @@ class OwnerVisit {
   final int billTotal, discountAmount;
   final bool flagged;
   final DateTime createdAt;
+  final String customerId; // never shown, only used to tell new from returning customers
   final String customer, ref; // customer = first and last initial only, like "S. K."
   final bool hasBill, stamped, createdCoupon;
   final int percent;
   final int? correctionAmount; // what the customer says the bill really was
   const OwnerVisit(this.id, this.status, this.kind, this.billTotal, this.discountAmount, this.flagged, this.createdAt,
-      {this.customer = '', this.ref = '', this.hasBill = true, this.stamped = false, this.createdCoupon = false, this.percent = 0, this.correctionAmount});
+      {this.customerId = '', this.customer = '', this.ref = '', this.hasBill = true, this.stamped = false, this.createdCoupon = false, this.percent = 0, this.correctionAmount});
   bool get edited => status == 'edited';
   bool get cancelled => status == 'cancelled' || status == 'expired';
   bool get counts => status == 'approved' || status == 'edited';
@@ -43,6 +44,7 @@ class OwnerVisit {
       ((m['discountAmount'] ?? 0) as num).toInt(),
       (m['flags'] as List?)?.isNotEmpty == true,
       ts is Timestamp ? ts.toDate() : DateTime.fromMillisecondsSinceEpoch(0),
+      customerId: (m['uid'] ?? '') as String,
       customer: (m['customerInitials'] ?? '') as String,
       ref: (m['ref'] ?? '') as String,
       hasBill: m['billPath'] != null,

@@ -4172,4 +4172,369 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pfSave => 'Save changes';
+
+  @override
+  String get owsNotif => 'Notifications';
+
+  @override
+  String get owsVisits => 'New visits';
+
+  @override
+  String get owsVisitsSub => 'When a customer uses a discount';
+
+  @override
+  String get owsReceipts => 'Receipts to review';
+
+  @override
+  String get owsReceiptsSub => 'When a visit needs your decision';
+
+  @override
+  String get owsReviews => 'New reviews';
+
+  @override
+  String get owsReviewsSub => 'When a customer rates you';
+
+  @override
+  String get owsReminders => 'Discount reminders';
+
+  @override
+  String get owsRemindersSub => 'Before a scheduled change starts';
+
+  @override
+  String get owsLanguage => 'Language';
+
+  @override
+  String get owsAccount => 'Account';
+
+  @override
+  String get owsChangePw => 'Change password';
+
+  @override
+  String owsPwSent(String email) {
+    return 'We sent a reset link to $email.';
+  }
+
+  @override
+  String get owsPwNone => 'No email on this account.';
+
+  @override
+  String get owsDeleteQ => 'Delete account?';
+
+  @override
+  String get owsDeleteSub =>
+      'Your restaurant page, menu and reviews will be removed. This cannot be undone.';
+
+  @override
+  String get owsKeep => 'Keep account';
+
+  @override
+  String get owsDelete => 'Delete';
+
+  @override
+  String get ohTitle => 'Help center';
+
+  @override
+  String get ohStill => 'Still need help? Contact us';
+
+  @override
+  String get ohQ1 => 'How does the discount work?';
+
+  @override
+  String get ohA1 =>
+      'Customers get your discount on the 2 days you choose. Four stamps at your restaurant give them a 25% coupon, valid any day for 30 days.';
+
+  @override
+  String get ohQ2 => 'Why can\'t I change my discount?';
+
+  @override
+  String get ohA2 =>
+      'A change can be made every 2 months and always starts on the 1st of a month. Until the day before it starts, you can still edit or cancel it.';
+
+  @override
+  String get ohQ3 => 'How do I fix a wrong transaction?';
+
+  @override
+  String get ohA3 =>
+      'Open the transaction and tap Edit amount or Cancel. Pick a reason. The customer is notified of every change.';
+
+  @override
+  String get ohQ4 => 'How many menu items can I add?';
+
+  @override
+  String get ohA4 =>
+      'The free plan includes 6 menu dishes. Unlimited dishes need a paid monthly or annual plan.';
+
+  @override
+  String get ohQ5 => 'What if a customer entered the wrong restaurant?';
+
+  @override
+  String get ohA5 =>
+      'Cancel the transaction with the reason Wrong restaurant. The customer is told and can scan again.';
+
+  @override
+  String get ohQ6 => 'Where is my QR code?';
+
+  @override
+  String get ohA6 =>
+      'Open the menu and tap QR code. You can save it, or print a poster for your counter.';
+
+  @override
+  String get ocTitle => 'Contact us';
+
+  @override
+  String get ocAbout => 'What is it about?';
+
+  @override
+  String get ocQuestion => 'Question';
+
+  @override
+  String get ocProblem => 'Report a problem';
+
+  @override
+  String get ocSuggestion => 'Suggestion';
+
+  @override
+  String get ocMessage => 'Message';
+
+  @override
+  String get ocHint => 'Write your message';
+
+  @override
+  String get ocSend => 'Send message';
+
+  @override
+  String ocSent(String ref) {
+    return 'Message sent. Reference $ref.';
+  }
+
+  @override
+  String get olUpdated => 'Last updated November 1, 2026';
+
+  @override
+  String get olPartnerTitle => 'Restaurant partner agreement';
+
+  @override
+  String get olPrivacyTitle => 'Privacy policy';
+
+  @override
+  String get olTermsTitle => 'Terms & conditions';
+
+  @override
+  String get olPr1h => 'What we collect';
+
+  @override
+  String get olPr1 =>
+      'Your restaurant details, menu, staff accounts, and the visits, receipts and ratings customers create at your restaurant.';
+
+  @override
+  String get olPr2h => 'How we use it';
+
+  @override
+  String get olPr2 =>
+      'To run discounts, stamps, coupons and ratings, to verify visits, and to show you your dashboard and reports.';
+
+  @override
+  String get olPr3h => 'What customers see';
+
+  @override
+  String get olPr3 =>
+      'Customers see your public restaurant page, menu and ratings. You only see customers\' initials and visit details.';
+
+  @override
+  String get olPr4h => 'Sharing';
+
+  @override
+  String get olPr4 =>
+      'We do not sell your data. We share it only with service providers that help us run Tabetai, or when the law requires it.';
+
+  @override
+  String get olPr5h => 'Your choices';
+
+  @override
+  String get olPr5 =>
+      'You can edit your profile, export your data, or ask us to delete your account from Settings or by contacting us.';
+
+  @override
+  String get olT1h => 'Using Tabetai';
+
+  @override
+  String get olT1 =>
+      'You confirm you are authorised to represent the restaurant and that the information you give us is accurate.';
+
+  @override
+  String get olT2h => 'Discounts and coupons';
+
+  @override
+  String get olT2 =>
+      'You must honour the discounts you publish on the days you choose. Discount changes start on the 1st of a month and can be made every 2 months.';
+
+  @override
+  String get olT3h => 'Plans';
+
+  @override
+  String get olT3 =>
+      'The free plan includes 6 menu items and no commission. Unlimited items require a paid monthly or annual plan.';
+
+  @override
+  String get olT4h => 'Transactions';
+
+  @override
+  String get olT4 =>
+      'You can correct the amount of a transaction or cancel it when it is wrong. Customers are notified of every change.';
+
+  @override
+  String get olT5h => 'Ending your account';
+
+  @override
+  String get olT5 =>
+      'You can stop using Tabetai at any time. We may suspend accounts that break these terms.';
+
+  @override
+  String get olT6h => 'Changes';
+
+  @override
+  String get olT6 =>
+      'We may update these terms and will tell you before important changes take effect.';
+
+  @override
+  String get olA1h => 'Free to join';
+
+  @override
+  String get olA1 =>
+      'Joining Tabetai is free and Tabetai takes no commission on your sales. The free plan includes 6 menu dishes. Unlimited dishes need a paid plan.';
+
+  @override
+  String get olA2h => 'Your discount';
+
+  @override
+  String get olA2 =>
+      'You choose 2 days a week, each with a discount of 15%, 18%, 20%, 22% or 25%. You must honour it for every customer who shows a valid Tabetai visit on those days.';
+
+  @override
+  String get olA3h => 'Changing your discount';
+
+  @override
+  String get olA3 =>
+      'The discount can be changed every 2 months and always starts on the 1st of a month. This protects customers who plan visits around your discount days.';
+
+  @override
+  String get olA4h => 'Stamps and coupons';
+
+  @override
+  String get olA4 =>
+      'Four stamps at your restaurant earn a 25% coupon, valid any day for 30 days. Coupon visits do not earn a stamp and cannot be combined with your daily discount.';
+
+  @override
+  String get olA5h => 'Accurate information';
+
+  @override
+  String get olA5 =>
+      'Your address, hours, menu and photos must be accurate and belong to you. We may remove content that is misleading.';
+
+  @override
+  String get olA6h => 'Ownership';
+
+  @override
+  String get olA6 =>
+      'You confirm you own the restaurant or are authorised to act for it. We may ask for more documents at any time.';
+
+  @override
+  String get olA7h => 'Ending the agreement';
+
+  @override
+  String get olA7 =>
+      'Either side can end this agreement at any time. Open visits and coupons must still be honoured for 30 days.';
+
+  @override
+  String get rpExport => 'Export PDF';
+
+  @override
+  String rpPeriod(String from, String to) {
+    return '$from - $to';
+  }
+
+  @override
+  String get rpInProgress => '(month in progress)';
+
+  @override
+  String get rpCustomers => 'Customers';
+
+  @override
+  String get rpRevenue => 'Revenue via Tabetai';
+
+  @override
+  String get rpDiscountGiven => 'Discount given';
+
+  @override
+  String get rpAvgBill => 'Average bill';
+
+  @override
+  String get rpPerWeek => 'Visits per week';
+
+  @override
+  String rpBillTotal(String amount) {
+    return 'Bill total $amount';
+  }
+
+  @override
+  String rpWk(String n) {
+    return 'Wk $n';
+  }
+
+  @override
+  String get rpByWeekday => 'Visits by weekday';
+
+  @override
+  String get rpDiscountDay => 'Discount day';
+
+  @override
+  String get rpOtherDay => 'Other day';
+
+  @override
+  String get rpNew => 'New';
+
+  @override
+  String get rpReturning => 'Returning';
+
+  @override
+  String get rpReturnRate => 'Return rate';
+
+  @override
+  String get rpStampsCoupons => 'Stamps & coupons';
+
+  @override
+  String get rpStamps => 'Stamps given';
+
+  @override
+  String get rpIssued => 'Coupons issued';
+
+  @override
+  String get rpUsed => 'Coupons used';
+
+  @override
+  String get rpRatings => 'Ratings';
+
+  @override
+  String get rpAverage => 'Average';
+
+  @override
+  String get rpNewRatings => 'New ratings';
+
+  @override
+  String get rpTransactions => 'Transactions';
+
+  @override
+  String get rpFixes => 'Fixes';
+
+  @override
+  String get rpCorrected => 'Corrected';
+
+  @override
+  String get rpCancelled => 'Cancelled';
+
+  @override
+  String get rpUnchanged => 'Unchanged';
+
+  @override
+  String get rpDiscountMonth => 'Discount this month';
 }

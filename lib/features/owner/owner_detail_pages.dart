@@ -1,9 +1,7 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import '../../core/errors.dart';
-import '../../core/jst.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -189,71 +187,3 @@ class _OwnerTxDetailPageState extends ConsumerState<OwnerTxDetailPage> {
 }
 
 /// Monthly report for the restaurant, from the latest visits.
-class OwnerReportPage extends ConsumerStatefulWidget {
-  final String rid;
-  const OwnerReportPage({super.key, required this.rid});
-  @override
-  ConsumerState<OwnerReportPage> createState() => _OwnerReportPageState();
-}
-
-class _OwnerReportPageState extends ConsumerState<OwnerReportPage> {
-  late int _month = jstNow().month;
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    final now = jstNow();
-    final all = ref.watch(ownerVisitsProvider(widget.rid)).valueOrNull ?? const <OwnerVisit>[];
-    final inMonth = all.where((v) {
-      final t = toJst(v.createdAt);
-      return t.year == now.year && t.month == _month;
-    }).toList();
-    final ok = inMonth.where((v) => v.counts).toList();
-    final revenue = ok.fold<int>(0, (a, v) => a + v.billTotal - v.discountAmount);
-    final given = ok.fold<int>(0, (a, v) => a + v.discountAmount);
-    final avg = ok.isEmpty ? 0 : (revenue / ok.length).round();
-    final cancelled = inMonth.where((v) => v.cancelled).length;
-    final corrected = inMonth.where((v) => v.status == 'edited').length;
-    Widget kpi(String t, String v) => Expanded(
-          child: Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(t, style: const TextStyle(fontSize: 12, color: T.rMut, fontWeight: FontWeight.w600)),
-              const SizedBox(height: 2),
-              Text(v, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
-            ]),
-          ),
-        );
-    return PageScaffold(
-      title: l.mrTitle2,
-      sub: l.mrOwnerSub,
-      child: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
-        SizedBox(
-          height: 44,
-          child: ListView(scrollDirection: Axis.horizontal, children: [
-            for (var m = 1; m <= now.month; m++)
-              Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: InkWell(
-                  onTap: () => setState(() => _month = m),
-                  borderRadius: BorderRadius.circular(20),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 18),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(color: m == _month ? T.pink : T.card2, borderRadius: BorderRadius.circular(20)),
-                    child: Text(DateFormat('MMM').format(DateTime(now.year, m)), style: TextStyle(fontWeight: FontWeight.w800, color: m == _month ? Colors.white : T.ink)),
-                  ),
-                ),
-              ),
-          ]),
-        ),
-        const SizedBox(height: 12),
-        Row(children: [kpi(l.rdCustomers, '${ok.length}'), const SizedBox(width: 10), kpi(l.rdRevenue, yen(revenue))]),
-        const SizedBox(height: 10),
-        Row(children: [kpi(l.mrDiscountMonth, yen(given)), const SizedBox(width: 10), kpi(l.rdAvgBill, yen(avg))]),
-        const SizedBox(height: 10),
-        Row(children: [kpi(l.mrCorrected, '$corrected'), const SizedBox(width: 10), kpi(l.mrCancelled, '$cancelled')]),
-      ]),
-    );
-  }
-}
