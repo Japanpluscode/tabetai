@@ -2953,6 +2953,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'LEGAL'**
   String get stLegal;
+
+  /// No description provided for @pwKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'ACTIVATE TABETAI'**
+  String get pwKicker;
+
+  /// No description provided for @pwHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay less at every restaurant'**
+  String get pwHeadline;
+
+  /// No description provided for @pwSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-up is free. Activate before you go out to use discounts, stamps and coupons.'**
+  String get pwSub;
+
+  /// No description provided for @pwExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: a ¥3,200 bill at 25% off saves ¥800. One meal can pay for the month.'**
+  String get pwExample;
+
+  /// No description provided for @pwB1T.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily discounts at every partner'**
+  String get pwB1T;
+
+  /// No description provided for @pwB1.
+  ///
+  /// In en, this message translates to:
+  /// **'15% to 25% off on each restaurant\'s discount days. Check the days before you go.'**
+  String get pwB1;
+
+  /// No description provided for @pwB2T.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamps and 25% coupons'**
+  String get pwB2T;
+
+  /// No description provided for @pwB2.
+  ///
+  /// In en, this message translates to:
+  /// **'Every real visit earns a stamp. Four stamps at one restaurant give a 25% coupon valid for 30 days.'**
+  String get pwB2;
+
+  /// No description provided for @pwB3T.
+  ///
+  /// In en, this message translates to:
+  /// **'Badges and monthly report'**
+  String get pwB3T;
+
+  /// No description provided for @pwB3.
+  ///
+  /// In en, this message translates to:
+  /// **'Track what you save, unlock badges and export your monthly savings report.'**
+  String get pwB3;
+
+  /// No description provided for @pwB4T.
+  ///
+  /// In en, this message translates to:
+  /// **'Honest ratings'**
+  String get pwB4T;
+
+  /// No description provided for @pwB4.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate only the places you really visited, so every review can be trusted.'**
+  String get pwB4;
 }
 
 class _AppLocalizationsDelegate

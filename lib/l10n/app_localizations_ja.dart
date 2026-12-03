@@ -1501,4 +1501,40 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get stLegal => '法的情報';
+
+  @override
+  String get pwKicker => 'TABETAIを有効にする';
+
+  @override
+  String get pwHeadline => 'どのお店でもお得に';
+
+  @override
+  String get pwSub => '登録は無料です。お出かけ前に有効にすると、割引・スタンプ・クーポンが使えます。';
+
+  @override
+  String get pwExample => '例：3,200円のお会計が25%オフで800円お得。1回の食事で月額分がまかなえます。';
+
+  @override
+  String get pwB1T => '提携店すべてで毎日割引';
+
+  @override
+  String get pwB1 => '各店の割引日に15〜25%オフ。行く前に曜日を確認しましょう。';
+
+  @override
+  String get pwB2T => 'スタンプと25%クーポン';
+
+  @override
+  String get pwB2 => '来店ごとにスタンプが貯まり、同じお店で4つ集めると30日間有効の25%クーポンがもらえます。';
+
+  @override
+  String get pwB3T => 'バッジと月次レポート';
+
+  @override
+  String get pwB3 => '節約額を記録し、バッジを集めて、月ごとのレポートを出力できます。';
+
+  @override
+  String get pwB4T => '信頼できる評価';
+
+  @override
+  String get pwB4 => '実際に行ったお店だけを評価できるので、レビューは安心です。';
 }

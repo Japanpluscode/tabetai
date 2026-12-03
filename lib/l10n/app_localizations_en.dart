@@ -1576,4 +1576,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stLegal => 'LEGAL';
+
+  @override
+  String get pwKicker => 'ACTIVATE TABETAI';
+
+  @override
+  String get pwHeadline => 'Pay less at every restaurant';
+
+  @override
+  String get pwSub =>
+      'Sign-up is free. Activate before you go out to use discounts, stamps and coupons.';
+
+  @override
+  String get pwExample =>
+      'Example: a ¥3,200 bill at 25% off saves ¥800. One meal can pay for the month.';
+
+  @override
+  String get pwB1T => 'Daily discounts at every partner';
+
+  @override
+  String get pwB1 =>
+      '15% to 25% off on each restaurant\'s discount days. Check the days before you go.';
+
+  @override
+  String get pwB2T => 'Stamps and 25% coupons';
+
+  @override
+  String get pwB2 =>
+      'Every real visit earns a stamp. Four stamps at one restaurant give a 25% coupon valid for 30 days.';
+
+  @override
+  String get pwB3T => 'Badges and monthly report';
+
+  @override
+  String get pwB3 =>
+      'Track what you save, unlock badges and export your monthly savings report.';
+
+  @override
+  String get pwB4T => 'Honest ratings';
+
+  @override
+  String get pwB4 =>
+      'Rate only the places you really visited, so every review can be trusted.';
 }
