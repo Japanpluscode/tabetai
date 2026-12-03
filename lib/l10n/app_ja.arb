@@ -1050,5 +1050,80 @@
   "prfChoosePhoto": "ライブラリから選ぶ",
   "prfChoosePhotoSub": "画像をアップロード",
   "prfRemovePhoto": "写真を削除",
-  "prfFooter": "Tabetai v1.0"
+  "prfFooter": "Tabetai v1.0",
+  "rateVisitTitle": "来店を評価",
+  "rateDiscountQ": "割引は問題なく適用されましたか？",
+  "rateYes": "はい",
+  "rateNoProblem": "いいえ、問題がありました",
+  "rateNotNow": "あとで",
+  "rateSend": "評価を送る",
+  "rateCommentShort": "ひとことコメント（任意）",
+  "fixTitle": "修正したい点は？",
+  "fixSub": "このレシートとメモを{name}に送ります。",
+  "@fixSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fixAmount": "金額が違う",
+  "fixDate": "日付が違う",
+  "fixDiscount": "割引が違う",
+  "fixOther": "その他",
+  "fixNote": "メモ（任意）例：レシートは¥2,400です",
+  "fixSend": "依頼を送る",
+  "rcptNoBillNote": "レシート写真なしで入力されました。お店が確認し、必要に応じて修正できます。",
+  "pwKickerGate": "続けるには有効化してください",
+  "pwSubGate": "{n}軒のお店を見ました。割引・スタンプ・クーポンを使い続けるにはTabetaiを有効化してください。",
+  "@pwSubGate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pwAnnual": "年額",
+  "pwPerYear": "/年",
+  "pwPerMonth": "/月",
+  "pwAboutMonth": "月あたり約{price} · {pct}%お得",
+  "@pwAboutMonth": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pwCancelAny": "いつでも解約できます",
+  "pwActivateAnnual": "年額プランを有効化",
+  "pwActivateMonthly": "月額プランを有効化",
+  "pwRenews": "自動更新されます。ストアの設定からいつでも解約できます。",
+  "fltTitle": "絞り込み",
+  "fltFood": "料理の種類 · 複数選択可",
+  "fltDistance": "距離",
+  "fltRating": "評価",
+  "fltMinDisc": "最低割引率",
+  "fltSort": "並び替え",
+  "fltUnder": "{km}km以内",
+  "@fltUnder": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "fltShow": "{n}軒を表示",
+  "@fltShow": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sortRecommended": "おすすめ",
+  "sortTop": "評価が高い順",
+  "fltFilter": "絞り込み"
 }

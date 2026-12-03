@@ -6,7 +6,7 @@ import { Deps } from './deps';
 
 const RATING_TAGS = ['great_food', 'good_value', 'friendly_staff', 'fast_service', 'discount_easy'];
 
-export async function submitRating(deps: Deps, uid: string, i: { visitId: string; stars: number; comment?: string; tags?: string[] }) {
+export async function submitRating(deps: Deps, uid: string, i: { visitId: string; stars: number; comment?: string; tags?: string[]; discountOk?: boolean }) {
   const comment = (typeof i.comment === 'string' ? i.comment : '').trim();
   if (!Number.isInteger(i.stars) || i.stars < 1 || i.stars > 5 || comment.length > 300) throw new AppError('INVALID_ARGUMENT');
   const tags = Array.isArray(i.tags) ? [...new Set(i.tags)] : [];
@@ -32,14 +32,14 @@ export async function submitRating(deps: Deps, uid: string, i: { visitId: string
     for (const t of tags) tagInc[`tagCounts.${t}`] = FieldValue.increment(1);
     tx.update(rref, { ratingCount: count, ratingAvg: avg, ...tagInc });
     tx.update(vref, { ratedAt: Timestamp.fromDate(now) });
-    tx.set(db.doc(`ratings/${i.visitId}`), { uid, rid, name, stars: i.stars, comment, tags, createdAt: Timestamp.fromDate(now), hidden: false });
+    tx.set(db.doc(`ratings/${i.visitId}`), { uid, rid, name, stars: i.stars, comment, tags, discountOk: i.discountOk === false ? false : true, createdAt: Timestamp.fromDate(now), hidden: false });
   });
   const owner = (await db.doc(`restaurants/${rid}`).get()).get('ownerUid') as string | undefined;
   if (owner) await notify(db, deps.pusher, owner, 'R3', { stars: i.stars }, '/owner', now).catch(() => {});
   return { ok: true };
 }
 
-const CATEGORIES = ['wrong_amount', 'refused', 'bill', 'other'];
+const CATEGORIES = ['wrong_amount', 'wrong_date', 'wrong_discount', 'refused', 'bill', 'other'];
 
 export async function submitReport(deps: Deps, uid: string, i: { visitId?: string | null; category: string; text: string; photoPath?: string | null }) {
   const text = (typeof i.text === 'string' ? i.text : '').trim();

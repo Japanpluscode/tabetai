@@ -2582,4 +2582,125 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get prfFooter => 'Tabetai v1.0';
+
+  @override
+  String get rateVisitTitle => '来店を評価';
+
+  @override
+  String get rateDiscountQ => '割引は問題なく適用されましたか？';
+
+  @override
+  String get rateYes => 'はい';
+
+  @override
+  String get rateNoProblem => 'いいえ、問題がありました';
+
+  @override
+  String get rateNotNow => 'あとで';
+
+  @override
+  String get rateSend => '評価を送る';
+
+  @override
+  String get rateCommentShort => 'ひとことコメント（任意）';
+
+  @override
+  String get fixTitle => '修正したい点は？';
+
+  @override
+  String fixSub(String name) {
+    return 'このレシートとメモを$nameに送ります。';
+  }
+
+  @override
+  String get fixAmount => '金額が違う';
+
+  @override
+  String get fixDate => '日付が違う';
+
+  @override
+  String get fixDiscount => '割引が違う';
+
+  @override
+  String get fixOther => 'その他';
+
+  @override
+  String get fixNote => 'メモ（任意）例：レシートは¥2,400です';
+
+  @override
+  String get fixSend => '依頼を送る';
+
+  @override
+  String get rcptNoBillNote => 'レシート写真なしで入力されました。お店が確認し、必要に応じて修正できます。';
+
+  @override
+  String get pwKickerGate => '続けるには有効化してください';
+
+  @override
+  String pwSubGate(int n) {
+    return '$n軒のお店を見ました。割引・スタンプ・クーポンを使い続けるにはTabetaiを有効化してください。';
+  }
+
+  @override
+  String get pwAnnual => '年額';
+
+  @override
+  String get pwPerYear => '/年';
+
+  @override
+  String get pwPerMonth => '/月';
+
+  @override
+  String pwAboutMonth(int pct, String price) {
+    return '月あたり約$price · $pct%お得';
+  }
+
+  @override
+  String get pwCancelAny => 'いつでも解約できます';
+
+  @override
+  String get pwActivateAnnual => '年額プランを有効化';
+
+  @override
+  String get pwActivateMonthly => '月額プランを有効化';
+
+  @override
+  String get pwRenews => '自動更新されます。ストアの設定からいつでも解約できます。';
+
+  @override
+  String get fltTitle => '絞り込み';
+
+  @override
+  String get fltFood => '料理の種類 · 複数選択可';
+
+  @override
+  String get fltDistance => '距離';
+
+  @override
+  String get fltRating => '評価';
+
+  @override
+  String get fltMinDisc => '最低割引率';
+
+  @override
+  String get fltSort => '並び替え';
+
+  @override
+  String fltUnder(int km) {
+    return '${km}km以内';
+  }
+
+  @override
+  String fltShow(int n) {
+    return '$n軒を表示';
+  }
+
+  @override
+  String get sortRecommended => 'おすすめ';
+
+  @override
+  String get sortTop => '評価が高い順';
+
+  @override
+  String get fltFilter => '絞り込み';
 }

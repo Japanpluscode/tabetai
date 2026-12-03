@@ -74,6 +74,9 @@ final notificationsProvider = StreamProvider<List<AppNotification>>((ref) {
 /// True while the wall overlay should cover the app.
 final wallVisibleProvider = StateProvider<bool>((_) => false);
 
+/// True when the paywall was opened by the user (Profile > Subscribe): shows Back instead of "Not now".
+final wallFromProfileProvider = StateProvider<bool>((_) => false);
+
 final ownerServiceProvider = Provider<OwnerService>((_) => OwnerService());
 
 /// The restaurant owned by the signed-in user (null when none).

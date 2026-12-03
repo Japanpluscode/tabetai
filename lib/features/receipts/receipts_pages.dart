@@ -226,6 +226,13 @@ class ReceiptDetailPage extends ConsumerWidget {
                   row(l.rcptNumber, receiptCode(v.id, j)),
                 ]),
               ),
+              if (v.flags.contains('no_bill'))
+                Container(
+                  margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(color: const Color(0xFFF5E1D8), borderRadius: BorderRadius.circular(14)),
+                  child: Text(l.rcptNoBillNote, style: const TextStyle(fontSize: 13.5, color: Color(0xFF8A4B00), height: 1.4)),
+                ),
               if (v.canRate || v.rated) ...[
                 label(l.rcptYourRating),
                 Container(
@@ -239,7 +246,7 @@ class ReceiptDetailPage extends ConsumerWidget {
                       for (var i = 1; i <= 5; i++)
                         GestureDetector(
                           key: Key('rcptStar_$i'),
-                          onTap: v.canRate ? () => showRateModal(context, ref, v.id, initialStars: i) : null,
+                          onTap: v.canRate ? () => showRateModal(context, ref, v.id, initialStars: i, restaurantName: v.restaurantName, date: when) : null,
                           child: const Padding(padding: EdgeInsets.symmetric(horizontal: 5), child: Icon(Icons.star_outline_rounded, size: 40, color: Color(0xFFD9C2CE))),
                         ),
                     ]),
@@ -254,7 +261,7 @@ class ReceiptDetailPage extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
                 child: OutlinedButton(
-                  onPressed: () => context.push('/report?visit=${v.id}'),
+                  onPressed: () => showFixSheet(context, ref, v),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: T.pink,
                     side: const BorderSide(color: T.pink),
@@ -274,62 +281,216 @@ class ReceiptDetailPage extends ConsumerWidget {
 }
 
 /// 5 stars required, comment optional (300 chars). Cannot be edited later.
-Future<void> showRateModal(BuildContext context, WidgetRef ref, String visitId, {int initialStars = 0}) async {
+Future<void> showRateModal(BuildContext context, WidgetRef ref, String visitId,
+    {int initialStars = 0, String restaurantName = '', String date = ''}) async {
   final l = AppLocalizations.of(context)!;
   int stars = initialStars;
   final tags = <String>{};
+  bool discountOk = true;
   final c = TextEditingController();
   bool busy = false;
   await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
+    backgroundColor: Colors.white,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     builder: (ctx) => StatefulBuilder(
-      builder: (ctx, set) => Padding(
-        padding: EdgeInsets.fromLTRB(20, 20, 20, MediaQuery.of(ctx).viewInsets.bottom + 20),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text(l.rateTitle, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
-          const SizedBox(height: 12),
-          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            for (var i = 1; i <= 5; i++)
-              IconButton(iconSize: 36, onPressed: () => set(() => stars = i), icon: Icon(i <= stars ? Icons.star_rounded : Icons.star_border_rounded, color: Colors.amber)),
-          ]),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Text(l.rateStood, style: const TextStyle(fontSize: 11, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: .6)),
-          ),
-          const SizedBox(height: 8),
-          Wrap(spacing: 8, runSpacing: 8, children: [
-            for (final t in ratingTags)
-              FilterChip(
-                key: Key('tag_$t'),
-                label: Text(ratingTagLabel(l, t), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: tags.contains(t) ? Colors.white : T.ink)),
-                selected: tags.contains(t),
-                showCheckmark: false,
-                selectedColor: T.pink,
-                backgroundColor: T.pinkL,
-                side: const BorderSide(color: T.pinkM),
-                onSelected: (v) => set(() => v ? tags.add(t) : tags.remove(t)),
+      builder: (ctx, set) {
+        Widget caption(String t) => Padding(
+              padding: const EdgeInsets.only(top: 18, bottom: 8),
+              child: Align(alignment: Alignment.centerLeft, child: Text(t, style: const TextStyle(fontSize: 11, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: .6))),
+            );
+        Widget choice(String t, bool on, VoidCallback f, {Key? key}) => InkWell(
+              key: key,
+              onTap: f,
+              borderRadius: BorderRadius.circular(24),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
+                decoration: BoxDecoration(color: on ? T.pink : T.pinkL.withValues(alpha: .5), borderRadius: BorderRadius.circular(24), border: Border.all(color: on ? T.pink : T.pinkM)),
+                child: Text(t, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: on ? Colors.white : T.ink)),
               ),
-          ]),
-          const SizedBox(height: 12),
-          TextField(controller: c, maxLength: 300, maxLines: 3, decoration: InputDecoration(hintText: l.rateComment, border: const OutlineInputBorder())),
-          ElevatedButton(
-            onPressed: stars == 0 || busy
-                ? null
-                : () async {
-                    set(() => busy = true);
-                    try {
-                      await ref.read(scanServiceProvider).submitRating(visitId, stars, c.text.trim(), tags: tags.toList());
-                      if (ctx.mounted) Navigator.pop(ctx);
-                      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.thanks)));
-                    } catch (e) {
-                      set(() => busy = false);
-                      if (ctx.mounted) ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content: Text(errorText(ctx, e))));
-                    }
-                  },
-            child: Text(l.submit),
+            );
+        return SafeArea(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(20, 22, 20, MediaQuery.of(ctx).viewInsets.bottom + 14),
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(l.rateVisitTitle, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 21)),
+              if (restaurantName.isNotEmpty) Text('$restaurantName${date.isEmpty ? '' : ' · $date'}', style: const TextStyle(color: T.muted, fontSize: 13)),
+              const SizedBox(height: 14),
+              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                for (var i = 1; i <= 5; i++)
+                  GestureDetector(
+                    key: Key('rateStar_$i'),
+                    onTap: () => set(() => stars = i),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      child: Icon(i <= stars ? Icons.star_rounded : Icons.star_outline_rounded, size: 46, color: i <= stars ? T.gold : const Color(0xFFD9C2CE)),
+                    ),
+                  ),
+              ]),
+              caption(l.rateStood),
+              Wrap(spacing: 8, runSpacing: 8, children: [
+                for (final t in ratingTags) choice(ratingTagLabel(l, t), tags.contains(t), () => set(() => tags.contains(t) ? tags.remove(t) : tags.add(t)), key: Key('tag_$t')),
+              ]),
+              const SizedBox(height: 14),
+              TextField(
+                controller: c,
+                maxLength: 300,
+                maxLines: 2,
+                decoration: InputDecoration(
+                  hintText: l.rateCommentShort,
+                  counterText: '',
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: T.pinkM)),
+                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: T.pinkM)),
+                ),
+              ),
+              caption(l.rateDiscountQ),
+              Row(children: [
+                Expanded(child: _PillChoice(key: const Key('discountYes'), text: l.rateYes, on: discountOk, onTap: () => set(() => discountOk = true))),
+                const SizedBox(width: 10),
+                Expanded(flex: 2, child: _PillChoice(key: const Key('discountNo'), text: l.rateNoProblem, on: !discountOk, onTap: () => set(() => discountOk = false))),
+              ]),
+              const SizedBox(height: 18),
+              Row(children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.pop(ctx),
+                    style: OutlinedButton.styleFrom(foregroundColor: T.ink, side: const BorderSide(color: T.border), minimumSize: const Size(0, 54), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+                    child: Text(l.rateNotNow, style: const TextStyle(fontWeight: FontWeight.w800)),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  flex: 2,
+                  child: ElevatedButton(
+                    key: const Key('sendRating'),
+                    style: ElevatedButton.styleFrom(minimumSize: const Size(0, 54), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+                    onPressed: stars == 0 || busy
+                        ? null
+                        : () async {
+                            set(() => busy = true);
+                            try {
+                              await ref.read(scanServiceProvider).submitRating(visitId, stars, c.text.trim(), tags: tags.toList(), discountOk: discountOk);
+                              if (ctx.mounted) Navigator.pop(ctx);
+                              if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.thanks)));
+                            } catch (e) {
+                              set(() => busy = false);
+                              if (ctx.mounted) ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content: Text(errorText(ctx, e))));
+                            }
+                          },
+                    child: Text(l.rateSend, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                  ),
+                ),
+              ]),
+            ]),
           ),
-        ]),
+        );
+      },
+    ),
+  );
+}
+
+class _PillChoice extends StatelessWidget {
+  final String text;
+  final bool on;
+  final VoidCallback onTap;
+  const _PillChoice({super.key, required this.text, required this.on, required this.onTap});
+  @override
+  Widget build(BuildContext context) => InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(24),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 13),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(color: on ? T.pinkL : Colors.white, borderRadius: BorderRadius.circular(24), border: Border.all(color: on ? T.pink : T.pinkM)),
+          child: Text(text, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: T.ink)),
+        ),
+      );
+}
+
+/// "What needs fixing?" sheet from a receipt.
+Future<void> showFixSheet(BuildContext context, WidgetRef ref, Visit v) async {
+  final l = AppLocalizations.of(context)!;
+  var cat = 'wrong_amount';
+  final c = TextEditingController();
+  bool busy = false;
+  final labels = {'wrong_amount': l.fixAmount, 'wrong_date': l.fixDate, 'wrong_discount': l.fixDiscount, 'other': l.fixOther};
+  await showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.white,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, set) => SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(20, 22, 20, MediaQuery.of(ctx).viewInsets.bottom + 14),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(l.fixTitle, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 21)),
+            Text(l.fixSub(v.restaurantName), style: const TextStyle(color: T.muted, fontSize: 13)),
+            const SizedBox(height: 16),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              for (final e in labels.entries)
+                InkWell(
+                  key: Key('fix_${e.key}'),
+                  onTap: () => set(() => cat = e.key),
+                  borderRadius: BorderRadius.circular(24),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
+                    decoration: BoxDecoration(color: cat == e.key ? T.pink : T.pinkL.withValues(alpha: .5), borderRadius: BorderRadius.circular(24), border: Border.all(color: cat == e.key ? T.pink : T.pinkM)),
+                    child: Text(e.value, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: cat == e.key ? Colors.white : T.ink)),
+                  ),
+                ),
+            ]),
+            const SizedBox(height: 16),
+            TextField(
+              key: const Key('fixNote'),
+              controller: c,
+              maxLength: 500,
+              maxLines: 3,
+              decoration: InputDecoration(
+                hintText: l.fixNote,
+                counterText: '',
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: T.pinkM)),
+                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: T.pinkM)),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Row(children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => Navigator.pop(ctx),
+                  style: OutlinedButton.styleFrom(foregroundColor: T.ink, side: const BorderSide(color: T.border), minimumSize: const Size(0, 54), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+                  child: Text(l.cancel, style: const TextStyle(fontWeight: FontWeight.w800)),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                flex: 2,
+                child: ElevatedButton(
+                  key: const Key('sendFix'),
+                  style: ElevatedButton.styleFrom(minimumSize: const Size(0, 54), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+                  onPressed: busy
+                      ? null
+                      : () async {
+                          set(() => busy = true);
+                          try {
+                            final text = c.text.trim().isEmpty ? labels[cat]! : c.text.trim();
+                            final ref0 = await ref.read(scanServiceProvider).submitReport(v.id, cat, text);
+                            if (ctx.mounted) Navigator.pop(ctx);
+                            if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.reportSent(ref0))));
+                          } catch (e) {
+                            set(() => busy = false);
+                            if (ctx.mounted) ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content: Text(errorText(ctx, e))));
+                          }
+                        },
+                  child: Text(l.fixSend, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                ),
+              ),
+            ]),
+          ]),
+        ),
       ),
     ),
   );

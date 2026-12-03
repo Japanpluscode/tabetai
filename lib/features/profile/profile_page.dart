@@ -179,7 +179,10 @@ class ProfilePage extends ConsumerWidget {
                 Text(user?.subscribed == true ? 'Active${user?.subExpires != null ? ' · ${user!.subExpires!.toLocal().toString().substring(0, 10)}' : ''}' : '—', style: const TextStyle(color: T.muted)),
                 const SizedBox(height: 8),
                 Row(children: [
-                  if (user?.subscribed != true) Expanded(child: ElevatedButton(onPressed: () => ref.read(wallVisibleProvider.notifier).state = true, child: Text(l.subscribe))),
+                  if (user?.subscribed != true) Expanded(child: ElevatedButton(onPressed: () {
+                    ref.read(wallFromProfileProvider.notifier).state = true;
+                    ref.read(wallVisibleProvider.notifier).state = true;
+                  }, child: Text(l.subscribe))),
                   if (user?.subscribed != true) const SizedBox(width: 8),
                   Expanded(child: OutlinedButton(onPressed: () => InAppPurchase.instance.restorePurchases(), child: Text(l.restore))),
                 ]),

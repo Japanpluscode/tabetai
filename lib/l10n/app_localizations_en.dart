@@ -2718,4 +2718,127 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prfFooter => 'Tabetai v1.0';
+
+  @override
+  String get rateVisitTitle => 'Rate your visit';
+
+  @override
+  String get rateDiscountQ => 'WAS THE DISCOUNT APPLIED WITHOUT PROBLEMS?';
+
+  @override
+  String get rateYes => 'Yes';
+
+  @override
+  String get rateNoProblem => 'No, there was a problem';
+
+  @override
+  String get rateNotNow => 'Not now';
+
+  @override
+  String get rateSend => 'Send rating';
+
+  @override
+  String get rateCommentShort => 'Add a short comment (optional)';
+
+  @override
+  String get fixTitle => 'What needs fixing?';
+
+  @override
+  String fixSub(String name) {
+    return 'We send this receipt and your note to $name.';
+  }
+
+  @override
+  String get fixAmount => 'Wrong amount';
+
+  @override
+  String get fixDate => 'Wrong date';
+
+  @override
+  String get fixDiscount => 'Wrong discount';
+
+  @override
+  String get fixOther => 'Something else';
+
+  @override
+  String get fixNote => 'Add a note (optional), e.g. the bill says ¥2,400';
+
+  @override
+  String get fixSend => 'Send request';
+
+  @override
+  String get rcptNoBillNote =>
+      'This was entered without a bill photo. The restaurant can check it and correct it if needed.';
+
+  @override
+  String get pwKickerGate => 'ACTIVATE TO CONTINUE';
+
+  @override
+  String pwSubGate(int n) {
+    return 'You have explored $n restaurants. Activate Tabetai to keep using discounts, stamps and coupons.';
+  }
+
+  @override
+  String get pwAnnual => 'Annual';
+
+  @override
+  String get pwPerYear => '/year';
+
+  @override
+  String get pwPerMonth => '/month';
+
+  @override
+  String pwAboutMonth(int pct, String price) {
+    return 'About $price a month · save $pct%';
+  }
+
+  @override
+  String get pwCancelAny => 'Cancel any time';
+
+  @override
+  String get pwActivateAnnual => 'Activate annual plan';
+
+  @override
+  String get pwActivateMonthly => 'Activate monthly plan';
+
+  @override
+  String get pwRenews =>
+      'Renews automatically. Cancel any time in your store settings.';
+
+  @override
+  String get fltTitle => 'Filters';
+
+  @override
+  String get fltFood => 'TYPE OF FOOD · PICK SEVERAL';
+
+  @override
+  String get fltDistance => 'DISTANCE';
+
+  @override
+  String get fltRating => 'RATING';
+
+  @override
+  String get fltMinDisc => 'MINIMUM DISCOUNT';
+
+  @override
+  String get fltSort => 'SORT BY';
+
+  @override
+  String fltUnder(int km) {
+    return 'Under $km km';
+  }
+
+  @override
+  String fltShow(int n) {
+    return 'Show $n restaurants';
+  }
+
+  @override
+  String get sortRecommended => 'Recommended';
+
+  @override
+  String get sortTop => 'Top rated';
+
+  @override
+  String get fltFilter => 'Filter';
 }

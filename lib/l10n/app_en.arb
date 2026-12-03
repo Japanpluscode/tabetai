@@ -1150,5 +1150,80 @@
   "prfChoosePhoto": "Choose from library",
   "prfChoosePhotoSub": "Upload an image",
   "prfRemovePhoto": "Remove photo",
-  "prfFooter": "Tabetai v1.0"
+  "prfFooter": "Tabetai v1.0",
+  "rateVisitTitle": "Rate your visit",
+  "rateDiscountQ": "WAS THE DISCOUNT APPLIED WITHOUT PROBLEMS?",
+  "rateYes": "Yes",
+  "rateNoProblem": "No, there was a problem",
+  "rateNotNow": "Not now",
+  "rateSend": "Send rating",
+  "rateCommentShort": "Add a short comment (optional)",
+  "fixTitle": "What needs fixing?",
+  "fixSub": "We send this receipt and your note to {name}.",
+  "@fixSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fixAmount": "Wrong amount",
+  "fixDate": "Wrong date",
+  "fixDiscount": "Wrong discount",
+  "fixOther": "Something else",
+  "fixNote": "Add a note (optional), e.g. the bill says ¥2,400",
+  "fixSend": "Send request",
+  "rcptNoBillNote": "This was entered without a bill photo. The restaurant can check it and correct it if needed.",
+  "pwKickerGate": "ACTIVATE TO CONTINUE",
+  "pwSubGate": "You have explored {n} restaurants. Activate Tabetai to keep using discounts, stamps and coupons.",
+  "@pwSubGate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pwAnnual": "Annual",
+  "pwPerYear": "/year",
+  "pwPerMonth": "/month",
+  "pwAboutMonth": "About {price} a month · save {pct}%",
+  "@pwAboutMonth": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pwCancelAny": "Cancel any time",
+  "pwActivateAnnual": "Activate annual plan",
+  "pwActivateMonthly": "Activate monthly plan",
+  "pwRenews": "Renews automatically. Cancel any time in your store settings.",
+  "fltTitle": "Filters",
+  "fltFood": "TYPE OF FOOD · PICK SEVERAL",
+  "fltDistance": "DISTANCE",
+  "fltRating": "RATING",
+  "fltMinDisc": "MINIMUM DISCOUNT",
+  "fltSort": "SORT BY",
+  "fltUnder": "Under {km} km",
+  "@fltUnder": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "fltShow": "Show {n} restaurants",
+  "@fltShow": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sortRecommended": "Recommended",
+  "sortTop": "Top rated",
+  "fltFilter": "Filter"
 }

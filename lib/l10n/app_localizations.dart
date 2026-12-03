@@ -4987,6 +4987,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tabetai v1.0'**
   String get prfFooter;
+
+  /// No description provided for @rateVisitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate your visit'**
+  String get rateVisitTitle;
+
+  /// No description provided for @rateDiscountQ.
+  ///
+  /// In en, this message translates to:
+  /// **'WAS THE DISCOUNT APPLIED WITHOUT PROBLEMS?'**
+  String get rateDiscountQ;
+
+  /// No description provided for @rateYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get rateYes;
+
+  /// No description provided for @rateNoProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'No, there was a problem'**
+  String get rateNoProblem;
+
+  /// No description provided for @rateNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get rateNotNow;
+
+  /// No description provided for @rateSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send rating'**
+  String get rateSend;
+
+  /// No description provided for @rateCommentShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a short comment (optional)'**
+  String get rateCommentShort;
+
+  /// No description provided for @fixTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs fixing?'**
+  String get fixTitle;
+
+  /// No description provided for @fixSub.
+  ///
+  /// In en, this message translates to:
+  /// **'We send this receipt and your note to {name}.'**
+  String fixSub(String name);
+
+  /// No description provided for @fixAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong amount'**
+  String get fixAmount;
+
+  /// No description provided for @fixDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong date'**
+  String get fixDate;
+
+  /// No description provided for @fixDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong discount'**
+  String get fixDiscount;
+
+  /// No description provided for @fixOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get fixOther;
+
+  /// No description provided for @fixNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note (optional), e.g. the bill says ¥2,400'**
+  String get fixNote;
+
+  /// No description provided for @fixSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get fixSend;
+
+  /// No description provided for @rcptNoBillNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This was entered without a bill photo. The restaurant can check it and correct it if needed.'**
+  String get rcptNoBillNote;
+
+  /// No description provided for @pwKickerGate.
+  ///
+  /// In en, this message translates to:
+  /// **'ACTIVATE TO CONTINUE'**
+  String get pwKickerGate;
+
+  /// No description provided for @pwSubGate.
+  ///
+  /// In en, this message translates to:
+  /// **'You have explored {n} restaurants. Activate Tabetai to keep using discounts, stamps and coupons.'**
+  String pwSubGate(int n);
+
+  /// No description provided for @pwAnnual.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual'**
+  String get pwAnnual;
+
+  /// No description provided for @pwPerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'/year'**
+  String get pwPerYear;
+
+  /// No description provided for @pwPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'/month'**
+  String get pwPerMonth;
+
+  /// No description provided for @pwAboutMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'About {price} a month · save {pct}%'**
+  String pwAboutMonth(int pct, String price);
+
+  /// No description provided for @pwCancelAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel any time'**
+  String get pwCancelAny;
+
+  /// No description provided for @pwActivateAnnual.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate annual plan'**
+  String get pwActivateAnnual;
+
+  /// No description provided for @pwActivateMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate monthly plan'**
+  String get pwActivateMonthly;
+
+  /// No description provided for @pwRenews.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews automatically. Cancel any time in your store settings.'**
+  String get pwRenews;
+
+  /// No description provided for @fltTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get fltTitle;
+
+  /// No description provided for @fltFood.
+  ///
+  /// In en, this message translates to:
+  /// **'TYPE OF FOOD · PICK SEVERAL'**
+  String get fltFood;
+
+  /// No description provided for @fltDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'DISTANCE'**
+  String get fltDistance;
+
+  /// No description provided for @fltRating.
+  ///
+  /// In en, this message translates to:
+  /// **'RATING'**
+  String get fltRating;
+
+  /// No description provided for @fltMinDisc.
+  ///
+  /// In en, this message translates to:
+  /// **'MINIMUM DISCOUNT'**
+  String get fltMinDisc;
+
+  /// No description provided for @fltSort.
+  ///
+  /// In en, this message translates to:
+  /// **'SORT BY'**
+  String get fltSort;
+
+  /// No description provided for @fltUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'Under {km} km'**
+  String fltUnder(int km);
+
+  /// No description provided for @fltShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {n} restaurants'**
+  String fltShow(int n);
+
+  /// No description provided for @sortRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get sortRecommended;
+
+  /// No description provided for @sortTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Top rated'**
+  String get sortTop;
+
+  /// No description provided for @fltFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get fltFilter;
 }
 
 class _AppLocalizationsDelegate

@@ -58,16 +58,28 @@ class _PaywallOverlayState extends ConsumerState<PaywallOverlay> with WidgetsBin
     if (user?.subscribed == true || !visible || PaywallService.dismissedThisSession) {
       return const SizedBox.shrink();
     }
-    return Positioned.fill(child: _PaywallBody(onNotNow: () {
-      PaywallService.dismissedThisSession = true;
-      ref.read(wallVisibleProvider.notifier).state = false;
-    }));
+    final plansMode = ref.watch(wallFromProfileProvider);
+    return Positioned.fill(
+        child: _PaywallBody(
+      plansMode: plansMode,
+      views: user?.freeViews ?? 0,
+      onNotNow: () {
+        PaywallService.dismissedThisSession = true;
+        ref.read(wallVisibleProvider.notifier).state = false;
+      },
+      onBack: () {
+        ref.read(wallFromProfileProvider.notifier).state = false;
+        ref.read(wallVisibleProvider.notifier).state = false;
+      },
+    ));
   }
 }
 
 class _PaywallBody extends ConsumerStatefulWidget {
-  final VoidCallback onNotNow;
-  const _PaywallBody({required this.onNotNow});
+  final VoidCallback onNotNow, onBack;
+  final bool plansMode;
+  final int views;
+  const _PaywallBody({required this.onNotNow, required this.onBack, required this.plansMode, required this.views});
   @override
   ConsumerState<_PaywallBody> createState() => _PaywallBodyState();
 }
@@ -89,6 +101,16 @@ class _PaywallBodyState extends ConsumerState<_PaywallBody> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     ProductDetails? find(String id) => _products.where((p) => p.id == id).cast<ProductDetails?>().firstWhere((_) => true, orElse: () => null);
+    String sub(String id) {
+      if (id != K.yearlyProductId) return l.pwCancelAny;
+      final y = find(K.yearlyProductId), m = find(K.monthlyProductId);
+      if (y == null || m == null || m.rawPrice <= 0) return l.pwCancelAny;
+      final perMonth = y.rawPrice / 12;
+      final pct = ((1 - y.rawPrice / (m.rawPrice * 12)) * 100).round();
+      final shown = '${y.currencySymbol}${perMonth.round()}';
+      return pct > 0 ? l.pwAboutMonth(pct, shown) : l.pwCancelAny;
+    }
+
     Widget plan(String id, String title, {bool best = false}) {
       final p = find(id);
       final sel = _selected == id;
@@ -104,7 +126,12 @@ class _PaywallBodyState extends ConsumerState<_PaywallBody> {
                 Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: T.muted)),
                 const SizedBox(height: 4),
                 // Always the store's localized price string, never hard-coded.
-                Text(p?.price ?? '—', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 22)),
+                Text.rich(TextSpan(children: [
+                  TextSpan(text: p?.price ?? '—', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 24, letterSpacing: -.5)),
+                  TextSpan(text: id == K.yearlyProductId ? l.pwPerYear : l.pwPerMonth, style: const TextStyle(fontSize: 13, color: T.muted)),
+                ])),
+                const SizedBox(height: 4),
+                Text(sub(id), style: const TextStyle(fontSize: 11.5, color: T.muted, height: 1.35)),
               ]),
             ),
             if (best)
@@ -155,11 +182,26 @@ class _PaywallBodyState extends ConsumerState<_PaywallBody> {
                 borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
               ),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(l.pwKicker, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 1)),
+                if (widget.plansMode)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 18),
+                    child: InkWell(
+                      key: const Key('pwBack'),
+                      onTap: widget.onBack,
+                      borderRadius: BorderRadius.circular(12),
+                      child: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(color: Colors.white.withValues(alpha: .2), borderRadius: BorderRadius.circular(12)),
+                        child: const Icon(Icons.chevron_left_rounded, color: Colors.white, size: 26),
+                      ),
+                    ),
+                  ),
+                Text(widget.plansMode ? l.pwKicker : l.pwKickerGate, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 1)),
                 const SizedBox(height: 6),
                 Text(l.pwHeadline, style: const TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: -.6, height: 1.15)),
                 const SizedBox(height: 8),
-                Text(l.pwSub, style: const TextStyle(color: Colors.white, fontSize: 14, height: 1.45)),
+                Text(widget.plansMode ? l.pwSub : l.pwSubGate(widget.views), style: const TextStyle(color: Colors.white, fontSize: 14, height: 1.45)),
               ]),
             ),
             Padding(
@@ -197,15 +239,16 @@ class _PaywallBodyState extends ConsumerState<_PaywallBody> {
                       await ref.read(paywallServiceProvider).buy(find(_selected)!);
                       if (mounted) setState(() => _busy = false);
                     },
-              child: Text(l.subscribe),
+              style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 58), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)), elevation: 6, shadowColor: const Color(0x66E8197A)),
+              child: Text(_selected == K.yearlyProductId ? l.pwActivateAnnual : l.pwActivateMonthly, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
             ),
-            const SizedBox(height: 6),
-            Text(l.renewalText, textAlign: TextAlign.center, style: const TextStyle(fontSize: 11, color: T.muted, height: 1.5)),
+            if (!widget.plansMode) TextButton(key: const Key('pwNotNow'), onPressed: widget.onNotNow, child: Text(l.notNow, style: const TextStyle(color: T.muted, fontWeight: FontWeight.w800, fontSize: 15))),
+            const SizedBox(height: 4),
+            Text(l.pwRenews, textAlign: TextAlign.center, style: const TextStyle(fontSize: 11, color: T.muted, height: 1.5)),
             Wrap(alignment: WrapAlignment.center, children: [
               TextButton(onPressed: () => ref.read(paywallServiceProvider).restore(), child: Text(l.restore)),
               TextButton(onPressed: () => _legal(ref, '/terms'), child: Text(l.terms)),
               TextButton(onPressed: () => _legal(ref, '/privacy'), child: Text(l.privacyPolicy)),
-              TextButton(onPressed: widget.onNotNow, child: Text(l.notNow)),
             ]),
           ]),
         ),
