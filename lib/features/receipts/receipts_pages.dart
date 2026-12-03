@@ -1,3 +1,4 @@
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -179,6 +180,7 @@ class ReceiptDetailPage extends ConsumerWidget {
                 _r('${l.rcptDiscount} ${v.percent}%', '-${yen(v.discountAmount)}'),
               ]),
             ),
+            _BillPhoto(visitId: v.id),
             if (v.canRate)
               Container(
                 margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
@@ -251,4 +253,42 @@ Future<void> showRateModal(BuildContext context, WidgetRef ref, String visitId) 
       ),
     ),
   );
+}
+
+/// The bill photo the customer took; hidden when none is stored.
+class _BillPhoto extends StatelessWidget {
+  final String visitId;
+  const _BillPhoto({required this.visitId});
+
+  Future<String?> _url() async {
+    try {
+      return await FirebaseStorage.instance.ref('visits/$visitId/bill.jpg').getDownloadURL();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<String?>(
+        future: _url(),
+        builder: (context, snap) {
+          final url = snap.data;
+          if (url == null) return const SizedBox.shrink();
+          return Container(
+            margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(14),
+              child: InkWell(
+                onTap: () => showDialog<void>(
+                  context: context,
+                  builder: (_) => Dialog(child: InteractiveViewer(child: Image.network(url))),
+                ),
+                child: Image.network(url, height: 180, width: double.infinity, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+              ),
+            ),
+          );
+        },
+      );
 }
