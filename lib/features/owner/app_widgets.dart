@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme.dart';
 
 /// Small building blocks of the restaurant application and its status page.
@@ -277,5 +278,117 @@ class PagePreview extends StatelessWidget {
             ]),
           ),
         ]),
+      );
+}
+
+
+/// The white bottom sheet used all over the restaurant app: a handle, then [builder].
+Future<R?> showOwnerSheet<R>(BuildContext context, WidgetBuilder builder) => showModalBottomSheet<R>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+      builder: (c) => UncontrolledProviderScope(
+        container: ProviderScope.containerOf(context),
+        child: Padding(
+          padding: EdgeInsets.only(bottom: MediaQuery.of(c).viewInsets.bottom),
+          child: SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
+              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Center(child: Container(width: 40, height: 4, margin: const EdgeInsets.only(bottom: 14), decoration: BoxDecoration(color: T.rLine, borderRadius: BorderRadius.circular(3)))),
+                builder(c),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
+
+class SheetTitle extends StatelessWidget {
+  final String title;
+  final String? sub;
+  const SheetTitle(this.title, {super.key, this.sub});
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(title, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900, letterSpacing: -.4)),
+          if (sub != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(sub!, style: const TextStyle(fontSize: 13.5, color: T.rMut, height: 1.35))),
+        ]),
+      );
+}
+
+/// Cancel (grey, wide) and the main action (pink or red-on-pink, narrow, wraps onto two lines like the mockup).
+class SheetButtons extends StatelessWidget {
+  final String secondary, primary;
+  final VoidCallback? onSecondary, onPrimary;
+  final bool danger, busy;
+  final Key? primaryKey, secondaryKey;
+  const SheetButtons({super.key, required this.secondary, required this.primary, this.onSecondary, this.onPrimary, this.danger = false, this.busy = false, this.primaryKey, this.secondaryKey});
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Row(children: [
+          Expanded(
+            child: SizedBox(
+              height: 52,
+              child: TextButton(
+                key: secondaryKey,
+                style: TextButton.styleFrom(backgroundColor: T.bg, foregroundColor: T.ink, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)), textStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5)),
+                onPressed: onSecondary,
+                child: Text(secondary, textAlign: TextAlign.center),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 104, minWidth: 56),
+            child: SizedBox(
+              height: 52,
+              child: TextButton(
+                key: primaryKey,
+                style: TextButton.styleFrom(
+                    backgroundColor: danger ? const Color(0xFFFDE4E8) : T.pink,
+                    foregroundColor: danger ? T.error : Colors.white,
+                    disabledBackgroundColor: danger ? const Color(0xFFFDE4E8) : T.pink.withValues(alpha: .4),
+                    disabledForegroundColor: danger ? T.error.withValues(alpha: .5) : Colors.white70,
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    textStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13.5, height: 1.15)),
+                onPressed: busy ? null : onPrimary,
+                child: busy ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : Text(primary, textAlign: TextAlign.center),
+              ),
+            ),
+          ),
+        ]),
+      );
+}
+
+/// The initial inside a pink circle used for customers and staff.
+class InitialDot extends StatelessWidget {
+  final String text;
+  final double size;
+  const InitialDot(this.text, {super.key, this.size = 40});
+  @override
+  Widget build(BuildContext context) => Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: const BoxDecoration(color: T.pinkL, shape: BoxShape.circle),
+        child: Text(text.isEmpty ? '?' : Characters(text).first.toUpperCase(), style: TextStyle(color: T.pink, fontWeight: FontWeight.w900, fontSize: size * .38)),
+      );
+}
+
+/// A small coloured label ("Verified", "Needs review", ...).
+class StatusPill extends StatelessWidget {
+  final String text;
+  final Color fg, bg;
+  const StatusPill(this.text, {super.key, required this.fg, required this.bg});
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(9)),
+        child: Text(text, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: fg)),
       );
 }

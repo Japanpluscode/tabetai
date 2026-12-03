@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:typed_data';
 import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
@@ -31,6 +33,14 @@ class OwnerService {
 
   Future<void> editVisitAmount(String visitId, int newAmount, String reason) =>
       _call('editVisitAmount', {'visitId': visitId, 'newAmount': newAmount, 'reason': reason}, (_) {});
+
+  /// The bill photo (JPEG bytes), or null when the amount was typed in or the photo is gone.
+  Future<Uint8List?> billPhoto(String visitId) => _call('getBillPhoto', {'visitId': visitId}, (m) {
+        final p = m['photo'];
+        return p is String && p.isNotEmpty ? base64Decode(p) : null;
+      });
+
+  Future<void> confirmVisit(String visitId) => _call('confirmVisit', {'visitId': visitId}, (_) {});
 
   Future<void> cancelVisit(String visitId, String reason) =>
       _call('cancelVisit', {'visitId': visitId, 'reason': reason}, (_) {});

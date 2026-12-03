@@ -24,7 +24,6 @@ import '../features/notifications/notifications_page.dart';
 import '../features/onboarding/onboarding_page.dart';
 import '../features/owner/owner_pages.dart';
 import '../features/owner/owner_extra_pages.dart';
-import '../features/owner/owner_qr_page.dart';
 import '../features/owner/register_restaurant_page.dart';
 import '../features/profile/edit_profile_page.dart';
 import '../features/profile/profile_page.dart';
@@ -164,7 +163,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/owner/report', builder: (_, s) => OwnerReportPage(rid: s.uri.queryParameters['rid'] ?? '')),
       GoRoute(path: '/owner/staff', builder: (_, s) => StaffPage(rid: s.uri.queryParameters['rid'] ?? '')),
       GoRoute(path: '/owner/plan', builder: (_, s) => PlanPage(rid: s.uri.queryParameters['rid'] ?? '')),
-      GoRoute(path: '/owner/qr', builder: (_, s) => OwnerQrPage(rid: s.uri.queryParameters['rid'] ?? '')),
     ],
   );
 });

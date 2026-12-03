@@ -117,6 +117,21 @@ export async function checkScanEligibility(deps: Deps, uid: string, i: GeoInput)
 
 export interface StartInput extends GeoInput { qrToken: string; deviceId: string }
 
+/** "Sora Kimura" -> "S. K." (restaurants only ever see initials). */
+export function initialsOf(name?: string): string {
+  const parts = (name ?? '').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return '';
+  const f = (x: string) => Array.from(x)[0].toUpperCase() + '.';
+  return parts.length === 1 ? f(parts[0]) : `${f(parts[0])} ${f(parts[parts.length - 1])}`;
+}
+
+/** A short code the restaurant and the customer can both quote, like TB-4833. */
+export function visitRef(id: string): string {
+  let h = 0;
+  for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 9000;
+  return `TB-${1000 + h}`;
+}
+
 export async function startVisit(deps: Deps, uid: string, i: StartInput) {
   const { db } = deps;
   const now = deps.now();
@@ -154,7 +169,9 @@ export async function startVisit(deps: Deps, uid: string, i: StartInput) {
 
     const ref = db.collection('visits').doc();
     const expiresAt = new Date(now.getTime() + LIMITS.visitMinutes * MIN);
+    const who = await tx.get(db.doc(`users/${uid}`));
     tx.set(ref, {
+      customerInitials: initialsOf(who.get('name') as string | undefined), ref: visitRef(ref.id),
       uid, rid: i.rid, restaurantName: r.restaurantName, kind: r.kind, status: 'started', percent: r.percent, minPurchase: r.minPurchase,
       couponId: r.couponId ?? null, lat: round4(i.lat), lng: round4(i.lng), accuracy: Math.round(i.accuracy), deviceId: i.deviceId,
       flags, retakes: 0, ocrFails: 0, createdAt: Timestamp.fromDate(now), expiresAt: Timestamp.fromDate(expiresAt),

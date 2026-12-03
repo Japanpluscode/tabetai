@@ -118,6 +118,20 @@ describe('cancelVisit', () => {
   });
 });
 
+describe('confirmVisit', () => {
+  test('clears the review mark and the flags, keeps the amount, writes history', async () => {
+    const id = await approved(2000);
+    await db.doc(`visits/${id}`).update({ flags: ['manual_amount'], needsReview: true });
+    await owner.confirmVisit(env.deps, 'owner1', { visitId: id });
+    const v = (await db.doc(`visits/${id}`).get()).data()!;
+    assert.deepEqual(v.flags, []);
+    assert.equal(v.needsReview, false);
+    assert.equal(v.billTotal, 2000);
+    assert.equal((await db.collection(`visits/${id}/audit`).get()).docs.some((d) => d.get('action') === 'confirm'), true);
+    assert.equal((await code(owner.confirmVisit(env.deps, 'u1', { visitId: id }))).code, 'FORBIDDEN');
+  });
+});
+
 describe('scheduleDiscountChange (B3)', () => {
   const sched = (o: object = {}, uid = 'owner1') => owner.scheduleDiscountChange(env.deps, uid, { rid: 'r1', percent: 25, days: [1, 4], minPurchase: 500, ...o } as any);
 

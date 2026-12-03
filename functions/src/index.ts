@@ -80,6 +80,8 @@ export const submitBill = onCall(opts, async (req) => scan.submitBill(await ctx(
 export const cancelStartedVisit = onCall(opts, async (req) => scan.cancelStartedVisit(await ctx(), uidOf(req), String(data(req).visitId ?? '')));
 
 export const editVisitAmount = onCall(opts, async (req) => owner.editVisitAmount(await ctx(), uidOf(req), data(req) as any));
+export const getBillPhoto = onCall(opts, async (req) => owner.getBillPhoto(await ctx(), uidOf(req), data(req) as any));
+export const confirmVisit = onCall(opts, async (req) => owner.confirmVisit(await ctx(), uidOf(req), data(req) as any));
 export const cancelVisit = onCall(opts, async (req) => owner.cancelVisit(await ctx(), uidOf(req), data(req) as any));
 export const scheduleDiscountChange = onCall(opts, async (req) => owner.scheduleDiscountChange(await ctx(), uidOf(req), data(req) as any));
 export const cancelDiscountChange = onCall(opts, async (req) => owner.cancelDiscountChange(await ctx(), uidOf(req), data(req) as any));

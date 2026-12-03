@@ -478,7 +478,7 @@
   },
   "errDeviceNotTrusted": "Confirm this phone with an SMS code first.",
   "deviceConfirmed": "This phone is confirmed",
-  "qrPrintBtn": "Print poster / save as PDF",
+  "qrPrintBtn": "Print",
   "qrRegenerate": "Create a new QR code",
   "qrRegenerateWarn": "The old printed QR code will stop working. Use this only if the code was copied or misused. Then print the new poster.",
   "qrRegenerated": "New QR code created. Print the new poster.",
@@ -730,7 +730,7 @@
   "txTitle": "Transactions",
   "txSub": "Every visit paid with Tabetai. Tap one to fix something that is wrong.",
   "txAll": "All",
-  "txToCheck": "To check",
+  "txToCheck": "To check ({n})",
   "txFixed": "Fixed",
   "txVerified": "Verified",
   "txReview": "Needs review",
@@ -1611,5 +1611,196 @@
   "stsOwnership": "Ownership",
   "stsVerified": "Verified owner",
   "stsVerifiedSub": "Pending. You get the badge once we confirm your documents.",
-  "stsPreview": "Your page preview"
+  "stsPreview": "Your page preview",
+  "@txToCheck": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "txToday": "Today",
+  "txYesterday": "Yesterday",
+  "txCorrected": "Corrected",
+  "txPaid2": "Customer paid",
+  "txBillSub": "Bill {bill} − {pct}% ({disc})",
+  "@txBillSub": {
+    "placeholders": {
+      "bill": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      },
+      "disc": {
+        "type": "String"
+      }
+    }
+  },
+  "txBillPhoto": "Photo of the bill",
+  "txBillTyped": "Typed in, no bill",
+  "txStampGiven": "Given",
+  "txStampNot": "Not given",
+  "txManualNote": "The customer had no bill, so the amount was typed in by hand.",
+  "txCorrNote": "The customer asked for a correction and says the bill was {amount}.",
+  "@txCorrNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "txBillPhotoTitle": "Bill photo",
+  "txBillGone": "The photo is no longer available.",
+  "txHCreated": "Created by customer · {when}",
+  "@txHCreated": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "txHAsked": "Customer asked for a correction · {when}",
+  "@txHAsked": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "txHEdited": "Amount edited by restaurant: {from} to {to} · {when}",
+  "@txHEdited": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "txHConfirmed": "Amount confirmed by restaurant · {when}",
+  "@txHConfirmed": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "txHCancelled": "Cancelled by restaurant · {when}",
+  "@txHCancelled": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "txCancel": "Cancel transaction",
+  "eaTitle": "Edit amount",
+  "eaSub": "{ref} · {name}. Current bill {bill}.",
+  "@eaSub": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "bill": {
+        "type": "String"
+      }
+    }
+  },
+  "eaTotal": "Correct bill total (¥)",
+  "eaDisc": "Discount {pct}% = −{amount}",
+  "@eaDisc": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "eaPays": "Customer pays {amount}",
+  "@eaPays": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "eaReason": "Reason",
+  "eaR1": "Customer entered a wrong amount",
+  "eaR2": "Charged a different amount",
+  "eaOther": "Other",
+  "eaNote": "Note for the customer (optional)",
+  "eaNoteHint": "Short explanation",
+  "eaInfo": "The customer is notified and sees the new amount.",
+  "eaCancel": "Cancel",
+  "eaSave": "Save correction",
+  "eaNoteNeeded": "Add a short note for “Other”.",
+  "ccTitle": "Cancel this transaction?",
+  "ccSub": "{ref} · {name} · {amount}. The discount and the stamp will be removed from the customer's account and they are notified.",
+  "@ccSub": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ccR1": "Wrong restaurant",
+  "ccR2": "Duplicate entry",
+  "ccR3": "Not our customer",
+  "ccKeep": "Keep it",
+  "ccGo": "Cancel transaction",
+  "ovVsBefore": "vs before",
+  "ovStamps": "Stamps & coupons",
+  "ovLast30": "Last 30 days",
+  "ovStampsGiven": "Stamps given",
+  "ovCouponsIssued": "Coupons issued",
+  "ovCouponsUsed": "Coupons used",
+  "ovNear": "{n} customers are one stamp away from a 25% coupon.",
+  "@ovNear": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ovTodayVisits": "Today's visits",
+  "ovSoFar": "{n} so far",
+  "@ovSoFar": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ovCoupon": "Coupon",
+  "ovCheck": "Check",
+  "ovAfter": "After discounts",
+  "ovBill": "bill {amount}",
+  "@ovBill": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "qrSheetTitle": "Your restaurant QR code",
+  "qrSheetSub": "Customers scan it at your table to start a visit.",
+  "qrSaveImage": "Save image",
+  "rdLogoutQ": "Log out?",
+  "rdLogoutSub": "You will need to sign in again to use the dashboard."
 }

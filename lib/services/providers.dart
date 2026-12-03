@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import '../core/jst.dart';
 import '../models/models.dart';
 import '../models/owner_models.dart';
 import 'owner_service.dart';
@@ -102,6 +103,19 @@ final ownerVisitsProvider = StreamProvider.family<List<OwnerVisit>, String>((_, 
     .limit(200)
     .snapshots()
     .map((s) => s.docs.map(OwnerVisit.fromDoc).toList()));
+
+final visitHistoryProvider = StreamProvider.family<List<VisitEvent>, String>((_, id) => FirebaseFirestore.instance
+    .collection('visits/$id/audit')
+    .orderBy('at', descending: true)
+    .snapshots()
+    .map((s) => s.docs.map(VisitEvent.fromDoc).toList()));
+
+/// Customers who have 3 stamps at this restaurant this month (one more gives a coupon).
+final nearCouponProvider = StreamProvider.family<int, String>((_, rid) {
+  final n = jstNow();
+  final month = '${n.year}${n.month.toString().padLeft(2, '0')}';
+  return FirebaseFirestore.instance.collection('stamps').where('rid', isEqualTo: rid).where('month', isEqualTo: month).where('count', isEqualTo: 3).snapshots().map((s) => s.docs.length);
+});
 
 final ownerReviewsProvider = StreamProvider.family<List<OwnerReview>, String>((_, rid) => FirebaseFirestore.instance
     .collection('ratings')

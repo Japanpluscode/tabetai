@@ -75,6 +75,33 @@ export async function editVisitAmount(deps: Deps, uid: string, i: { visitId: str
   return { ok: true, status: 'edited', billTotal: i.newAmount };
 }
 
+/** The bill photo of a visit, for the restaurant to check the amount. Null when there is none (typed-in amount) or it is gone. */
+export async function getBillPhoto(deps: Deps, uid: string, i: { visitId: string }) {
+  const s = await deps.db.doc(`visits/${i.visitId}`).get();
+  if (!s.exists) throw new AppError('NOT_FOUND');
+  if (!(await canManage(deps.db, uid, s.get('rid')))) throw new AppError('FORBIDDEN');
+  const path = s.get('billPath') as string | undefined;
+  if (!path) return { photo: null };
+  try {
+    return { photo: (await deps.bills.read(path)).toString('base64') };
+  } catch {
+    return { photo: null };
+  }
+}
+
+/** Restaurant confirms the amount is right: the "needs review" mark and the flags are cleared. */
+export async function confirmVisit(deps: Deps, uid: string, i: { visitId: string }) {
+  const { ref, v } = await loadVisit(deps, uid, i.visitId);
+  const now = deps.now();
+  await deps.db.runTransaction(async (tx) => {
+    const cur = await tx.get(ref);
+    if (cur.get('status') !== 'approved' && cur.get('status') !== 'edited') throw new AppError('INVALID_ARGUMENT');
+    tx.update(ref, { needsReview: false, flags: [], confirmedAt: Timestamp.fromDate(now) });
+    tx.set(ref.collection('audit').doc(), { actor: uid, action: 'confirm', old: { flags: v.flags ?? [] }, new: { flags: [] }, at: Timestamp.fromDate(now) });
+  });
+  return { ok: true };
+}
+
 /** Restaurant voids a visit: the stamp is removed, and so is the coupon it caused if still unused. */
 export async function cancelVisit(deps: Deps, uid: string, i: { visitId: string; reason: string }) {
   const reason = cleanReason(i.reason);

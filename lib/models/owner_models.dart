@@ -22,7 +22,13 @@ class OwnerVisit {
   final int billTotal, discountAmount;
   final bool flagged;
   final DateTime createdAt;
-  const OwnerVisit(this.id, this.status, this.kind, this.billTotal, this.discountAmount, this.flagged, this.createdAt);
+  final String customer, ref; // customer = first and last initial only, like "S. K."
+  final bool hasBill, stamped, createdCoupon;
+  final int percent;
+  final int? correctionAmount; // what the customer says the bill really was
+  const OwnerVisit(this.id, this.status, this.kind, this.billTotal, this.discountAmount, this.flagged, this.createdAt,
+      {this.customer = '', this.ref = '', this.hasBill = true, this.stamped = false, this.createdCoupon = false, this.percent = 0, this.correctionAmount});
+  bool get edited => status == 'edited';
   bool get cancelled => status == 'cancelled' || status == 'expired';
   bool get counts => status == 'approved' || status == 'edited';
   bool get canEdit => counts;
@@ -37,6 +43,13 @@ class OwnerVisit {
       ((m['discountAmount'] ?? 0) as num).toInt(),
       (m['flags'] as List?)?.isNotEmpty == true,
       ts is Timestamp ? ts.toDate() : DateTime.fromMillisecondsSinceEpoch(0),
+      customer: (m['customerInitials'] ?? '') as String,
+      ref: (m['ref'] ?? '') as String,
+      hasBill: m['billPath'] != null,
+      stamped: m['stamped'] == true,
+      createdCoupon: m['createdCouponId'] != null,
+      percent: ((m['percent'] ?? 0) as num).toInt(),
+      correctionAmount: (m['correctionAmount'] as num?)?.toInt(),
     );
   }
 }
@@ -88,5 +101,23 @@ class OwnerStaff {
   factory OwnerStaff.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
     final m = d.data() ?? {};
     return OwnerStaff(d.id, (m['role'] ?? 'staff') as String, (m['name'] ?? '') as String, (m['phoneLast4'] ?? '') as String);
+  }
+}
+
+/// One line of a visit's history (the audit trail the server writes).
+class VisitEvent {
+  final String action; // edit | cancel | confirm
+  final DateTime at;
+  final int? from, to;
+  const VisitEvent(this.action, this.at, {this.from, this.to});
+  factory VisitEvent.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
+    final m = d.data() ?? {};
+    final ts = m['at'];
+    return VisitEvent(
+      (m['action'] ?? '') as String,
+      ts is Timestamp ? ts.toDate() : DateTime.fromMillisecondsSinceEpoch(0),
+      from: ((m['old'] as Map?)?['billTotal'] as num?)?.toInt(),
+      to: ((m['new'] as Map?)?['billTotal'] as num?)?.toInt(),
+    );
   }
 }

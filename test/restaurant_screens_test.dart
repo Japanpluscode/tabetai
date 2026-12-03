@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:tabetai/services/paywall_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tabetai/features/owner/owner_discount.dart';
 import 'package:tabetai/features/owner/owner_extra_pages.dart';
 import 'package:tabetai/features/owner/owner_pages.dart';
 import 'package:tabetai/features/owner/register_restaurant_page.dart';
@@ -423,7 +424,10 @@ void main() {
         ];
 
     testWidgets('pause switch calls the server; shown for approved restaurants', (t) async {
-      await pumpApp(t, const OwnerOverview(rid: rid), overrides: ovOverview(testRestaurant()));
+      t.view.physicalSize = const Size(800, 3600);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await pumpApp(t, const OwnerDiscountTab(rid: rid), overrides: ovOverview(testRestaurant()));
       await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('pauseSwitch')));
       await t.pump();
@@ -436,7 +440,6 @@ void main() {
       await t.pumpAndSettle();
       expect(find.byKey(const Key('statusBanner')), findsOneWidget);
       expect(find.textContaining('hidden until it is approved'), findsOneWidget);
-      expect(find.byKey(const Key('pauseSwitch')), findsNothing);
     });
 
     List<Override> ovReviews(List<OwnerReview> l) => [...base(), ownerReviewsProvider(rid).overrideWith((_) => Stream.value(l))];

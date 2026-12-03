@@ -16,6 +16,7 @@ import 'restaurant_form.dart' show cuisineLabel;
 import 'owner_discount.dart';
 import 'owner_extra_pages.dart' show ownerTabRequestProvider;
 import 'owner_menu.dart';
+import 'owner_qr_page.dart';
 import 'owner_tx.dart';
 import 'register_restaurant_page.dart';
 
@@ -81,7 +82,7 @@ class _OwnerDashboardState extends ConsumerState<OwnerDashboard> {
         return Scaffold(
           key: _key,
           backgroundColor: T.bg,
-          drawer: OwnerDrawer(rid: id, name: name, premium: premium),
+          drawer: OwnerDrawer(rid: id, name: name, premium: premium, rootContext: context),
           body: SafeArea(
             bottom: false,
             child: Column(children: [
@@ -148,7 +149,9 @@ class _OwnerDashboardState extends ConsumerState<OwnerDashboard> {
 class OwnerDrawer extends ConsumerWidget {
   final String rid, name;
   final bool premium;
-  const OwnerDrawer({super.key, required this.rid, required this.name, required this.premium});
+  /// The page under the drawer: sheets open on it after the drawer closes.
+  final BuildContext rootContext;
+  const OwnerDrawer({super.key, required this.rid, required this.name, required this.premium, required this.rootContext});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
@@ -156,6 +159,21 @@ class OwnerDrawer extends ConsumerWidget {
           onTap: () {
             Navigator.of(context).pop();
             context.push(path);
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+            child: Row(children: [
+              Icon(i, size: 22, color: color ?? T.rMut),
+              const SizedBox(width: 18),
+              Expanded(child: Text(t, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15.5, color: color ?? T.ink))),
+            ]),
+          ),
+        );
+    Widget action(IconData i, String t, VoidCallback onTap, {Color? color, Key? k}) => InkWell(
+          key: k,
+          onTap: () {
+            Navigator.of(context).pop();
+            onTap();
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
@@ -186,7 +204,10 @@ class OwnerDrawer extends ConsumerWidget {
               const SizedBox(width: 14),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+                  Row(children: [
+                    Flexible(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17))),
+                    const Padding(padding: EdgeInsets.only(left: 6), child: Icon(Icons.verified_user_outlined, size: 16, color: T.pink)),
+                  ]),
                   const SizedBox(height: 4),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -201,7 +222,7 @@ class OwnerDrawer extends ConsumerWidget {
           Expanded(
             child: ListView(padding: const EdgeInsets.only(top: 8), children: [
               row(Icons.storefront_outlined, l.rdProfile, '/owner/profile?rid=$rid'),
-              row(Icons.qr_code_2_rounded, l.rdQr, '/owner/qr?rid=$rid'),
+              action(Icons.qr_code_2_rounded, l.rdQr, () => showQrSheet(rootContext, rid), k: const Key('drawerQr')),
               row(Icons.groups_outlined, l.rdStaff, '/owner/staff?rid=$rid'),
               row(Icons.credit_card_outlined, l.rdPlan, '/owner/plan?rid=$rid'),
               row(Icons.bar_chart_rounded, l.mrTitle2, '/owner/report?rid=$rid'),
@@ -213,21 +234,7 @@ class OwnerDrawer extends ConsumerWidget {
               row(Icons.shield_outlined, l.privacyPolicy, '/privacy'),
               row(Icons.description_outlined, l.terms, '/terms'),
               line(),
-              InkWell(
-                onTap: () async {
-                  Navigator.of(context).pop();
-                  await NotificationService.removeToken();
-                  await ref.read(authServiceProvider).signOut();
-                },
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-                  child: Row(children: [
-                    const Icon(Icons.logout, size: 22, color: T.error),
-                    const SizedBox(width: 18),
-                    Text(l.rdLogout, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5, color: T.error)),
-                  ]),
-                ),
-              ),
+              action(Icons.logout, l.rdLogout, () => showLogoutSheet(rootContext, ref), color: T.error, k: const Key('drawerLogout')),
             ]),
           ),
           Padding(padding: const EdgeInsets.all(20), child: Align(alignment: Alignment.centerLeft, child: Text(l.rdFooter, style: const TextStyle(fontSize: 12, color: T.rMut)))),
@@ -261,19 +268,31 @@ class _OwnerOverviewState extends ConsumerState<OwnerOverview> {
         final now = jstNow();
         final since = _days == 1 ? DateTime(now.year, now.month, now.day) : now.subtract(Duration(days: _days));
         final inRange = list.where((v) => v.counts && toJst(v.createdAt).isAfter(since)).toList();
+        final before = _days == 1
+            ? now.subtract(const Duration(days: 1))
+            : now.subtract(Duration(days: _days * 2));
+        final beforeEnd = _days == 1 ? DateTime(now.year, now.month, now.day) : since;
+        final prevCount = list.where((v) => v.counts && toJst(v.createdAt).isAfter(_days == 1 ? DateTime(before.year, before.month, before.day) : before) && toJst(v.createdAt).isBefore(beforeEnd)).length;
+        final trend = prevCount == 0 ? null : (((inRange.length - prevCount) / prevCount) * 100).round();
+        final since30 = now.subtract(const Duration(days: 30));
+        final last30 = list.where((v) => v.counts && toJst(v.createdAt).isAfter(since30)).toList();
+        final todayStart = DateTime(now.year, now.month, now.day);
+        final todays = list.where((v) => v.counts && !toJst(v.createdAt).isBefore(todayStart)).toList();
+        final near = ref.watch(nearCouponProvider(rid)).valueOrNull ?? 0;
         final revenue = inRange.fold<int>(0, (a, v) => a + v.billTotal - v.discountAmount);
         final given = inRange.fold<int>(0, (a, v) => a + v.discountAmount);
         final avg = inRange.isEmpty ? 0 : (revenue / inRange.length).round();
         final flagged = list.where((v) => v.flagged && v.counts).length;
-        final coupons = inRange.where((v) => v.kind == 'coupon').length;
-        final stampsGiven = inRange.where((v) => v.kind == 'discount').length;
+        final stampsGiven = last30.where((v) => v.stamped).length;
+        final couponsIssued = last30.where((v) => v.createdCoupon).length;
+        final couponsUsed = last30.where((v) => v.kind == 'coupon').length;
         final byDow = List<int>.filled(7, 0);
         for (final v in inRange) {
           byDow[toJst(v.createdAt).weekday % 7]++;
         }
         final maxN = byDow.fold<int>(1, (a, b) => b > a ? b : a);
         final banner = r == null ? '' : statusBanner(l, r);
-        Widget kpi(String t, String v, String s) => Expanded(
+        Widget kpi(String t, String v, String s, {Widget? extra}) => Expanded(
               child: Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
@@ -281,7 +300,7 @@ class _OwnerOverviewState extends ConsumerState<OwnerOverview> {
                   Text(t, style: const TextStyle(fontSize: 13, color: T.rMut, fontWeight: FontWeight.w600)),
                   const SizedBox(height: 4),
                   Text(v, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, letterSpacing: -.5)),
-                  Text(s, style: const TextStyle(fontSize: 12, color: T.rMut)),
+                  if (extra != null) extra else Text(s, style: const TextStyle(fontSize: 12.5, color: T.rMut)),
                 ]),
               ),
             );
@@ -331,35 +350,22 @@ class _OwnerOverviewState extends ConsumerState<OwnerOverview> {
                 ]),
               ),
             ),
-          if (r != null && (r.status == 'approved' || r.status == 'paused'))
-            Container(
-              margin: const EdgeInsets.only(bottom: 12),
-              decoration: BoxDecoration(borderRadius: BorderRadius.circular(18)),
-              clipBehavior: Clip.antiAlias,
-              child: Material(color: Colors.white, child: SwitchListTile(
-                key: const Key('pauseSwitch'),
-                title: Text(l.pauseDiscounts),
-                subtitle: Text(l.pauseHint),
-                value: r.status == 'paused',
-                activeThumbColor: Colors.white,
-                activeTrackColor: T.pink,
-                onChanged: (v) => ref.read(ownerServiceProvider).setPaused(rid, v),
-              )),
-            ),
-          if (r?.pendingChange != null)
-            Container(
-              margin: const EdgeInsets.only(bottom: 12),
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
-              child: Row(children: [const Icon(Icons.schedule, color: T.pink), const SizedBox(width: 8), Expanded(child: Text('${l.pendingChangeLabel}: ${r!.pendingChange!['percent']}% · ${r.pendingChange!['effectiveOn']}'))]),
-            ),
           Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)),
             child: Row(children: [seg(l.rdToday, 1), seg(l.rd7, 7), seg(l.rd30, 30)]),
           ),
           const SizedBox(height: 12),
-          Row(children: [kpi(l.rdCustomers, '${inRange.length}', ''), const SizedBox(width: 12), kpi(l.rdRevenue, yen(revenue), l.rdAfterDisc)]),
+          Row(children: [
+            kpi(l.rdCustomers, '${inRange.length}', '',
+                extra: trend == null
+                    ? const SizedBox(height: 16)
+                    : Row(children: [
+                        Icon(trend >= 0 ? Icons.arrow_drop_up_rounded : Icons.arrow_drop_down_rounded, size: 22, color: trend >= 0 ? T.ok : T.error),
+                        Text('${trend >= 0 ? '+' : ''}$trend%', key: const Key('trend'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5, color: trend >= 0 ? T.ok : T.error)),
+                        Text(' ${l.ovVsBefore}', style: const TextStyle(fontSize: 12.5, color: T.rMut)),
+                      ])),
+            const SizedBox(width: 12), kpi(l.rdRevenue, yen(revenue), l.rdAfterDisc)]),
           const SizedBox(height: 12),
           Row(children: [kpi(l.rdDiscGiven, yen(given), l.rdCostOffer), const SizedBox(width: 12), kpi(l.rdAvgBill, yen(avg), l.rdPerCustomer)]),
           const SizedBox(height: 12),
@@ -413,22 +419,66 @@ class _OwnerOverviewState extends ConsumerState<OwnerOverview> {
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
             child: Column(children: [
-              Align(alignment: Alignment.centerLeft, child: Text(l.rdStampsCoupons, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15))),
+              Row(children: [
+                Expanded(child: Text(l.ovStamps, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15))),
+                Text(l.ovLast30, style: const TextStyle(color: T.rMut, fontSize: 13)),
+              ]),
               const SizedBox(height: 12),
               Row(children: [
-                for (final (v, t) in [('${inRange.length}', l.rdVisitsCol), ('$stampsGiven', l.rdStampsGiven), ('$coupons', l.rdCouponsUsed)])
-                  Expanded(child: Column(children: [Text(v, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 24)), Text(t, style: const TextStyle(fontSize: 12, color: T.rMut))])),
+                for (final (v, t) in [('$stampsGiven', l.ovStampsGiven), ('$couponsIssued', l.ovCouponsIssued), ('$couponsUsed', l.ovCouponsUsed)])
+                  Expanded(child: Column(children: [Text(v, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 24)), Text(t, style: const TextStyle(fontSize: 12.5, color: T.rMut))])),
               ]),
+              if (near > 0)
+                Container(
+                  key: const Key('nearCoupon'),
+                  margin: const EdgeInsets.only(top: 14),
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(color: T.pinkL, borderRadius: BorderRadius.circular(14)),
+                  child: Row(children: [
+                    const Icon(Icons.bolt_rounded, size: 16, color: T.pink),
+                    const SizedBox(width: 10),
+                    Expanded(child: Text(l.ovNear('$near'), style: const TextStyle(color: T.pink, fontSize: 13.5, height: 1.35))),
+                  ]),
+                ),
             ]),
           ),
           const SizedBox(height: 12),
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
             child: Column(children: [
-              Text(l.qrTitle, style: const TextStyle(fontWeight: FontWeight.w800)),
-              const SizedBox(height: 8),
-              ElevatedButton(key: const Key('showQr'), onPressed: () => context.push('/owner/qr?rid=$rid'), child: Text(l.showQr)),
+              Row(children: [
+                Expanded(child: Text(l.ovTodayVisits, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15))),
+                Text(l.ovSoFar('${todays.length}'), style: const TextStyle(color: T.rMut, fontSize: 13)),
+              ]),
+              const SizedBox(height: 4),
+              for (var i = 0; i < todays.length; i++)
+                InkWell(
+                  key: Key('todayVisit_${todays[i].id}'),
+                  onTap: () => context.push('/owner/tx?rid=$rid&id=${todays[i].id}'),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    decoration: BoxDecoration(border: i == 0 ? null : const Border(top: BorderSide(color: T.rLine))),
+                    child: Row(children: [
+                      InitialDot(who(todays[i])),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Row(children: [
+                            Flexible(child: Text(who(todays[i]), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15.5))),
+                            if (todays[i].kind == 'coupon') ...[const SizedBox(width: 8), StatusPill(l.ovCoupon, fg: T.pink, bg: T.pinkL)],
+                            if (todays[i].flagged) ...[const SizedBox(width: 8), StatusPill(l.ovCheck, fg: T.warn, bg: T.warnL)],
+                          ]),
+                          Text('${hm(todays[i].createdAt)} · ${l.ovBill(yen(todays[i].billTotal))}', style: const TextStyle(color: T.rMut, fontSize: 12.5)),
+                        ]),
+                      ),
+                      Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                        Text(yen(todays[i].billTotal - todays[i].discountAmount), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15.5)),
+                        Text('−${yen(todays[i].discountAmount)}', style: const TextStyle(color: T.ok, fontWeight: FontWeight.w800, fontSize: 12.5)),
+                      ]),
+                    ]),
+                  ),
+                ),
             ]),
           ),
         ]);
@@ -645,4 +695,27 @@ class OwnerStatusPage extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// "Log out?" bottom sheet.
+Future<void> showLogoutSheet(BuildContext context, WidgetRef ref) {
+  final l = AppLocalizations.of(context)!;
+  return showOwnerSheet<void>(
+    context,
+    (c) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      SheetTitle(l.rdLogoutQ, sub: l.rdLogoutSub),
+      SheetButtons(
+        secondary: l.cancel,
+        secondaryKey: const Key('logoutCancel'),
+        onSecondary: () => Navigator.pop(c),
+        primary: l.rdLogout,
+        primaryKey: const Key('logoutConfirm'),
+        onPrimary: () async {
+          Navigator.pop(c);
+          await NotificationService.removeToken();
+          await ref.read(authServiceProvider).signOut();
+        },
+      ),
+    ]),
+  );
 }

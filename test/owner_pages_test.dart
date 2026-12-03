@@ -7,6 +7,7 @@ import 'package:tabetai/features/owner/owner_menu.dart';
 import 'package:tabetai/features/owner/owner_qr_page.dart';
 import 'package:tabetai/features/owner/owner_tx.dart';
 import 'package:tabetai/models/models.dart';
+import 'package:tabetai/features/owner/owner_detail_pages.dart';
 import 'package:tabetai/models/owner_models.dart';
 import 'package:tabetai/services/poster_service.dart';
 import 'package:tabetai/services/providers.dart';
@@ -161,66 +162,101 @@ void main() {
     List<Override> ov() => [
           ownerServiceProvider.overrideWithValue(owner),
           ownerVisitsProvider(rid).overrideWith((_) => Stream.value([
-                OwnerVisit('v1', 'approved', 'discount', 2000, 400, true, now),
-                OwnerVisit('v2', 'cancelled', 'discount', 1500, 0, false, now),
+                OwnerVisit('v1', 'approved', 'discount', 2000, 400, true, now, customer: 'S. K.', ref: 'TB-4833', percent: 20, hasBill: false),
+                OwnerVisit('v2', 'cancelled', 'discount', 1500, 0, false, now, customer: 'H. T.', ref: 'TB-4830'),
+                OwnerVisit('v3', 'edited', 'discount', 1000, 200, false, now, customer: 'A. M.', ref: 'TB-4821', percent: 20),
               ])),
+          visitHistoryProvider('v1').overrideWith((_) => Stream.value(const <VisitEvent>[])),
         ];
 
-    testWidgets('lists visits; cancelled ones have no actions; flagged shows a flag', (t) async {
+    testWidgets('lists visits with initials only; filters; badges', (t) async {
       await pumpApp(t, const OwnerTxTab(rid: rid), overrides: ov());
       await t.pumpAndSettle();
-      expect(find.byKey(const Key('edit_v1')), findsOneWidget);
-      expect(find.byKey(const Key('edit_v2')), findsNothing);
-      expect(find.byIcon(Icons.flag), findsOneWidget);
+      expect(find.text('S. K.'), findsOneWidget);
+      expect(find.text('Needs review'), findsOneWidget);
+      expect(find.text('Cancelled'), findsOneWidget);
+      expect(find.text('Corrected'), findsOneWidget);
+      expect(find.text('To check (1)'), findsOneWidget);
+      await t.tap(find.byKey(const Key('txCheck')));
+      await t.pump();
+      expect(find.text('S. K.'), findsOneWidget);
+      expect(find.text('A. M.'), findsNothing);
+      await t.tap(find.byKey(const Key('txFixed')));
+      await t.pump();
+      expect(find.text('A. M.'), findsOneWidget);
+      expect(find.text('S. K.'), findsNothing);
     });
 
-    testWidgets('edit needs a reason and a different amount', (t) async {
-      await pumpApp(t, const OwnerTxTab(rid: rid), overrides: ov());
+    testWidgets('detail: typed-in bill shows the note and the three actions; no actions when cancelled', (t) async {
+      t.view.physicalSize = const Size(800, 3200);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await pumpApp(t, const OwnerTxDetailPage(rid: rid, id: 'v1'), overrides: ov());
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('edit_v1')));
+      expect(find.byKey(const Key('txNote')), findsOneWidget);
+      expect(find.text('Typed in, no bill'), findsOneWidget);
+      expect(find.text('The amount is correct'), findsOneWidget);
+      expect(find.byKey(const Key('editAmount')), findsOneWidget);
+      expect(find.byKey(const Key('cancelTx')), findsOneWidget);
+      await t.tap(find.byKey(const Key('confirmAmount')));
+      await t.pumpAndSettle();
+      expect(owner.calls, ['confirm:v1']);
+    });
+
+    testWidgets('edit sheet: live discount, reason chips, note needed for Other', (t) async {
+      t.view.physicalSize = const Size(800, 3200);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await pumpApp(t, const OwnerTxDetailPage(rid: rid, id: 'v1'), overrides: ov());
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('editAmount')));
       await t.pumpAndSettle();
       bool enabled() => t.widget<TextButton>(find.byKey(const Key('amountConfirm'))).onPressed != null;
-      await t.enterText(find.byKey(const Key('reason')), 'typo');
-      await t.pump();
       expect(enabled(), false, reason: 'amount unchanged');
-      await t.enterText(find.byKey(const Key('newAmount')), '1800');
-      await t.enterText(find.byKey(const Key('reason')), '');
+      await t.enterText(find.byKey(const Key('newAmount')), '4200');
       await t.pump();
-      expect(enabled(), false, reason: 'no reason');
-      await t.enterText(find.byKey(const Key('reason')), 'typo');
+      expect(find.text('Discount 20% = −¥840'), findsOneWidget);
+      expect(find.text('Customer pays ¥3,360'), findsOneWidget);
+      expect(enabled(), true);
+      await t.tap(find.byKey(const Key('reason_2')));
+      await t.pump();
+      expect(enabled(), false, reason: 'Other needs a note');
+      await t.enterText(find.byKey(const Key('reasonNote')), 'misread');
       await t.pump();
       expect(enabled(), true);
       await t.tap(find.byKey(const Key('amountConfirm')));
       await t.pumpAndSettle();
-      expect(owner.calls, ['edit:v1:1800:typo']);
+      expect(owner.calls, ['edit:v1:4200:Other: misread']);
       expect(find.text('Done. The customer was notified.'), findsOneWidget);
     });
 
-    testWidgets('cancel needs a reason', (t) async {
-      await pumpApp(t, const OwnerTxTab(rid: rid), overrides: ov());
+    testWidgets('cancel sheet sends the chosen reason', (t) async {
+      t.view.physicalSize = const Size(800, 3200);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await pumpApp(t, const OwnerTxDetailPage(rid: rid, id: 'v1'), overrides: ov());
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('cancel_v1')));
+      await t.tap(find.byKey(const Key('cancelTx')));
       await t.pumpAndSettle();
-      expect(find.byKey(const Key('newAmount')), findsNothing);
-      expect(t.widget<TextButton>(find.byKey(const Key('amountConfirm'))).onPressed, isNull);
-      await t.enterText(find.byKey(const Key('reason')), 'wrong table');
-      await t.pump();
+      expect(find.text('Cancel this transaction?'), findsOneWidget);
+      await t.tap(find.byKey(const Key('reason_1')));
       await t.tap(find.byKey(const Key('amountConfirm')));
       await t.pumpAndSettle();
-      expect(owner.calls, ['cancel:v1:wrong table']);
+      expect(owner.calls, ['cancel:v1:Duplicate entry']);
     });
 
-    testWidgets('server error stays in the dialog and nothing is claimed done', (t) async {
+    testWidgets('server error stays in the sheet and nothing is claimed done', (t) async {
       owner.failWith = AppError('SUSPENDED');
-      await pumpApp(t, const OwnerTxTab(rid: rid), overrides: ov());
+      t.view.physicalSize = const Size(800, 3200);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await pumpApp(t, const OwnerTxDetailPage(rid: rid, id: 'v1'), overrides: ov());
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('cancel_v1')));
+      await t.tap(find.byKey(const Key('cancelTx')));
       await t.pumpAndSettle();
-      await t.enterText(find.byKey(const Key('reason')), 'x');
-      await t.pump();
       await t.tap(find.byKey(const Key('amountConfirm')));
       await t.pumpAndSettle();
-      expect(find.byKey(const Key('reason')), findsOneWidget);
+      expect(find.byKey(const Key('sheetError')), findsOneWidget);
       expect(find.text('Done. The customer was notified.'), findsNothing);
     });
   });
@@ -307,7 +343,7 @@ void main() {
     testWidgets('Japanese text', (t) async {
       await pumpApp(t, const OwnerQrPage(rid: rid), overrides: ovQr(), lang: 'ja');
       await t.pumpAndSettle();
-      expect(find.text('ポスターを印刷 / PDFで保存'), findsOneWidget);
+      expect(find.text('印刷'), findsOneWidget);
     });
   });
 }

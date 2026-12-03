@@ -8,6 +8,7 @@ class PosterData {
   final String nameJa, nameEn, payload;
   final int percent, minPurchase;
   final List<String> dayNamesJa, dayNamesEn;
+  final List<int> dayPercents; // one per day name; empty = every day has [percent]
   const PosterData({
     required this.nameJa,
     required this.nameEn,
@@ -16,7 +17,9 @@ class PosterData {
     required this.minPurchase,
     required this.dayNamesJa,
     required this.dayNamesEn,
+    this.dayPercents = const [],
   });
+  bool get mixed => dayPercents.length == dayNamesJa.length && dayPercents.toSet().length > 1;
 }
 
 typedef PrintPoster = Future<void> Function(PosterData data);
@@ -37,8 +40,8 @@ Future<Uint8List> buildPoster(PosterData d, {pw.ThemeData? theme}) async {
         pw.Text(d.nameJa, textAlign: pw.TextAlign.center, style: const pw.TextStyle(fontSize: 30, fontWeight: pw.FontWeight.bold)),
         if (d.nameEn.isNotEmpty) pw.Text(d.nameEn, textAlign: pw.TextAlign.center, style: const pw.TextStyle(fontSize: 18)),
         pw.SizedBox(height: 24),
-        pw.Text('QRコードを読み取って ${d.percent}% オフ', style: const pw.TextStyle(fontSize: 24, fontWeight: pw.FontWeight.bold, color: pink)),
-        pw.Text('Scan to get ${d.percent}% off', style: const pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold, color: pink)),
+        pw.Text(d.mixed ? 'QRコードを読み取って 最大${d.percent}% オフ' : 'QRコードを読み取って ${d.percent}% オフ', style: const pw.TextStyle(fontSize: 24, fontWeight: pw.FontWeight.bold, color: pink)),
+        pw.Text(d.mixed ? 'Scan to get up to ${d.percent}% off' : 'Scan to get ${d.percent}% off', style: const pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold, color: pink)),
         pw.SizedBox(height: 20),
         pw.Container(
           padding: const pw.EdgeInsets.all(16),
@@ -46,8 +49,8 @@ Future<Uint8List> buildPoster(PosterData d, {pw.ThemeData? theme}) async {
           child: pw.BarcodeWidget(barcode: pw.Barcode.qrCode(errorCorrectLevel: pw.BarcodeQRCorrectionLevel.high), data: d.payload, width: 300, height: 300),
         ),
         pw.SizedBox(height: 22),
-        pw.Text('割引日: ${d.dayNamesJa.join(' / ')}   最低利用額 ${yen(d.minPurchase)}', style: const pw.TextStyle(fontSize: 16)),
-        pw.Text('Discount days: ${d.dayNamesEn.join(' / ')}   Minimum ${yen(d.minPurchase)}', style: const pw.TextStyle(fontSize: 14)),
+        pw.Text('割引日: ${[for (var i = 0; i < d.dayNamesJa.length; i++) d.mixed ? '${d.dayNamesJa[i]} ${d.dayPercents[i]}%' : d.dayNamesJa[i]].join(' / ')}   最低利用額 ${yen(d.minPurchase)}', style: const pw.TextStyle(fontSize: 16)),
+        pw.Text('Discount days: ${[for (var i = 0; i < d.dayNamesEn.length; i++) d.mixed ? '${d.dayNamesEn[i]} ${d.dayPercents[i]}%' : d.dayNamesEn[i]].join(' / ')}   Minimum ${yen(d.minPurchase)}', style: const pw.TextStyle(fontSize: 14)),
         pw.SizedBox(height: 18),
         pw.Text('1. Tabetaiアプリを開き「スキャン」をタップ  /  Open Tabetai and tap Scan', style: const pw.TextStyle(fontSize: 13)),
         pw.Text('2. このQRコードを読み取る  /  Scan this QR code', style: const pw.TextStyle(fontSize: 13)),

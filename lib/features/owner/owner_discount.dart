@@ -397,6 +397,22 @@ class _OwnerDiscountTabState extends ConsumerState<OwnerDiscountTab> {
       ...middle,
       timeline,
       chart,
+      if (r.status == 'approved' || r.status == 'paused')
+        Container(
+          margin: const EdgeInsets.only(top: 12),
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(18)),
+          child: Material(color: Colors.white, child: SwitchListTile(
+            key: const Key('pauseSwitch'),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+            title: Text(l.pauseDiscounts, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
+            subtitle: Text(l.pauseHint, style: const TextStyle(color: T.rMut, fontSize: 12.5)),
+            value: r.status == 'paused',
+            activeThumbColor: Colors.white,
+            activeTrackColor: T.pink,
+            onChanged: (v) => ref.read(ownerServiceProvider).setPaused(widget.rid, v),
+          )),
+        ),
     ]);
   }
 }

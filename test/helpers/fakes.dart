@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tabetai/models/models.dart';
 import 'package:tabetai/services/auth_service.dart';
@@ -134,6 +135,15 @@ class FakeOwner extends Fake implements OwnerService {
   Future<void> editVisitAmount(String visitId, int newAmount, String reason) async {
     if (failWith != null) throw failWith!;
     calls.add('edit:$visitId:$newAmount:$reason');
+  }
+
+  @override
+  Future<Uint8List?> billPhoto(String visitId) async => null;
+
+  @override
+  Future<void> confirmVisit(String visitId) async {
+    if (failWith != null) throw failWith!;
+    calls.add('confirm:$visitId');
   }
 
   @override

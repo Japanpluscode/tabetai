@@ -1153,7 +1153,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deviceConfirmed => 'This phone is confirmed';
 
   @override
-  String get qrPrintBtn => 'Print poster / save as PDF';
+  String get qrPrintBtn => 'Print';
 
   @override
   String get qrRegenerate => 'Create a new QR code';
@@ -1854,7 +1854,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get txAll => 'All';
 
   @override
-  String get txToCheck => 'To check';
+  String txToCheck(String n) {
+    return 'To check ($n)';
+  }
 
   @override
   String get txFixed => 'Fixed';
@@ -3728,4 +3730,211 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stsPreview => 'Your page preview';
+
+  @override
+  String get txToday => 'Today';
+
+  @override
+  String get txYesterday => 'Yesterday';
+
+  @override
+  String get txCorrected => 'Corrected';
+
+  @override
+  String get txPaid2 => 'Customer paid';
+
+  @override
+  String txBillSub(String bill, String pct, String disc) {
+    return 'Bill $bill − $pct% ($disc)';
+  }
+
+  @override
+  String get txBillPhoto => 'Photo of the bill';
+
+  @override
+  String get txBillTyped => 'Typed in, no bill';
+
+  @override
+  String get txStampGiven => 'Given';
+
+  @override
+  String get txStampNot => 'Not given';
+
+  @override
+  String get txManualNote =>
+      'The customer had no bill, so the amount was typed in by hand.';
+
+  @override
+  String txCorrNote(String amount) {
+    return 'The customer asked for a correction and says the bill was $amount.';
+  }
+
+  @override
+  String get txBillPhotoTitle => 'Bill photo';
+
+  @override
+  String get txBillGone => 'The photo is no longer available.';
+
+  @override
+  String txHCreated(String when) {
+    return 'Created by customer · $when';
+  }
+
+  @override
+  String txHAsked(String when) {
+    return 'Customer asked for a correction · $when';
+  }
+
+  @override
+  String txHEdited(String from, String to, String when) {
+    return 'Amount edited by restaurant: $from to $to · $when';
+  }
+
+  @override
+  String txHConfirmed(String when) {
+    return 'Amount confirmed by restaurant · $when';
+  }
+
+  @override
+  String txHCancelled(String when) {
+    return 'Cancelled by restaurant · $when';
+  }
+
+  @override
+  String get txCancel => 'Cancel transaction';
+
+  @override
+  String get eaTitle => 'Edit amount';
+
+  @override
+  String eaSub(String ref, String name, String bill) {
+    return '$ref · $name. Current bill $bill.';
+  }
+
+  @override
+  String get eaTotal => 'Correct bill total (¥)';
+
+  @override
+  String eaDisc(String pct, String amount) {
+    return 'Discount $pct% = −$amount';
+  }
+
+  @override
+  String eaPays(String amount) {
+    return 'Customer pays $amount';
+  }
+
+  @override
+  String get eaReason => 'Reason';
+
+  @override
+  String get eaR1 => 'Customer entered a wrong amount';
+
+  @override
+  String get eaR2 => 'Charged a different amount';
+
+  @override
+  String get eaOther => 'Other';
+
+  @override
+  String get eaNote => 'Note for the customer (optional)';
+
+  @override
+  String get eaNoteHint => 'Short explanation';
+
+  @override
+  String get eaInfo => 'The customer is notified and sees the new amount.';
+
+  @override
+  String get eaCancel => 'Cancel';
+
+  @override
+  String get eaSave => 'Save correction';
+
+  @override
+  String get eaNoteNeeded => 'Add a short note for “Other”.';
+
+  @override
+  String get ccTitle => 'Cancel this transaction?';
+
+  @override
+  String ccSub(String ref, String name, String amount) {
+    return '$ref · $name · $amount. The discount and the stamp will be removed from the customer\'s account and they are notified.';
+  }
+
+  @override
+  String get ccR1 => 'Wrong restaurant';
+
+  @override
+  String get ccR2 => 'Duplicate entry';
+
+  @override
+  String get ccR3 => 'Not our customer';
+
+  @override
+  String get ccKeep => 'Keep it';
+
+  @override
+  String get ccGo => 'Cancel transaction';
+
+  @override
+  String get ovVsBefore => 'vs before';
+
+  @override
+  String get ovStamps => 'Stamps & coupons';
+
+  @override
+  String get ovLast30 => 'Last 30 days';
+
+  @override
+  String get ovStampsGiven => 'Stamps given';
+
+  @override
+  String get ovCouponsIssued => 'Coupons issued';
+
+  @override
+  String get ovCouponsUsed => 'Coupons used';
+
+  @override
+  String ovNear(String n) {
+    return '$n customers are one stamp away from a 25% coupon.';
+  }
+
+  @override
+  String get ovTodayVisits => 'Today\'s visits';
+
+  @override
+  String ovSoFar(String n) {
+    return '$n so far';
+  }
+
+  @override
+  String get ovCoupon => 'Coupon';
+
+  @override
+  String get ovCheck => 'Check';
+
+  @override
+  String get ovAfter => 'After discounts';
+
+  @override
+  String ovBill(String amount) {
+    return 'bill $amount';
+  }
+
+  @override
+  String get qrSheetTitle => 'Your restaurant QR code';
+
+  @override
+  String get qrSheetSub => 'Customers scan it at your table to start a visit.';
+
+  @override
+  String get qrSaveImage => 'Save image';
+
+  @override
+  String get rdLogoutQ => 'Log out?';
+
+  @override
+  String get rdLogoutSub =>
+      'You will need to sign in again to use the dashboard.';
 }

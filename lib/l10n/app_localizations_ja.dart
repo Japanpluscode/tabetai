@@ -1119,7 +1119,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get deviceConfirmed => 'この端末を確認しました';
 
   @override
-  String get qrPrintBtn => 'ポスターを印刷 / PDFで保存';
+  String get qrPrintBtn => '印刷';
 
   @override
   String get qrRegenerate => '新しいQRコードを作成';
@@ -1758,7 +1758,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get txAll => 'すべて';
 
   @override
-  String get txToCheck => '要確認';
+  String txToCheck(String n) {
+    return '要確認（$n）';
+  }
 
   @override
   String get txFixed => '修正済み';
@@ -1840,7 +1842,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get txHistory => '履歴';
 
   @override
-  String get txCorrect => '金額は正しいです';
+  String get txCorrect => '金額は正しい';
 
   @override
   String get mrTitle2 => '月次レポート';
@@ -3546,4 +3548,209 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get stsPreview => 'ページのプレビュー';
+
+  @override
+  String get txToday => '今日';
+
+  @override
+  String get txYesterday => '昨日';
+
+  @override
+  String get txCorrected => '修正済み';
+
+  @override
+  String get txPaid2 => 'お客様のお支払い';
+
+  @override
+  String txBillSub(String bill, String pct, String disc) {
+    return '会計 $bill − $pct%（$disc）';
+  }
+
+  @override
+  String get txBillPhoto => 'レシートの写真';
+
+  @override
+  String get txBillTyped => '手入力（レシートなし）';
+
+  @override
+  String get txStampGiven => '付与済み';
+
+  @override
+  String get txStampNot => 'なし';
+
+  @override
+  String get txManualNote => 'お客様がレシートを持っていなかったため、金額は手入力されました。';
+
+  @override
+  String txCorrNote(String amount) {
+    return 'お客様から修正の依頼があり、会計は$amountだったとのことです。';
+  }
+
+  @override
+  String get txBillPhotoTitle => 'レシートの写真';
+
+  @override
+  String get txBillGone => '写真はもう利用できません。';
+
+  @override
+  String txHCreated(String when) {
+    return 'お客様が作成 · $when';
+  }
+
+  @override
+  String txHAsked(String when) {
+    return 'お客様が修正を依頼 · $when';
+  }
+
+  @override
+  String txHEdited(String from, String to, String when) {
+    return 'お店が金額を修正：$from → $to · $when';
+  }
+
+  @override
+  String txHConfirmed(String when) {
+    return 'お店が金額を確認 · $when';
+  }
+
+  @override
+  String txHCancelled(String when) {
+    return 'お店が取り消し · $when';
+  }
+
+  @override
+  String get txCancel => '取引を取り消す';
+
+  @override
+  String get eaTitle => '金額を修正';
+
+  @override
+  String eaSub(String ref, String name, String bill) {
+    return '$ref · $name。現在の会計 $bill。';
+  }
+
+  @override
+  String get eaTotal => '正しい会計金額（¥）';
+
+  @override
+  String eaDisc(String pct, String amount) {
+    return '割引 $pct% = −$amount';
+  }
+
+  @override
+  String eaPays(String amount) {
+    return 'お客様のお支払い $amount';
+  }
+
+  @override
+  String get eaReason => '理由';
+
+  @override
+  String get eaR1 => 'お客様が金額を間違えた';
+
+  @override
+  String get eaR2 => '別の金額を請求した';
+
+  @override
+  String get eaOther => 'その他';
+
+  @override
+  String get eaNote => 'お客様へのメモ（任意）';
+
+  @override
+  String get eaNoteHint => '短い説明';
+
+  @override
+  String get eaInfo => 'お客様に通知され、新しい金額が表示されます。';
+
+  @override
+  String get eaCancel => 'キャンセル';
+
+  @override
+  String get eaSave => '修正を保存';
+
+  @override
+  String get eaNoteNeeded => '「その他」は短いメモを入力してください。';
+
+  @override
+  String get ccTitle => 'この取引を取り消しますか？';
+
+  @override
+  String ccSub(String ref, String name, String amount) {
+    return '$ref · $name · $amount。割引とスタンプはお客様のアカウントから削除され、お客様に通知されます。';
+  }
+
+  @override
+  String get ccR1 => 'お店違い';
+
+  @override
+  String get ccR2 => '二重登録';
+
+  @override
+  String get ccR3 => '当店のお客様ではない';
+
+  @override
+  String get ccKeep => '取り消さない';
+
+  @override
+  String get ccGo => '取引を取り消す';
+
+  @override
+  String get ovVsBefore => '前回比';
+
+  @override
+  String get ovStamps => 'スタンプとクーポン';
+
+  @override
+  String get ovLast30 => '過去30日';
+
+  @override
+  String get ovStampsGiven => 'スタンプ付与';
+
+  @override
+  String get ovCouponsIssued => 'クーポン発行';
+
+  @override
+  String get ovCouponsUsed => 'クーポン利用';
+
+  @override
+  String ovNear(String n) {
+    return '$n人のお客様があと1スタンプで25%クーポンです。';
+  }
+
+  @override
+  String get ovTodayVisits => '今日の来店';
+
+  @override
+  String ovSoFar(String n) {
+    return 'これまで$n件';
+  }
+
+  @override
+  String get ovCoupon => 'クーポン';
+
+  @override
+  String get ovCheck => '確認';
+
+  @override
+  String get ovAfter => '割引後';
+
+  @override
+  String ovBill(String amount) {
+    return '会計 $amount';
+  }
+
+  @override
+  String get qrSheetTitle => 'お店のQRコード';
+
+  @override
+  String get qrSheetSub => 'お客様はテーブルでスキャンして来店を始めます。';
+
+  @override
+  String get qrSaveImage => '画像を保存';
+
+  @override
+  String get rdLogoutQ => 'ログアウトしますか？';
+
+  @override
+  String get rdLogoutSub => 'ダッシュボードを使うには、もう一度サインインが必要です。';
 }

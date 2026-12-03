@@ -2243,7 +2243,7 @@ abstract class AppLocalizations {
   /// No description provided for @qrPrintBtn.
   ///
   /// In en, this message translates to:
-  /// **'Print poster / save as PDF'**
+  /// **'Print'**
   String get qrPrintBtn;
 
   /// No description provided for @qrRegenerate.
@@ -3443,8 +3443,8 @@ abstract class AppLocalizations {
   /// No description provided for @txToCheck.
   ///
   /// In en, this message translates to:
-  /// **'To check'**
-  String get txToCheck;
+  /// **'To check ({n})'**
+  String txToCheck(String n);
 
   /// No description provided for @txFixed.
   ///
@@ -6841,6 +6841,360 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your page preview'**
   String get stsPreview;
+
+  /// No description provided for @txToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get txToday;
+
+  /// No description provided for @txYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get txYesterday;
+
+  /// No description provided for @txCorrected.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected'**
+  String get txCorrected;
+
+  /// No description provided for @txPaid2.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer paid'**
+  String get txPaid2;
+
+  /// No description provided for @txBillSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill {bill} − {pct}% ({disc})'**
+  String txBillSub(String bill, String pct, String disc);
+
+  /// No description provided for @txBillPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the bill'**
+  String get txBillPhoto;
+
+  /// No description provided for @txBillTyped.
+  ///
+  /// In en, this message translates to:
+  /// **'Typed in, no bill'**
+  String get txBillTyped;
+
+  /// No description provided for @txStampGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Given'**
+  String get txStampGiven;
+
+  /// No description provided for @txStampNot.
+  ///
+  /// In en, this message translates to:
+  /// **'Not given'**
+  String get txStampNot;
+
+  /// No description provided for @txManualNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer had no bill, so the amount was typed in by hand.'**
+  String get txManualNote;
+
+  /// No description provided for @txCorrNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer asked for a correction and says the bill was {amount}.'**
+  String txCorrNote(String amount);
+
+  /// No description provided for @txBillPhotoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill photo'**
+  String get txBillPhotoTitle;
+
+  /// No description provided for @txBillGone.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is no longer available.'**
+  String get txBillGone;
+
+  /// No description provided for @txHCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created by customer · {when}'**
+  String txHCreated(String when);
+
+  /// No description provided for @txHAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer asked for a correction · {when}'**
+  String txHAsked(String when);
+
+  /// No description provided for @txHEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount edited by restaurant: {from} to {to} · {when}'**
+  String txHEdited(String from, String to, String when);
+
+  /// No description provided for @txHConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount confirmed by restaurant · {when}'**
+  String txHConfirmed(String when);
+
+  /// No description provided for @txHCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by restaurant · {when}'**
+  String txHCancelled(String when);
+
+  /// No description provided for @txCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel transaction'**
+  String get txCancel;
+
+  /// No description provided for @eaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit amount'**
+  String get eaTitle;
+
+  /// No description provided for @eaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{ref} · {name}. Current bill {bill}.'**
+  String eaSub(String ref, String name, String bill);
+
+  /// No description provided for @eaTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct bill total (¥)'**
+  String get eaTotal;
+
+  /// No description provided for @eaDisc.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount {pct}% = −{amount}'**
+  String eaDisc(String pct, String amount);
+
+  /// No description provided for @eaPays.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer pays {amount}'**
+  String eaPays(String amount);
+
+  /// No description provided for @eaReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get eaReason;
+
+  /// No description provided for @eaR1.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer entered a wrong amount'**
+  String get eaR1;
+
+  /// No description provided for @eaR2.
+  ///
+  /// In en, this message translates to:
+  /// **'Charged a different amount'**
+  String get eaR2;
+
+  /// No description provided for @eaOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get eaOther;
+
+  /// No description provided for @eaNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note for the customer (optional)'**
+  String get eaNote;
+
+  /// No description provided for @eaNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Short explanation'**
+  String get eaNoteHint;
+
+  /// No description provided for @eaInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer is notified and sees the new amount.'**
+  String get eaInfo;
+
+  /// No description provided for @eaCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get eaCancel;
+
+  /// No description provided for @eaSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save correction'**
+  String get eaSave;
+
+  /// No description provided for @eaNoteNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a short note for “Other”.'**
+  String get eaNoteNeeded;
+
+  /// No description provided for @ccTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this transaction?'**
+  String get ccTitle;
+
+  /// No description provided for @ccSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{ref} · {name} · {amount}. The discount and the stamp will be removed from the customer\'s account and they are notified.'**
+  String ccSub(String ref, String name, String amount);
+
+  /// No description provided for @ccR1.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong restaurant'**
+  String get ccR1;
+
+  /// No description provided for @ccR2.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate entry'**
+  String get ccR2;
+
+  /// No description provided for @ccR3.
+  ///
+  /// In en, this message translates to:
+  /// **'Not our customer'**
+  String get ccR3;
+
+  /// No description provided for @ccKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get ccKeep;
+
+  /// No description provided for @ccGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel transaction'**
+  String get ccGo;
+
+  /// No description provided for @ovVsBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'vs before'**
+  String get ovVsBefore;
+
+  /// No description provided for @ovStamps.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamps & coupons'**
+  String get ovStamps;
+
+  /// No description provided for @ovLast30.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get ovLast30;
+
+  /// No description provided for @ovStampsGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamps given'**
+  String get ovStampsGiven;
+
+  /// No description provided for @ovCouponsIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupons issued'**
+  String get ovCouponsIssued;
+
+  /// No description provided for @ovCouponsUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupons used'**
+  String get ovCouponsUsed;
+
+  /// No description provided for @ovNear.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} customers are one stamp away from a 25% coupon.'**
+  String ovNear(String n);
+
+  /// No description provided for @ovTodayVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s visits'**
+  String get ovTodayVisits;
+
+  /// No description provided for @ovSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} so far'**
+  String ovSoFar(String n);
+
+  /// No description provided for @ovCoupon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon'**
+  String get ovCoupon;
+
+  /// No description provided for @ovCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get ovCheck;
+
+  /// No description provided for @ovAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After discounts'**
+  String get ovAfter;
+
+  /// No description provided for @ovBill.
+  ///
+  /// In en, this message translates to:
+  /// **'bill {amount}'**
+  String ovBill(String amount);
+
+  /// No description provided for @qrSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your restaurant QR code'**
+  String get qrSheetTitle;
+
+  /// No description provided for @qrSheetSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers scan it at your table to start a visit.'**
+  String get qrSheetSub;
+
+  /// No description provided for @qrSaveImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Save image'**
+  String get qrSaveImage;
+
+  /// No description provided for @rdLogoutQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out?'**
+  String get rdLogoutQ;
+
+  /// No description provided for @rdLogoutSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You will need to sign in again to use the dashboard.'**
+  String get rdLogoutSub;
 }
 
 class _AppLocalizationsDelegate

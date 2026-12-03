@@ -378,7 +378,7 @@
   },
   "errDeviceNotTrusted": "先にSMSコードでこの端末を確認してください。",
   "deviceConfirmed": "この端末を確認しました",
-  "qrPrintBtn": "ポスターを印刷 / PDFで保存",
+  "qrPrintBtn": "印刷",
   "qrRegenerate": "新しいQRコードを作成",
   "qrRegenerateWarn": "印刷済みの古いQRコードは使えなくなります。コードがコピーされたり悪用された場合のみ実行してください。その後、新しいポスターを印刷してください。",
   "qrRegenerated": "新しいQRコードを作成しました。新しいポスターを印刷してください。",
@@ -630,7 +630,7 @@
   "txTitle": "取引",
   "txSub": "Tabetaiで支払われたすべての来店です。誤りがあればタップして修正できます。",
   "txAll": "すべて",
-  "txToCheck": "要確認",
+  "txToCheck": "要確認（{n}）",
   "txFixed": "修正済み",
   "txVerified": "確認済み",
   "txReview": "要確認",
@@ -656,7 +656,7 @@
   "txDiscount": "割引",
   "txStamp": "スタンプ",
   "txHistory": "履歴",
-  "txCorrect": "金額は正しいです",
+  "txCorrect": "金額は正しい",
   "mrTitle2": "月次レポート",
   "mrOwnerSub": "今月のTabetaiの成果",
   "mrNewCustomers": "来店",
@@ -1397,5 +1397,196 @@
   "stsOwnership": "オーナー確認",
   "stsVerified": "確認済みオーナー",
   "stsVerifiedSub": "確認中。書類の確認後にバッジが付きます。",
-  "stsPreview": "ページのプレビュー"
+  "stsPreview": "ページのプレビュー",
+  "@txToCheck": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "txToday": "今日",
+  "txYesterday": "昨日",
+  "txCorrected": "修正済み",
+  "txPaid2": "お客様のお支払い",
+  "txBillSub": "会計 {bill} − {pct}%（{disc}）",
+  "@txBillSub": {
+    "placeholders": {
+      "bill": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      },
+      "disc": {
+        "type": "String"
+      }
+    }
+  },
+  "txBillPhoto": "レシートの写真",
+  "txBillTyped": "手入力（レシートなし）",
+  "txStampGiven": "付与済み",
+  "txStampNot": "なし",
+  "txManualNote": "お客様がレシートを持っていなかったため、金額は手入力されました。",
+  "txCorrNote": "お客様から修正の依頼があり、会計は{amount}だったとのことです。",
+  "@txCorrNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "txBillPhotoTitle": "レシートの写真",
+  "txBillGone": "写真はもう利用できません。",
+  "txHCreated": "お客様が作成 · {when}",
+  "@txHCreated": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "txHAsked": "お客様が修正を依頼 · {when}",
+  "@txHAsked": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "txHEdited": "お店が金額を修正：{from} → {to} · {when}",
+  "@txHEdited": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "txHConfirmed": "お店が金額を確認 · {when}",
+  "@txHConfirmed": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "txHCancelled": "お店が取り消し · {when}",
+  "@txHCancelled": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "txCancel": "取引を取り消す",
+  "eaTitle": "金額を修正",
+  "eaSub": "{ref} · {name}。現在の会計 {bill}。",
+  "@eaSub": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "bill": {
+        "type": "String"
+      }
+    }
+  },
+  "eaTotal": "正しい会計金額（¥）",
+  "eaDisc": "割引 {pct}% = −{amount}",
+  "@eaDisc": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "eaPays": "お客様のお支払い {amount}",
+  "@eaPays": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "eaReason": "理由",
+  "eaR1": "お客様が金額を間違えた",
+  "eaR2": "別の金額を請求した",
+  "eaOther": "その他",
+  "eaNote": "お客様へのメモ（任意）",
+  "eaNoteHint": "短い説明",
+  "eaInfo": "お客様に通知され、新しい金額が表示されます。",
+  "eaCancel": "キャンセル",
+  "eaSave": "修正を保存",
+  "eaNoteNeeded": "「その他」は短いメモを入力してください。",
+  "ccTitle": "この取引を取り消しますか？",
+  "ccSub": "{ref} · {name} · {amount}。割引とスタンプはお客様のアカウントから削除され、お客様に通知されます。",
+  "@ccSub": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ccR1": "お店違い",
+  "ccR2": "二重登録",
+  "ccR3": "当店のお客様ではない",
+  "ccKeep": "取り消さない",
+  "ccGo": "取引を取り消す",
+  "ovVsBefore": "前回比",
+  "ovStamps": "スタンプとクーポン",
+  "ovLast30": "過去30日",
+  "ovStampsGiven": "スタンプ付与",
+  "ovCouponsIssued": "クーポン発行",
+  "ovCouponsUsed": "クーポン利用",
+  "ovNear": "{n}人のお客様があと1スタンプで25%クーポンです。",
+  "@ovNear": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ovTodayVisits": "今日の来店",
+  "ovSoFar": "これまで{n}件",
+  "@ovSoFar": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ovCoupon": "クーポン",
+  "ovCheck": "確認",
+  "ovAfter": "割引後",
+  "ovBill": "会計 {amount}",
+  "@ovBill": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "qrSheetTitle": "お店のQRコード",
+  "qrSheetSub": "お客様はテーブルでスキャンして来店を始めます。",
+  "qrSaveImage": "画像を保存",
+  "rdLogoutQ": "ログアウトしますか？",
+  "rdLogoutSub": "ダッシュボードを使うには、もう一度サインインが必要です。"
 }

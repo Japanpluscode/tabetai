@@ -1,12 +1,32 @@
+import 'dart:typed_data';
+import 'dart:io';
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../core/errors.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/owner_service.dart';
 import '../../services/poster_service.dart';
 import '../../services/providers.dart';
+import 'app_widgets.dart';
+
+typedef SaveImage = Future<void> Function(Uint8List png, String name);
+
+Future<void> shareImage(Uint8List png, String name) async {
+  final dir = await getTemporaryDirectory();
+  final f = File('${dir.path}/$name');
+  await f.writeAsBytes(png);
+  await SharePlus.instance.share(ShareParams(files: [XFile(f.path, mimeType: 'image/png')]));
+}
+
+final saveImageProvider = Provider<SaveImage>((_) => shareImage);
+
+/// "Your restaurant QR code" bottom sheet (opened from the menu and from the profile page).
+Future<void> showQrSheet(BuildContext context, String rid) => showOwnerSheet<void>(context, (_) => OwnerQrPage(rid: rid));
 
 /// The restaurant's permanent QR (blueprint 7.7, changed): printed once and displayed at the counter.
 /// Location, the bill photo and the daily limits are what keep it safe, not a changing code.
@@ -55,7 +75,21 @@ class _OwnerQrPageState extends ConsumerState<OwnerQrPage> {
         minPurchase: r.minPurchase,
         dayNamesJa: [for (final d in days) jaFixed[d % 7]],
         dayNamesEn: [for (final d in days) en[d % 7]],
+        dayPercents: [for (final d in days) r.percentOn(d)],
       ));
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(errorText(context, e))));
+    }
+  }
+
+  Future<void> _save() async {
+    final q = _qr;
+    if (q == null) return;
+    try {
+      final painter = QrPainter(data: q.payload, version: QrVersions.auto, eyeStyle: const QrEyeStyle(color: Colors.black, eyeShape: QrEyeShape.square), dataModuleStyle: const QrDataModuleStyle(color: Colors.black, dataModuleShape: QrDataModuleShape.square));
+      final data = await painter.toImageData(1024, format: ui.ImageByteFormat.png);
+      if (data == null) return;
+      await ref.read(saveImageProvider)(data.buffer.asUint8List(), 'tabetai-qr.png');
     } catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(errorText(context, e))));
     }
@@ -93,35 +127,58 @@ class _OwnerQrPageState extends ConsumerState<OwnerQrPage> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final r = ref.watch(restaurantProvider(widget.rid)).valueOrNull;
-    return Scaffold(
-      appBar: AppBar(title: Text(l.qrTitle)),
-      body: ListView(padding: const EdgeInsets.all(24), children: [
-        Center(
-          child: _qr != null
-              ? Container(
-                  color: Colors.white,
-                  padding: const EdgeInsets.all(12),
-                  child: QrImageView(key: ValueKey(_qr!.payload), data: _qr!.payload, size: 280, backgroundColor: Colors.white),
-                )
-              : _error != null
-                  ? Column(children: [
-                      Text(errorText(context, _error!), key: const Key('qrError'), style: const TextStyle(color: T.red)),
-                      TextButton(key: const Key('qrRetry'), onPressed: _load, child: Text(l.retry)),
-                    ])
-                  : const Padding(padding: EdgeInsets.all(48), child: CircularProgressIndicator()),
-        ),
-        const SizedBox(height: 16),
-        Text(l.qrPrintTip, textAlign: TextAlign.center, style: const TextStyle(color: T.mute)),
-        const SizedBox(height: 16),
-        ElevatedButton.icon(
-          key: const Key('qrPrint'),
-          onPressed: _qr == null || r == null || _busy ? null : _print,
-          icon: const Icon(Icons.print_outlined),
-          label: Text(l.qrPrintBtn),
-        ),
-        const SizedBox(height: 24),
-        OutlinedButton(key: const Key('qrRegenerate'), onPressed: _qr == null || _busy ? null : _regenerate, child: Text(l.qrRegenerate)),
-      ]),
+    return Material(
+      color: Colors.white,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text(l.qrSheetTitle, textAlign: TextAlign.center, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900, letterSpacing: -.4)),
+          const SizedBox(height: 4),
+          Text(l.qrSheetSub, textAlign: TextAlign.center, style: const TextStyle(color: T.rMut, fontSize: 13.5)),
+          const SizedBox(height: 18),
+          Center(
+            child: _qr != null
+                ? Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: T.rLine, width: 2)),
+                    child: QrImageView(key: ValueKey(_qr!.payload), data: _qr!.payload, size: 220, backgroundColor: Colors.white),
+                  )
+                : _error != null
+                    ? Column(children: [
+                        Text(errorText(context, _error!), key: const Key('qrError'), style: const TextStyle(color: T.red)),
+                        TextButton(key: const Key('qrRetry'), onPressed: _load, child: Text(l.retry)),
+                      ])
+                    : const Padding(padding: EdgeInsets.all(48), child: CircularProgressIndicator()),
+          ),
+          const SizedBox(height: 18),
+          Row(children: [
+            Expanded(
+              child: SizedBox(
+                height: 52,
+                child: TextButton(
+                  key: const Key('qrSave'),
+                  style: TextButton.styleFrom(backgroundColor: T.bg, foregroundColor: T.ink, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)), textStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5)),
+                  onPressed: _qr == null || _busy ? null : _save,
+                  child: Text(l.qrSaveImage),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: SizedBox(
+                height: 52,
+                child: ElevatedButton(
+                  key: const Key('qrPrint'),
+                  style: ElevatedButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)), textStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5)),
+                  onPressed: _qr == null || r == null || _busy ? null : _print,
+                  child: Text(l.qrPrintBtn),
+                ),
+              ),
+            ),
+          ]),
+          TextButton(key: const Key('qrRegenerate'), onPressed: _qr == null || _busy ? null : _regenerate, child: Text(l.qrRegenerate, style: const TextStyle(color: T.rMut, fontWeight: FontWeight.w700, fontSize: 13))),
+        ]),
+      ),
     );
   }
 }
