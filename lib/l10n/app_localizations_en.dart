@@ -1837,4 +1837,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rdContact => 'Contact us / Report a problem';
+
+  @override
+  String get txTitle => 'Transactions';
+
+  @override
+  String get txSub =>
+      'Every visit paid with Tabetai. Tap one to fix something that is wrong.';
+
+  @override
+  String get txAll => 'All';
+
+  @override
+  String get txToCheck => 'To check';
+
+  @override
+  String get txFixed => 'Fixed';
+
+  @override
+  String get txVerified => 'Verified';
+
+  @override
+  String get txReview => 'Needs review';
 }

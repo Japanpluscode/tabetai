@@ -626,5 +626,12 @@
         "type": "int"
       }
     }
-  }
+  },
+  "txTitle": "取引",
+  "txSub": "Tabetaiで支払われたすべての来店です。誤りがあればタップして修正できます。",
+  "txAll": "すべて",
+  "txToCheck": "要確認",
+  "txFixed": "修正済み",
+  "txVerified": "確認済み",
+  "txReview": "要確認"
 }

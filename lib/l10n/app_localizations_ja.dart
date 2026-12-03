@@ -1747,4 +1747,25 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rdContact => 'お問い合わせ / 問題を報告';
+
+  @override
+  String get txTitle => '取引';
+
+  @override
+  String get txSub => 'Tabetaiで支払われたすべての来店です。誤りがあればタップして修正できます。';
+
+  @override
+  String get txAll => 'すべて';
+
+  @override
+  String get txToCheck => '要確認';
+
+  @override
+  String get txFixed => '修正済み';
+
+  @override
+  String get txVerified => '確認済み';
+
+  @override
+  String get txReview => '要確認';
 }

@@ -726,5 +726,12 @@
         "type": "int"
       }
     }
-  }
+  },
+  "txTitle": "Transactions",
+  "txSub": "Every visit paid with Tabetai. Tap one to fix something that is wrong.",
+  "txAll": "All",
+  "txToCheck": "To check",
+  "txFixed": "Fixed",
+  "txVerified": "Verified",
+  "txReview": "Needs review"
 }

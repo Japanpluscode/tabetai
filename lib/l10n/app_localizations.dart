@@ -3421,6 +3421,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contact us / Report a problem'**
   String get rdContact;
+
+  /// No description provided for @txTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get txTitle;
+
+  /// No description provided for @txSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Every visit paid with Tabetai. Tap one to fix something that is wrong.'**
+  String get txSub;
+
+  /// No description provided for @txAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get txAll;
+
+  /// No description provided for @txToCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'To check'**
+  String get txToCheck;
+
+  /// No description provided for @txFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed'**
+  String get txFixed;
+
+  /// No description provided for @txVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get txVerified;
+
+  /// No description provided for @txReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs review'**
+  String get txReview;
 }
 
 class _AppLocalizationsDelegate

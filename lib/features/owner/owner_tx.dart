@@ -8,19 +8,50 @@ import '../../l10n/app_localizations.dart';
 import '../../models/owner_models.dart';
 import '../../services/providers.dart';
 
-class OwnerTxTab extends ConsumerWidget {
+class OwnerTxTab extends ConsumerStatefulWidget {
   final String rid;
   const OwnerTxTab({super.key, required this.rid});
+  @override
+  ConsumerState<OwnerTxTab> createState() => _OwnerTxTabState();
+}
+
+class _OwnerTxTabState extends ConsumerState<OwnerTxTab> {
+  int _f = 0; // 0 all, 1 to check, 2 fixed
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    final rid = widget.rid;
     return ref.watch(ownerVisitsProvider(rid)).when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (_, __) => EmptyState(icon: Icons.error_outline, text: l.errGeneric, action: l.retry, onAction: () => ref.invalidate(ownerVisitsProvider(rid))),
-          data: (list) {
-            if (list.isEmpty) return EmptyState(icon: Icons.receipt_long, text: l.noItems);
+          data: (all) {
+            if (all.isEmpty) return EmptyState(icon: Icons.receipt_long, text: l.noItems);
+            final check = all.where((v) => v.flagged && v.counts).toList();
+            final list = switch (_f) { 1 => check, 2 => all.where((v) => v.status == 'edited').toList(), _ => all };
+            Widget seg(String label, int i) => Expanded(
+                  child: InkWell(
+                    onTap: () => setState(() => _f = i),
+                    borderRadius: BorderRadius.circular(16),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(color: _f == i ? T.pink : Colors.transparent, borderRadius: BorderRadius.circular(16)),
+                      alignment: Alignment.center,
+                      child: Text(label, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: _f == i ? Colors.white : T.rMut)),
+                    ),
+                  ),
+                );
             return ListView(padding: const EdgeInsets.all(16), children: [
+              Text(l.txTitle, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, letterSpacing: -.5)),
+              const SizedBox(height: 4),
+              Text(l.txSub, style: const TextStyle(color: T.rMut, fontSize: 13.5)),
+              const SizedBox(height: 14),
+              Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+                child: Row(children: [seg(l.txAll, 0), seg('${l.txToCheck} (${check.length})', 1), seg(l.txFixed, 2)]),
+              ),
+              const SizedBox(height: 12),
               for (final v in list) _TxCard(v: v),
             ]);
           },
@@ -43,18 +74,35 @@ class _TxCard extends ConsumerWidget {
     final l = AppLocalizations.of(context)!;
     final t = toJst(v.createdAt);
     final time = '${t.month}/${t.day} ${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
-    return AppCard(
+    final review = v.flagged && v.counts;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
       child: Row(children: [
-        if (v.flagged) const Padding(padding: EdgeInsets.only(right: 8), child: Icon(Icons.flag, color: T.red)),
+        Container(
+          width: 40,
+          height: 40,
+          decoration: const BoxDecoration(color: T.pinkL, shape: BoxShape.circle),
+          alignment: Alignment.center,
+          child: Icon(v.flagged ? Icons.flag : Icons.receipt_long_outlined, size: 18, color: v.flagged ? T.error : T.pink),
+        ),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(yen(v.billTotal), style: TextStyle(fontWeight: FontWeight.w800, decoration: v.cancelled ? TextDecoration.lineThrough : null)),
-            Text('$time · ${statusText(l, v.status)}${v.kind == 'coupon' ? ' · ${l.coupons}' : ''}', style: const TextStyle(color: T.mute, fontSize: 12)),
+            Text(yen(v.billTotal), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, decoration: v.cancelled ? TextDecoration.lineThrough : null)),
+            Text('$time${v.kind == 'coupon' ? ' · ${l.coupons}' : ''}', style: const TextStyle(color: T.rMut, fontSize: 12)),
           ]),
         ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          decoration: BoxDecoration(color: review ? T.warnL : (v.cancelled ? T.card2 : T.okL), borderRadius: BorderRadius.circular(10)),
+          child: Text(review ? l.txReview : statusText(l, v.status),
+              style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: review ? T.warn : (v.cancelled ? T.rMut : T.ok))),
+        ),
         if (v.canEdit) ...[
-          IconButton(key: Key('edit_${v.id}'), tooltip: l.editAmount, icon: const Icon(Icons.edit), onPressed: () => showAmountDialog(context, v, cancel: false)),
-          IconButton(key: Key('cancel_${v.id}'), tooltip: l.cancelVisit, icon: const Icon(Icons.cancel_outlined), onPressed: () => showAmountDialog(context, v, cancel: true)),
+          IconButton(key: Key('edit_${v.id}'), tooltip: l.editAmount, icon: const Icon(Icons.edit, size: 20), onPressed: () => showAmountDialog(context, v, cancel: false)),
+          IconButton(key: Key('cancel_${v.id}'), tooltip: l.cancelVisit, icon: const Icon(Icons.cancel_outlined, size: 20), onPressed: () => showAmountDialog(context, v, cancel: true)),
         ],
       ]),
     );
