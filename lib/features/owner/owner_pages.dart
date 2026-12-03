@@ -38,6 +38,9 @@ class _OwnerDashboardState extends ConsumerState<OwnerDashboard> {
         final lang = ref.watch(localeProvider).languageCode;
         final name = r?.name(lang) ?? l.ownerTitle;
         final premium = r?.plan == 'premium';
+        if (r != null && (r.status == 'pending' || r.status == 'rejected')) {
+          return OwnerStatusPage(rejected: r.status == 'rejected');
+        }
         final flagged = (ref.watch(ownerVisitsProvider(id)).valueOrNull ?? const []).where((v) => v.flagged && v.counts).length;
         Widget tab(int i, IconData icon, String label, {int badge = 0}) => Expanded(
               child: InkWell(
@@ -498,5 +501,66 @@ class OwnerReviewsTab extends ConsumerWidget {
             ]);
           },
         );
+  }
+}
+
+
+/// Application status: shown instead of the dashboard until the restaurant is approved.
+class OwnerStatusPage extends ConsumerWidget {
+  final bool rejected;
+  const OwnerStatusPage({super.key, required this.rejected});
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
+    final steps = [l.stStep1, l.stStep2, l.stStep3, l.stStep4];
+    final done = rejected ? 1 : 1; // sent; review in progress
+    return Scaffold(
+      backgroundColor: T.bg,
+      body: SafeArea(
+        child: ListView(padding: const EdgeInsets.all(20), children: [
+          const SizedBox(height: 20),
+          Container(
+            width: 72,
+            height: 72,
+            decoration: BoxDecoration(color: T.pinkL, borderRadius: BorderRadius.circular(22)),
+            child: Icon(rejected ? Icons.edit_note_rounded : Icons.hourglass_top_rounded, size: 36, color: T.pink),
+          ),
+          const SizedBox(height: 18),
+          Text(rejected ? l.stNeedsChanges : l.stAppReceived, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, letterSpacing: -.6)),
+          const SizedBox(height: 8),
+          Text(rejected ? l.statusRejected : l.stAppSub, key: const Key('statusBanner'), style: const TextStyle(color: T.muted, fontSize: 15, height: 1.4)),
+          const SizedBox(height: 24),
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+            child: Column(children: [
+              for (var i = 0; i < steps.length; i++)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Row(children: [
+                    Container(
+                      width: 28,
+                      height: 28,
+                      decoration: BoxDecoration(color: i < done ? T.pink : T.card2, shape: BoxShape.circle),
+                      alignment: Alignment.center,
+                      child: i < done ? const Icon(Icons.check, size: 16, color: Colors.white) : Text('${i + 1}', style: const TextStyle(color: T.muted, fontWeight: FontWeight.w800, fontSize: 12)),
+                    ),
+                    const SizedBox(width: 14),
+                    Text(steps[i], style: TextStyle(fontWeight: i == done ? FontWeight.w900 : FontWeight.w600, fontSize: 15, color: i <= done ? T.ink : T.muted)),
+                  ]),
+                ),
+            ]),
+          ),
+          const SizedBox(height: 20),
+          OutlinedButton(
+            onPressed: () async {
+              await NotificationService.removeToken();
+              await ref.read(authServiceProvider).signOut();
+            },
+            child: Text(l.rdLogout),
+          ),
+        ]),
+      ),
+    );
   }
 }

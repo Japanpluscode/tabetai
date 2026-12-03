@@ -3463,6 +3463,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Needs review'**
   String get txReview;
+
+  /// No description provided for @raHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'More guests on your quiet days. Zero commission.'**
+  String get raHeadline;
+
+  /// No description provided for @raChip1.
+  ///
+  /// In en, this message translates to:
+  /// **'0 yen to join'**
+  String get raChip1;
+
+  /// No description provided for @raChip2.
+  ///
+  /// In en, this message translates to:
+  /// **'0% commission'**
+  String get raChip2;
+
+  /// No description provided for @raChip3.
+  ///
+  /// In en, this message translates to:
+  /// **'2 discount days'**
+  String get raChip3;
+
+  /// No description provided for @stAppReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Application received'**
+  String get stAppReceived;
+
+  /// No description provided for @stAppSub.
+  ///
+  /// In en, this message translates to:
+  /// **'We review every restaurant before it appears in the app. This takes 1-3 business days.'**
+  String get stAppSub;
+
+  /// No description provided for @stStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Application sent'**
+  String get stStep1;
+
+  /// No description provided for @stStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get stStep2;
+
+  /// No description provided for @stStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get stStep3;
+
+  /// No description provided for @stStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'Go live'**
+  String get stStep4;
+
+  /// No description provided for @stNeedsChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs changes'**
+  String get stNeedsChanges;
 }
 
 class _AppLocalizationsDelegate

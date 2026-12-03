@@ -1768,4 +1768,37 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get txReview => '要確認';
+
+  @override
+  String get raHeadline => '空いている日にお客さまを。手数料ゼロ。';
+
+  @override
+  String get raChip1 => '加入無料';
+
+  @override
+  String get raChip2 => '手数料0%';
+
+  @override
+  String get raChip3 => '割引日は週2日';
+
+  @override
+  String get stAppReceived => '申請を受け付けました';
+
+  @override
+  String get stAppSub => 'アプリに表示する前にすべてのお店を審査します。1〜3営業日かかります。';
+
+  @override
+  String get stStep1 => '申請送信';
+
+  @override
+  String get stStep2 => '審査中';
+
+  @override
+  String get stStep3 => '承認';
+
+  @override
+  String get stStep4 => '公開';
+
+  @override
+  String get stNeedsChanges => '修正が必要です';
 }

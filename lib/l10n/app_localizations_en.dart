@@ -1859,4 +1859,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get txReview => 'Needs review';
+
+  @override
+  String get raHeadline => 'More guests on your quiet days. Zero commission.';
+
+  @override
+  String get raChip1 => '0 yen to join';
+
+  @override
+  String get raChip2 => '0% commission';
+
+  @override
+  String get raChip3 => '2 discount days';
+
+  @override
+  String get stAppReceived => 'Application received';
+
+  @override
+  String get stAppSub =>
+      'We review every restaurant before it appears in the app. This takes 1-3 business days.';
+
+  @override
+  String get stStep1 => 'Application sent';
+
+  @override
+  String get stStep2 => 'Under review';
+
+  @override
+  String get stStep3 => 'Approved';
+
+  @override
+  String get stStep4 => 'Go live';
+
+  @override
+  String get stNeedsChanges => 'Needs changes';
 }

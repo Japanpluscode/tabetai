@@ -633,5 +633,16 @@
   "txToCheck": "要確認",
   "txFixed": "修正済み",
   "txVerified": "確認済み",
-  "txReview": "要確認"
+  "txReview": "要確認",
+  "raHeadline": "空いている日にお客さまを。手数料ゼロ。",
+  "raChip1": "加入無料",
+  "raChip2": "手数料0%",
+  "raChip3": "割引日は週2日",
+  "stAppReceived": "申請を受け付けました",
+  "stAppSub": "アプリに表示する前にすべてのお店を審査します。1〜3営業日かかります。",
+  "stStep1": "申請送信",
+  "stStep2": "審査中",
+  "stStep3": "承認",
+  "stStep4": "公開",
+  "stNeedsChanges": "修正が必要です"
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/errors.dart';
 import '../../core/hours.dart';
+import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
 import '../../services/providers.dart';
@@ -70,11 +71,32 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
     final l = AppLocalizations.of(context)!;
     void ch() => setState(() {});
     return Scaffold(
-      appBar: AppBar(title: Text(l.regTitle)),
+      backgroundColor: T.bg,
+      appBar: AppBar(title: Text(l.regTitle, style: const TextStyle(fontWeight: FontWeight.w900))),
       body: Form(
         key: _form,
         child: ListView(padding: const EdgeInsets.all(16), children: [
-          Text(l.regIntro),
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(colors: [T.pink, T.pinkLight], begin: Alignment(-.34, -.94), end: Alignment(.34, .94)),
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(l.raHeadline, style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900, letterSpacing: -.5, height: 1.2)),
+              const SizedBox(height: 12),
+              Wrap(spacing: 8, runSpacing: 8, children: [
+                for (final c in [l.raChip1, l.raChip2, l.raChip3])
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(color: Colors.white.withValues(alpha: .22), borderRadius: BorderRadius.circular(14)),
+                    child: Text(c, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 12)),
+                  ),
+              ]),
+            ]),
+          ),
+          const SizedBox(height: 14),
+          Text(l.regIntro, style: const TextStyle(color: T.muted)),
           InfoSection(d: _d, onChanged: ch),
           LocationSection(d: _d, onChanged: ch),
           HoursSection(d: _d, onChanged: ch),

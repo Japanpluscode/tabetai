@@ -91,7 +91,13 @@ String categoryLabel(AppLocalizations l, String c) => switch (c) {
       _ => l.catOther,
     };
 
-Widget sectionTitle(String t) => Padding(padding: const EdgeInsets.fromLTRB(0, 20, 0, 8), child: Text(t, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)));
+Widget sectionTitle(String t) => Padding(
+    padding: const EdgeInsets.fromLTRB(0, 22, 0, 10),
+    child: Row(children: [
+      Container(width: 4, height: 18, decoration: BoxDecoration(color: T.pink, borderRadius: BorderRadius.circular(2))),
+      const SizedBox(width: 10),
+      Text(t, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17, letterSpacing: -.2)),
+    ]));
 
 class InfoSection extends StatelessWidget {
   final RestaurantDraft d;
