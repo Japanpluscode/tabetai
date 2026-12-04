@@ -97,7 +97,7 @@ class _AuthFieldState extends State<AuthField> {
                   key: const Key('pwToggle'),
                   borderRadius: BorderRadius.circular(8),
                   onTap: () => setState(() => _hide = !_hide),
-                  child: Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Center(widthFactor: 1, child: Text(_hide ? l.pwShow : l.pwHide, style: const TextStyle(color: T.pink, fontWeight: FontWeight.w800, fontSize: 12.5)))),
+                  child: Padding(padding: const EdgeInsets.symmetric(horizontal: 14), child: Center(widthFactor: 1, child: Icon(_hide ? Icons.visibility_outlined : Icons.visibility_off_outlined, semanticLabel: _hide ? l.pwShow : l.pwHide, color: T.muted, size: 22))),
                 )
               : null,
           suffixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
