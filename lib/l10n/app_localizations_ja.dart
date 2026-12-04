@@ -1632,7 +1632,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get how1 => 'お店のQRをスキャン';
 
   @override
-  String get how1b => 'テーブルでTabetaiのコードをスキャン。お店にいる方だけが割引を使えます。';
+  String get how1b => 'お店でTabetaiのQRコードをスキャン。お店にいる方だけが割引を使えます。';
 
   @override
   String get how2 => 'レシートを撮影';
@@ -2761,7 +2761,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get suPass => 'パスワード';
 
   @override
-  String get suPassHint => '8文字以上';
+  String get suPassHint => '8文字以上・大文字・記号を含む';
 
   @override
   String get errName => 'お名前を入力してください';
@@ -2770,7 +2770,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get errEmail => '有効なメールアドレスを入力してください';
 
   @override
-  String get errPass => '8文字以上で入力してください';
+  String get errPass => '8文字以上で、大文字と記号を含めてください';
 
   @override
   String get errTerms => '利用規約とプライバシーポリシーに同意してください';

@@ -80,3 +80,4 @@ See `docs/MAC_CHECKLIST.md`.
 
 - **Map on the application's Pin step.** The mockup shows a map with a pin. A real map needs a map key (for example Google Maps for Android), which only you can create. Until then the step shows the coordinates after "Use my location". Tell me when you have the key and I will add the map.
 - **Deploy note.** The staff invitation and pause functions were removed. Deploy with `--force` so Firebase deletes `inviteStaff`, `removeStaff` and `setRestaurantPaused`.
+- **Demo data.** In debug builds every page shows demo restaurants, photos, receipts, stamps, coupons and reviews (`lib/core/demo.dart`). Release builds never show it. To test with your real data run `flutter run --dart-define=DEMO=false`. Profile > "Demo: restaurant app" opens the restaurant app filled with demo data.

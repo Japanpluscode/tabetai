@@ -1721,7 +1721,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get how1b =>
-      'At the table, scan the Tabetai code. Only guests who are at the restaurant can use a discount.';
+      'Scan the Tabetai QR code at the restaurant. Only guests who are at the restaurant can use a discount.';
 
   @override
   String get how2 => 'Photograph your bill';
@@ -2907,7 +2907,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suPass => 'Password';
 
   @override
-  String get suPassHint => 'At least 8 characters';
+  String get suPassHint => '8+ characters, a capital and a symbol';
 
   @override
   String get errName => 'Enter your name';
@@ -2916,7 +2916,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errEmail => 'Enter a valid email address';
 
   @override
-  String get errPass => 'Use at least 8 characters';
+  String get errPass =>
+      'Use at least 8 characters, with a capital letter and a symbol';
 
   @override
   String get errTerms => 'Please accept the Terms of use and Privacy policy';

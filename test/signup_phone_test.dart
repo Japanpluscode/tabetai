@@ -170,7 +170,7 @@ void main() {
     setUp(() => auth = FakeAuth());
     List<Override> ov() => [authServiceProvider.overrideWithValue(auth)];
 
-    Future<void> fill(WidgetTester t, {String name = 'Hana', String email = 'h@x.com', String pass = 'secret12', String? pass2, bool terms = true}) async {
+    Future<void> fill(WidgetTester t, {String name = 'Hana', String email = 'h@x.com', String pass = 'Secret12!', String? pass2, bool terms = true}) async {
       await t.enterText(find.byKey(const Key('regName')), name);
       await t.enterText(find.byKey(const Key('regEmail')), email);
       await t.enterText(find.byKey(const Key('regPassword')), pass);
@@ -196,7 +196,7 @@ void main() {
       await tryCreate();
       expect(find.text('Enter your name'), findsOneWidget);
       expect(find.text('Enter a valid email address'), findsOneWidget);
-      expect(find.text('Use at least 8 characters'), findsOneWidget);
+      expect(find.text('Use at least 8 characters, with a capital letter and a symbol'), findsOneWidget);
       expect(find.text('Confirm your password'), findsOneWidget);
       expect(find.byKey(const Key('termsError')), findsOneWidget);
       await fill(t, terms: false);
@@ -208,9 +208,15 @@ void main() {
       await t.enterText(find.byKey(const Key('regPassword')), '1234567');
       await t.enterText(find.byKey(const Key('regPassword2')), '1234567');
       await tryCreate();
-      expect(find.text('Use at least 8 characters'), findsOneWidget, reason: 'password too short');
-      await t.enterText(find.byKey(const Key('regPassword')), 'secret12');
-      await t.enterText(find.byKey(const Key('regPassword2')), 'secret12');
+      expect(find.text('Use at least 8 characters, with a capital letter and a symbol'), findsOneWidget, reason: 'password too short');
+      for (final weak in ['secret12!', 'Secret123']) {
+        await t.enterText(find.byKey(const Key('regPassword')), weak);
+        await t.enterText(find.byKey(const Key('regPassword2')), weak);
+        await tryCreate();
+        expect(find.text('Use at least 8 characters, with a capital letter and a symbol'), findsOneWidget, reason: '$weak has no capital or no symbol');
+      }
+      await t.enterText(find.byKey(const Key('regPassword')), 'Secret12!');
+      await t.enterText(find.byKey(const Key('regPassword2')), 'Secret12!');
       await t.enterText(find.byKey(const Key('regEmail')), 'not-an-email');
       await tryCreate();
       expect(find.text('Enter a valid email address'), findsOneWidget, reason: 'bad email');
@@ -226,20 +232,20 @@ void main() {
       await fill(t, name: ' Hana ', email: ' h@x.com ');
       await t.tap(find.byKey(const Key('regCreate')));
       await t.pumpAndSettle();
-      expect(auth.signUps.single.sublist(0, 3), ['Hana', 'h@x.com', 'secret12']);
+      expect(auth.signUps.single.sublist(0, 3), ['Hana', 'h@x.com', 'Secret12!']);
       expect(find.text('AT /setup'), findsOneWidget);
     });
 
     testWidgets('the two passwords must match', (t) async {
       await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/setup']);
-      await fill(t, pass2: 'secret13');
+      await fill(t, pass2: 'Secret13!');
       expect(find.text('The passwords do not match'), findsOneWidget, reason: 'shown while typing');
       await t.ensureVisible(find.byKey(const Key('regCreate')));
       await t.tap(find.byKey(const Key('regCreate')));
       await t.pumpAndSettle();
       expect(auth.signUps, isEmpty);
       expect(find.text('AT /setup'), findsNothing);
-      await t.enterText(find.byKey(const Key('regPassword2')), 'secret12');
+      await t.enterText(find.byKey(const Key('regPassword2')), 'Secret12!');
       await t.pump();
       expect(find.text('The passwords do not match'), findsNothing);
     });

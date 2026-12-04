@@ -6,6 +6,7 @@ import '../../core/avatars.dart';
 import '../../core/errors.dart';
 import '../../core/badges.dart';
 import '../../core/icons.dart';
+import '../../core/demo.dart' show demoActive;
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -165,6 +166,7 @@ class ProfilePage extends ConsumerWidget {
               child: Column(children: [
                 row(Icons.edit_outlined, l.editProfile, () => context.push('/profile/edit')),
                 row(Icons.settings_outlined, l.settings, () => context.push('/settings')),
+                if (demoActive) row(Icons.science_outlined, 'Demo: restaurant app', () => context.push('/owner')),
                 if (user?.role == 'owner') row(Icons.store_outlined, l.ownerTitle, () => context.push('/owner')) else row(Icons.add_business_outlined, l.ownerStart, () => context.push('/owner/register')),
                 row(Icons.support_agent, l.support, () => context.push('/support'), last: true),
               ]),

@@ -3203,7 +3203,7 @@ abstract class AppLocalizations {
   /// No description provided for @how1b.
   ///
   /// In en, this message translates to:
-  /// **'At the table, scan the Tabetai code. Only guests who are at the restaurant can use a discount.'**
+  /// **'Scan the Tabetai QR code at the restaurant. Only guests who are at the restaurant can use a discount.'**
   String get how1b;
 
   /// No description provided for @how2.
@@ -5321,7 +5321,7 @@ abstract class AppLocalizations {
   /// No description provided for @suPassHint.
   ///
   /// In en, this message translates to:
-  /// **'At least 8 characters'**
+  /// **'8+ characters, a capital and a symbol'**
   String get suPassHint;
 
   /// No description provided for @errName.
@@ -5339,7 +5339,7 @@ abstract class AppLocalizations {
   /// No description provided for @errPass.
   ///
   /// In en, this message translates to:
-  /// **'Use at least 8 characters'**
+  /// **'Use at least 8 characters, with a capital letter and a symbol'**
   String get errPass;
 
   /// No description provided for @errTerms.

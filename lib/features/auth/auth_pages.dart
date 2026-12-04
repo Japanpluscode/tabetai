@@ -293,6 +293,9 @@ class _SignInPageState extends ConsumerState<SignInPage> {
   }
 }
 
+/// At least 8 characters, with a capital letter and a symbol.
+bool passwordOk(String p) => p.length >= 8 && RegExp(r'[A-Z]').hasMatch(p) && RegExp(r'[^A-Za-z0-9\s]').hasMatch(p);
+
 class RegisterPage extends ConsumerStatefulWidget {
   final bool owner;
   const RegisterPage({super.key, this.owner = false});
@@ -342,7 +345,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     final order = <(bool, GlobalKey)>[
       (_name.text.trim().isEmpty, _nameKey),
       (_signedIn ? _email.text.trim().isNotEmpty && !emailGood : !emailGood, _emailKey),
-      if (!_signedIn) (_pass.text.length < 8, _passKey),
+      if (!_signedIn) (!passwordOk(_pass.text), _passKey),
       if (!_signedIn) (_pass2.text.isEmpty || !_passMatch, _pass2Key),
       (!_terms, _termsKey),
     ];
@@ -359,7 +362,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
 
   Future<void> _create() async {
     final emailGood = _emailOk.hasMatch(_email.text.trim());
-    final good = _name.text.trim().isNotEmpty && _terms && (_signedIn ? (_email.text.trim().isEmpty || emailGood) : (emailGood && _pass.text.length >= 8 && _pass2.text.isNotEmpty && _passMatch));
+    final good = _name.text.trim().isNotEmpty && _terms && (_signedIn ? (_email.text.trim().isEmpty || emailGood) : (emailGood && passwordOk(_pass.text) && _pass2.text.isNotEmpty && _passMatch));
     setState(() => _tried = true);
     if (!good) {
       _showFirstProblem(emailGood);
@@ -447,7 +450,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
               KeyedSubtree(key: _emailKey, child: AuthField(fieldKey: const Key('regEmail'), label: l.suEmail, hint: 'you@email.com', controller: _email, keyboardType: TextInputType.emailAddress, onChanged: (_) => setState(() {}), error: _tried && emailBad ? l.errEmail : null)),
               if (!_signedIn) ...[
                 const SizedBox(height: 14),
-                KeyedSubtree(key: _passKey, child: AuthField(fieldKey: const Key('regPassword'), label: l.suPass, hint: l.suPassHint, controller: _pass, password: true, onChanged: (_) => setState(() {}), error: _tried && _pass.text.length < 8 ? l.errPass : null)),
+                KeyedSubtree(key: _passKey, child: AuthField(fieldKey: const Key('regPassword'), label: l.suPass, hint: l.suPassHint, controller: _pass, password: true, onChanged: (_) => setState(() {}), error: _tried && !passwordOk(_pass.text) ? l.errPass : null)),
                 const SizedBox(height: 14),
                 KeyedSubtree(
                   key: _pass2Key,
