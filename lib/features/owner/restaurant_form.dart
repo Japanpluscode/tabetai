@@ -30,7 +30,6 @@ class RestaurantDraft {
   final phone = TextEditingController();
   String category = restaurantCategories.first;
   double? lat, lng;
-  double radius = 50;
   List<DayHours> hours = defaultHours();
   int percent = 20;
   Set<int> days = {};
@@ -72,7 +71,6 @@ class RestaurantDraft {
     category = restaurantCategories.contains(r.category) ? r.category : (r.category == 'Udon / Soba' ? 'Soba & Udon' : restaurantCategories.last);
     lat = r.lat;
     lng = r.lng;
-    radius = r.radiusM.clamp(30, 100).toDouble();
     hours = hoursFromMap(r.hours);
     photoUrls = [...r.photos];
     cuisines = [...r.cuisines];
@@ -103,7 +101,6 @@ class RestaurantDraft {
       'pinConfirmed': pinConfirmed,
       'lat': lat,
       'lng': lng,
-      'radiusM': radius.round(),
       'hours': hoursToMap(hours),
       'dayPercents': {for (final e in dp.entries) '${e.key}': e.value},
       'days': dayList,
@@ -125,8 +122,7 @@ class RestaurantDraft {
         'phone': phone.text.trim(),
         'lat': lat,
         'lng': lng,
-        'radiusM': radius.round(),
-        'hours': hoursToMap(hours),
+          'hours': hoursToMap(hours),
         if (cuisines.isNotEmpty) 'cuisines': cuisines,
         'priceRange': priceRange,
         'website': website.text.trim(),
@@ -226,12 +222,6 @@ class _LocationSectionState extends ConsumerState<LocationSection> {
       OutlinedButton.icon(key: const Key('useLocation'), onPressed: _busy ? null : _use, icon: const Icon(Icons.my_location), label: Text(l.useMyLocation)),
       if (d.lat != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text('${l.locationSet}: ${d.lat!.toStringAsFixed(5)}, ${d.lng!.toStringAsFixed(5)}', key: const Key('locationText'), style: const TextStyle(color: T.green, fontWeight: FontWeight.w700))),
       if (_error != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_error!, style: const TextStyle(color: T.red))),
-      const SizedBox(height: 8),
-      Text('${l.radiusLabel}: ${d.radius.round()}'),
-      Slider(key: const Key('radius'), value: d.radius, min: 50, max: 150, divisions: 10, onChanged: (v) {
-        d.radius = v;
-        widget.onChanged();
-      }),
     ]);
   }
 }

@@ -28,6 +28,10 @@ describe('registerRestaurant', () => {
     assert.equal(r.radiusM, 50);
     assert.equal((await db.doc('users/own').get()).get('role'), 'owner');
   });
+  test('the radius cannot be chosen', async () => {
+    const { rid } = await rest.registerRestaurant(env.deps, 'own', input({ radiusM: 500 }));
+    assert.equal((await db.doc(`restaurants/${rid}`).get()).get('radiusM'), 50);
+  });
   test('defaults: minimum ¥1,000', async () => {
     const { rid } = await rest.registerRestaurant(env.deps, 'own', input({ minPurchase: undefined }));
     assert.equal((await db.doc(`restaurants/${rid}`).get()).get('minPurchase'), 1000);
@@ -39,7 +43,7 @@ describe('registerRestaurant', () => {
     assert.equal(r.code, 'CLOSED');
   });
   test('validation', async () => {
-    for (const bad of [{ nameJa: ' ' }, { category: '' }, { address: '' }, { percent: 19 }, { days: [1] }, { days: [1, 1] }, { minPurchase: 0 }, { radiusM: 10 }, { radiusM: 500 },
+    for (const bad of [{ nameJa: ' ' }, { category: '' }, { address: '' }, { percent: 19 }, { days: [1] }, { days: [1, 1] }, { minPurchase: 0 },
       { lat: 0, lng: 0 }, { hours: { '9': [] } }, { hours: { '1': [{ open: '25:00', close: '22:00' }] } }, { hours: { '1': [{ open: '10:00', close: '10:00' }] } }, { nameJa: 'x'.repeat(61) }]) {
       assert.equal((await code(rest.registerRestaurant(env.deps, 'own', input(bad)))).code, 'INVALID_ARGUMENT', JSON.stringify(bad));
     }

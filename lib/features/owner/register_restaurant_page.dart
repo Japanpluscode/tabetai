@@ -94,7 +94,6 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
         _d.pinConfirmed = m['pinConfirmed'] == true;
         _d.lat = (m['lat'] as num?)?.toDouble();
         _d.lng = (m['lng'] as num?)?.toDouble();
-        _d.radius = ((m['radius'] ?? 50) as num).toDouble().clamp(30, 100);
         if (m['hours'] is Map) _d.hours = hoursFromMap(Map<String, dynamic>.from(m['hours'] as Map));
         _d.d1 = (m['d1'] as num?)?.toInt();
         _d.d2 = (m['d2'] as num?)?.toInt();
@@ -136,7 +135,6 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
             'pinConfirmed': _d.pinConfirmed,
             'lat': _d.lat,
             'lng': _d.lng,
-            'radius': _d.radius,
             'hours': hoursToMap(_d.hours),
             'd1': _d.d1,
             'd2': _d.d2,

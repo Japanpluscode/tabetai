@@ -33,7 +33,7 @@ export function cleanHours(h: unknown): Hours {
 
 export interface RegisterRestaurantInput {
   nameJa: string; nameEn?: string; category: string; address: string; phone?: string; lat: number; lng: number;
-  radiusM?: number; hours?: unknown; percent?: number; dayPercents?: unknown; days: number[]; minPurchase?: number;
+  hours?: unknown; percent?: number; dayPercents?: unknown; days: number[]; minPurchase?: number;
   cuisines?: string[]; priceRange?: number; website?: string; description?: string; postalCode?: string; prefecture?: string; city?: string;
   street?: string; building?: string; station?: string; pinConfirmed?: boolean;
 }
@@ -47,9 +47,9 @@ export async function registerRestaurant(deps: Deps, uid: string, i: RegisterRes
   if (!user.get('phone')) throw new AppError('PHONE_REQUIRED');
   const days = Array.isArray(i.days) ? [...new Set(i.days.map(Number))].sort((a, b) => a - b) : [];
   const minPurchase = i.minPurchase ?? 1000;
-  const radiusM = i.radiusM ?? 50;
+  const radiusM = 50; // the same for every restaurant
   if (days.length !== 2 || days.some((d) => !Number.isInteger(d) || d < 0 || d > 6)
-    || !MIN_PURCHASES.includes(minPurchase) || !(radiusM >= 30 && radiusM <= 100)
+    || !MIN_PURCHASES.includes(minPurchase)
     || !(i.lat >= 20 && i.lat <= 46 && i.lng >= 122 && i.lng <= 154)) throw new AppError('INVALID_ARGUMENT');
   const hoursClean = cleanHours(i.hours);
   if (days.some((d) => !isOpenDay(hoursClean, d))) throw new AppError('DAY_CLOSED');

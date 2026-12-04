@@ -107,7 +107,7 @@ void main() {
       expect(d['percent'], isNull);
       expect(d['days'], [1, 4]);
       expect(d['minPurchase'], 500);
-      expect(d['radiusM'], 50);
+      expect(d.containsKey('radiusM'), false);
       expect((d['hours'] as Map).length, 7);
       expect(owner.updates.single['photos'], ['https://x/photo1.jpg']);
       expect(owner.updates.single['licensePath'], 'restaurant-private/newrid/license.jpg');
@@ -287,7 +287,7 @@ void main() {
       final u = owner.updates.single;
       expect(u['address'], 'Osaka 2-2');
       expect(u['nameJa'], '店');
-      expect(u['radiusM'], 80);
+      expect(u.containsKey('radiusM'), false);
       expect(u['category'], 'Ramen');
       expect(u['photos'], ['https://x/photo1.jpg']);
       for (final forbidden in ['percent', 'minPurchase', 'discountDays', 'status', 'plan', 'ownerUid', 'ratingAvg']) {
