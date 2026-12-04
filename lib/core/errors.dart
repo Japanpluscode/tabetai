@@ -80,6 +80,8 @@ String errorText(BuildContext context, Object e) {
       return l.errAccountExistsOther;
     case 'EMAIL_IN_USE':
       return l.errEmailInUse;
+    case 'INVALID_EMAIL':
+      return l.errEmail;
     case 'WEAK_PASSWORD':
       return l.errWeakPassword;
     case 'DEVICE_NOT_TRUSTED':

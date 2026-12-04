@@ -23,7 +23,7 @@ void main() {
       expect(r('/home', signedIn: false, done: false), '/welcome');
       expect(r('/register', signedIn: false, done: false), '/welcome');
       expect(r('/welcome', signedIn: false, done: false), isNull);
-      expect(r('/onboarding', signedIn: false, done: false), isNull);
+      expect(r('/onboarding', signedIn: false, done: false), '/welcome');
     });
     test('terms and privacy can be read while signed out', () {
       for (final loc in ['/terms', '/privacy']) {
@@ -42,11 +42,21 @@ void main() {
       expect(r('/signin', signedIn: false, done: false), isNull);
     });
     test('signed in with a profile: auth screens bounce to home, the app is open', () {
-      for (final loc in ['/onboarding', '/signin', '/register']) {
+      for (final loc in ['/signin', '/register']) {
         expect(r(loc), '/home', reason: loc);
       }
+      expect(r('/onboarding'), isNull, reason: 'benefits and setup come right after sign-up');
+      expect(r('/setup'), isNull);
       expect(r('/home'), isNull);
       expect(r('/restaurant/abc'), isNull);
+    });
+    test('a new account moves on to the benefits even while the profile is still appearing', () {
+      String? s(String loc, {bool? exists = true, String? signup = '/onboarding'}) =>
+          routeRedirect(signedIn: true, onboardingDone: true, profileExists: exists, needsPhone: false, signup: signup, loc: loc);
+      expect(s('/onboarding', exists: false), isNull, reason: 'profile not visible yet: do not bounce back to sign-up');
+      expect(s('/register', exists: true), '/onboarding', reason: 'profile appeared while still on sign-up');
+      expect(s('/home', exists: false), '/register');
+      expect(s('/owner/register', exists: false, signup: '/owner/register'), isNull);
     });
     test('signed in but no profile yet: sign-up', () {
       expect(r('/home', exists: false), '/register');
@@ -105,20 +115,18 @@ void main() {
   group('onboarding', () {
     setUp(() => SharedPreferences.setMockInitialValues({}));
 
-    testWidgets('after the last slide: sign-up, and it is remembered as done', (t) async {
-      await pumpRouted(t, const OnboardingPage(), extraRoutes: ['/register', '/signin']);
+    testWidgets('customer benefits come after sign-up: Get started opens the setup', (t) async {
+      await pumpRouted(t, const OnboardingPage(), extraRoutes: ['/setup']);
       expect(find.text('EAT OUT FOR LESS'), findsOneWidget);
       for (var i = 0; i < 4; i++) {
         await t.tap(find.text('Next'));
         await t.pumpAndSettle();
       }
       expect(find.text('WATCH IT ADD UP'), findsOneWidget);
-      expect(find.text('Free to sign up · Takes about a minute'), findsOneWidget);
-      await t.tap(find.text('Create free account'));
+      expect(find.byKey(const Key('haveAccount')), findsNothing, reason: 'already signed up');
+      await t.tap(find.text('Get started'));
       await t.pumpAndSettle();
-      expect(find.text('AT /register'), findsOneWidget);
-      expect(onboardingDone, true);
-      expect((await SharedPreferences.getInstance()).getBool('tabetai_onboarding_done'), true);
+      expect(find.text('AT /setup'), findsOneWidget);
     });
 
     testWidgets('restaurant intro: copy, Apply goes to the owner sign-up', (t) async {
@@ -138,22 +146,12 @@ void main() {
     });
 
     testWidgets('Skip jumps to the last slide (and is hidden there)', (t) async {
-      await pumpRouted(t, const OnboardingPage(), extraRoutes: ['/register']);
+      await pumpRouted(t, const OnboardingPage(), extraRoutes: ['/setup']);
       await t.tap(find.byKey(const Key('skip')));
       await t.pumpAndSettle();
       expect(find.text('WATCH IT ADD UP'), findsOneWidget);
-      expect(find.text('Create free account'), findsOneWidget);
+      expect(find.text('Get started'), findsOneWidget);
       expect(find.byKey(const Key('skip')), findsNothing);
-    });
-
-    testWidgets('Log in goes to sign-in (last slide only)', (t) async {
-      await pumpRouted(t, const OnboardingPage(), extraRoutes: ['/signin']);
-      expect(find.byKey(const Key('haveAccount')), findsNothing);
-      await t.tap(find.byKey(const Key('skip')));
-      await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('haveAccount')));
-      await t.pumpAndSettle();
-      expect(find.text('AT /signin'), findsOneWidget);
     });
   });
 
@@ -162,10 +160,11 @@ void main() {
     setUp(() => auth = FakeAuth());
     List<Override> ov() => [authServiceProvider.overrideWithValue(auth)];
 
-    Future<void> fill(WidgetTester t, {String name = 'Hana', String email = 'h@x.com', String pass = 'secret12', bool terms = true}) async {
+    Future<void> fill(WidgetTester t, {String name = 'Hana', String email = 'h@x.com', String pass = 'secret12', String? pass2, bool terms = true}) async {
       await t.enterText(find.byKey(const Key('regName')), name);
       await t.enterText(find.byKey(const Key('regEmail')), email);
       await t.enterText(find.byKey(const Key('regPassword')), pass);
+      await t.enterText(find.byKey(const Key('regPassword2')), pass2 ?? pass);
       if (terms) {
         await t.ensureVisible(find.byKey(const Key('regTerms')));
         await t.tap(find.byKey(const Key('regTerms')));
@@ -174,7 +173,7 @@ void main() {
     }
 
     testWidgets('has no phone field; needs name, a valid email, an 8+ character password and the terms', (t) async {
-      await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/home', '/setup', '/signin']);
+      await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/home', '/setup', '/signin', '/onboarding']);
       expect(find.text('Mobile phone number'), findsNothing);
       expect(find.textContaining('+81'), findsNothing);
       expect(find.text('STEP 1 OF 5 · ACCOUNT'), findsOneWidget);
@@ -188,6 +187,7 @@ void main() {
       expect(find.text('Enter your name'), findsOneWidget);
       expect(find.text('Enter a valid email address'), findsOneWidget);
       expect(find.text('Use at least 8 characters'), findsOneWidget);
+      expect(find.text('Confirm your password'), findsOneWidget);
       expect(find.byKey(const Key('termsError')), findsOneWidget);
       await fill(t, terms: false);
       await tryCreate();
@@ -196,9 +196,11 @@ void main() {
       await t.ensureVisible(find.byKey(const Key('regTerms')));
       await t.tap(find.byKey(const Key('regTerms')));
       await t.enterText(find.byKey(const Key('regPassword')), '1234567');
+      await t.enterText(find.byKey(const Key('regPassword2')), '1234567');
       await tryCreate();
       expect(find.text('Use at least 8 characters'), findsOneWidget, reason: 'password too short');
       await t.enterText(find.byKey(const Key('regPassword')), 'secret12');
+      await t.enterText(find.byKey(const Key('regPassword2')), 'secret12');
       await t.enterText(find.byKey(const Key('regEmail')), 'not-an-email');
       await tryCreate();
       expect(find.text('Enter a valid email address'), findsOneWidget, reason: 'bad email');
@@ -210,12 +212,32 @@ void main() {
     });
 
     testWidgets('creates the account with name, email, password and the app language', (t) async {
-      await pumpRouted(t, const RegisterPage(), overrides: [...ov(), localeProvider.overrideWith((_) => LocaleNotifier())], extraRoutes: ['/home', '/setup', '/signin']);
+      await pumpRouted(t, const RegisterPage(), overrides: [...ov(), localeProvider.overrideWith((_) => LocaleNotifier())], extraRoutes: ['/home', '/setup', '/signin', '/onboarding']);
       await fill(t, name: ' Hana ', email: ' h@x.com ');
       await t.tap(find.byKey(const Key('regCreate')));
       await t.pumpAndSettle();
       expect(auth.signUps.single.sublist(0, 3), ['Hana', 'h@x.com', 'secret12']);
-      expect(find.text('AT /setup'), findsOneWidget);
+      expect(find.text('AT /onboarding'), findsOneWidget);
+    });
+
+    testWidgets('the two passwords must match', (t) async {
+      await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/onboarding']);
+      await fill(t, pass2: 'secret13');
+      expect(find.text('The passwords do not match'), findsOneWidget, reason: 'shown while typing');
+      await t.ensureVisible(find.byKey(const Key('regCreate')));
+      await t.tap(find.byKey(const Key('regCreate')));
+      await t.pumpAndSettle();
+      expect(auth.signUps, isEmpty);
+      expect(find.text('AT /onboarding'), findsNothing);
+      await t.enterText(find.byKey(const Key('regPassword2')), 'secret12');
+      await t.pump();
+      expect(find.text('The passwords do not match'), findsNothing);
+    });
+
+    testWidgets('no tips and offers checkbox', (t) async {
+      await pumpRouted(t, const RegisterPage(), overrides: ov());
+      expect(find.byKey(const Key('regTips')), findsNothing);
+      expect(find.textContaining('discount tips'), findsNothing);
     });
 
     testWidgets('a failure is shown and nothing moves on', (t) async {

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/router.dart' show signupRoute;
 import '../../core/errors.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
@@ -303,8 +304,11 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   final _name = TextEditingController();
   final _email = TextEditingController();
   final _pass = TextEditingController();
+  final _pass2 = TextEditingController();
   final _taps = <TapGestureRecognizer>[];
-  bool _terms = false, _tips = false, _busy = false, _tried = false;
+  final _scroll = ScrollController();
+  final _nameKey = GlobalKey(), _emailKey = GlobalKey(), _passKey = GlobalKey(), _pass2Key = GlobalKey(), _termsKey = GlobalKey();
+  bool _terms = false, _busy = false, _tried = false;
   String? _error;
   // Already signed in (Google, Apple or SMS) and only finishing the profile: no password needed.
   late final bool _signedIn = ref.read(authServiceProvider).isSignedIn;
@@ -326,26 +330,54 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     _name.dispose();
     _email.dispose();
     _pass.dispose();
+    _pass2.dispose();
+    _scroll.dispose();
     super.dispose();
+  }
+
+  bool get _passMatch => _pass.text == _pass2.text;
+
+  /// Brings the first field with a problem into view, so the error is never hidden below the fold.
+  void _showFirstProblem(bool emailGood) {
+    final order = <(bool, GlobalKey)>[
+      (_name.text.trim().isEmpty, _nameKey),
+      (_signedIn ? _email.text.trim().isNotEmpty && !emailGood : !emailGood, _emailKey),
+      if (!_signedIn) (_pass.text.length < 8, _passKey),
+      if (!_signedIn) (_pass2.text.isEmpty || !_passMatch, _pass2Key),
+      (!_terms, _termsKey),
+    ];
+    for (final p in order) {
+      if (p.$1 && p.$2.currentContext != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          final c = p.$2.currentContext;
+          if (c != null) Scrollable.ensureVisible(c, duration: const Duration(milliseconds: 250), alignment: .1);
+        });
+        return;
+      }
+    }
   }
 
   Future<void> _create() async {
     final emailGood = _emailOk.hasMatch(_email.text.trim());
-    final good = _name.text.trim().isNotEmpty && _terms && (_signedIn ? (_email.text.trim().isEmpty || emailGood) : (emailGood && _pass.text.length >= 8));
+    final good = _name.text.trim().isNotEmpty && _terms && (_signedIn ? (_email.text.trim().isEmpty || emailGood) : (emailGood && _pass.text.length >= 8 && _pass2.text.isNotEmpty && _passMatch));
     setState(() => _tried = true);
-    if (!good) return;
+    if (!good) {
+      _showFirstProblem(emailGood);
+      return;
+    }
     setState(() {
       _busy = true;
       _error = null;
     });
+    final target = widget.owner ? '/owner/register' : '/onboarding';
+    signupRoute = target; // keeps the router from sending the new account back or to Home while the profile appears
     try {
       await ref.read(authServiceProvider).signUp(_name.text.trim(), _email.text.trim(), _pass.text, ref.read(localeProvider).languageCode);
-      try {
-        (await SharedPreferences.getInstance()).setBool('tips_optin', _tips);
-      } catch (_) {}
       await NotificationService.registerToken().catchError((_) {});
-      if (mounted) context.go(widget.owner ? '/owner/register' : '/setup');
+      if (mounted) context.go(target);
+      signupRoute = null;
     } catch (e) {
+      signupRoute = null;
       // The profile already exists (an earlier attempt worked): there is nothing left to create.
       if (e is AppError && e.code == 'ALREADY_REGISTERED' && ref.read(authServiceProvider).isSignedIn) {
         if (mounted) context.go('/home');
@@ -400,7 +432,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       body: SafeArea(
         child: Column(children: [
           Expanded(
-            child: ListView(padding: const EdgeInsets.fromLTRB(20, 16, 20, 20), children: [
+            child: SingleChildScrollView(controller: _scroll, padding: const EdgeInsets.fromLTRB(20, 16, 20, 20), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               StepBar(step: 1, total: 5, onBack: () => context.canPop() ? context.pop() : context.go('/welcome')),
               const SizedBox(height: 22),
               StepLabel('${l.stepOf(1, 5)} · ${l.stepAccount}'),
@@ -410,28 +442,35 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
               Text(l.suSub, style: const TextStyle(color: T.muted, fontSize: 14, height: 1.4)),
               const SizedBox(height: 20),
               if (!_signedIn) ...[const SocialButtons(), OrDivider(l.loginOrEmail)],
-              AuthField(fieldKey: const Key('regName'), label: l.suName, hint: Localizations.localeOf(context).languageCode == 'ja' ? '田中 春人' : 'Haruto Tanaka', controller: _name, onChanged: (_) => setState(() {}), error: _tried && _name.text.trim().isEmpty ? l.errName : null),
+              KeyedSubtree(key: _nameKey, child: AuthField(fieldKey: const Key('regName'), label: l.suName, hint: Localizations.localeOf(context).languageCode == 'ja' ? '田中 春人' : 'Haruto Tanaka', controller: _name, onChanged: (_) => setState(() {}), error: _tried && _name.text.trim().isEmpty ? l.errName : null)),
               const SizedBox(height: 14),
-              AuthField(fieldKey: const Key('regEmail'), label: l.suEmail, hint: 'you@email.com', controller: _email, keyboardType: TextInputType.emailAddress, onChanged: (_) => setState(() {}), error: _tried && emailBad ? l.errEmail : null),
+              KeyedSubtree(key: _emailKey, child: AuthField(fieldKey: const Key('regEmail'), label: l.suEmail, hint: 'you@email.com', controller: _email, keyboardType: TextInputType.emailAddress, onChanged: (_) => setState(() {}), error: _tried && emailBad ? l.errEmail : null)),
               if (!_signedIn) ...[
                 const SizedBox(height: 14),
-                AuthField(fieldKey: const Key('regPassword'), label: l.suPass, hint: l.suPassHint, controller: _pass, password: true, onChanged: (_) => setState(() {}), error: _tried && _pass.text.length < 8 ? l.errPass : null),
+                KeyedSubtree(key: _passKey, child: AuthField(fieldKey: const Key('regPassword'), label: l.suPass, hint: l.suPassHint, controller: _pass, password: true, onChanged: (_) => setState(() {}), error: _tried && _pass.text.length < 8 ? l.errPass : null)),
+                const SizedBox(height: 14),
+                KeyedSubtree(
+                  key: _pass2Key,
+                  child: AuthField(
+                    fieldKey: const Key('regPassword2'),
+                    label: l.suPass2,
+                    hint: l.suPass2Hint,
+                    controller: _pass2,
+                    password: true,
+                    onChanged: (_) => setState(() {}),
+                    error: _tried && _pass2.text.isEmpty ? l.errPass2Empty : (_pass2.text.isNotEmpty && !_passMatch && (_tried || _pass2.text.length >= _pass.text.length) ? l.errPassMatch : null),
+                  ),
+                ),
               ],
               const SizedBox(height: 18),
-              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(key: _termsKey, crossAxisAlignment: CrossAxisAlignment.start, children: [
                 _check(const Key('regTerms'), _terms, () => setState(() => _terms = !_terms)),
                 const SizedBox(width: 12),
                 Expanded(child: Text.rich(TextSpan(children: _agree(l.suAgree)), style: const TextStyle(fontSize: 14, height: 1.4, color: T.ink))),
               ]),
               if (_tried && !_terms) Padding(padding: const EdgeInsets.only(top: 6, left: 34), child: Text(l.errTerms, key: const Key('termsError'), style: const TextStyle(color: T.error, fontSize: 12, fontWeight: FontWeight.w600))),
-              const SizedBox(height: 12),
-              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                _check(const Key('regTips'), _tips, () => setState(() => _tips = !_tips)),
-                const SizedBox(width: 12),
-                Expanded(child: Text(l.suTips, style: const TextStyle(fontSize: 14, height: 1.4, color: T.ink))),
-              ]),
               if (_error != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(_error!, key: const Key('regError'), style: const TextStyle(color: T.error, fontSize: 13, fontWeight: FontWeight.w600))),
-            ]),
+            ])),
           ),
           AuthBottom(
             buttonKey: const Key('regCreate'),

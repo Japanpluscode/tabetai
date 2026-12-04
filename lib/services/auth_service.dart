@@ -207,7 +207,7 @@ class AuthService {
       try {
         await _auth.createUserWithEmailAndPassword(email: email.trim(), password: password);
       } on FirebaseAuthException catch (e) {
-        throw _authError(e);
+        throw e.code == 'invalid-email' ? AppError('INVALID_EMAIL') : _authError(e);
       }
     }
     try {

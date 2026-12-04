@@ -1099,7 +1099,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'このメールアドレスはすでに登録されています。「すでにアカウントをお持ちの方」からログインしてください。';
 
   @override
-  String get errWeakPassword => '6文字以上のパスワードを入力してください。';
+  String get errWeakPassword => 'より安全なパスワードを選んでください（8文字以上）。';
 
   @override
   String get emailRequired => '有効なメールアドレスを入力してください';
@@ -4351,4 +4351,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get errDayClosed => '割引日は営業日にしてください。';
+
+  @override
+  String get suPass2 => 'パスワード（確認）';
+
+  @override
+  String get suPass2Hint => 'もう一度パスワードを入力';
+
+  @override
+  String get errPass2Empty => 'パスワードをもう一度入力してください';
+
+  @override
+  String get errPassMatch => 'パスワードが一致しません';
+
+  @override
+  String get bStart => 'はじめる';
 }

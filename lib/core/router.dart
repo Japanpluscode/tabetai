@@ -65,7 +65,10 @@ Future<void> setOnboardingDone() async {
   onboardingDone = true;
 }
 
-const _authRoutes = {'/welcome', '/onboarding', '/owner-intro', '/signin', '/register'};
+/// Set while a new account is being created: where to go once it exists (the profile appears a moment later).
+String? signupRoute;
+
+const _authRoutes = {'/welcome', '/owner-intro', '/signin', '/register'};
 
 /// Where the app should be. Pure so it can be tested:
 /// - signed out: intro once, then sign-up (the "I already have an account" link opens /signin);
@@ -78,16 +81,18 @@ String? routeRedirect({
   required bool? profileExists,
   required bool needsPhone,
   bool needsDevice = false,
+  String? signup,
   required String loc,
 }) {
   if (!signedIn) {
     if (loc == '/signin' || loc == '/welcome' || loc == '/terms' || loc == '/privacy') return null;
     if (loc == '/owner-intro') return null;
-    if (!onboardingDone) return (loc == '/welcome' || loc == '/onboarding') ? null : '/welcome';
+    if (!onboardingDone) return loc == '/welcome' ? null : '/welcome';
     return loc == '/register' ? null : '/register';
   }
   if (profileExists == null) return null; // still loading
-  if (!profileExists) return loc == '/register' ? null : '/register';
+  if (!profileExists) return (loc == '/register' || (signup != null && loc == signup)) ? null : '/register';
+  if (signup != null && loc == '/register') return signup;
   if (needsPhone) return loc == '/verify-phone' ? null : '/verify-phone';
   if (needsDevice) return loc == '/verify-device' ? null : '/verify-device';
   if (_authRoutes.contains(loc)) return '/home';
@@ -110,6 +115,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       profileExists: ref.read(profileExistsProvider).valueOrNull,
       needsPhone: ref.read(needsPhoneProvider),
       needsDevice: ref.read(needsDeviceProvider),
+      signup: signupRoute,
       loc: state.matchedLocation,
     ),
     routes: [

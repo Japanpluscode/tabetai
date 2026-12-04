@@ -2207,7 +2207,7 @@ abstract class AppLocalizations {
   /// No description provided for @errWeakPassword.
   ///
   /// In en, this message translates to:
-  /// **'Choose a password with at least 6 characters.'**
+  /// **'Choose a stronger password (at least 8 characters).'**
   String get errWeakPassword;
 
   /// No description provided for @emailRequired.
@@ -8299,6 +8299,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A discount day must be a day the restaurant is open.'**
   String get errDayClosed;
+
+  /// No description provided for @suPass2.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get suPass2;
+
+  /// No description provided for @suPass2Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the password again'**
+  String get suPass2Hint;
+
+  /// No description provided for @errPass2Empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your password'**
+  String get errPass2Empty;
+
+  /// No description provided for @errPassMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords do not match'**
+  String get errPassMatch;
+
+  /// No description provided for @bStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get bStart;
 }
 
 class _AppLocalizationsDelegate

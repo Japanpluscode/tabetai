@@ -465,7 +465,7 @@
   "signUpOr": "Or create your account with your details",
   "passwordHint": "At least 6 characters. You will use it to sign in with your email.",
   "errEmailInUse": "This email already has an account. Use \"I already have an account\".",
-  "errWeakPassword": "Choose a password with at least 6 characters.",
+  "errWeakPassword": "Choose a stronger password (at least 8 characters).",
   "emailRequired": "Enter a valid email",
   "verifyDeviceTitle": "Confirm this phone",
   "verifyDeviceBody": "For your security, we will send a code to your phone number {phone}. This is needed once on every new phone.",
@@ -2115,5 +2115,10 @@
   "errNoBillTooHigh": "Without a bill photo the amount can be at most ¥10,000. Take a photo of the bill.",
   "hoursLockedNote": "Your discount days stay open. To close one, change your discount first.",
   "discOpenOnly": "Only days you are open can have a discount.",
-  "errDayClosed": "A discount day must be a day the restaurant is open."
+  "errDayClosed": "A discount day must be a day the restaurant is open.",
+  "suPass2": "Confirm password",
+  "suPass2Hint": "Type the password again",
+  "errPass2Empty": "Confirm your password",
+  "errPassMatch": "The passwords do not match",
+  "bStart": "Get started"
 }

@@ -1132,7 +1132,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'This email already has an account. Use \"I already have an account\".';
 
   @override
-  String get errWeakPassword => 'Choose a password with at least 6 characters.';
+  String get errWeakPassword =>
+      'Choose a stronger password (at least 8 characters).';
 
   @override
   String get emailRequired => 'Enter a valid email';
@@ -4556,4 +4557,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errDayClosed =>
       'A discount day must be a day the restaurant is open.';
+
+  @override
+  String get suPass2 => 'Confirm password';
+
+  @override
+  String get suPass2Hint => 'Type the password again';
+
+  @override
+  String get errPass2Empty => 'Confirm your password';
+
+  @override
+  String get errPassMatch => 'The passwords do not match';
+
+  @override
+  String get bStart => 'Get started';
 }

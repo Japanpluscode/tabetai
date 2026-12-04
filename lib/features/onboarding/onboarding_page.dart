@@ -4,7 +4,7 @@ import '../../core/router.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 
-/// Customer benefits carousel shown before sign-up.
+/// Customer benefits carousel, shown right after the account is created.
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({super.key});
   @override
@@ -15,18 +15,8 @@ class OnboardingPage extends StatelessWidget {
       kick: [l.bk1, l.bk2, l.bk3, l.bk4, l.bk5],
       head: [l.bh1, l.bh2, l.bh3, l.bh4, l.bh5],
       body: [l.bp1, l.bp2, l.bp3, l.bp4, l.bp5],
-      primary: l.bCreate,
-      haveText: l.bHaveAcct,
-      loginText: l.bLogIn,
-      fine: l.bFine,
-      onPrimary: () async {
-        await setOnboardingDone();
-        if (context.mounted) context.go('/register');
-      },
-      onLogin: () async {
-        await setOnboardingDone();
-        if (context.mounted) context.go('/signin');
-      },
+      primary: l.bStart,
+      onPrimary: () => context.go('/setup'),
     );
   }
 }
@@ -131,8 +121,10 @@ class OwnerOnboardingPage extends StatelessWidget {
 class BenefitsCarousel extends StatefulWidget {
   final String illustration; // asset prefix: assets/illustrations/<prefix>_1.jpg
   final List<String> kick, head, body;
-  final String primary, haveText, loginText, fine;
-  final VoidCallback onPrimary, onLogin;
+  final String primary;
+  final String? haveText, loginText, fine; // owner copy keeps the login link; the customer one comes after sign-up
+  final VoidCallback onPrimary;
+  final VoidCallback? onLogin;
   const BenefitsCarousel({
     super.key,
     required this.illustration,
@@ -140,11 +132,11 @@ class BenefitsCarousel extends StatefulWidget {
     required this.head,
     required this.body,
     required this.primary,
-    required this.haveText,
-    required this.loginText,
-    required this.fine,
+    this.haveText,
+    this.loginText,
+    this.fine,
     required this.onPrimary,
-    required this.onLogin,
+    this.onLogin,
   });
   @override
   State<BenefitsCarousel> createState() => _BenefitsCarouselState();
@@ -255,7 +247,7 @@ class _BenefitsCarouselState extends State<BenefitsCarousel> {
               ),
             ),
           ),
-          if (last) ...[
+          if (last && widget.onLogin != null) ...[
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: InkWell(
@@ -265,15 +257,15 @@ class _BenefitsCarouselState extends State<BenefitsCarousel> {
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   child: Text.rich(
                     TextSpan(children: [
-                      TextSpan(text: '${widget.haveText} ', style: const TextStyle(color: T.muted)),
-                      TextSpan(text: widget.loginText, style: const TextStyle(color: T.pink)),
+                      TextSpan(text: '${widget.haveText ?? ''} ', style: const TextStyle(color: T.muted)),
+                      TextSpan(text: widget.loginText ?? '', style: const TextStyle(color: T.pink)),
                     ]),
                     style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
                   ),
                 ),
               ),
             ),
-            Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(widget.fine, style: const TextStyle(fontSize: 12.5, color: T.muted))),
+            Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(widget.fine ?? '', style: const TextStyle(fontSize: 12.5, color: T.muted))),
           ] else
             const SizedBox(height: 20),
         ]),
