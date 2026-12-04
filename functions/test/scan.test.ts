@@ -207,11 +207,11 @@ describe('startVisit', () => {
     env.clock.set('2026-12-03T03:00:00Z'); // Thursday noon JST
     assert.ok((await start(env)).visitId);
   });
-  test('F2 at most 3 visits per day across restaurants', async () => {
-    for (let n = 0; n < 3; n++) {
+  test('F2 no limit on visits per day across restaurants', async () => {
+    for (let n = 0; n < 5; n++) {
       await db.collection('visits').add({ uid: 'u1', rid: `x${n}`, status: 'approved', createdAt: ts(new Date(env.clock.t.getTime() - 3_600_000 * (n + 1))), lat: TOWER.lat, lng: TOWER.lng });
     }
-    assert.equal((await code(start(env))).code, 'DAILY_LIMIT');
+    assert.ok((await start(env)).visitId);
   });
   test('F15 rate limit: 10 starts per hour', async () => {
     for (let n = 0; n < 10; n++) {

@@ -11,18 +11,18 @@ beforeEach(() => resetConfigCache());
 
 describe('live config (config/app)', () => {
   test('model and limits change without a deploy; removing a key reverts it', () => {
-    applyConfig({ geminiModel: 'gemini-9-flash-lite', limits: { visitsPerDay: 5, minBill: 500 } });
+    applyConfig({ geminiModel: 'gemini-9-flash-lite', limits: { startsPerHour: 5, minBill: 500 } });
     assert.equal(runtime.geminiModel, 'gemini-9-flash-lite');
-    assert.equal(LIMITS.visitsPerDay, 5);
+    assert.equal(LIMITS.startsPerHour, 5);
     assert.equal(LIMITS.minBill, 500);
-    applyConfig({ limits: { visitsPerDay: 5 } });
+    applyConfig({ limits: { startsPerHour: 5 } });
     assert.equal(runtime.geminiModel, DEFAULT_MODEL);
     assert.equal(LIMITS.minBill, DEFAULT_LIMITS.minBill, 'reverted');
     applyConfig(undefined);
-    assert.equal(LIMITS.visitsPerDay, 3);
+    assert.equal(LIMITS.startsPerHour, 10);
   });
   test('bad values are ignored, so a typo cannot break scanning', () => {
-    applyConfig({ geminiModel: 'bad model/../x', limits: { visitsPerDay: 0, startsPerHour: 'ten', geofenceDefaultM: 9999, ocrMismatch: NaN, travelKm: null } });
+    applyConfig({ geminiModel: 'bad model/../x', limits: { startsPerHour: 'ten', geofenceDefaultM: 9999, ocrMismatch: NaN, travelKm: null } });
     assert.equal(runtime.geminiModel, DEFAULT_MODEL);
     assert.deepEqual({ ...LIMITS }, { ...DEFAULT_LIMITS });
   });
@@ -61,12 +61,6 @@ describe('a changed limit takes effect in the rules', () => {
     env = makeEnv();
     await seedUser('u1');
     await seedRestaurant('r1', { discountDays: [0, 1, 2, 3, 4, 5, 6] });
-  });
-  test('visitsPerDay = 1 stops a second visit the same day', async () => {
-    applyConfig({ limits: { visitsPerDay: 1 } });
-    await db.collection('visits').add({ uid: 'u1', rid: 'x', status: 'approved', createdAt: ts(env.clock.t), lat: 0, lng: 0 });
-    const r = await scan.checkScanEligibility(env.deps, 'u1', { rid: 'r1', lat: 35.6586, lng: 139.7454, accuracy: 5, deviceId: 'dev1' } as any) as any;
-    assert.equal(r.code, 'DAILY_LIMIT');
   });
   test('minBill and maxBill follow the config', async () => {
     applyConfig({ limits: { minBill: 800, maxBill: 20000 } });

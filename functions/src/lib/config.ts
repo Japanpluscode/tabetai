@@ -6,7 +6,7 @@ import { DEFAULT_LIMITS, LIMITS, Limits } from '../handlers/deps';
  * Never put secrets there: signed-in users can read that document.
  *
  *   geminiModel: "gemini-2.5-flash"          which Gemini model reads the bills
- *   limits: { visitsPerDay: 3, ... }         only the keys listed in RANGES below
+ *   limits: { startsPerHour: 10, ... }       only the keys listed in RANGES below
  *   freeViewLimit: 5                         (read directly by the paywall counter)
  */
 export const runtime = { geminiModel: 'gemini-2.5-flash' };
@@ -17,7 +17,6 @@ export const RANGES: Partial<Record<keyof Limits, [number, number]>> = {
   maxAccuracyM: [10, 200],
   visitMinutes: [5, 60],
   startsPerHour: [1, 100],
-  visitsPerDay: [1, 20],
   strikesToSuspend: [1, 10],
   suspendDays: [1, 30],
   travelKm: [1, 50],

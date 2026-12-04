@@ -26,7 +26,6 @@ export const DEFAULT_LIMITS = {
   maxFixAgeMs: 60_000,
   visitMinutes: 15,
   startsPerHour: 10,
-  visitsPerDay: 3,
   stampsForCoupon: 4,
   couponPercent: 25,
   couponDays: 30,

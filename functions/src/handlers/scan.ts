@@ -99,7 +99,6 @@ export async function evaluate(deps: Deps, uid: string, i: GeoInput): Promise<Fa
   // F1 / F2: already used here today, or 3 visits today
   const today = await todaysVisits(deps, uid, now);
   if (today.some((v) => v.rid === i.rid && USED.has(v.status))) return { ok: false, code: 'ALREADY_USED_TODAY', days };
-  if (today.filter((v) => USED.has(v.status)).length >= LIMITS.visitsPerDay) return { ok: false, code: 'DAILY_LIMIT' };
 
   return { ok: true, kind, percent, minPurchase: num(r.minPurchase) || 1000, qrVersion: typeof r.qrVersion === 'number' ? r.qrVersion : 1, couponId: i.couponId, discountDays: days, restaurantName: name, radiusM };
 }
@@ -160,7 +159,6 @@ export async function startVisit(deps: Deps, uid: string, i: StartInput) {
     // F1 / F2 again, inside the transaction
     const today = docs.filter((v) => (v.createdAt as Timestamp) >= dayStart);
     if (today.some((v) => v.rid === i.rid && USED.has(v.status))) throw new AppError('ALREADY_USED_TODAY');
-    if (today.filter((v) => USED.has(v.status)).length >= LIMITS.visitsPerDay) throw new AppError('DAILY_LIMIT');
 
     // F6: impossible travel -> the visit is held for review later
     const flags: string[] = [];
