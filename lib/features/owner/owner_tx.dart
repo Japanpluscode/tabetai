@@ -64,7 +64,6 @@ class _OwnerTxTabState extends ConsumerState<OwnerTxTab> {
             final check = all.where((v) => v.flagged && v.counts).toList();
             final list = switch (_f) {
               1 => check,
-              2 => all.where((v) => v.edited).toList(),
               _ => all,
             };
             Widget seg(String label, int i, String k) => Expanded(
@@ -94,7 +93,7 @@ class _OwnerTxTabState extends ConsumerState<OwnerTxTab> {
               Container(
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
-                child: Row(children: [seg(l.txAll, 0, 'txAll'), seg(l.txToCheck('${check.length}'), 1, 'txCheck'), seg(l.txFixed, 2, 'txFixed')]),
+                child: Row(children: [seg(l.txAll, 0, 'txAll'), seg(l.txToCheck('${check.length}'), 1, 'txCheck')]),
               ),
               if (list.isEmpty) Padding(padding: const EdgeInsets.only(top: 40), child: EmptyState(icon: Icons.receipt_long, text: l.noItems)),
               for (final e in groups.entries) ...[
@@ -151,107 +150,9 @@ class _TxRow extends StatelessWidget {
   }
 }
 
-/// "Edit amount" bottom sheet.
-Future<void> showEditAmountSheet(BuildContext context, OwnerVisit v) => showOwnerSheet<void>(context, (_) => _EditAmount(visit: v));
 
 /// "Cancel this transaction?" bottom sheet.
 Future<void> showCancelSheet(BuildContext context, OwnerVisit v) => showOwnerSheet<void>(context, (_) => _CancelSheet(visit: v));
-
-class _EditAmount extends ConsumerStatefulWidget {
-  final OwnerVisit visit;
-  const _EditAmount({required this.visit});
-  @override
-  ConsumerState<_EditAmount> createState() => _EditAmountState();
-}
-
-class _EditAmountState extends ConsumerState<_EditAmount> {
-  late final _amount = TextEditingController(text: '${widget.visit.correctionAmount ?? widget.visit.billTotal}');
-  final _note = TextEditingController();
-  int _reason = 0; // 0, 1 preset, 2 other
-  bool _busy = false;
-  String? _error;
-
-  @override
-  void dispose() {
-    _amount.dispose();
-    _note.dispose();
-    super.dispose();
-  }
-
-  int? get _newAmount => int.tryParse(_amount.text.trim());
-  bool get _valid => (_newAmount ?? 0) > 0 && _newAmount != widget.visit.billTotal && (_reason != 2 || _note.text.trim().isNotEmpty);
-
-  Future<void> _go() async {
-    final l = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
-    final nav = Navigator.of(context);
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    final reason = [[l.eaR1, l.eaR2, l.eaOther][_reason], if (_note.text.trim().isNotEmpty) _note.text.trim()].join(': ');
-    try {
-      await ref.read(ownerServiceProvider).editVisitAmount(widget.visit.id, _newAmount!, reason);
-      nav.pop();
-      messenger.showSnackBar(SnackBar(content: Text(l.actionDone)));
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _busy = false;
-        _error = errorText(context, e);
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    final v = widget.visit;
-    final n = _newAmount ?? 0;
-    final disc = (n * v.percent / 100).floor();
-    Widget chip(int i, String label) => InkWell(
-          key: Key('reason_$i'),
-          borderRadius: BorderRadius.circular(14),
-          onTap: () => setState(() => _reason = i),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            decoration: BoxDecoration(color: _reason == i ? T.pink : T.bg, borderRadius: BorderRadius.circular(14)),
-            child: Text(label, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: _reason == i ? Colors.white : T.rMut)),
-          ),
-        );
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      SheetTitle(l.eaTitle, sub: l.eaSub(v.ref, who(v), yen(v.billTotal))),
-      AField(fieldKey: const Key('newAmount'), label: l.eaTotal, hint: '', controller: _amount, keyboardType: TextInputType.number, onChanged: (_) => setState(() {})),
-      Container(
-        margin: const EdgeInsets.only(bottom: 16),
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(color: T.pinkL, borderRadius: BorderRadius.circular(14)),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(l.eaDisc('${v.percent}', yen(disc)), key: const Key('eaDisc'), style: const TextStyle(color: T.pink, fontSize: 13.5)),
-          const SizedBox(height: 4),
-          Text(l.eaPays(yen(n - disc)), key: const Key('eaPays'), style: const TextStyle(color: T.pink, fontWeight: FontWeight.w900, fontSize: 17)),
-        ]),
-      ),
-      Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(l.eaReason, style: const TextStyle(fontSize: 12, color: T.rMut, fontWeight: FontWeight.w800))),
-      Wrap(spacing: 8, runSpacing: 8, children: [chip(0, l.eaR1), chip(1, l.eaR2), chip(2, l.eaOther)]),
-      const SizedBox(height: 16),
-      AField(fieldKey: const Key('reasonNote'), label: l.eaNote, hint: l.eaNoteHint, controller: _note, onChanged: (_) => setState(() {})),
-      Text(l.eaInfo, style: const TextStyle(fontSize: 12.5, color: T.rMut)),
-      if (_reason == 2 && _note.text.trim().isEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: Text(l.eaNoteNeeded, style: const TextStyle(color: T.error, fontSize: 12.5, fontWeight: FontWeight.w600))),
-      if (_error != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(_error!, key: const Key('sheetError'), style: const TextStyle(color: T.error, fontSize: 13, fontWeight: FontWeight.w600))),
-      const SizedBox(height: 12),
-      SheetButtons(
-        secondary: l.eaCancel,
-        secondaryKey: const Key('sheetCancel'),
-        onSecondary: _busy ? null : () => Navigator.pop(context),
-        primary: l.eaSave,
-        primaryKey: const Key('amountConfirm'),
-        busy: _busy,
-        onPrimary: _valid ? _go : null,
-      ),
-    ]);
-  }
-}
 
 class _CancelSheet extends ConsumerStatefulWidget {
   final OwnerVisit visit;

@@ -14,7 +14,7 @@ export const DEFAULT_MODEL = 'gemini-2.5-flash';
 
 /** Allowed values for each tunable limit. Anything outside is ignored, so a typo cannot break scanning. */
 export const RANGES: Partial<Record<keyof Limits, [number, number]>> = {
-  geofenceDefaultM: [50, 150],
+  geofenceDefaultM: [30, 100],
   maxAccuracyM: [10, 200],
   visitMinutes: [5, 60],
   startsPerHour: [1, 100],

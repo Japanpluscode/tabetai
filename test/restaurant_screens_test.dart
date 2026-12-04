@@ -107,7 +107,7 @@ void main() {
       expect(d['percent'], isNull);
       expect(d['days'], [1, 4]);
       expect(d['minPurchase'], 500);
-      expect(d['radiusM'], 100);
+      expect(d['radiusM'], 50);
       expect((d['hours'] as Map).length, 7);
       expect(owner.updates.single['photos'], ['https://x/photo1.jpg']);
       expect(owner.updates.single['licensePath'], 'restaurant-private/newrid/license.jpg');
@@ -298,63 +298,6 @@ void main() {
     });
   });
 
-  group('staff', () {
-    List<Override> ov(List<OwnerStaff> s) => [...base(), ownerStaffProvider(rid).overrideWith((_) => Stream.value(s))];
-
-    testWidgets('only you at first; invite sends email and role', (t) async {
-      await pumpApp(t, const StaffPage(rid: rid), overrides: ov([]));
-      await t.pumpAndSettle();
-      expect(find.text('You'), findsOneWidget);
-      expect(find.text('Owner'), findsWidgets);
-      await t.tap(find.byKey(const Key('inviteStaff')));
-      await t.pumpAndSettle();
-      await t.enterText(find.byKey(const Key('staffEmail')), 'ken@x.jp');
-      await t.tap(find.byKey(const Key('roleManager')));
-      await t.pump();
-      await t.tap(find.byKey(const Key('sendInvite')));
-      await t.pumpAndSettle();
-      expect(owner.calls, ['invite:ken@x.jp:manager']);
-      expect(find.text('Invite saved. It starts when they sign up.'), findsOneWidget);
-    });
-
-    testWidgets('added at once when the person already has the app', (t) async {
-      owner.inviteResult = 'added';
-      await pumpApp(t, const StaffPage(rid: rid), overrides: ov([]));
-      await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('inviteStaff')));
-      await t.pumpAndSettle();
-      await t.enterText(find.byKey(const Key('staffEmail')), 'ken@x.jp');
-      await t.tap(find.byKey(const Key('sendInvite')));
-      await t.pumpAndSettle();
-      expect(find.text('Staff added'), findsOneWidget);
-      expect(owner.calls.single, 'invite:ken@x.jp:staff');
-    });
-
-    testWidgets('limit error is shown', (t) async {
-      owner.failWith = AppError('STAFF_LIMIT');
-      await pumpApp(t, const StaffPage(rid: rid), overrides: ov([]));
-      await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('inviteStaff')));
-      await t.pumpAndSettle();
-      await t.enterText(find.byKey(const Key('staffEmail')), 'ken@x.jp');
-      await t.tap(find.byKey(const Key('sendInvite')));
-      await t.pumpAndSettle();
-      expect(find.text('You reached the limit of 5 staff.'), findsOneWidget);
-    });
-
-    testWidgets('lists staff with roles and removes one', (t) async {
-      await pumpApp(t, const StaffPage(rid: rid), overrides: ov(const [OwnerStaff('s1', 'manager', 'Ken', '2222'), OwnerStaff('s2', 'staff', '', '9999')]));
-      await t.pumpAndSettle();
-      expect(find.text('Ken'), findsOneWidget);
-      expect(find.text('Invited'), findsOneWidget);
-      await t.tap(find.byKey(const Key('staff_s1')));
-      await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('remove_s1')));
-      await t.pumpAndSettle();
-      expect(owner.calls, ['removeStaff:s1']);
-    });
-  });
-
   group('plan, pause, status, reviews', () {
     testWidgets('plan page shows the current plan and no purchase button when the store is off', (t) async {
       await pumpApp(t, const PlanPage(rid: rid), overrides: [...base(), restaurantProductsProvider.overrideWith((_) async => <ProductDetails>[]), restaurantProvider(rid).overrideWith((_) => Stream.value(testRestaurant(plan: 'free')))]);
@@ -440,17 +383,6 @@ void main() {
           ownerVisitsProvider(rid).overrideWith((_) => Stream.value(const <OwnerVisit>[])),
         ];
 
-    testWidgets('pause switch calls the server; shown for approved restaurants', (t) async {
-      t.view.physicalSize = const Size(800, 3600);
-      t.view.devicePixelRatio = 1;
-      addTearDown(t.view.reset);
-      await pumpApp(t, const OwnerDiscountTab(rid: rid), overrides: ovOverview(testRestaurant()));
-      await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('pauseSwitch')));
-      await t.pump();
-      expect(owner.calls, ['paused:true']);
-    });
-
     testWidgets('pending restaurants show the review banner and no pause switch', (t) async {
       final r = Restaurant(id: rid, nameJa: '店', nameEn: '', category: '', address: '', photo: '', status: 'pending', lat: 0, lng: 0, radiusM: 100, ratingAvg: 0, percent: 20, ratingCount: 0, minPurchase: 1000, discountDays: const [1, 2], hours: const {});
       await pumpApp(t, const OwnerOverview(rid: rid), overrides: ovOverview(r));
@@ -533,11 +465,8 @@ void main() {
     expect(x.photo, 'a.jpg');
   });
 
-  test('OwnerStaff and OwnerReview reply parse', () async {
+  test('OwnerReview reply parses', () async {
     final db = FakeFirebaseFirestore();
-    await db.doc('s/1').set({'role': 'manager', 'name': 'Ken', 'phoneLast4': '1234'});
-    final s = OwnerStaff.fromDoc(await db.doc('s/1').get());
-    expect((s.role, s.name, s.phoneLast4), ('manager', 'Ken', '1234'));
     await db.doc('r/1').set({'stars': 3, 'ownerReply': 'ok'});
     expect(OwnerReview.fromDoc(await db.doc('r/1').get()).reply, 'ok');
   });

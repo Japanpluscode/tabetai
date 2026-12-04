@@ -90,8 +90,6 @@ class _OwnerTxDetailPageState extends ConsumerState<OwnerTxDetailPage> {
         ),
       (v.createdAt, l.txHCreated(when(v.createdAt))),
     ];
-    final asked = v.correctionAmount != null;
-    if (asked) history.add((v.createdAt.add(const Duration(seconds: 1)), l.txHAsked(short(v.createdAt))));
     history.sort((a, c) => c.$1.compareTo(a.$1));
 
     return OwnerPage(
@@ -121,7 +119,7 @@ class _OwnerTxDetailPageState extends ConsumerState<OwnerTxDetailPage> {
             Text(l.txBillSub(yen(v.billTotal), '${v.percent}', yen(v.discountAmount)), style: const TextStyle(color: Colors.white, fontSize: 13)),
           ]),
         ),
-        if (review || asked)
+        if (review)
           Container(
             margin: const EdgeInsets.only(top: 12),
             padding: const EdgeInsets.all(14),
@@ -129,7 +127,7 @@ class _OwnerTxDetailPageState extends ConsumerState<OwnerTxDetailPage> {
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Padding(padding: EdgeInsets.only(top: 2), child: Icon(Icons.bolt_rounded, size: 15, color: T.warn)),
               const SizedBox(width: 8),
-              Expanded(child: Text(asked ? l.txCorrNote(yen(v.correctionAmount!)) : (v.hasBill ? l.txReview : l.txManualNote), key: const Key('txNote'), style: const TextStyle(color: T.warn, fontSize: 13.5, height: 1.35))),
+              Expanded(child: Text(v.hasBill ? l.txReview : l.txManualNote, key: const Key('txNote'), style: const TextStyle(color: T.warn, fontSize: 13.5, height: 1.35))),
             ]),
           ),
         card(Column(children: [
@@ -156,21 +154,10 @@ class _OwnerTxDetailPageState extends ConsumerState<OwnerTxDetailPage> {
         ])),
         if (v.canEdit) ...[
           const SizedBox(height: 16),
-          if (review || asked) ...[
+          if (review) ...[
             SizedBox(height: 52, child: ElevatedButton(key: const Key('confirmAmount'), style: ElevatedButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)), textStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15.5)), onPressed: _busy ? null : () => _confirm(v), child: Text(l.txCorrect))),
             const SizedBox(height: 8),
-            SizedBox(
-              height: 50,
-              child: OutlinedButton(
-                key: const Key('editAmount'),
-                style: OutlinedButton.styleFrom(backgroundColor: Colors.white, foregroundColor: T.ink, side: const BorderSide(color: kFieldBorder), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)), textStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
-                onPressed: () => showEditAmountSheet(context, v),
-                child: Text(l.editAmount),
-              ),
-            ),
-          ] else
-            SizedBox(height: 52, child: ElevatedButton(key: const Key('editAmount'), style: ElevatedButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)), textStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15.5)), onPressed: () => showEditAmountSheet(context, v), child: Text(l.editAmount))),
-          const SizedBox(height: 8),
+          ],
           SizedBox(
             height: 50,
             child: TextButton(

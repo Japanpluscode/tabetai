@@ -207,7 +207,6 @@ class FakeOwner extends Fake implements OwnerService {
   bool failNextUpload = false;
   int uploads = 0;
   final updates = <Map<String, dynamic>>[];
-  String inviteResult = 'invited';
 
   @override
   Future<String> registerRestaurant(Map<String, dynamic> data) async {
@@ -234,19 +233,6 @@ class FakeOwner extends Fake implements OwnerService {
     updates.add({'rid': rid, ...fields});
     calls.add('updateRestaurant');
   }
-
-  @override
-  Future<void> setPaused(String rid, bool paused) async => calls.add('paused:$paused');
-
-  @override
-  Future<String> inviteStaff(String rid, String email, String role) async {
-    if (failWith != null) throw failWith!;
-    calls.add('invite:$email:$role');
-    return inviteResult;
-  }
-
-  @override
-  Future<void> removeStaff(String rid, String staffUid) async => calls.add('removeStaff:$staffUid');
 
   @override
   Future<void> replyToReview(String visitId, String text) async {

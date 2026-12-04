@@ -14,7 +14,7 @@ beforeEach(async () => {
   await seedUser('own');
 });
 
-const input = (o: object = {}) => ({ nameJa: 'すし店', nameEn: 'Sushi', category: 'sushi', address: 'Tokyo 1-1', phone: '03-0000-0000', ...TOWER, percent: 20, days: [1, 4], minPurchase: 500, hours: { '1': [{ open: '11:00', close: '22:00' }] }, ...o });
+const input = (o: object = {}) => ({ nameJa: 'すし店', nameEn: 'Sushi', category: 'sushi', address: 'Tokyo 1-1', phone: '03-0000-0000', ...TOWER, percent: 20, days: [1, 4], minPurchase: 500, hours: { '1': [{ open: '11:00', close: '22:00' }], '4': [{ open: '11:00', close: '22:00' }] }, ...o });
 
 describe('registerRestaurant', () => {
   test('creates a pending restaurant and makes the user an owner', async () => {
@@ -25,7 +25,7 @@ describe('registerRestaurant', () => {
     assert.equal(r.plan, 'free');
     assert.equal(r.minPurchase, 500);
     assert.deepEqual(r.discountDays, [1, 4]);
-    assert.equal(r.radiusM, 100);
+    assert.equal(r.radiusM, 50);
     assert.equal((await db.doc('users/own').get()).get('role'), 'owner');
   });
   test('defaults: minimum ¥1,000', async () => {
@@ -33,7 +33,7 @@ describe('registerRestaurant', () => {
     assert.equal((await db.doc(`restaurants/${rid}`).get()).get('minPurchase'), 1000);
   });
   test('a pending restaurant is hidden from customers (cannot be scanned)', async () => {
-    const { rid } = await rest.registerRestaurant(env.deps, 'own', input({ days: [0, 1, 2, 3, 4, 5, 6].slice(0, 2) }));
+    const { rid } = await rest.registerRestaurant(env.deps, 'own', input());
     const { checkScanEligibility } = await import('../src/handlers/scan');
     const r = await checkScanEligibility(env.deps, 'u1', { rid, ...TOWER, accuracy: 5, deviceId: 'dev1' } as any) as any;
     assert.equal(r.code, 'CLOSED');
@@ -56,8 +56,13 @@ describe('registerRestaurant', () => {
     assert.equal((await code(rest.registerRestaurant(env.deps, 'own', input()))).code, 'ALREADY_REGISTERED');
     assert.equal((await code(rest.registerRestaurant(env.deps, 'ghost', input()))).code, 'NOT_REGISTERED');
   });
+  test('a discount day must be an open day', async () => {
+    assert.equal((await code(rest.registerRestaurant(env.deps, 'own', input({ days: [1, 5] })))).code, 'DAY_CLOSED');
+    assert.equal((await code(rest.registerRestaurant(env.deps, 'own', input({ hours: { '1': [{ open: '11:00', close: '22:00' }], '4': [] } })))).code, 'DAY_CLOSED');
+    assert.equal((await db.collection('restaurants').get()).size, 0);
+  });
   test('overnight hours are accepted', async () => {
-    await rest.registerRestaurant(env.deps, 'own', input({ hours: { '5': [{ open: '18:00', close: '02:00' }] } }));
+    await rest.registerRestaurant(env.deps, 'own', input({ days: [1, 5], hours: { '1': [{ open: '11:00', close: '22:00' }], '5': [{ open: '18:00', close: '02:00' }] } }));
   });
 });
 

@@ -1289,7 +1289,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA5.
   ///
   /// In en, this message translates to:
-  /// **'You must be within 100 m of the restaurant, on one of its discount days, while it is open.'**
+  /// **'You must be within 50 m of the restaurant, on one of its discount days, while it is open.'**
   String get faqA5;
 
   /// No description provided for @faqQ6.
@@ -7763,7 +7763,7 @@ abstract class AppLocalizations {
   /// No description provided for @ohA3.
   ///
   /// In en, this message translates to:
-  /// **'Open the transaction and tap Edit amount or Cancel. Pick a reason. The customer is notified of every change.'**
+  /// **'Open the transaction and tap Cancel, then pick a reason. The customer is notified. Amounts come from the bill and cannot be edited.'**
   String get ohA3;
 
   /// No description provided for @ohQ4.
@@ -7985,7 +7985,7 @@ abstract class AppLocalizations {
   /// No description provided for @olT4.
   ///
   /// In en, this message translates to:
-  /// **'You can correct the amount of a transaction or cancel it when it is wrong. Customers are notified of every change.'**
+  /// **'You can cancel a transaction when it is wrong. Amounts come from the customer\'s bill and cannot be edited. Customers are notified of every cancellation.'**
   String get olT4;
 
   /// No description provided for @olT5h.
@@ -8281,6 +8281,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Without a bill photo the amount can be at most ¥10,000. Take a photo of the bill.'**
   String get errNoBillTooHigh;
+
+  /// No description provided for @hoursLockedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your discount days stay open. To close one, change your discount first.'**
+  String get hoursLockedNote;
+
+  /// No description provided for @discOpenOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only days you are open can have a discount.'**
+  String get discOpenOnly;
+
+  /// No description provided for @errDayClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'A discount day must be a day the restaurant is open.'**
+  String get errDayClosed;
 }
 
 class _AppLocalizationsDelegate

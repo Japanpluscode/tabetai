@@ -73,7 +73,7 @@ export async function evaluate(deps: Deps, uid: string, i: GeoInput): Promise<Fa
   if (r.ownerUid === uid) return { ok: false, code: 'SELF_SCAN' };
 
   // 5. within the restaurant's radius
-  const radiusM = Math.min(150, Math.max(50, num(r.radiusM) || LIMITS.geofenceDefaultM));
+  const radiusM = Math.min(100, Math.max(30, num(r.radiusM) || LIMITS.geofenceDefaultM));
   const dist = distanceM(lat, lng, num(r.lat), num(r.lng));
   if (!(dist <= radiusM)) return { ok: false, code: 'TOO_FAR', distance: Math.round(dist) };
 

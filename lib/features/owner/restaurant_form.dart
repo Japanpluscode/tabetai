@@ -30,7 +30,7 @@ class RestaurantDraft {
   final phone = TextEditingController();
   String category = restaurantCategories.first;
   double? lat, lng;
-  double radius = 100;
+  double radius = 50;
   List<DayHours> hours = defaultHours();
   int percent = 20;
   Set<int> days = {};
@@ -72,7 +72,7 @@ class RestaurantDraft {
     category = restaurantCategories.contains(r.category) ? r.category : (r.category == 'Udon / Soba' ? 'Soba & Udon' : restaurantCategories.last);
     lat = r.lat;
     lng = r.lng;
-    radius = r.radiusM.clamp(50, 150).toDouble();
+    radius = r.radiusM.clamp(30, 100).toDouble();
     hours = hoursFromMap(r.hours);
     photoUrls = [...r.photos];
     cuisines = [...r.cuisines];
@@ -239,7 +239,8 @@ class _LocationSectionState extends ConsumerState<LocationSection> {
 class HoursSection extends StatelessWidget {
   final RestaurantDraft d;
   final VoidCallback onChanged;
-  const HoursSection({super.key, required this.d, required this.onChanged});
+  final Set<int> lockedDays; // discount days: they cannot be closed
+  const HoursSection({super.key, required this.d, required this.onChanged, this.lockedDays = const {}});
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
@@ -256,7 +257,7 @@ class HoursSection extends StatelessWidget {
       for (var i = 0; i < 7; i++)
         Row(children: [
           SizedBox(width: 44, child: Text(names[i], style: const TextStyle(fontWeight: FontWeight.w700))),
-          Switch(key: Key('open_$i'), value: d.hours[i].open, activeThumbColor: T.orange, onChanged: (v) {
+          Switch(key: Key('open_$i'), value: d.hours[i].open, activeThumbColor: T.orange, onChanged: lockedDays.contains(i) ? null : (v) {
             d.hours[i].open = v;
             onChanged();
           }),
@@ -267,6 +268,7 @@ class HoursSection extends StatelessWidget {
           ] else
             Text(l.closedDay, style: const TextStyle(color: T.mute)),
         ]),
+      if (lockedDays.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(l.hoursLockedNote, key: const Key('hoursLocked'), style: const TextStyle(color: T.mute, fontSize: 12.5))),
     ]);
   }
 }

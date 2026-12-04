@@ -144,12 +144,6 @@ final locationFixProvider = Provider<LocationFix>((_) => () async {
       return (lat: p.latitude, lng: p.longitude);
     });
 
-final ownerStaffProvider = StreamProvider.family<List<OwnerStaff>, String>((_, rid) => FirebaseFirestore.instance
-    .collection('restaurants')
-    .doc(rid)
-    .collection('staff')
-    .snapshots()
-    .map((s) => s.docs.map(OwnerStaff.fromDoc).toList()));
 
 final deviceIdProvider = FutureProvider<String>((_) => DeviceIdService.get());
 

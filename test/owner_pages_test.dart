@@ -207,13 +207,10 @@ void main() {
       await t.pump();
       expect(find.text('S. K.'), findsOneWidget);
       expect(find.text('A. M.'), findsNothing);
-      await t.tap(find.byKey(const Key('txFixed')));
-      await t.pump();
-      expect(find.text('A. M.'), findsOneWidget);
-      expect(find.text('S. K.'), findsNothing);
+      expect(find.byKey(const Key('txFixed')), findsNothing, reason: 'restaurants cannot edit amounts');
     });
 
-    testWidgets('detail: typed-in bill shows the note and the three actions; no actions when cancelled', (t) async {
+    testWidgets('detail: typed-in bill shows the note, confirm and cancel; no actions when cancelled', (t) async {
       t.view.physicalSize = const Size(800, 3200);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
@@ -222,38 +219,11 @@ void main() {
       expect(find.byKey(const Key('txNote')), findsOneWidget);
       expect(find.text('Typed in, no bill'), findsOneWidget);
       expect(find.text('The amount is correct'), findsOneWidget);
-      expect(find.byKey(const Key('editAmount')), findsOneWidget);
+      expect(find.byKey(const Key('editAmount')), findsNothing);
       expect(find.byKey(const Key('cancelTx')), findsOneWidget);
       await t.tap(find.byKey(const Key('confirmAmount')));
       await t.pumpAndSettle();
       expect(owner.calls, ['confirm:v1']);
-    });
-
-    testWidgets('edit sheet: live discount, reason chips, note needed for Other', (t) async {
-      t.view.physicalSize = const Size(800, 3200);
-      t.view.devicePixelRatio = 1;
-      addTearDown(t.view.reset);
-      await pumpApp(t, const OwnerTxDetailPage(rid: rid, id: 'v1'), overrides: ov());
-      await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('editAmount')));
-      await t.pumpAndSettle();
-      bool enabled() => t.widget<TextButton>(find.byKey(const Key('amountConfirm'))).onPressed != null;
-      expect(enabled(), false, reason: 'amount unchanged');
-      await t.enterText(find.byKey(const Key('newAmount')), '4200');
-      await t.pump();
-      expect(find.text('Discount 20% = −¥840'), findsOneWidget);
-      expect(find.text('Customer pays ¥3,360'), findsOneWidget);
-      expect(enabled(), true);
-      await t.tap(find.byKey(const Key('reason_2')));
-      await t.pump();
-      expect(enabled(), false, reason: 'Other needs a note');
-      await t.enterText(find.byKey(const Key('reasonNote')), 'misread');
-      await t.pump();
-      expect(enabled(), true);
-      await t.tap(find.byKey(const Key('amountConfirm')));
-      await t.pumpAndSettle();
-      expect(owner.calls, ['edit:v1:4200:Other: misread']);
-      expect(find.text('Done. The customer was notified.'), findsOneWidget);
     });
 
     testWidgets('cancel sheet sends the chosen reason', (t) async {

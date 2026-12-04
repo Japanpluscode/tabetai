@@ -1,8 +1,8 @@
 /// Product limits. The server enforces the same values; these are for display.
 class K {
   static const freeViewLimit = 5;
-  static const geofenceMeters = 100.0;
-  static const maxGpsAccuracy = 50.0;
+  static const geofenceMeters = 50.0;
+  static const maxGpsAccuracy = 30.0;
   static const visitMinutes = 15;
   static const stampsForCoupon = 4;
   static const couponPercent = 25;

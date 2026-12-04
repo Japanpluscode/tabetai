@@ -41,8 +41,8 @@ void main() {
 
   test('product limits match the blueprint', () {
     expect(K.freeViewLimit, 5);
-    expect(K.geofenceMeters, 100);
-    expect(K.maxGpsAccuracy, 50);
+    expect(K.geofenceMeters, 50);
+    expect(K.maxGpsAccuracy, 30);
     expect(K.visitMinutes, 15);
     expect(K.stampsForCoupon, 4);
     expect(K.couponPercent, 25);

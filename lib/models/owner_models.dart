@@ -98,15 +98,6 @@ List<String> reorderedIds(List<String> ids, int oldIndex, int newIndex) {
   return out;
 }
 
-class OwnerStaff {
-  final String uid, role, name, phoneLast4;
-  const OwnerStaff(this.uid, this.role, this.name, this.phoneLast4);
-  factory OwnerStaff.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
-    final m = d.data() ?? {};
-    return OwnerStaff(d.id, (m['role'] ?? 'staff') as String, (m['name'] ?? '') as String, (m['phoneLast4'] ?? '') as String);
-  }
-}
-
 /// One line of a visit's history (the audit trail the server writes).
 class VisitEvent {
   final String action; // edit | cancel | confirm

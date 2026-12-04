@@ -88,14 +88,6 @@ class OwnerService {
   // ---- restaurant registration and profile
   Future<String> registerRestaurant(Map<String, dynamic> data) => _call('registerRestaurant', data, (m) => m['rid'] as String);
 
-  Future<void> setPaused(String rid, bool paused) => _call('setRestaurantPaused', {'rid': rid, 'paused': paused}, (_) {});
-
-  /// Returns 'added' (already a user) or 'invited' (starts at sign-up).
-  Future<String> inviteStaff(String rid, String email, String role) =>
-      _call('inviteStaff', {'rid': rid, 'email': email, 'role': role}, (m) => (m['status'] ?? '') as String);
-
-  Future<void> removeStaff(String rid, String staffUid) => _call('removeStaff', {'rid': rid, 'staffUid': staffUid}, (_) {});
-
   Future<void> replyToReview(String visitId, String text) => _call('replyToReview', {'visitId': visitId, 'text': text}, (_) {});
 
   Future<void> reportReview(String visitId, String reason) => _call('reportReview', {'visitId': visitId, 'reason': reason}, (_) {});

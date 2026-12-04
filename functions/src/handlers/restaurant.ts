@@ -12,6 +12,9 @@ const str = (v: unknown, max: number, required = false) => {
 };
 
 type Hours = Record<string, { open: string; close: string }[]>;
+/** True when the restaurant has opening hours on that weekday (0 = Sunday). */
+export const isOpenDay = (hours: Hours, d: number) => (hours[String(d)]?.length ?? 0) > 0;
+
 /** Hours: keys "0".."6" (0 = Sunday), each a list of {open, close} as "HH:MM". Missing day = closed. */
 export function cleanHours(h: unknown): Hours {
   if (h === undefined || h === null) return {};
@@ -44,10 +47,12 @@ export async function registerRestaurant(deps: Deps, uid: string, i: RegisterRes
   if (!user.get('phone')) throw new AppError('PHONE_REQUIRED');
   const days = Array.isArray(i.days) ? [...new Set(i.days.map(Number))].sort((a, b) => a - b) : [];
   const minPurchase = i.minPurchase ?? 1000;
-  const radiusM = i.radiusM ?? 100;
+  const radiusM = i.radiusM ?? 50;
   if (days.length !== 2 || days.some((d) => !Number.isInteger(d) || d < 0 || d > 6)
-    || !MIN_PURCHASES.includes(minPurchase) || !(radiusM >= 50 && radiusM <= 150)
+    || !MIN_PURCHASES.includes(minPurchase) || !(radiusM >= 30 && radiusM <= 100)
     || !(i.lat >= 20 && i.lat <= 46 && i.lng >= 122 && i.lng <= 154)) throw new AppError('INVALID_ARGUMENT');
+  const hoursClean = cleanHours(i.hours);
+  if (days.some((d) => !isOpenDay(hoursClean, d))) throw new AppError('DAY_CLOSED');
   const disc = cleanDiscount(days, i.percent, i.dayPercents, PERCENTS);
   const cuisines = Array.isArray(i.cuisines) ? [...new Set(i.cuisines.map((c) => str(c, 30, true)))] : [];
   if (cuisines.length > 3) throw new AppError('INVALID_ARGUMENT');

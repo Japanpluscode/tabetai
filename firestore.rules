@@ -5,6 +5,16 @@ service cloud.firestore {
     function isOwnerOf(rid) {
       return signedIn() && get(/databases/$(database)/documents/restaurants/$(rid)).data.ownerUid == request.auth.uid;
     }
+    function dayOpen(h, d) { return (string(d) in h) && h[string(d)].size() > 0; }
+    // Changing opening hours must keep both discount days (and any waiting change) open.
+    function hoursKeepDiscountDays() {
+      let h = request.resource.data.hours;
+      let dd = request.resource.data.discountDays;
+      let pc = request.resource.data.get('pendingChange', null);
+      return h.keys().size() == 0
+        || (dd.size() == 0 || (dayOpen(h, dd[0]) && dayOpen(h, dd[1])))
+        && (pc == null || (dayOpen(h, pc.days[0]) && dayOpen(h, pc.days[1])));
+    }
     function isStaffOf(rid) {
       return signedIn() && exists(/databases/$(database)/documents/restaurants/$(rid)/staff/$(request.auth.uid));
     }
@@ -27,7 +37,8 @@ service cloud.firestore {
       allow read: if signedIn() && (resource.data.status == 'approved' || isOwnerOf(rid) || isStaffOf(rid));
       // Discount fields change only through scheduleDiscountChange (Cloud Function).
       allow update: if isOwnerOf(rid)
-        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['percent','minPurchase','discountDays','pendingChange','lastDiscountChangeAt','prevDiscountChangeAt','dayPercents','createdAt','status','ownerUid','ratingAvg','ratingCount','plan','premium','qrVersion']);
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['percent','minPurchase','discountDays','pendingChange','lastDiscountChangeAt','prevDiscountChangeAt','dayPercents','createdAt','status','ownerUid','ratingAvg','ratingCount','plan','premium','qrVersion'])
+        && hoursKeepDiscountDays();
       match /dishes/{id} { allow read: if signedIn(); allow write: if isOwnerOf(rid) || isStaffOf(rid); }
       match /staff/{id} { allow read: if isOwnerOf(rid); allow write: if false; }
     }

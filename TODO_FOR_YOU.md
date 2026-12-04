@@ -68,7 +68,7 @@ See `docs/MAC_CHECKLIST.md`.
 - Photo capture time (EXIF) is read as Japan time. Bill photos are deleted from Storage after a retake result so the customer can upload again.
 - `deleteAccount` needs a sign-in from the last 5 minutes (the app asks for a fresh SMS code first).
 - `scheduleDiscountChange` also takes `minPurchase`; the next change is allowed 2 months after the start date; refusal code `CHANGE_TOO_SOON` with `nextAllowed`.
-- **The restaurant QR is permanent and printable** (your decision, replacing the blueprint's rotating QR). The owner prints a bilingual A4 poster from the app (Overview > QR code & poster). A photographed QR is useless away from the restaurant because the server checks the phone's location (within the restaurant's radius, default 100 m, GPS accuracy 50 m or better), plus a fresh bill photo and the daily limits. If a code leaks, the owner can replace it and the old printout stops working (shown as "out of date").
+- **The restaurant QR is permanent and printable** (your decision, replacing the blueprint's rotating QR). The owner prints a bilingual A4 poster from the app (Overview > QR code & poster). A photographed QR is useless away from the restaurant because the server checks the phone's location (within the restaurant's radius, default 50 m (restaurants can use 30 to 100 m), GPS accuracy 30 m or better), plus a fresh bill photo and the daily limits. If a code leaks, the owner can replace it and the old printout stops working (shown as "out of date").
 - The poster still has no app-download QR (needs your store links).
 - Opening hours format: `{"0":[{"open":"11:00","close":"22:00"}], ...}` (0 = Sunday); empty = always open. The editor keeps one range per day.
 - Restaurant location is pinned with "use my current location" (be at the restaurant); the admin checks it. No map picker.
@@ -77,3 +77,6 @@ See `docs/MAC_CHECKLIST.md`.
 
 ## Notes
 - The Android build was NOT run (no Android SDK where this was written). Flutter 3.50 deprecation notices are silenced in `analysis_options.yaml`.
+
+- **Map on the application's Pin step.** The mockup shows a map with a pin. A real map needs a map key (for example Google Maps for Android), which only you can create. Until then the step shows the coordinates after "Use my location". Tell me when you have the key and I will add the map.
+- **Deploy note.** The staff invitation and pause functions were removed. Deploy with `--force` so Firebase deletes `inviteStaff`, `removeStaff` and `setRestaurantPaused`.

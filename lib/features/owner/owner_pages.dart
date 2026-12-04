@@ -224,7 +224,6 @@ class OwnerDrawer extends ConsumerWidget {
             child: ListView(padding: const EdgeInsets.only(top: 8), children: [
               row(Icons.storefront_outlined, l.rdProfile, '/owner/profile?rid=$rid'),
               action(Icons.qr_code_2_rounded, l.rdQr, () => showQrSheet(rootContext, rid), k: const Key('drawerQr')),
-              row(Icons.groups_outlined, l.rdStaff, '/owner/staff?rid=$rid'),
               row(Icons.credit_card_outlined, l.rdPlan, '/owner/plan?rid=$rid'),
               row(Icons.bar_chart_rounded, l.mrTitle2, '/owner/report?rid=$rid'),
               line(),

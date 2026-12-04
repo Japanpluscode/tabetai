@@ -632,7 +632,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get faqQ5 => 'スキャンできないのはなぜ？';
 
   @override
-  String get faqA5 => 'お店から100m以内で、割引日かつ営業中である必要があります。';
+  String get faqA5 => 'お店から50m以内で、割引日かつ営業中である必要があります。';
 
   @override
   String get faqQ6 => '訪問を評価するには？';
@@ -4067,7 +4067,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ohQ3 => '間違った取引を直すには？';
 
   @override
-  String get ohA3 => '取引を開いて「金額を修正」または「取り消し」を選び、理由を選びます。お客様には変更が通知されます。';
+  String get ohA3 =>
+      '取引を開いて「取り消し」を選び、理由を選びます。お客様に通知されます。金額は会計から取得されるため編集できません。';
 
   @override
   String get ohQ4 => 'メニューは何品まで追加できる？';
@@ -4182,7 +4183,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get olT4h => '取引';
 
   @override
-  String get olT4 => '間違っている取引は金額の修正や取り消しができます。お客様には変更が通知されます。';
+  String get olT4 =>
+      '間違っている取引は取り消せます。金額はお客様の会計から取得されるため編集できません。取り消しはお客様に通知されます。';
 
   @override
   String get olT5h => 'アカウントの終了';
@@ -4340,4 +4342,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get errNoBillTooHigh => '会計の写真がない場合、金額は最大10,000円です。会計の写真を撮ってください。';
+
+  @override
+  String get hoursLockedNote => '割引日は営業日のままです。閉める場合は先に割引を変更してください。';
+
+  @override
+  String get discOpenOnly => '割引にできるのは営業日だけです。';
+
+  @override
+  String get errDayClosed => '割引日は営業日にしてください。';
 }

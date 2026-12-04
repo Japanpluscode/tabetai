@@ -177,6 +177,7 @@ class _OwnerDiscountTabState extends ConsumerState<OwnerDiscountTab> {
       tiles([for (final d in curDays) (d, r.percentOn(d))]),
     ]));
 
+    bool isClosed(int d) => r.hours.isNotEmpty && !((r.hours['$d'] as List?)?.isNotEmpty ?? false);
     Widget daysRow(int n) {
       final mine = n == 1 ? _d1 : _d2, other = n == 1 ? _d2 : _d1;
       final pct = n == 1 ? _p1 : _p2;
@@ -191,12 +192,12 @@ class _OwnerDiscountTabState extends ConsumerState<OwnerDiscountTab> {
                 child: InkWell(
                   key: Key('dcDay${n}_$d'),
                   borderRadius: BorderRadius.circular(10),
-                  onTap: d == other ? null : () => setState(() => n == 1 ? _d1 = d : _d2 = d),
+                  onTap: (d == other || isClosed(d)) ? null : () => setState(() => n == 1 ? _d1 = d : _d2 = d),
                   child: Container(
                     height: 36,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(color: mine == d ? T.pink : (d == other ? Colors.transparent : T.bg), borderRadius: BorderRadius.circular(10)),
-                    child: Text(dayNames(l, [d]), style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: mine == d ? Colors.white : (d == other ? T.dotOff : T.rMut))),
+                    child: Text(dayNames(l, [d]), style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: mine == d ? Colors.white : ((d == other || isClosed(d)) ? T.dotOff : T.rMut))),
                   ),
                 ),
               ),
@@ -397,22 +398,6 @@ class _OwnerDiscountTabState extends ConsumerState<OwnerDiscountTab> {
       ...middle,
       timeline,
       chart,
-      if (r.status == 'approved' || r.status == 'paused')
-        Container(
-          margin: const EdgeInsets.only(top: 12),
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(18)),
-          child: Material(color: Colors.white, child: SwitchListTile(
-            key: const Key('pauseSwitch'),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
-            title: Text(l.pauseDiscounts, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
-            subtitle: Text(l.pauseHint, style: const TextStyle(color: T.rMut, fontSize: 12.5)),
-            value: r.status == 'paused',
-            activeThumbColor: Colors.white,
-            activeTrackColor: T.pink,
-            onChanged: (v) => ref.read(ownerServiceProvider).setPaused(widget.rid, v),
-          )),
-        ),
     ]);
   }
 }

@@ -121,7 +121,7 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
     }
     setState(() => _locStatus = LocStatus.ok);
 
-    // 3. fresh GPS fix (accuracy <= 50 m, no mock)
+    // 3. fresh GPS fix (accuracy <= 30 m, no mock)
     try {
       final p = await LocationService.fix();
       _lat = p.latitude;

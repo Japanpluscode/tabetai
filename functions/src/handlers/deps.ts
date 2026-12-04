@@ -21,8 +21,8 @@ export interface Deps {
 
 /** Defaults. Some can be changed live from Firestore `config/app` (see lib/config.ts); the rest are fixed. */
 export const DEFAULT_LIMITS = {
-  geofenceDefaultM: 100,
-  maxAccuracyM: 50,
+  geofenceDefaultM: 50,
+  maxAccuracyM: 30,
   maxFixAgeMs: 60_000,
   visitMinutes: 15,
   startsPerHour: 10,

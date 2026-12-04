@@ -93,9 +93,6 @@ export const verifyRestaurantPurchase = onCall(opts, async (req) => billing.veri
 export const verifyPurchase = onCall(opts, async (req) => billing.verifyPurchase(await ctx(), uidOf(req), data(req) as any));
 
 export const registerRestaurant = onCall(opts, async (req) => rest.registerRestaurant(await ctx(), uidOf(req), data(req) as any));
-export const setRestaurantPaused = onCall(opts, async (req) => rest.setRestaurantPaused(await ctx(), uidOf(req), data(req) as any));
-export const inviteStaff = onCall(opts, async (req) => rest.inviteStaff(await ctx(), uidOf(req), data(req) as any));
-export const removeStaff = onCall(opts, async (req) => rest.removeStaff(await ctx(), uidOf(req), data(req) as any));
 export const replyToReview = onCall(opts, async (req) => rest.replyToReview(await ctx(), uidOf(req), data(req) as any));
 export const reportReview = onCall(opts, async (req) => rest.reportReview(await ctx(), uidOf(req), data(req) as any));
 

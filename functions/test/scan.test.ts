@@ -53,12 +53,12 @@ describe('eligibility (blueprint 3.1)', () => {
     assert.equal(r.code, 'TOO_FAR');
     assert.ok(r.distance >= 299 && r.distance <= 301);
   });
-  test('per-restaurant radius is honoured (50-150 m)', async () => {
-    await seedRestaurant('r1', { radiusM: 150 });
-    assert.equal((await elig({ lat: TOWER.lat + 120 / 111_320 })).ok, true);
-    await seedRestaurant('r1', { radiusM: 20 }); // clamped up to 50
-    assert.equal((await elig({ lat: TOWER.lat + 40 / 111_320 })).ok, true);
-    assert.equal((await elig({ lat: TOWER.lat + 60 / 111_320 })).code, 'TOO_FAR');
+  test('per-restaurant radius is honoured (30-100 m)', async () => {
+    await seedRestaurant('r1', { radiusM: 100 });
+    assert.equal((await elig({ lat: TOWER.lat + 80 / 111_320 })).ok, true);
+    await seedRestaurant('r1', { radiusM: 20 }); // clamped up to 30
+    assert.equal((await elig({ lat: TOWER.lat + 25 / 111_320 })).ok, true);
+    assert.equal((await elig({ lat: TOWER.lat + 40 / 111_320 })).code, 'TOO_FAR');
   });
   test('T5 mock location', async () => assert.equal((await elig({ mocked: true })).code, 'MOCK_LOCATION'));
   test('weak GPS and stale fix', async () => {

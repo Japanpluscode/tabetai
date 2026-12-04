@@ -168,7 +168,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/owner/profile', builder: (_, s) => EditRestaurantPage(rid: s.uri.queryParameters['rid'] ?? '')),
       GoRoute(path: '/owner/tx', builder: (_, s) => OwnerTxDetailPage(rid: s.uri.queryParameters['rid'] ?? '', id: s.uri.queryParameters['id'] ?? '')),
       GoRoute(path: '/owner/report', builder: (_, s) => OwnerReportPage(rid: s.uri.queryParameters['rid'] ?? '')),
-      GoRoute(path: '/owner/staff', builder: (_, s) => StaffPage(rid: s.uri.queryParameters['rid'] ?? '')),
       GoRoute(path: '/owner/plan', builder: (_, s) => PlanPage(rid: s.uri.queryParameters['rid'] ?? '')),
     ],
   );

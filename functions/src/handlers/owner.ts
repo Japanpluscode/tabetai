@@ -137,6 +137,8 @@ export async function scheduleDiscountChange(deps: Deps, uid: string, i: { rid: 
   if (days.length !== 2 || days.some((d) => !Number.isInteger(d) || d < 0 || d > 6) || !MIN_PURCHASES.includes(minPurchase)) {
     throw new AppError('INVALID_ARGUMENT');
   }
+  const hrs = (s.get('hours') ?? {}) as Record<string, unknown[]>;
+  if (Object.keys(hrs).length > 0 && days.some((d) => !((hrs[String(d)]?.length ?? 0) > 0))) throw new AppError('DAY_CLOSED');
   const disc = cleanDiscount(days, i.percent, i.dayPercents, PERCENTS);
   const cur = ((s.get('discountDays') as number[]) ?? []).map(Number).sort((a, b) => a - b);
   const curPct = JSON.stringify(Object.fromEntries(cur.map((d) => [String(d), percentOn(s.data() ?? {}, d)])));

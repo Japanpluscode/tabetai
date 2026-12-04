@@ -646,7 +646,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA5 =>
-      'You must be within 100 m of the restaurant, on one of its discount days, while it is open.';
+      'You must be within 50 m of the restaurant, on one of its discount days, while it is open.';
 
   @override
   String get faqQ6 => 'How do I rate a visit?';
@@ -4255,7 +4255,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ohA3 =>
-      'Open the transaction and tap Edit amount or Cancel. Pick a reason. The customer is notified of every change.';
+      'Open the transaction and tap Cancel, then pick a reason. The customer is notified. Amounts come from the bill and cannot be edited.';
 
   @override
   String get ohQ4 => 'How many menu items can I add?';
@@ -4380,7 +4380,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get olT4 =>
-      'You can correct the amount of a transaction or cancel it when it is wrong. Customers are notified of every change.';
+      'You can cancel a transaction when it is wrong. Amounts come from the customer\'s bill and cannot be edited. Customers are notified of every cancellation.';
 
   @override
   String get olT5h => 'Ending your account';
@@ -4545,4 +4545,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errNoBillTooHigh =>
       'Without a bill photo the amount can be at most ¥10,000. Take a photo of the bill.';
+
+  @override
+  String get hoursLockedNote =>
+      'Your discount days stay open. To close one, change your discount first.';
+
+  @override
+  String get discOpenOnly => 'Only days you are open can have a discount.';
+
+  @override
+  String get errDayClosed =>
+      'A discount day must be a day the restaurant is open.';
 }

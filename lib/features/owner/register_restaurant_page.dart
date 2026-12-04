@@ -94,7 +94,7 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
         _d.pinConfirmed = m['pinConfirmed'] == true;
         _d.lat = (m['lat'] as num?)?.toDouble();
         _d.lng = (m['lng'] as num?)?.toDouble();
-        _d.radius = ((m['radius'] ?? 100) as num).toDouble().clamp(50, 150);
+        _d.radius = ((m['radius'] ?? 50) as num).toDouble().clamp(30, 100);
         if (m['hours'] is Map) _d.hours = hoursFromMap(Map<String, dynamic>.from(m['hours'] as Map));
         _d.d1 = (m['d1'] as num?)?.toInt();
         _d.d2 = (m['d2'] as num?)?.toInt();
@@ -518,12 +518,12 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
                     child: InkWell(
                       key: Key('dayPick${n}_$d'),
                       borderRadius: BorderRadius.circular(10),
-                      onTap: d == other ? null : () => setState(() => n == 1 ? _d.d1 = d : _d.d2 = d),
+                      onTap: (d == other || !_d.hours[d].open) ? null : () => setState(() => n == 1 ? _d.d1 = d : _d.d2 = d),
                       child: Container(
                         height: 36,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(color: mine == d ? T.pink : (d == other ? Colors.transparent : T.bg), borderRadius: BorderRadius.circular(10)),
-                        child: Text(dayNames(l, [d]), style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: mine == d ? Colors.white : (d == other ? T.dotOff : T.rMut))),
+                        child: Text(dayNames(l, [d]), style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: mine == d ? Colors.white : ((d == other || !_d.hours[d].open) ? T.dotOff : T.rMut))),
                       ),
                     ),
                   ),
@@ -579,7 +579,13 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
                   Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: Text(l.apTo, style: const TextStyle(color: T.rMut, fontSize: 13))),
                   timeBox(dayOrder[k], false),
                   const SizedBox(width: 6),
-                  Switch(key: Key('open_${dayOrder[k]}'), value: _d.hours[dayOrder[k]].open, activeThumbColor: Colors.white, activeTrackColor: T.pink, onChanged: (v) => setState(() => _d.hours[dayOrder[k]].open = v)),
+                  Switch(key: Key('open_${dayOrder[k]}'), value: _d.hours[dayOrder[k]].open, activeThumbColor: Colors.white, activeTrackColor: T.pink, onChanged: (v) => setState(() {
+                    _d.hours[dayOrder[k]].open = v;
+                    if (!v) {
+                      if (_d.d1 == dayOrder[k]) _d.d1 = null;
+                      if (_d.d2 == dayOrder[k]) _d.d2 = null;
+                    }
+                  })),
                 ]),
               ),
           ])),
@@ -587,6 +593,8 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
             Text(l.apYourDisc, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
             const SizedBox(height: 4),
             Text(l.apDiscSub, style: const TextStyle(fontSize: 13, color: T.rMut, height: 1.35)),
+            const SizedBox(height: 4),
+            Text(l.discOpenOnly, style: const TextStyle(fontSize: 12.5, color: T.rMut, height: 1.35)),
             const SizedBox(height: 12),
             dayRow(1),
             const SizedBox(height: 14),
@@ -876,11 +884,18 @@ class _EditRestaurantPageState extends ConsumerState<EditRestaurantPage> {
     return open.every((h) => '${fmtTime(h.from)} - ${fmtTime(h.to)}' == first) ? first : l.pfCustomHours;
   }
 
+  /// Discount days (current and waiting) must stay open.
+  Set<int> _lockedDays() {
+    final r = ref.read(restaurantProvider(widget.rid)).valueOrNull;
+    if (r == null) return {};
+    return {...r.discountDays, ...((r.pendingChange?['days'] as List?) ?? const []).map((e) => (e as num).toInt())};
+  }
+
   Future<void> _editHours() => showOwnerSheet<void>(
         context,
         (sc) => StatefulBuilder(
           builder: (sc, set) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            HoursSection(d: _d, onChanged: () {
+            HoursSection(d: _d, lockedDays: _lockedDays(), onChanged: () {
               set(() {});
               setState(() {});
             }),

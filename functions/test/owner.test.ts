@@ -143,6 +143,11 @@ describe('scheduleDiscountChange (B3)', () => {
     assert.equal(d.percent, 20, 'customers keep the old value until the 1st');
     assert.deepEqual(d.discountDays, ALL_DAYS);
   });
+  test('a closed day cannot get a discount', async () => {
+    await db.doc('restaurants/r1').update({ hours: { '1': [{ open: '10:00', close: '20:00' }], '4': [{ open: '10:00', close: '20:00' }] } });
+    assert.equal((await code(sched({ days: [1, 5] }))).code, 'DAY_CLOSED');
+    await sched({ days: [1, 4] });
+  });
   test('each day can have its own percent', async () => {
     await sched({ percent: undefined, dayPercents: { '1': 15, '4': 22 } });
     const d = (await db.doc('restaurants/r1').get()).data()!;
