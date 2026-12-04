@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/errors.dart';
 import '../../core/hours.dart';
 import '../../core/theme.dart';
+import '../../core/widgets.dart' show yen;
 import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
 import '../../services/providers.dart';
@@ -99,6 +100,7 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
         _d.d2 = (m['d2'] as num?)?.toInt();
         _d.p1 = ((m['p1'] ?? 20) as num).toInt();
         _d.p2 = ((m['p2'] ?? 20) as num).toInt();
+        _d.minPurchase = ((m['minPurchase'] ?? 1000) as num).toInt();
         _d.discAck = m['discAck'] == true;
         _d.ownerRole = (m['ownerRole'] ?? 'owner') as String;
         _d.businessName.text = (m['businessName'] ?? '') as String;
@@ -140,6 +142,7 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
             'd2': _d.d2,
             'p1': _d.p1,
             'p2': _d.p2,
+            'minPurchase': _d.minPurchase,
             'discAck': _d.discAck,
             'ownerRole': _d.ownerRole,
             'businessName': _d.businessName.text,
@@ -588,6 +591,17 @@ class _RegisterRestaurantPageState extends ConsumerState<RegisterRestaurantPage>
             dayRow(1),
             const SizedBox(height: 14),
             dayRow(2),
+            const SizedBox(height: 14),
+            Text(l.minPurchaseSetting, style: const TextStyle(fontSize: 13, color: T.rMut, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 6),
+            Row(children: [
+              for (final v in const [500, 1000]) ...[
+                APill(pillKey: Key('minPick_$v'), label: yen(v), selected: _d.minPurchase == v, onTap: () => setState(() => _d.minPurchase = v)),
+                const SizedBox(width: 8),
+              ],
+            ]),
+            const SizedBox(height: 4),
+            Text(l.apMinSub, style: const TextStyle(fontSize: 12.5, color: T.rMut, height: 1.35)),
             const SizedBox(height: 14),
             Container(
               padding: const EdgeInsets.all(14),

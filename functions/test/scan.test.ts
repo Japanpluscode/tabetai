@@ -279,6 +279,12 @@ describe('submitBill', () => {
     const a = await start(env);
     assert.equal((await code(scan.submitBill(env.deps, 'u1', { visitId: a.visitId, amount: 500, billPath: '', noBill: true }))).code, 'BELOW_MINIMUM');
   });
+  test('no bill above 10,000 is refused; 10,000 is allowed', async () => {
+    const a = await start(env);
+    assert.equal((await code(scan.submitBill(env.deps, 'u1', { visitId: a.visitId, amount: 10001, billPath: '', noBill: true }))).code, 'NO_BILL_TOO_HIGH');
+    const r = await scan.submitBill(env.deps, 'u1', { visitId: a.visitId, amount: 10000, billPath: '', noBill: true });
+    assert.equal(r.status, 'approved');
+  });
   test('push language follows the user', async () => {
     await seedUser('u1', { lang: 'ja' });
     const a = await start(env);

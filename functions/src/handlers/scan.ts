@@ -206,6 +206,7 @@ export async function submitBill(deps: Deps, uid: string, i: BillInput) {
   const noBill = i.noBill === true; // customer has no bill: typed total, marked "needs review", no photo
   if (!noBill && i.billPath !== `visits/${i.visitId}/bill.jpg`) throw new AppError('INVALID_ARGUMENT');
   if (!Number.isInteger(i.amount) || i.amount < LIMITS.minBill) throw new AppError('AMOUNT_INVALID');
+  if (noBill && i.amount > LIMITS.maxNoBill) throw new AppError('NO_BILL_TOO_HIGH');
 
   const flags: string[] = [...((v.flags as string[]) ?? [])];
   const retakes = (v.retakes as number) ?? 0;

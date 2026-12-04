@@ -39,6 +39,7 @@ export const DEFAULT_LIMITS = {
   maxRetakes: 2,
   maxTrustedDevices: 1,
   minBill: 300,
+  maxNoBill: 10_000, // largest typed-in total when there is no bill photo
   maxBill: 200_000,
 };
 export type Limits = typeof DEFAULT_LIMITS;

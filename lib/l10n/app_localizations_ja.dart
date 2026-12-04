@@ -4334,4 +4334,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rpDiscountMonth => '今月の割引';
+
+  @override
+  String get apMinSub => 'この金額未満は割引もスタンプもありません。2日とも同じ金額です。';
+
+  @override
+  String get errNoBillTooHigh => '会計の写真がない場合、金額は最大10,000円です。会計の写真を撮ってください。';
 }

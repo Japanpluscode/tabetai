@@ -50,6 +50,8 @@ String errorText(BuildContext context, Object e) {
       return l.errBillInvalid;
     case 'BILL_UNREADABLE':
       return l.errBillUnreadable;
+    case 'NO_BILL_TOO_HIGH':
+      return l.errNoBillTooHigh;
     case 'AMOUNT_INVALID':
       return l.errAmountInvalid;
     case 'COUPON_INVALID':

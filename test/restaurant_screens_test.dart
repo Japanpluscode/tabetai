@@ -75,6 +75,7 @@ void main() {
     await tapKey(t, 'dayPick2_4');
     await tapKey(t, 'pct1_22');
     await tapKey(t, 'pct2_18');
+    await tapKey(t, 'minPick_500');
     await tapKey(t, 'discAck');
     if (upTo == 3) return;
     await next();
@@ -105,6 +106,7 @@ void main() {
       expect(d['dayPercents'], {'1': 22, '4': 18});
       expect(d['percent'], isNull);
       expect(d['days'], [1, 4]);
+      expect(d['minPurchase'], 500);
       expect(d['radiusM'], 100);
       expect((d['hours'] as Map).length, 7);
       expect(owner.updates.single['photos'], ['https://x/photo1.jpg']);

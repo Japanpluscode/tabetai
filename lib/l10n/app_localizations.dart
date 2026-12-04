@@ -8269,6 +8269,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Discount this month'**
   String get rpDiscountMonth;
+
+  /// No description provided for @apMinSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Below this amount there is no discount and no stamp. It is the same on both days.'**
+  String get apMinSub;
+
+  /// No description provided for @errNoBillTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a bill photo the amount can be at most ¥10,000. Take a photo of the bill.'**
+  String get errNoBillTooHigh;
 }
 
 class _AppLocalizationsDelegate

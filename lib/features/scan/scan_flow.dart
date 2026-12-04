@@ -1392,6 +1392,10 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
                       ]),
                 ),
               ),
+              if (amount > 10000)
+                Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Text(l.errNoBillTooHigh, key: const Key('noBillTooHigh'), style: const TextStyle(color: T.red))),
               if (_error != null)
                 Padding(
                     padding: const EdgeInsets.all(8),
@@ -1405,7 +1409,7 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
           height: 56,
           child: ElevatedButton(
             key: const Key('confirmNoBill'),
-            onPressed: amount > 0 && _agreed && !_busy ? _confirm : null,
+            onPressed: amount > 0 && amount <= 10000 && _agreed && !_busy ? _confirm : null,
             style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(18))),

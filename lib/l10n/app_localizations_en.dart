@@ -4537,4 +4537,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rpDiscountMonth => 'Discount this month';
+
+  @override
+  String get apMinSub =>
+      'Below this amount there is no discount and no stamp. It is the same on both days.';
+
+  @override
+  String get errNoBillTooHigh =>
+      'Without a bill photo the amount can be at most ¥10,000. Take a photo of the bill.';
 }
