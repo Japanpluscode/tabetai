@@ -70,7 +70,7 @@ class WelcomePage extends StatelessWidget {
             const SizedBox(height: 22),
             card('🍜', l.wlEat, l.wlEatSub, true, 'welcomeEat', () async {
               await setOnboardingDone();
-              if (context.mounted) context.go('/register');
+              if (context.mounted) context.go('/onboarding');
             }),
             card('🏪', l.wlRest, l.wlRestSub, false, 'welcomeRestaurant', () => context.go('/owner-intro')),
             const SizedBox(height: 4),

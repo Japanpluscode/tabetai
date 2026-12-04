@@ -4,7 +4,7 @@ import '../../core/router.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 
-/// Customer benefits carousel, shown right after the account is created.
+/// Customer benefits carousel: Welcome, then these slides, then Create account.
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({super.key});
   @override
@@ -15,8 +15,18 @@ class OnboardingPage extends StatelessWidget {
       kick: [l.bk1, l.bk2, l.bk3, l.bk4, l.bk5],
       head: [l.bh1, l.bh2, l.bh3, l.bh4, l.bh5],
       body: [l.bp1, l.bp2, l.bp3, l.bp4, l.bp5],
-      primary: l.bStart,
-      onPrimary: () => context.go('/setup'),
+      primary: l.bCreate,
+      haveText: l.bHaveAcct,
+      loginText: l.bLogIn,
+      fine: l.bFine,
+      onPrimary: () async {
+        await setOnboardingDone();
+        if (context.mounted) context.go('/register');
+      },
+      onLogin: () async {
+        await setOnboardingDone();
+        if (context.mounted) context.go('/signin');
+      },
     );
   }
 }

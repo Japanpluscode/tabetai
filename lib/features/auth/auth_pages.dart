@@ -369,7 +369,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       _busy = true;
       _error = null;
     });
-    final target = widget.owner ? '/owner/register' : '/onboarding';
+    final target = widget.owner ? '/owner/register' : '/setup';
     signupRoute = target; // keeps the router from sending the new account back or to Home while the profile appears
     try {
       await ref.read(authServiceProvider).signUp(_name.text.trim(), _email.text.trim(), _pass.text, ref.read(localeProvider).languageCode);

@@ -23,7 +23,7 @@ void main() {
       expect(r('/home', signedIn: false, done: false), '/welcome');
       expect(r('/register', signedIn: false, done: false), '/welcome');
       expect(r('/welcome', signedIn: false, done: false), isNull);
-      expect(r('/onboarding', signedIn: false, done: false), '/welcome');
+      expect(r('/onboarding', signedIn: false, done: false), isNull, reason: 'Welcome, then the benefits slides');
     });
     test('terms and privacy can be read while signed out', () {
       for (final loc in ['/terms', '/privacy']) {
@@ -34,7 +34,7 @@ void main() {
     });
     test('after the intro it never shows again: signed-out users go to sign-up', () {
       expect(r('/home', signedIn: false), '/register');
-      expect(r('/onboarding', signedIn: false), '/register');
+      expect(r('/onboarding', signedIn: false), isNull);
       expect(r('/register', signedIn: false), isNull);
     });
     test('"I already have an account" (/signin) is always reachable while signed out', () {
@@ -42,19 +42,18 @@ void main() {
       expect(r('/signin', signedIn: false, done: false), isNull);
     });
     test('signed in with a profile: auth screens bounce to home, the app is open', () {
-      for (final loc in ['/signin', '/register']) {
+      for (final loc in ['/onboarding', '/signin', '/register']) {
         expect(r(loc), '/home', reason: loc);
       }
-      expect(r('/onboarding'), isNull, reason: 'benefits and setup come right after sign-up');
       expect(r('/setup'), isNull);
       expect(r('/home'), isNull);
       expect(r('/restaurant/abc'), isNull);
     });
     test('a new account moves on to the benefits even while the profile is still appearing', () {
-      String? s(String loc, {bool? exists = true, String? signup = '/onboarding'}) =>
+      String? s(String loc, {bool? exists = true, String? signup = '/setup'}) =>
           routeRedirect(signedIn: true, onboardingDone: true, profileExists: exists, needsPhone: false, signup: signup, loc: loc);
-      expect(s('/onboarding', exists: false), isNull, reason: 'profile not visible yet: do not bounce back to sign-up');
-      expect(s('/register', exists: true), '/onboarding', reason: 'profile appeared while still on sign-up');
+      expect(s('/setup', exists: false), isNull, reason: 'profile not visible yet: do not bounce back to sign-up');
+      expect(s('/register', exists: true), '/setup', reason: 'profile appeared while still on sign-up');
       expect(s('/home', exists: false), '/register');
       expect(s('/owner/register', exists: false, signup: '/owner/register'), isNull);
     });
@@ -115,18 +114,19 @@ void main() {
   group('onboarding', () {
     setUp(() => SharedPreferences.setMockInitialValues({}));
 
-    testWidgets('customer benefits come after sign-up: Get started opens the setup', (t) async {
-      await pumpRouted(t, const OnboardingPage(), extraRoutes: ['/setup']);
+    testWidgets('benefits slides come after Welcome: Create free account opens sign-up, remembered as done', (t) async {
+      await pumpRouted(t, const OnboardingPage(), extraRoutes: ['/register', '/signin']);
       expect(find.text('EAT OUT FOR LESS'), findsOneWidget);
       for (var i = 0; i < 4; i++) {
         await t.tap(find.text('Next'));
         await t.pumpAndSettle();
       }
       expect(find.text('WATCH IT ADD UP'), findsOneWidget);
-      expect(find.byKey(const Key('haveAccount')), findsNothing, reason: 'already signed up');
-      await t.tap(find.text('Get started'));
+      expect(find.text('Free to sign up · Takes about a minute'), findsOneWidget);
+      await t.tap(find.text('Create free account'));
       await t.pumpAndSettle();
-      expect(find.text('AT /setup'), findsOneWidget);
+      expect(find.text('AT /register'), findsOneWidget);
+      expect(onboardingDone, true);
     });
 
     testWidgets('restaurant intro: copy, Apply goes to the owner sign-up', (t) async {
@@ -146,12 +146,22 @@ void main() {
     });
 
     testWidgets('Skip jumps to the last slide (and is hidden there)', (t) async {
-      await pumpRouted(t, const OnboardingPage(), extraRoutes: ['/setup']);
+      await pumpRouted(t, const OnboardingPage(), extraRoutes: ['/register']);
       await t.tap(find.byKey(const Key('skip')));
       await t.pumpAndSettle();
       expect(find.text('WATCH IT ADD UP'), findsOneWidget);
-      expect(find.text('Get started'), findsOneWidget);
+      expect(find.text('Create free account'), findsOneWidget);
       expect(find.byKey(const Key('skip')), findsNothing);
+    });
+
+    testWidgets('Log in goes to sign-in (last slide only)', (t) async {
+      await pumpRouted(t, const OnboardingPage(), extraRoutes: ['/signin']);
+      expect(find.byKey(const Key('haveAccount')), findsNothing);
+      await t.tap(find.byKey(const Key('skip')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('haveAccount')));
+      await t.pumpAndSettle();
+      expect(find.text('AT /signin'), findsOneWidget);
     });
   });
 
@@ -217,18 +227,18 @@ void main() {
       await t.tap(find.byKey(const Key('regCreate')));
       await t.pumpAndSettle();
       expect(auth.signUps.single.sublist(0, 3), ['Hana', 'h@x.com', 'secret12']);
-      expect(find.text('AT /onboarding'), findsOneWidget);
+      expect(find.text('AT /setup'), findsOneWidget);
     });
 
     testWidgets('the two passwords must match', (t) async {
-      await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/onboarding']);
+      await pumpRouted(t, const RegisterPage(), overrides: ov(), extraRoutes: ['/setup']);
       await fill(t, pass2: 'secret13');
       expect(find.text('The passwords do not match'), findsOneWidget, reason: 'shown while typing');
       await t.ensureVisible(find.byKey(const Key('regCreate')));
       await t.tap(find.byKey(const Key('regCreate')));
       await t.pumpAndSettle();
       expect(auth.signUps, isEmpty);
-      expect(find.text('AT /onboarding'), findsNothing);
+      expect(find.text('AT /setup'), findsNothing);
       await t.enterText(find.byKey(const Key('regPassword2')), 'secret12');
       await t.pump();
       expect(find.text('The passwords do not match'), findsNothing);

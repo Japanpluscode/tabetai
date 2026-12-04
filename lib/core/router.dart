@@ -68,7 +68,7 @@ Future<void> setOnboardingDone() async {
 /// Set while a new account is being created: where to go once it exists (the profile appears a moment later).
 String? signupRoute;
 
-const _authRoutes = {'/welcome', '/owner-intro', '/signin', '/register'};
+const _authRoutes = {'/welcome', '/onboarding', '/owner-intro', '/signin', '/register'};
 
 /// Where the app should be. Pure so it can be tested:
 /// - signed out: intro once, then sign-up (the "I already have an account" link opens /signin);
@@ -85,9 +85,9 @@ String? routeRedirect({
   required String loc,
 }) {
   if (!signedIn) {
-    if (loc == '/signin' || loc == '/welcome' || loc == '/terms' || loc == '/privacy') return null;
+    if (loc == '/signin' || loc == '/welcome' || loc == '/onboarding' || loc == '/terms' || loc == '/privacy') return null;
     if (loc == '/owner-intro') return null;
-    if (!onboardingDone) return loc == '/welcome' ? null : '/welcome';
+    if (!onboardingDone) return '/welcome';
     return loc == '/register' ? null : '/register';
   }
   if (profileExists == null) return null; // still loading
