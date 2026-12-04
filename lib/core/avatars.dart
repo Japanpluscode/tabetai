@@ -20,7 +20,9 @@ class UserAvatar extends StatelessWidget {
     final Widget face;
     if (avatar.startsWith('http')) {
       face = ClipOval(
-        child: Image.network(avatar, width: inner * 2, height: inner * 2, fit: BoxFit.cover, errorBuilder: (_, __, ___) => _silhouette(inner)),
+        child: Image.network(avatar, width: inner * 2, height: inner * 2, fit: BoxFit.cover,
+            loadingBuilder: (c, child, p) => p == null ? child : SizedBox(width: inner * 2, height: inner * 2, child: Center(child: SizedBox(width: inner * .8, height: inner * .8, child: const CircularProgressIndicator(strokeWidth: 2, color: T.pink)))),
+            errorBuilder: (_, __, ___) => _silhouette(inner)),
       );
     } else if (emoji != null) {
       face = CircleAvatar(radius: inner, backgroundColor: const Color(0xFFF2DDEA), child: Text(emoji, style: TextStyle(fontSize: inner * .9)));

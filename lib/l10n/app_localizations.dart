@@ -4829,8 +4829,8 @@ abstract class AppLocalizations {
   /// No description provided for @cpnS1d.
   ///
   /// In en, this message translates to:
-  /// **'Find it at the table or the counter of {name}.'**
-  String cpnS1d(String name);
+  /// **'Scan the restaurant QR code.'**
+  String get cpnS1d;
 
   /// No description provided for @cpnS2t.
   ///

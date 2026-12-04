@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/icons.dart';
 import '../../core/categories.dart';
+import '../../core/demo.dart';
 import 'discount_chips.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
@@ -54,14 +55,14 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
     final lang = ref.watch(localeProvider).languageCode;
     final rests = ref.watch(restaurantsProvider).valueOrNull ?? const <Restaurant>[];
     final withDist = <(Restaurant, double?)>[
-      for (final r in rests) (r, _lat == null ? null : LocationService.distance(_lat!, _lng!, r.lat, r.lng))
+      for (final r in rests) (r, _lat == null || demoActive ? null : LocationService.distance(_lat!, _lng!, r.lat, r.lng))
     ];
-    if (_lat != null) withDist.sort((a, b) => a.$2!.compareTo(b.$2!));
+    if (_lat != null && !demoActive) withDist.sort((a, b) => a.$2!.compareTo(b.$2!));
     final now = jstNow();
     final shown = withDist.where((e) {
       if (_todayOnly && !e.$1.isDiscountDay(now)) return false;
       if (_cat != null && e.$1.category != _cat) return false;
-      if (e.$2 != null && e.$2! > _km * 1000) return false;
+      if (!demoActive && e.$2 != null && e.$2! > _km * 1000) return false;
       return true;
     }).toList();
     final city = ref.watch(cityProvider);
@@ -253,10 +254,10 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
                   final pts = rests.isEmpty ? shown.map((e) => e.$1).toList() : rests;
                   final minLat = pts.isEmpty ? 35.68 : pts.map((r) => r.lat).reduce(math.min), maxLat = pts.isEmpty ? 35.68 : pts.map((r) => r.lat).reduce(math.max);
                   final minLng = pts.isEmpty ? 139.76 : pts.map((r) => r.lng).reduce(math.min), maxLng = pts.isEmpty ? 139.76 : pts.map((r) => r.lng).reduce(math.max);
-                  final cLat = _lat ?? (minLat + maxLat) / 2;
-                  final cLng = _lng ?? (minLng + maxLng) / 2;
+                  final cLat = (demoActive ? null : _lat) ?? (minLat + maxLat) / 2;
+                  final cLng = (demoActive ? null : _lng) ?? (minLng + maxLng) / 2;
                   final fitM = math.max(math.max((maxLat - minLat) * 110540, (maxLng - minLng) * 111320 * math.cos(cLat * math.pi / 180)) / 2 * 1.25, 500.0);
-                  final pxPerM = (size.height / 2 - 18) / (_lat == null ? fitM : _km * 1000);
+                  final pxPerM = (size.height / 2 - 18) / (_lat == null || demoActive ? fitM : _km * 1000);
                   Offset pos(double lat, double lng) {
                     final dx = (lng - cLng) * 111320 * math.cos(cLat * math.pi / 180);
                     final dy = (lat - cLat) * 110540;

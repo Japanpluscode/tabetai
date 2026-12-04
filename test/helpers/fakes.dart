@@ -258,7 +258,7 @@ Restaurant testRestaurant({String plan = 'free', int percent = 20, int minPurcha
 class FakePicker extends Fake implements PhotoPicker {
   int picks = 0;
   @override
-  Future<File?> pick({bool camera = false}) async => File('/tmp/fake_${picks++}.jpg');
+  Future<File?> pick({bool camera = false, double maxWidth = 1600}) async => File('/tmp/fake_${picks++}.jpg');
 }
 
 

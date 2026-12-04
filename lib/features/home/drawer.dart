@@ -90,7 +90,13 @@ class AppDrawer extends ConsumerWidget {
         Expanded(
           child: ListView(padding: EdgeInsets.zero, children: [
             row(Ic.bolt, active ? l.menuPlan : l.menuActivate,
-                () => ref.read(wallVisibleProvider.notifier).state = true,
+                () {
+                  if (active) {
+                    context.push('/subscription');
+                  } else {
+                    ref.read(wallVisibleProvider.notifier).state = true;
+                  }
+                },
                 sub: active ? l.menuPlanActive : l.menuActivateSub,
                 hi: true,
                 tag: active ? l.menuActive : l.menuUpgrade),

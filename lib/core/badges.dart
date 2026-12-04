@@ -152,10 +152,9 @@ String badgeSvg(int id, Color color, {bool locked = false}) {
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">'
       '<circle cx="100" cy="100" r="95" fill="$_paper" stroke="$ink" stroke-width="4.5"/>'
       '<circle cx="100" cy="100" r="86" fill="none" stroke="$ink" stroke-width="1.6"/>'
-      '${_sakura(52, 58, 1.15, ink)}${_sakura(148, 58, 1.15, ink)}'
-      '${_ginkgo(46, 112, -18, 0.95, ink)}${_ginkgo(154, 112, 18, 0.95, ink)}'
-      '${locked ? '<circle cx="100" cy="92" r="40" fill="$ink" opacity="0.35"/>' : _mascot(id, ink)}'
-      '<circle cx="46" cy="160" r="17" fill="$_paper" stroke="$ink" stroke-width="2.4"/>'
+      '${_sakura(46, 46, 1.0, ink)}${_sakura(154, 46, 1.0, ink)}'
+      '${_ginkgo(44, 152, -22, 0.85, ink)}${_ginkgo(156, 152, 22, 0.85, ink)}'
+      '<g transform="translate(100,102) scale(1.18) translate(-100,-92)">${locked ? '<circle cx="100" cy="92" r="40" fill="$ink" opacity="0.35"/>' : _mascot(id, ink)}</g>'
       '</svg>';
 }
 
@@ -169,9 +168,7 @@ class BadgeMedal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final id = badgeDefs.indexOf(badge) + 1;
-    final ink = locked ? const Color(0xFFB9AEB4) : badge.ink;
     final u = size / 200;
-    final small = size < 60;
     return Opacity(
       opacity: locked ? .75 : 1,
       child: SizedBox(
@@ -181,16 +178,8 @@ class BadgeMedal extends StatelessWidget {
           SvgPicture.string(badgeSvg(id, badge.ink, locked: locked), width: size, height: size),
           if (locked)
             Positioned(
-              left: 0, right: 0, top: 62 * u,
+              left: 0, right: 0, top: 80 * u,
               child: Icon(Icons.lock_rounded, size: 40 * u, color: Colors.white),
-            ),
-          if (!small)
-            Positioned(
-              left: 29 * u, top: 143 * u, width: 34 * u, height: 34 * u,
-              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Text('LV', style: TextStyle(fontSize: 8 * u, fontWeight: FontWeight.w900, color: ink, height: 1)),
-                Text('$id', style: TextStyle(fontSize: 15 * u, fontWeight: FontWeight.w900, color: ink, height: 1)),
-              ]),
             ),
         ]),
       ),

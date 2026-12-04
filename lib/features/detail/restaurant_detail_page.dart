@@ -109,7 +109,7 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
         }
         return Scaffold(
           backgroundColor: T.bg,
-          body: ListView(padding: EdgeInsets.zero, children: [
+          body: ListView(padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom + 28), children: [
             SizedBox(
               height: 200,
               child: Stack(fit: StackFit.expand, children: [

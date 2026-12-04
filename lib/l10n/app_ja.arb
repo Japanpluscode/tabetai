@@ -965,14 +965,7 @@
   "rcptReportBtn": "問題を報告・修正を依頼する",
   "cpnOffWhole": "お会計全体が割引",
   "cpnS1t": "QRコードをスキャン",
-  "cpnS1d": "{name}のテーブルまたはレジにあります。",
-  "@cpnS1d": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "cpnS1d": "お店のQRコードをスキャンしてください。",
   "cpnS2t": "レシートを撮影",
   "cpnS2d": "カメラでその場で撮影します。レシートがない場合は合計を入力できます。",
   "cpnS3t": "合計を確認",

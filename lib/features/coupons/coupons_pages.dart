@@ -255,9 +255,13 @@ class CouponDetailPage extends ConsumerWidget {
               SizedBox(
                 height: 190,
                 width: double.infinity,
-                child: (r == null || r.photo.isEmpty)
-                    ? Container(color: T.pinkDim)
-                    : Image.network(r.photo, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: T.pinkDim)),
+                child: Container(
+                  clipBehavior: Clip.hardEdge,
+                  decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFFF8C9E1), Color(0xFFF4B1D3)], begin: Alignment(-.34, -.94), end: Alignment(.34, .94))),
+                  child: Stack(children: [
+                    Positioned(right: -20, top: 40, child: Opacity(opacity: .3, child: Transform.rotate(angle: -.2, child: const Text('🍜', style: TextStyle(fontSize: 130))))),
+                  ]),
+                ),
               ),
               Positioned(
                 left: 16,
@@ -315,7 +319,7 @@ class CouponDetailPage extends ConsumerWidget {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(l.cpnHow, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17)),
                     const SizedBox(height: 6),
-                    step(1, l.cpnS1t, l.cpnS1d(name)),
+                    step(1, l.cpnS1t, l.cpnS1d),
                     step(2, l.cpnS2t, l.cpnS2d),
                     step(3, l.cpnS3t, l.cpnS3d(c.percent)),
                     step(4, l.cpnS4t, l.cpnS4d),

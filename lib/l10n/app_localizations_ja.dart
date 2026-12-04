@@ -2489,9 +2489,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cpnS1t => 'QRコードをスキャン';
 
   @override
-  String cpnS1d(String name) {
-    return '$nameのテーブルまたはレジにあります。';
-  }
+  String get cpnS1d => 'お店のQRコードをスキャンしてください。';
 
   @override
   String get cpnS2t => 'レシートを撮影';

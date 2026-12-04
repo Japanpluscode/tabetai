@@ -21,6 +21,7 @@ import '../features/onboarding/welcome_page.dart';
 import '../features/onboarding/setup_flow.dart';
 import '../features/report/monthly_report_page.dart';
 import '../features/notifications/notifications_page.dart';
+import '../features/paywall/subscription_page.dart';
 import '../features/onboarding/onboarding_page.dart';
 import '../features/owner/owner_pages.dart';
 import '../features/owner/owner_extra_pages.dart';
@@ -151,6 +152,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/coupons', builder: (_, __) => const CouponsPage()),
       GoRoute(path: '/coupon/:id', builder: (_, s) => CouponDetailPage(id: s.pathParameters['id']!)),
       GoRoute(path: '/badges', builder: (_, s) => BadgesPage(fromMenu: s.uri.queryParameters['menu'] == '1')),
+      GoRoute(path: '/subscription', builder: (_, __) => const SubscriptionPage()),
       GoRoute(path: '/notifications', builder: (_, __) => const NotificationsPage()),
       GoRoute(path: '/favourites', builder: (_, __) => const FavouritesPage()),
       GoRoute(path: '/location', builder: (_, __) => const LocationPage()),

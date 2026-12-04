@@ -205,9 +205,32 @@ Future<void> showAvatarSheet(BuildContext context, WidgetRef ref) {
   Future<void> pick(BuildContext ctx, bool camera) async {
     Navigator.pop(ctx);
     final messenger = ScaffoldMessenger.of(context);
+    var dialogOpen = false;
     try {
-      final f = await ref.read(photoPickerProvider).pick(camera: camera);
+      final f = await ref.read(photoPickerProvider).pick(camera: camera, maxWidth: 600);
       if (f == null) return;
+      // Loading card while the photo uploads.
+      dialogOpen = true;
+      showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        useRootNavigator: true,
+        builder: (_) => PopScope(
+          canPop: false,
+          child: Center(
+            child: Container(
+              key: const Key('avatarUploading'),
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+              child: const Column(mainAxisSize: MainAxisSize.min, children: [
+                CircularProgressIndicator(color: T.pink),
+                SizedBox(height: 14),
+                Material(color: Colors.transparent, child: Text('Uploading photo…', style: TextStyle(fontWeight: FontWeight.w700, color: T.ink))),
+              ]),
+            ),
+          ),
+        ),
+      );
       final uid = FirebaseAuth.instance.currentUser!.uid;
       final r = FirebaseStorage.instance.ref('avatars/$uid.jpg');
       await r.putFile(f, SettableMetadata(contentType: 'image/jpeg'));
@@ -215,7 +238,10 @@ Future<void> showAvatarSheet(BuildContext context, WidgetRef ref) {
       // Same file name every time: add a version so every screen reloads the new picture.
       final fresh = url.contains('?') ? '$url&v=${DateTime.now().millisecondsSinceEpoch}' : '$url?v=${DateTime.now().millisecondsSinceEpoch}';
       await ref.read(repoProvider).updateProfile(avatar: fresh);
+      if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
+      dialogOpen = false;
     } catch (e) {
+      if (dialogOpen && context.mounted) Navigator.of(context, rootNavigator: true).pop();
       messenger.showSnackBar(SnackBar(content: Text(errorText(context, e))));
     }
   }

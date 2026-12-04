@@ -2631,9 +2631,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cpnS1t => 'Scan the QR code';
 
   @override
-  String cpnS1d(String name) {
-    return 'Find it at the table or the counter of $name.';
-  }
+  String get cpnS1d => 'Scan the restaurant QR code.';
 
   @override
   String get cpnS2t => 'Take a photo of your bill';

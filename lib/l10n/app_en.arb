@@ -1065,14 +1065,7 @@
   "rcptReportBtn": "Report a problem or ask for a correction",
   "cpnOffWhole": "off your whole bill",
   "cpnS1t": "Scan the QR code",
-  "cpnS1d": "Find it at the table or the counter of {name}.",
-  "@cpnS1d": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "cpnS1d": "Scan the restaurant QR code.",
   "cpnS2t": "Take a photo of your bill",
   "cpnS2d": "Taken live with the camera. No bill? You can enter the total yourself.",
   "cpnS3t": "Check the total",
