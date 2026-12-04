@@ -286,6 +286,7 @@ class PagePreview extends StatelessWidget {
 Future<R?> showOwnerSheet<R>(BuildContext context, WidgetBuilder builder) => showModalBottomSheet<R>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
       builder: (c) => UncontrolledProviderScope(
@@ -293,8 +294,9 @@ Future<R?> showOwnerSheet<R>(BuildContext context, WidgetBuilder builder) => sho
         child: Padding(
           padding: EdgeInsets.only(bottom: MediaQuery.of(c).viewInsets.bottom),
           child: SafeArea(
+            minimum: const EdgeInsets.only(bottom: 20),
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 28),
               child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Center(child: Container(width: 40, height: 4, margin: const EdgeInsets.only(bottom: 14), decoration: BoxDecoration(color: T.rLine, borderRadius: BorderRadius.circular(3)))),
                 builder(c),

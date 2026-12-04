@@ -8,13 +8,11 @@ import '../../core/cities.dart';
 import '../../services/location_service.dart';
 import '../../services/notification_service.dart';
 import '../../services/providers.dart';
+import '../../core/categories.dart';
 import '../auth/auth_widgets.dart';
 
-const tasteOptions = ['Ramen', 'Sushi', 'Yakiniku', 'Tempura', 'Wagyu', 'Izakaya', 'Soba & Udon', 'Tonkatsu', 'Okonomiyaki', 'Cafe', 'Dessert'];
-const _tasteEmoji = {
-  'Ramen': '🍜', 'Sushi': '🍣', 'Yakiniku': '🍖', 'Tempura': '🍤', 'Wagyu': '🥩', 'Izakaya': '🍶',
-  'Soba & Udon': '🍲', 'Tonkatsu': '🍛', 'Okonomiyaki': '🥞', 'Cafe': '☕', 'Dessert': '🍨',
-};
+final tasteOptions = [for (final c in cuisines) if (c.en != 'Other') c.en];
+String _tasteEmoji(String t) => cuisineOf(t)?.emoji ?? '🍽️';
 const _popularCities = ['Tokyo', 'Yokohama', 'Osaka', 'Kyoto'];
 
 /// Steps after the account is created (step 1 of 5): tastes, location, alerts, how it works.
@@ -164,7 +162,7 @@ class _SetupFlowState extends ConsumerState<SetupFlow> {
                     boxShadow: const [BoxShadow(color: Color(0x0F8C3C64), blurRadius: 8, offset: Offset(0, 2))],
                   ),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    Text(_tasteEmoji[t] ?? '', style: const TextStyle(fontSize: 18)),
+                    Text(_tasteEmoji(t), style: const TextStyle(fontSize: 18)),
                     const SizedBox(width: 8),
                     Text(t, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: _tastes.contains(t) ? T.pink : T.ink)),
                   ]),

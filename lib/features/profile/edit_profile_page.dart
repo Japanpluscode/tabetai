@@ -67,6 +67,8 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
       body: Form(
         key: _form,
         child: ListView(padding: const EdgeInsets.all(16), children: [
+          Center(child: UserAvatar(avatar: _avatar, radius: 44)),
+          const SizedBox(height: 14),
           Text(l.avatarTitle, style: const TextStyle(fontWeight: FontWeight.w800)),
           const SizedBox(height: 8),
           Wrap(spacing: 12, runSpacing: 12, children: [

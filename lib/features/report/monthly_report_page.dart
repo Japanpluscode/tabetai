@@ -7,7 +7,9 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
-import '../../services/export_service.dart';
+import 'package:pdf/widgets.dart' as pw;
+import 'package:printing/printing.dart';
+import 'report_pdf.dart';
 import '../../services/providers.dart';
 import '../restaurants/restaurant_card.dart';
 
@@ -20,6 +22,8 @@ class MonthlyReportPage extends ConsumerStatefulWidget {
 
 class _MonthlyReportPageState extends ConsumerState<MonthlyReportPage> {
   late int _month = jstNow().month;
+  late int _year = jstNow().year;
+  bool _busy = false;
 
   @override
   Widget build(BuildContext context) {
@@ -30,10 +34,12 @@ class _MonthlyReportPageState extends ConsumerState<MonthlyReportPage> {
     final list = visits.where((v) {
       if (v.status == 'cancelled') return false;
       final j = v.createdAt.toUtc().add(const Duration(hours: 9));
-      return j.year == now.year && j.month == _month;
+      return j.year == _year && j.month == _month;
     }).toList();
+    final years = {now.year, for (final v in visits) v.createdAt.toUtc().add(const Duration(hours: 9)).year}.toList()..sort((a, b) => b.compareTo(a));
+    final maxMonth = _year == now.year ? now.month : 12;
     final saved = list.fold<int>(0, (a, v) => a + v.discountAmount);
-    String short(int m) => DateFormat('MMM', lang).format(DateTime(now.year, m));
+    String short(int m) => DateFormat('MMM', lang).format(DateTime(_year, m));
     return Scaffold(
       backgroundColor: T.bg,
       body: ListView(padding: EdgeInsets.zero, children: [
@@ -48,14 +54,23 @@ class _MonthlyReportPageState extends ConsumerState<MonthlyReportPage> {
                 sub: l.mrSub,
                 onBack: () => context.canPop() ? context.pop() : context.go('/home'),
                 trailing: InkWell(
-                  onTap: () async {
-                    final messenger = ScaffoldMessenger.of(context);
-                    try {
-                      await ExportService().exportMyData();
-                    } catch (e) {
-                      if (context.mounted) messenger.showSnackBar(SnackBar(content: Text(errorText(context, e))));
-                    }
-                  },
+                  key: const Key('mrExport'),
+                  onTap: _busy
+                      ? null
+                      : () async {
+                          final messenger = ScaffoldMessenger.of(context);
+                          setState(() => _busy = true);
+                          try {
+                            final theme = pw.ThemeData.withFont(base: await PdfGoogleFonts.notoSansJPRegular(), bold: await PdfGoogleFonts.notoSansJPBold());
+                            final pdf = await buildCustomerReportPdf(
+                                name: ref.read(userProvider).valueOrNull?.name ?? '', year: _year, month: _month, visits: list, lang: lang, theme: theme);
+                            await Printing.layoutPdf(name: 'tabetai-report-$_year-$_month.pdf', onLayout: (_) async => pdf);
+                          } catch (e) {
+                            if (context.mounted) messenger.showSnackBar(SnackBar(content: Text(errorText(context, e))));
+                          } finally {
+                            if (mounted) setState(() => _busy = false);
+                          }
+                        },
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     decoration: BoxDecoration(
@@ -74,6 +89,33 @@ class _MonthlyReportPageState extends ConsumerState<MonthlyReportPage> {
             ),
           ),
         ),
+        if (years.length > 1)
+          SizedBox(
+            height: 50,
+            child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.fromLTRB(16, 10, 16, 0), children: [
+              for (final y in years)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: InkWell(
+                    key: Key('year_$y'),
+                    onTap: () => setState(() {
+                      _year = y;
+                      if (y == now.year && _month > now.month) _month = now.month;
+                    }),
+                    borderRadius: BorderRadius.circular(20),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 18),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                          color: y == _year ? T.ink : Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: y == _year ? T.ink : T.border)),
+                      child: Text('$y', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: y == _year ? Colors.white : T.ink)),
+                    ),
+                  ),
+                ),
+            ]),
+          ),
         SizedBox(
           height: 56,
           child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10), children: [
@@ -81,18 +123,18 @@ class _MonthlyReportPageState extends ConsumerState<MonthlyReportPage> {
               Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: InkWell(
-                  onTap: m > now.month ? null : () => setState(() => _month = m),
+                  onTap: m > maxMonth ? null : () => setState(() => _month = m),
                   borderRadius: BorderRadius.circular(20),
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 18),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: m == _month ? T.pink : (m > now.month ? T.card2.withValues(alpha: .6) : T.card2),
+                      color: m == _month ? T.pink : (m > maxMonth ? T.card2.withValues(alpha: .6) : T.card2),
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: m == _month ? const [BoxShadow(color: Color(0x4DE8197A), blurRadius: 10, offset: Offset(0, 3))] : null,
                     ),
                     child: Text(short(m),
-                        style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: m == _month ? Colors.white : (m > now.month ? T.muted2 : T.ink))),
+                        style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: m == _month ? Colors.white : (m > maxMonth ? T.muted2 : T.ink))),
                   ),
                 ),
               ),

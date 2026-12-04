@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/categories.dart';
 import '../../core/errors.dart';
 import '../../core/hours.dart';
 import '../../core/theme.dart';
@@ -9,18 +10,9 @@ import '../../models/models.dart';
 import '../../services/providers.dart';
 
 /// Categories are stored as these English labels.
-const restaurantCategories = ['Ramen', 'Sushi', 'Yakiniku', 'Tempura', 'Izakaya', 'Soba & Udon', 'Tonkatsu', 'Okonomiyaki', 'Cafe', 'Other'];
+final restaurantCategories = cuisineNames;
 const maxPhotos = 6;
-const _cuisineJa = {
-  'Ramen': 'ラーメン', 'Sushi': '寿司', 'Yakiniku': '焼肉', 'Tempura': '天ぷら', 'Izakaya': '居酒屋', 'Soba & Udon': 'そば・うどん',
-  'Tonkatsu': 'とんかつ', 'Okonomiyaki': 'お好み焼き', 'Cafe': 'カフェ', 'Other': 'その他',
-};
 
-/// Cuisine name in the app language (stored values are the English names).
-String cuisineLabel(BuildContext context, String c) {
-  final key = c == 'Udon / Soba' ? 'Soba & Udon' : c;
-  return Localizations.localeOf(context).languageCode == 'ja' ? (_cuisineJa[key] ?? key) : key;
-}
 
 /// Everything the registration and profile forms edit.
 class RestaurantDraft {

@@ -4,6 +4,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../core/avatars.dart';
+import '../../core/categories.dart';
 import '../../core/badges.dart';
 import '../../core/constants.dart';
 import '../../core/errors.dart';
@@ -15,6 +16,7 @@ import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
 import '../../services/location_service.dart';
 import '../../services/providers.dart';
+import '../restaurants/discount_chips.dart';
 import 'drawer.dart';
 
 /// true = fill the screen with sample data so every part is visible (name, savings, stamps, coupons, restaurants).
@@ -150,7 +152,7 @@ class HomePage extends ConsumerWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(hello, style: const TextStyle(fontSize: 10.5, color: T.muted, letterSpacing: 1, fontWeight: FontWeight.w700)),
+                      Text(hello, style: const TextStyle(fontSize: 10.5, color: T.muted, letterSpacing: 1, fontWeight: FontWeight.w600)),
                       Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900, letterSpacing: -.4, height: 1.15)),
                     ]),
                   ),
@@ -169,10 +171,10 @@ class HomePage extends ConsumerWidget {
                 margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
                 padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Colors.white, T.pinkDim]),
-                  border: Border.all(color: T.pinkM.withValues(alpha: .6)),
+                  gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Colors.white, Color(0xFFFFFBFD)]),
+                  border: Border.all(color: T.pinkM.withValues(alpha: .35)),
                   borderRadius: BorderRadius.circular(24),
-                  boxShadow: const [BoxShadow(color: Color(0x1AE8197A), blurRadius: 24, offset: Offset(0, 6))],
+                  boxShadow: const [BoxShadow(color: Color(0x12E8197A), blurRadius: 22, offset: Offset(0, 6))],
                 ),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   InkWell(
@@ -193,7 +195,7 @@ class HomePage extends ConsumerWidget {
                       Column(mainAxisSize: MainAxisSize.min, children: [
                         BadgeMedal(badge, size: 78),
                         const SizedBox(height: 2),
-                        Text(badge.name, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: badge.ink)),
+                        Text(badge.name, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: badge.ink)),
                       ]),
                     ]),
                   ),
@@ -220,7 +222,7 @@ class HomePage extends ConsumerWidget {
                             onTap: () => context.go('/stamps'),
                             child: Container(
                               padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
-                              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: T.pinkM.withValues(alpha: .6))),
+                              decoration: BoxDecoration(color: T.pinkL, borderRadius: BorderRadius.circular(14), border: Border.all(color: T.pinkM)),
                               child: Column(children: [
                                 Text.rich(TextSpan(children: [
                                   TextSpan(text: '${levels[i]}', style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: T.ink)),
@@ -332,17 +334,11 @@ class HomePage extends ConsumerWidget {
               SizedBox(
                 height: 84,
                 child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 16), children: [
-                  for (final (icon, en, ja) in const [
-                    (Icons.ramen_dining_outlined, 'Ramen', 'ラーメン'),
-                    (Icons.set_meal_outlined, 'Sushi', '寿司'),
-                    (Icons.lunch_dining_outlined, 'Tempura', '天ぷら'),
-                    (Icons.outdoor_grill_outlined, 'BBQ', '焼肉'),
-                    (Icons.coffee_outlined, 'Coffee', 'カフェ'),
-                  ])
+                  for (final c in cuisines.where((c) => c.en != 'Other'))
                     Padding(
                       padding: const EdgeInsets.only(right: 12),
                       child: InkWell(
-                        key: Key('cat_$en'),
+                        key: Key('cat_${c.en}'),
                         borderRadius: BorderRadius.circular(18),
                         onTap: () => context.go('/restaurants'),
                         child: SizedBox(
@@ -352,10 +348,10 @@ class HomePage extends ConsumerWidget {
                               width: 56,
                               height: 56,
                               decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), border: Border.all(color: T.pinkM.withValues(alpha: .6))),
-                              child: Icon(icon, color: T.pink, size: 26),
+                              child: Icon(c.icon, color: T.pink, size: 26),
                             ),
                             const SizedBox(height: 6),
-                            Text(_t(lang, en, ja), style: const TextStyle(fontSize: 11, color: T.pink, fontWeight: FontWeight.w700)),
+                            Text(_t(lang, c.en, c.ja), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: T.pink, fontWeight: FontWeight.w700)),
                           ]),
                         ),
                       ),
@@ -479,7 +475,6 @@ class _NearCard extends StatelessWidget {
       'n3': ('🥩', Color(0xFF3B3A1C)),
     };
     final d = kHomeDemo ? demo[r.id] : null;
-    final dayNames = [for (final i in (r.discountDays.toList()..sort())) DateFormat.E(lang).format(DateTime(2024, 1, 7 + i))];
     return Padding(
       padding: const EdgeInsets.only(right: 12),
       child: InkWell(
@@ -509,37 +504,10 @@ class _NearCard extends StatelessWidget {
                 Text(r.name(lang), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
                 Text([if (r.category.isNotEmpty) r.category, if (km != null) '${km!.toStringAsFixed(1)} km'].join(' · '), style: const TextStyle(fontSize: 11.5, color: T.muted, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 8),
-                Wrap(spacing: 6, runSpacing: 4, children: [
-                  for (final n in dayNames)
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-                      decoration: BoxDecoration(color: T.pinkDim, borderRadius: BorderRadius.circular(10), border: Border.all(color: T.pinkM)),
-                      child: Text(n, style: const TextStyle(fontSize: 10.5, color: T.pink, fontWeight: FontWeight.w800)),
-                    ),
-                ]),
+                DiscountChips(r),
               ]),
             ),
-            const Spacer(),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-              child: Row(children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-                  decoration: BoxDecoration(color: T.pinkDim, borderRadius: BorderRadius.circular(10), border: Border.all(color: T.pinkM)),
-                  child: Text.rich(TextSpan(children: [
-                    TextSpan(text: '${r.percentNow()}%', style: const TextStyle(color: T.pink, fontSize: 11, fontWeight: FontWeight.w900)),
-                    const TextSpan(text: ' OFF', style: TextStyle(color: T.muted, fontSize: 9.5, fontWeight: FontWeight.w800)),
-                  ])),
-                ),
-                const Spacer(),
-                Container(
-                  width: 28,
-                  height: 28,
-                  decoration: BoxDecoration(color: T.pinkDim, shape: BoxShape.circle, border: Border.all(color: T.pinkM)),
-                  child: const Center(child: Icn(Ic.pin, size: 14, color: T.pink)),
-                ),
-              ]),
-            ),
+            const SizedBox(height: 12),
           ]),
         ),
       ),

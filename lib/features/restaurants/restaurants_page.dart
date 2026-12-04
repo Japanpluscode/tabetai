@@ -3,11 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/errors.dart';
 import '../../core/icons.dart';
+import '../../core/categories.dart';
+import 'discount_chips.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
 import '../../services/location_service.dart';
+import '../../services/local_prefs.dart';
 import '../../services/providers.dart';
 import 'restaurant_card.dart';
 
@@ -83,8 +86,7 @@ class _RestaurantsPageState extends ConsumerState<RestaurantsPage> {
       if (r.category.isNotEmpty)
         counts[r.category] = (counts[r.category] ?? 0) + 1;
     }
-    final cats = counts.keys.toList()
-      ..sort((a, b) => counts[b]!.compareTo(counts[a]!));
+    final cats = cuisineNames;
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -170,7 +172,7 @@ class _RestaurantsPageState extends ConsumerState<RestaurantsPage> {
                         Wrap(spacing: 8, runSpacing: 8, children: [
                           for (final c in cats)
                             chip(
-                                c,
+                                cuisineLabel(context, c),
                                 _cats.contains(c),
                                 () => change(() => _cats.contains(c)
                                     ? _cats.remove(c)
@@ -320,7 +322,7 @@ class _RestaurantsPageState extends ConsumerState<RestaurantsPage> {
                     pill(Row(children: [
                       const Icn(Ic.pin, size: 16, color: T.pink),
                       const SizedBox(width: 6),
-                      Text(l.tabRestaurants,
+                      Text(ref.watch(cityProvider) ?? l.myLocation,
                           style: const TextStyle(
                               fontWeight: FontWeight.w800, fontSize: 13)),
                     ])),
@@ -554,34 +556,12 @@ class RestaurantTile extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                       fontWeight: FontWeight.w800, fontSize: 14)),
-              Text(r.category,
+              Text(cuisineLabel(context, r.category),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 11, color: T.muted)),
               const SizedBox(height: 6),
-              Wrap(spacing: 4, runSpacing: 4, children: [
-                for (final d in r.discountDays.take(4))
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-                    decoration: BoxDecoration(
-                        color: d == jstNow().weekday % 7 ? T.pink : T.pinkL,
-                        borderRadius: BorderRadius.circular(8)),
-                    child: Text(dayLabel(l, d),
-                        style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w700,
-                            color: d == jstNow().weekday % 7
-                                ? Colors.white
-                                : T.pink)),
-                  ),
-              ]),
-              const SizedBox(height: 6),
-              Text('${r.percentNow()}% ${l.rstOff}',
-                  style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w800,
-                      color: T.muted)),
+              DiscountChips(r, fontSize: 10),
             ]),
           ),
         ]),

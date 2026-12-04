@@ -149,110 +149,88 @@ class _PaywallBodyState extends ConsumerState<_PaywallBody> {
       );
     }
 
-    Widget benefit(String emoji, String t, String d) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    Widget benefit(String emoji, String t) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Row(children: [
             Container(
-              width: 42,
-              height: 42,
-              decoration: BoxDecoration(color: T.pinkDim, borderRadius: BorderRadius.circular(13)),
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(color: T.pinkDim, borderRadius: BorderRadius.circular(11)),
               alignment: Alignment.center,
-              child: Text(emoji, style: const TextStyle(fontSize: 21)),
+              child: Text(emoji, style: const TextStyle(fontSize: 18)),
             ),
             const SizedBox(width: 12),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(t, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
-                const SizedBox(height: 2),
-                Text(d, style: const TextStyle(fontSize: 12.5, color: T.muted, height: 1.45)),
-              ]),
-            ),
+            Expanded(child: Text(t, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
           ]),
         );
 
     return Material(
       color: T.bg,
-      child: Column(children: [
-        Expanded(
-          child: ListView(padding: EdgeInsets.zero, children: [
-            Container(
-              padding: EdgeInsets.fromLTRB(20, MediaQuery.of(context).padding.top + 24, 20, 28),
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(colors: [T.pink, T.pinkLight], begin: Alignment(-.34, -.94), end: Alignment(.34, .94)),
-                borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
-              ),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                if (widget.plansMode)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 18),
-                    child: InkWell(
-                      key: const Key('pwBack'),
-                      onTap: widget.onBack,
-                      borderRadius: BorderRadius.circular(12),
-                      child: Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(color: Colors.white.withValues(alpha: .2), borderRadius: BorderRadius.circular(12)),
-                        child: const Icon(Icons.chevron_left_rounded, color: Colors.white, size: 26),
-                      ),
+      child: SafeArea(
+        top: false,
+        child: Column(children: [
+          Container(
+            width: double.infinity,
+            padding: EdgeInsets.fromLTRB(20, MediaQuery.of(context).padding.top + 18, 20, 22),
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(colors: [T.pink, T.pinkLight], begin: Alignment(-.34, -.94), end: Alignment(.34, .94)),
+              borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
+            ),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              if (widget.plansMode)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: InkWell(
+                    key: const Key('pwBack'),
+                    onTap: widget.onBack,
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(color: Colors.white.withValues(alpha: .2), borderRadius: BorderRadius.circular(12)),
+                      child: const Icon(Icons.chevron_left_rounded, color: Colors.white, size: 26),
                     ),
                   ),
-                Text(widget.plansMode ? l.pwKicker : l.pwKickerGate, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 1)),
-                const SizedBox(height: 6),
-                Text(l.pwHeadline, style: const TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: -.6, height: 1.15)),
-                const SizedBox(height: 8),
-                Text(widget.plansMode ? l.pwSub : l.pwSubGate(widget.views), style: const TextStyle(color: Colors.white, fontSize: 14, height: 1.45)),
-              ]),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-              child: Column(children: [
-                Container(
-                  padding: const EdgeInsets.all(14),
-                  margin: const EdgeInsets.only(bottom: 10),
-                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
-                  child: Row(children: [
-                    const Text('🍜', style: TextStyle(fontSize: 26)),
-                    const SizedBox(width: 12),
-                    Expanded(child: Text(l.pwExample, style: const TextStyle(fontSize: 13, color: T.muted, height: 1.45))),
-                  ]),
                 ),
-                benefit('🏷️', l.pwB1T, l.pwB1),
-                benefit('🎟️', l.pwB2T, l.pwB2),
-                benefit('🏆', l.pwB3T, l.pwB3),
-                benefit('⭐', l.pwB4T, l.pwB4),
-                const SizedBox(height: 14),
+              Text(l.pwHeadline, style: const TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w900, letterSpacing: -.6, height: 1.15)),
+            ]),
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                benefit('🏷️', l.pwB1T),
+                benefit('🎟️', l.pwB2T),
+                benefit('🏆', l.pwB3T),
+                const SizedBox(height: 22),
                 Row(children: [plan(K.yearlyProductId, l.yearly, best: true), const SizedBox(width: 10), plan(K.monthlyProductId, l.monthly)]),
               ]),
             ),
-          ]),
-        ),
-        Container(
-          decoration: const BoxDecoration(color: T.bg, border: Border(top: BorderSide(color: T.border))),
-          padding: EdgeInsets.fromLTRB(16, 12, 16, MediaQuery.of(context).padding.bottom + 8),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            ElevatedButton(
-              onPressed: _busy || find(_selected) == null
-                  ? null
-                  : () async {
-                      setState(() => _busy = true);
-                      await ref.read(paywallServiceProvider).buy(find(_selected)!);
-                      if (mounted) setState(() => _busy = false);
-                    },
-              style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 58), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)), elevation: 6, shadowColor: const Color(0x66E8197A)),
-              child: Text(_selected == K.yearlyProductId ? l.pwActivateAnnual : l.pwActivateMonthly, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
-            ),
-            if (!widget.plansMode) TextButton(key: const Key('pwNotNow'), onPressed: widget.onNotNow, child: Text(l.notNow, style: const TextStyle(color: T.muted, fontWeight: FontWeight.w800, fontSize: 15))),
-            const SizedBox(height: 4),
-            Text(l.pwRenews, textAlign: TextAlign.center, style: const TextStyle(fontSize: 11, color: T.muted, height: 1.5)),
-            Wrap(alignment: WrapAlignment.center, children: [
-              TextButton(onPressed: () => ref.read(paywallServiceProvider).restore(), child: Text(l.restore)),
-              TextButton(onPressed: () => _legal(ref, '/terms'), child: Text(l.terms)),
-              TextButton(onPressed: () => _legal(ref, '/privacy'), child: Text(l.privacyPolicy)),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              ElevatedButton(
+                onPressed: _busy || find(_selected) == null
+                    ? null
+                    : () async {
+                        setState(() => _busy = true);
+                        await ref.read(paywallServiceProvider).buy(find(_selected)!);
+                        if (mounted) setState(() => _busy = false);
+                      },
+                style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 56), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)), elevation: 6, shadowColor: const Color(0x66E8197A)),
+                child: Text(_selected == K.yearlyProductId ? l.pwActivateAnnual : l.pwActivateMonthly, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+              ),
+              if (!widget.plansMode) TextButton(key: const Key('pwNotNow'), onPressed: widget.onNotNow, child: Text(l.notNow, style: const TextStyle(color: T.muted, fontWeight: FontWeight.w800, fontSize: 15))),
+              Wrap(alignment: WrapAlignment.center, children: [
+                TextButton(onPressed: () => ref.read(paywallServiceProvider).restore(), child: Text(l.restore, style: const TextStyle(fontSize: 12))),
+                TextButton(onPressed: () => _legal(ref, '/terms'), child: Text(l.terms, style: const TextStyle(fontSize: 12))),
+                TextButton(onPressed: () => _legal(ref, '/privacy'), child: Text(l.privacyPolicy, style: const TextStyle(fontSize: 12))),
+              ]),
             ]),
-          ]),
-        ),
-      ]),
+          ),
+        ]),
+      ),
     );
   }
 }

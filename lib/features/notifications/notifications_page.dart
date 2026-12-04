@@ -22,7 +22,7 @@ class NotificationsPage extends ConsumerWidget {
           PageHeader(
             title: l.notifications,
             sub: l.notifSub,
-            onBack: () => context.canPop() ? context.pop() : context.go('/home'),
+            onBack: () => context.go('/home'),
             trailing: InkWell(
               onTap: () => ref.read(repoProvider).markAllRead(),
               child: Padding(

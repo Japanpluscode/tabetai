@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
+import '../../core/avatars.dart';
 import '../../core/icons.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
@@ -80,7 +81,10 @@ class AppDrawer extends ConsumerWidget {
             Text(l.menuTitle,
                 style: const TextStyle(fontSize: 10, color: T.muted, letterSpacing: 2, fontWeight: FontWeight.w600)),
             const SizedBox(height: 10),
-            Text('tabetai', style: logoStyle(size: 40, color: T.ink)),
+            Row(children: [
+              Expanded(child: Text('tabetai', style: logoStyle(size: 40, color: T.ink))),
+              UserAvatar(avatar: user?.avatar ?? '', radius: 26),
+            ]),
           ]),
         ),
         Expanded(
@@ -95,7 +99,7 @@ class AppDrawer extends ConsumerWidget {
             row(Ic.receipt, l.menuReceipts, () => context.push('/receipts?menu=1'), badge: unrated),
             row(Ic.heart, l.menuFavourites, () => context.push('/favourites')),
             row(Ic.trophy, l.badgesTitle, () => context.push('/badges?menu=1')),
-            row(Ic.report, l.menuReport, () => context.push('/monthly'), hi: true, tag: l.menuNew),
+            row(Ic.report, l.menuReport, () => context.push('/monthly')),
             row(Ic.gear, l.settings, () => context.push('/settings'), gap: true),
             row(Ic.star, l.menuRate, () => showRateAppDialog(context)),
             row(Ic.share, l.menuShare, () => Share.share('Tabetai - eat more, pay less')),

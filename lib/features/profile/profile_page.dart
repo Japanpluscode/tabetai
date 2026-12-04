@@ -167,7 +167,7 @@ class ProfilePage extends ConsumerWidget {
                 row(Icons.edit_outlined, l.editProfile, () => context.push('/profile/edit')),
                 row(Icons.settings_outlined, l.settings, () => context.push('/settings')),
                 if (demoActive) row(Icons.science_outlined, 'Demo: restaurant app', () => context.push('/owner')),
-                if (user?.role == 'owner') row(Icons.store_outlined, l.ownerTitle, () => context.push('/owner')) else row(Icons.add_business_outlined, l.ownerStart, () => context.push('/owner/register')),
+                if (user?.role == 'owner') row(Icons.store_outlined, l.ownerTitle, () => context.push('/owner')),
                 row(Icons.support_agent, l.support, () => context.push('/support'), last: true),
               ]),
             ),
@@ -212,7 +212,9 @@ Future<void> showAvatarSheet(BuildContext context, WidgetRef ref) {
       final r = FirebaseStorage.instance.ref('avatars/$uid.jpg');
       await r.putFile(f, SettableMetadata(contentType: 'image/jpeg'));
       final url = await r.getDownloadURL();
-      await ref.read(repoProvider).updateProfile(avatar: url);
+      // Same file name every time: add a version so every screen reloads the new picture.
+      final fresh = url.contains('?') ? '$url&v=${DateTime.now().millisecondsSinceEpoch}' : '$url?v=${DateTime.now().millisecondsSinceEpoch}';
+      await ref.read(repoProvider).updateProfile(avatar: fresh);
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(errorText(context, e))));
     }

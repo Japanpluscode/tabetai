@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/errors.dart';
 import '../../core/hours.dart';
+import '../../core/categories.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart' show yen;
 import '../../l10n/app_localizations.dart';

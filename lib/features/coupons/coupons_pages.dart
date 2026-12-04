@@ -59,8 +59,14 @@ class _CouponsPageState extends ConsumerState<CouponsPage> {
           final shown = _used ? used : avail;
           return ListView(padding: EdgeInsets.zero, children: [
             Container(
-              decoration: const BoxDecoration(gradient: T.headerGradient),
-              child: SafeArea(
+              clipBehavior: Clip.hardEdge,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(colors: [Color(0xFFF8C9E1), Color(0xFFF4B1D3)], begin: Alignment(-.34, -.94), end: Alignment(.34, .94)),
+                borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
+              ),
+              child: Stack(children: [
+                Positioned(right: -24, top: 20, child: Opacity(opacity: .28, child: Transform.rotate(angle: -.2, child: const Text('🍜', style: TextStyle(fontSize: 130))))),
+                SafeArea(
                 bottom: false,
                 child: Column(children: [
                   PageHeader(title: l.cpnTitle, sub: l.cpnSub, onBack: () => context.canPop() ? context.pop() : context.go('/home')),
@@ -74,6 +80,7 @@ class _CouponsPageState extends ConsumerState<CouponsPage> {
                   ),
                 ]),
               ),
+              ]),
             ),
             Container(
               margin: const EdgeInsets.fromLTRB(16, 16, 16, 12),

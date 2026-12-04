@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'theme.dart';
 
 class BadgeDef {
   final String name, jp, desc;
@@ -184,16 +183,6 @@ class BadgeMedal extends StatelessWidget {
             Positioned(
               left: 0, right: 0, top: 62 * u,
               child: Icon(Icons.lock_rounded, size: 40 * u, color: Colors.white),
-            ),
-          if (!small)
-            Positioned(
-              left: 44 * u, right: 44 * u, top: 138 * u,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(badge.jp,
-                    maxLines: 1,
-                    style: logoStyle(size: 19 * u, color: ink).copyWith(fontWeight: FontWeight.w900, letterSpacing: 0)),
-              ),
             ),
           if (!small)
             Positioned(

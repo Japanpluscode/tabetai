@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/icons.dart';
+import '../../core/categories.dart';
+import 'discount_chips.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -10,7 +12,6 @@ import '../../models/models.dart';
 import '../../services/location_service.dart';
 import '../../services/providers.dart';
 import '../../services/local_prefs.dart';
-import '../../core/errors.dart';
 import '../../core/jst.dart';
 
 /// Map (OpenStreetMap, no key) plus restaurants sorted by distance.
@@ -27,6 +28,7 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
   bool _todayOnly = false;
   bool _grid = false;
   String? _cat;
+  String? _sel; // restaurant whose card is open under the map
 
   @override
   void initState() {
@@ -63,7 +65,7 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
       return true;
     }).toList();
     final city = ref.watch(cityProvider);
-    final cats = {for (final r in rests) if (r.category.isNotEmpty) r.category}.toList()..sort();
+    final cats = cuisineNames;
     final miles = ref.watch(localSettingsProvider).miles;
     String dist(double m) => miles ? '${(m / 1609.34).toStringAsFixed(1)} mi' : '${(m / 1000).toStringAsFixed(1)} km';
     Widget legend(Widget mark, String t) => Row(mainAxisSize: MainAxisSize.min, children: [
@@ -80,21 +82,6 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
             child: Icon(i, size: 20, color: on ? T.pink : T.muted),
           ),
         );
-    Widget dayChip(int d, bool today) => Container(
-          margin: const EdgeInsets.only(right: 6),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
-          decoration: BoxDecoration(
-              color: today ? T.pink : T.pinkL, borderRadius: BorderRadius.circular(12), border: Border.all(color: today ? T.pink : T.pinkM)),
-          child: Text(dayNames(l, [d]), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: today ? Colors.white : T.muted)),
-        );
-    Widget offChip(int pct) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
-          decoration: BoxDecoration(color: T.card2, borderRadius: BorderRadius.circular(14), border: Border.all(color: T.border)),
-          child: Text.rich(TextSpan(children: [
-            TextSpan(text: '$pct%', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12, color: T.muted)),
-            TextSpan(text: ' ${l.rstOff}', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 10, color: T.muted2)),
-          ])),
-        );
     Widget photo(Restaurant r, double size) => ClipRRect(
           borderRadius: BorderRadius.circular(16),
           child: SizedBox(
@@ -106,7 +93,6 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
           ),
         );
     Widget row(Restaurant r, double? m) {
-      final todayDay = jstNow().weekday % 7;
       return InkWell(
         key: Key('near_${r.id}'),
         onTap: () => context.push('/restaurant/${r.id}'),
@@ -124,7 +110,7 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
                 const SizedBox(height: 2),
                 Row(children: [
                   Flexible(
-                    child: Text('${r.category}${m == null ? '' : ' · ${dist(m)}'} · ',
+                    child: Text('${cuisineLabel(context, r.category)}${m == null ? '' : ' · ${dist(m)}'} · ',
                         maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: T.muted, fontSize: 12.5)),
                   ),
                   const Icon(Icons.star_rounded, size: 14, color: T.gold),
@@ -132,10 +118,7 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
                   Text('(${r.ratingCount})', style: const TextStyle(fontSize: 12.5, color: T.muted)),
                 ]),
                 const SizedBox(height: 8),
-                Wrap(runSpacing: 6, children: [
-                  for (final d in r.discountDays) dayChip(d, d == todayDay),
-                  offChip(r.percentNow()),
-                ]),
+                DiscountChips(r, fontSize: 11.5),
               ]),
             ),
           ]),
@@ -154,9 +137,9 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
               AspectRatio(aspectRatio: 1.6, child: LayoutBuilder(builder: (_, c) => photo(r, c.maxWidth))),
               const SizedBox(height: 10),
               Text(r.name(lang), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
-              Text('${r.category}${m == null ? '' : ' · ${dist(m)}'}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: T.muted, fontSize: 12)),
+              Text('${cuisineLabel(context, r.category)}${m == null ? '' : ' · ${dist(m)}'}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: T.muted, fontSize: 12)),
               const SizedBox(height: 8),
-              offChip(r.percentNow()),
+              DiscountChips(r),
             ]),
           ),
         );
@@ -198,7 +181,7 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
                   builder: (ctx) => SafeArea(
                     child: ListView(shrinkWrap: true, children: [
                       ListTile(title: Text(l.allCategories), trailing: _cat == null ? const Icon(Icons.check, color: T.pink) : null, onTap: () => Navigator.pop(ctx, '')),
-                      for (final c in cats) ListTile(title: Text(c), trailing: _cat == c ? const Icon(Icons.check, color: T.pink) : null, onTap: () => Navigator.pop(ctx, c)),
+                      for (final c in cats) ListTile(title: Text(cuisineLabel(context, c)), trailing: _cat == c ? const Icon(Icons.check, color: T.pink) : null, onTap: () => Navigator.pop(ctx, c)),
                     ]),
                   ),
                 );
@@ -209,7 +192,7 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
                 decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: T.pink)),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Text(_cat ?? l.allCategories, style: const TextStyle(color: T.pink, fontWeight: FontWeight.w700, fontSize: 13)),
+                  Text(_cat == null ? l.allCategories : cuisineLabel(context, _cat!), style: const TextStyle(color: T.pink, fontWeight: FontWeight.w700, fontSize: 13)),
                   const Icon(Icons.keyboard_arrow_down_rounded, color: T.pink, size: 18),
                 ]),
               ),
@@ -266,9 +249,14 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
                 height: 200,
                 child: LayoutBuilder(builder: (context, c) {
                   final size = Size(c.maxWidth, 200);
-                  final cLat = _lat ?? (shown.isEmpty ? 35.6812 : shown.map((e) => e.$1.lat).reduce((a, b) => a + b) / shown.length);
-                  final cLng = _lng ?? (shown.isEmpty ? 139.7671 : shown.map((e) => e.$1.lng).reduce((a, b) => a + b) / shown.length);
-                  final pxPerM = (size.height / 2 - 18) / (_km * 1000);
+                  // Stable view: around the phone when known, else fit every restaurant (so pins never jump or fall off the map).
+                  final pts = rests.isEmpty ? shown.map((e) => e.$1).toList() : rests;
+                  final minLat = pts.isEmpty ? 35.68 : pts.map((r) => r.lat).reduce(math.min), maxLat = pts.isEmpty ? 35.68 : pts.map((r) => r.lat).reduce(math.max);
+                  final minLng = pts.isEmpty ? 139.76 : pts.map((r) => r.lng).reduce(math.min), maxLng = pts.isEmpty ? 139.76 : pts.map((r) => r.lng).reduce(math.max);
+                  final cLat = _lat ?? (minLat + maxLat) / 2;
+                  final cLng = _lng ?? (minLng + maxLng) / 2;
+                  final fitM = math.max(math.max((maxLat - minLat) * 110540, (maxLng - minLng) * 111320 * math.cos(cLat * math.pi / 180)) / 2 * 1.25, 500.0);
+                  final pxPerM = (size.height / 2 - 18) / (_lat == null ? fitM : _km * 1000);
                   Offset pos(double lat, double lng) {
                     final dx = (lng - cLng) * 111320 * math.cos(cLat * math.pi / 180);
                     final dy = (lat - cLat) * 110540;
@@ -276,13 +264,14 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
                   }
 
                   return Stack(children: [
-                    Positioned.fill(child: CustomPaint(painter: _MapPainter())),
+                    Positioned.fill(child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => setState(() => _sel = null), child: CustomPaint(painter: _MapPainter()))),
                     for (final e in shown)
                       Builder(builder: (_) {
                         final o = pos(e.$1.lat, e.$1.lng);
                         final hot = e.$1.isDiscountDay(now);
+                        final picked = _sel == e.$1.id;
                         final d = hot ? 14.0 : 10.0;
-                        final box = d + (hot ? 16 : 0);
+                        final box = d + (hot || picked ? 16 : 0);
                         return Positioned(
                           left: o.dx - 20,
                           top: o.dy - 20,
@@ -291,13 +280,13 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
                           child: GestureDetector(
                             key: Key('pin_${e.$1.id}'),
                             behavior: HitTestBehavior.opaque,
-                            onTap: () => context.push('/restaurant/${e.$1.id}'),
+                            onTap: () => setState(() => _sel = e.$1.id),
                             child: Center(
                               child: Container(
                                 width: box,
                                 height: box,
                                 alignment: Alignment.center,
-                                decoration: BoxDecoration(color: hot ? T.pink.withValues(alpha: .22) : null, shape: BoxShape.circle),
+                                decoration: BoxDecoration(color: hot || picked ? T.pink.withValues(alpha: .22) : null, shape: BoxShape.circle, border: picked ? Border.all(color: T.pink, width: 1.5) : null),
                                 child: Container(
                                   width: d,
                                   height: d,
@@ -316,6 +305,16 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
                   ]);
                 }),
               ),
+              if (_sel != null && shown.any((e) => e.$1.id == _sel))
+                Builder(builder: (_) {
+                  final e = shown.firstWhere((e) => e.$1.id == _sel);
+                  return Container(
+                    key: const Key('mapCard'),
+                    color: Colors.white,
+                    padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+                    child: row(e.$1, e.$2),
+                  );
+                }),
               Container(
                 color: Colors.white,
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),

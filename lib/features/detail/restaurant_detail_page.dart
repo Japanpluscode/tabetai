@@ -38,6 +38,44 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
     if (needs && mounted) ref.read(wallVisibleProvider.notifier).state = true;
   }
 
+  void _showDish(Dish d) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+      builder: (c) => SafeArea(
+        minimum: const EdgeInsets.only(bottom: 20),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 10, 20, 28),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Center(child: Container(width: 40, height: 4, margin: const EdgeInsets.only(bottom: 14), decoration: BoxDecoration(color: T.border, borderRadius: BorderRadius.circular(3)))),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: AspectRatio(
+                aspectRatio: 16 / 10,
+                child: d.photo.isEmpty
+                    ? Container(color: T.pinkDim, child: const Icon(Icons.restaurant, color: T.pink, size: 40))
+                    : Image.network(d.photo, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: T.pinkDim)),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(child: Text(d.name, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20))),
+              const SizedBox(width: 12),
+              Text(yen(d.price), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20, color: T.pink)),
+            ]),
+            if (d.description.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Text(d.description, style: const TextStyle(fontSize: 14, color: T.muted, height: 1.45)),
+            ],
+          ]),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
@@ -341,7 +379,10 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
               Padding(padding: const EdgeInsets.all(28), child: Center(child: Text(l.noDishes, style: const TextStyle(color: T.muted))))
             else
               for (final d in dishes.where((d) => d.category == _menuCat))
-                Container(
+                InkWell(
+                  key: Key('dish_${d.name}'),
+                  onTap: () => _showDish(d),
+                  child: Container(
                   margin: const EdgeInsets.symmetric(horizontal: 20),
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: T.border))),
@@ -369,6 +410,7 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
                       ),
                     ),
                   ]),
+                ),
                 ),
             if (!blocked)
               Padding(
