@@ -8,7 +8,7 @@
 - [ ] **Gemini API key**.
 - [ ] Install the Firebase CLI, then: `firebase login`, `firebase use <project-id>`, `firebase functions:secrets:set QR_SECRET` (any long random text), `firebase functions:secrets:set GEMINI_API_KEY`.
 - [ ] Deploy: `firebase deploy --only functions,firestore:rules,firestore:indexes,storage`.
-- [ ] App Check: for debug runs on Android, register the debug token shown in the log (Firebase console > App Check).
+- [x] App Check is switched off (your decision). Functions use `enforceAppCheck: false` and the app does not start App Check. Sign-in is still required for every function.
 - [ ] Run on a real Android phone from Android Studio. **Send me any build error.**
 
 - [ ] Console savings (5 minutes): budget alert, SMS region policy = Japan only, see `docs/COST_AND_SETTINGS.md`.

@@ -29,7 +29,7 @@ const QR_SECRET = defineSecret('QR_SECRET');
 const GEMINI_API_KEY = defineSecret('GEMINI_API_KEY');
 
 /** Every callable: Tokyo region, App Check required (blueprint F14). */
-const opts = { region: 'asia-northeast1', enforceAppCheck: true, secrets: [QR_SECRET, GEMINI_API_KEY] };
+const opts = { region: 'asia-northeast1', enforceAppCheck: false, secrets: [QR_SECRET, GEMINI_API_KEY] };
 
 function deps(): Deps {
   const db = getFirestore();
