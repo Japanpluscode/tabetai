@@ -515,7 +515,7 @@ abstract class AppLocalizations {
   /// No description provided for @errAlreadyUsed.
   ///
   /// In en, this message translates to:
-  /// **'You already used the discount here today.'**
+  /// **'You already used your discount here today. Come back on your next discount day.'**
   String get errAlreadyUsed;
 
   /// No description provided for @errQrExpired.
@@ -8329,6 +8329,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get started'**
   String get bStart;
+
+  /// No description provided for @usedTodayBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Used today'**
+  String get usedTodayBtn;
+
+  /// No description provided for @usedTodayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You already used your discount here today. Come back on your next discount day.'**
+  String get usedTodayNote;
+
+  /// No description provided for @oneADay.
+  ///
+  /// In en, this message translates to:
+  /// **'One discount per restaurant per day. You can use discounts at other restaurants as often as you like.'**
+  String get oneADay;
+
+  /// No description provided for @faqQ7.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I use the discount twice in one day?'**
+  String get faqQ7;
+
+  /// No description provided for @faqA7.
+  ///
+  /// In en, this message translates to:
+  /// **'Once per restaurant per day. You can use discounts at other restaurants as many times as you like.'**
+  String get faqA7;
 }
 
 class _AppLocalizationsDelegate

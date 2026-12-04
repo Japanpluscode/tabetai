@@ -231,7 +231,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errClosed => 'This restaurant is closed right now.';
 
   @override
-  String get errAlreadyUsed => 'You already used the discount here today.';
+  String get errAlreadyUsed =>
+      'You already used your discount here today. Come back on your next discount day.';
 
   @override
   String get errQrExpired => 'This QR is out of date. Ask staff to refresh it.';
@@ -4572,4 +4573,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bStart => 'Get started';
+
+  @override
+  String get usedTodayBtn => 'Used today';
+
+  @override
+  String get usedTodayNote =>
+      'You already used your discount here today. Come back on your next discount day.';
+
+  @override
+  String get oneADay =>
+      'One discount per restaurant per day. You can use discounts at other restaurants as often as you like.';
+
+  @override
+  String get faqQ7 => 'Can I use the discount twice in one day?';
+
+  @override
+  String get faqA7 =>
+      'Once per restaurant per day. You can use discounts at other restaurants as many times as you like.';
 }

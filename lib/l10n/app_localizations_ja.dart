@@ -226,7 +226,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get errClosed => 'このお店は現在営業時間外です。';
 
   @override
-  String get errAlreadyUsed => '今日はすでにこのお店で割引を利用しました。';
+  String get errAlreadyUsed => '今日はこのお店の割引をすでに利用しました。次の割引日にまたお越しください。';
 
   @override
   String get errQrExpired => 'このQRコードは期限切れです。スタッフに更新を依頼してください。';
@@ -4366,4 +4366,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get bStart => 'はじめる';
+
+  @override
+  String get usedTodayBtn => '本日利用済み';
+
+  @override
+  String get usedTodayNote => '今日はこのお店の割引をすでに利用しました。次の割引日にまたお越しください。';
+
+  @override
+  String get oneADay => '割引は1店舗につき1日1回です。他のお店では何度でも利用できます。';
+
+  @override
+  String get faqQ7 => '1日に2回割引を使えますか？';
+
+  @override
+  String get faqA7 => '同じお店では1日1回です。他のお店では何度でも利用できます。';
 }

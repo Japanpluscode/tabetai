@@ -65,7 +65,7 @@ class _CashierPageState extends State<CashierPage> {
       barrierDismissible: false,
       builder: (c) => AlertDialog(
         title: Text(r.couponCreated ? l.couponUnlocked : l.stampEarned),
-        content: Text(r.couponCreated ? l.couponUnlockedBody(widget.args.restaurantName) : '${r.stampCount} / 4'),
+        content: Text('${r.couponCreated ? l.couponUnlockedBody(widget.args.restaurantName) : '${r.stampCount} / 4'}\n\n${l.oneADay}', key: const Key('oneADayNote')),
         actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(l.done))],
       ),
     );

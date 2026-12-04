@@ -81,7 +81,7 @@ class FaqPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final items = [(l.faqQ1, l.faqA1), (l.faqQ2, l.faqA2), (l.faqQ3, l.faqA3), (l.faqQ4, l.faqA4), (l.faqQ5, l.faqA5), (l.faqQ6, l.faqA6)];
+    final items = [(l.faqQ1, l.faqA1), (l.faqQ2, l.faqA2), (l.faqQ3, l.faqA3), (l.faqQ4, l.faqA4), (l.faqQ5, l.faqA5), (l.faqQ6, l.faqA6), (l.faqQ7, l.faqA7)];
     return PageScaffold(
       title: l.faq,
       child: ListView(padding: const EdgeInsets.all(16), children: [

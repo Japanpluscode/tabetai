@@ -46,6 +46,11 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
     final dishes = ref.watch(dishesProvider(widget.id)).valueOrNull ?? const <Dish>[];
     final reviews = ref.watch(reviewsProvider(widget.id)).valueOrNull ?? const <Review>[];
     final myUid = ref.watch(userProvider).valueOrNull?.uid;
+    final nowJst = DateTime.now().toUtc().add(const Duration(hours: 9));
+    final usedToday = (ref.watch(visitsProvider).valueOrNull ?? const <Visit>[]).any((v) {
+      final t = v.createdAt.toUtc().add(const Duration(hours: 9));
+      return v.rid == widget.id && const {'approved', 'edited', 'held'}.contains(v.status) && t.year == nowJst.year && t.month == nowJst.month && t.day == nowJst.day;
+    });
     final stamps = ref.watch(stampsProvider).valueOrNull ?? const <StampCard>[];
     final coupons = ref.watch(couponsProvider).valueOrNull ?? const <Coupon>[];
     return rAsync.when(
@@ -368,7 +373,10 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
             if (!blocked)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
-                child: ElevatedButton(onPressed: () => context.push('/scan?rid=${r.id}'), child: Text(l.scanHere)),
+                child: Column(children: [
+                  ElevatedButton(key: const Key('scanHere'), onPressed: usedToday ? null : () => context.push('/scan?rid=${r.id}'), child: Text(usedToday ? l.usedTodayBtn : l.scanHere)),
+                  if (usedToday) Padding(padding: const EdgeInsets.only(top: 10), child: Text(l.usedTodayNote, key: const Key('usedTodayNote'), textAlign: TextAlign.center, style: const TextStyle(color: T.muted, fontSize: 13, height: 1.4))),
+                ]),
               ),
           ]),
         );

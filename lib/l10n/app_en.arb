@@ -107,7 +107,7 @@
   "errTooFar": "You are not at a Tabetai restaurant.",
   "errWeakGps": "We can't confirm where you are. Move outdoors and retry.",
   "errClosed": "This restaurant is closed right now.",
-  "errAlreadyUsed": "You already used the discount here today.",
+  "errAlreadyUsed": "You already used your discount here today. Come back on your next discount day.",
   "errQrExpired": "This QR is out of date. Ask staff to refresh it.",
   "errQrInvalid": "This is not a Tabetai QR code.",
   "errBillDuplicate": "This bill photo was already used.",
@@ -2120,5 +2120,10 @@
   "suPass2Hint": "Type the password again",
   "errPass2Empty": "Confirm your password",
   "errPassMatch": "The passwords do not match",
-  "bStart": "Get started"
+  "bStart": "Get started",
+  "usedTodayBtn": "Used today",
+  "usedTodayNote": "You already used your discount here today. Come back on your next discount day.",
+  "oneADay": "One discount per restaurant per day. You can use discounts at other restaurants as often as you like.",
+  "faqQ7": "Can I use the discount twice in one day?",
+  "faqA7": "Once per restaurant per day. You can use discounts at other restaurants as many times as you like."
 }
