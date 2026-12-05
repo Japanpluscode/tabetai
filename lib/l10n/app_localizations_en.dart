@@ -1583,7 +1583,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pwKicker => 'ACTIVATE TABETAI';
 
   @override
-  String get pwHeadline => 'Pay less at every restaurant';
+  String get pwHeadline => 'Eat more, pay less';
 
   @override
   String get pwSub =>
@@ -1594,7 +1594,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Example: a ¥3,200 bill at 25% off saves ¥800. One meal can pay for the month.';
 
   @override
-  String get pwB1T => 'Daily discounts at every partner';
+  String get pwB1T => 'Daily discounts at partner restaurants';
 
   @override
   String get pwB1 =>

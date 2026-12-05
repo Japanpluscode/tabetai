@@ -2963,7 +2963,7 @@ abstract class AppLocalizations {
   /// No description provided for @pwHeadline.
   ///
   /// In en, this message translates to:
-  /// **'Pay less at every restaurant'**
+  /// **'Eat more, pay less'**
   String get pwHeadline;
 
   /// No description provided for @pwSub.
@@ -2981,7 +2981,7 @@ abstract class AppLocalizations {
   /// No description provided for @pwB1T.
   ///
   /// In en, this message translates to:
-  /// **'Daily discounts at every partner'**
+  /// **'Daily discounts at partner restaurants'**
   String get pwB1T;
 
   /// No description provided for @pwB1.

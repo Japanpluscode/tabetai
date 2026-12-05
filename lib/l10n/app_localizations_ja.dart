@@ -1506,7 +1506,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pwKicker => 'TABETAIを有効にする';
 
   @override
-  String get pwHeadline => 'どのお店でもお得に';
+  String get pwHeadline => '食べて、もっとお得に';
 
   @override
   String get pwSub => '登録は無料です。お出かけ前に有効にすると、割引・スタンプ・クーポンが使えます。';
@@ -1515,7 +1515,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pwExample => '例：3,200円のお会計が25%オフで800円お得。1回の食事で月額分がまかなえます。';
 
   @override
-  String get pwB1T => '提携店すべてで毎日割引';
+  String get pwB1T => '提携レストランで毎日割引';
 
   @override
   String get pwB1 => '各店の割引日に15〜25%オフ。行く前に曜日を確認しましょう。';
