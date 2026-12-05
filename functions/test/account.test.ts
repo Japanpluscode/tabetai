@@ -114,34 +114,37 @@ describe('deleteAccount (blueprint 13)', () => {
     assert.equal((await db.doc('users/u1').get()).get('name'), 'Hana');
     assert.deepEqual(env.authDeleted, []);
   });
-  test('anonymizes: personal data and photos gone, visits kept without personal data', async () => {
+  test('deletes everything: profile, visits, bill photos, ratings, stamps, coupons', async () => {
     const id = await approved();
     await account.submitRating(env.deps, 'u1', { visitId: id, stars: 4, comment: 'tasty' });
     await db.doc('users/u1/devices/d1').set({ fcmToken: 't' });
     await db.doc('coupons/c1').set({ uid: 'u1', rid: 'r1', status: 'available' });
     await account.deleteAccount(env.deps, 'u1', env.clock.t.getTime() / 1000 - 10);
-    const u = (await db.doc('users/u1').get()).data()!;
-    assert.equal(u.name, '');
-    assert.equal(u.phone, '');
-    assert.equal(u.email, '');
-    assert.equal(u.deleted, true);
+    assert.equal((await db.doc('users/u1').get()).exists, false);
     assert.equal((await db.collection('users/u1/devices').get()).size, 0);
     assert.equal((await db.collection('users/u1/notifications').get()).size, 0);
     assert.equal((await db.collection('stamps').where('uid', '==', 'u1').get()).size, 0);
     assert.equal((await db.collection('coupons').where('uid', '==', 'u1').get()).size, 0);
-    const v = (await db.doc(`visits/${id}`).get()).data()!;
-    assert.equal(v.billPath, null);
-    assert.equal(v.lat, null);
-    assert.equal(v.deviceId, null);
-    assert.equal(v.billTotal, 2000, 'amounts stay for the restaurant\'s accounting');
+    assert.equal((await db.doc(`visits/${id}`).get()).exists, false);
     assert.ok(env.bills.deleted.includes(`visits/${id}/bill.jpg`));
-    assert.equal((await db.doc(`ratings/${id}`).get()).get('comment'), '');
+    assert.equal((await db.doc(`ratings/${id}`).get()).exists, false);
     assert.deepEqual(env.authDeleted, ['u1']);
+  });
+  test('a restaurant account also removes its restaurant, menu and records', async () => {
+    await seedUser('own1', { phone: '' });
+    await db.doc('restaurants/rx').set({ ownerUid: 'own1', status: 'approved' });
+    await db.doc('restaurants/rx/dishes/d1').set({ name: 'Ramen' });
+    await db.doc('visits/vx').set({ uid: 'someone', rid: 'rx', status: 'approved' });
+    await account.deleteAccount(env.deps, 'own1', undefined);
+    assert.equal((await db.doc('restaurants/rx').get()).exists, false);
+    assert.equal((await db.collection('restaurants/rx/dishes').get()).size, 0);
+    assert.equal((await db.doc('visits/vx').get()).exists, false);
+    assert.equal((await db.doc('users/own1').get()).exists, false);
   });
   test('an account that never verified a phone can be deleted without a fresh SMS', async () => {
     await seedUser('anon', { phone: '' });
     await account.deleteAccount(env.deps, 'anon', undefined);
-    assert.equal((await db.doc('users/anon').get()).get('deleted'), true);
+    assert.equal((await db.doc('users/anon').get()).exists, false);
     assert.deepEqual(env.authDeleted, ['anon']);
   });
   test('unknown user', async () => {

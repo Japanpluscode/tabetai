@@ -705,7 +705,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dishName => 'Dish name';
 
   @override
-  String get dishPrice => 'Price (¥)';
+  String get dishPrice => 'Price (¥, optional)';
 
   @override
   String get dishHidden => 'Hidden';
@@ -4590,4 +4590,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get faqA7 =>
       'Once per restaurant per day. You can use discounts at other restaurants as many times as you like.';
+
+  @override
+  String get rdAll => 'All time';
 }

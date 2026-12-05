@@ -24,6 +24,8 @@ class AuthService {
   bool get isSignedIn => _auth.currentUser != null;
   String? get currentName => _auth.currentUser?.displayName;
   String? get currentEmail => _auth.currentUser?.email;
+  /// true only when the account signs in with email and password (not Google, Apple or phone only).
+  bool get usesPassword => _auth.currentUser?.providerData.any((p) => p.providerId == 'password') ?? false;
 
   /// Japan numbers: user types 090..., we convert to +8190...
   static String normalizeJp(String raw) {

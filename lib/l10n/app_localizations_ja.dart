@@ -689,7 +689,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dishName => '料理名';
 
   @override
-  String get dishPrice => '価格(円)';
+  String get dishPrice => '価格（円・任意）';
 
   @override
   String get dishHidden => '非表示';
@@ -4379,4 +4379,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get faqA7 => '同じお店では1日1回です。他のお店では何度でも利用できます。';
+
+  @override
+  String get rdAll => '全期間';
 }

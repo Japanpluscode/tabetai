@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'theme.dart';
 
@@ -9,6 +11,8 @@ const _emoji = {'a1': '🍣', 'a2': '🍜', 'a3': '🍙', 'a4': '🍱', 'a5': '�
 String? avatarEmoji(String key) => _emoji[key];
 
 /// Round profile picture with the pink ring: uploaded photo, built-in emoji, or the default silhouette.
+final _decoded = <String, Uint8List>{};
+
 class UserAvatar extends StatelessWidget {
   final String avatar;
   final double radius;
@@ -18,7 +22,10 @@ class UserAvatar extends StatelessWidget {
     final inner = radius - 3;
     final emoji = avatarEmoji(avatar);
     final Widget face;
-    if (avatar.startsWith('http')) {
+    if (avatar.startsWith('data:image')) {
+      final bytes = _decoded.putIfAbsent(avatar, () => base64Decode(avatar.substring(avatar.indexOf(',') + 1)));
+      face = ClipOval(child: Image.memory(bytes, width: inner * 2, height: inner * 2, fit: BoxFit.cover, gaplessPlayback: true, errorBuilder: (_, __, ___) => _silhouette(inner)));
+    } else if (avatar.startsWith('http')) {
       face = ClipOval(
         child: Image.network(avatar, width: inner * 2, height: inner * 2, fit: BoxFit.cover,
             loadingBuilder: (c, child, p) => p == null ? child : SizedBox(width: inner * 2, height: inner * 2, child: Center(child: SizedBox(width: inner * .8, height: inner * .8, child: const CircularProgressIndicator(strokeWidth: 2, color: T.pink)))),

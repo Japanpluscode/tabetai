@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/models.dart';
@@ -159,6 +160,37 @@ final List<AppNotification> demoNotifications = [
 
 // ---- Restaurant app ----
 
+/// Demo-only menu the restaurant app can add to, edit and remove (kept in memory).
+class DemoDishStore {
+  static final _items = <OwnerDish>[...demoOwnerDishes];
+  static final _ctl = StreamController<List<OwnerDish>>.broadcast();
+  static int _n = 100;
+  static Stream<List<OwnerDish>> watch() async* {
+    yield List.of(_items);
+    yield* _ctl.stream;
+  }
+
+  static void _push() => _ctl.add(List.of(_items));
+  static void add(String name, int price, int order, String description, String category, String photo) {
+    _items.add(OwnerDish('nd${_n++}', name, price, order, false, description: description, category: category, photo: photo));
+    _push();
+  }
+
+  static void remove(String id) {
+    _items.removeWhere((d) => d.id == id);
+    _push();
+  }
+
+  static void update(String id, {String? name, int? price, bool? hidden, String? description, String? category, String? photo}) {
+    final i = _items.indexWhere((d) => d.id == id);
+    if (i < 0) return;
+    final d = _items[i];
+    _items[i] = OwnerDish(d.id, name ?? d.name, price ?? d.price, d.order, hidden ?? d.hidden,
+        description: description ?? d.description, category: category ?? d.category, photo: photo ?? d.photo);
+    _push();
+  }
+}
+
 final List<OwnerDish> demoOwnerDishes = [
   for (final e in demoDishes(demoRid).asMap().entries)
     OwnerDish('od${e.key}', e.value.name, e.value.price, e.key, false, description: e.value.description, category: e.value.category, photo: e.value.photo),
@@ -188,6 +220,8 @@ final List<OwnerVisit> demoOwnerVisits = () {
       stamped: !cancelled && i % 9 != 5,
       createdCoupon: i == 12 || i == 27,
       percent: pct,
+      gender: i % 7 == 0 ? '' : (i % 5 < 3 ? 'f' : 'm'),
+      ageRange: i % 6 == 0 ? '' : const ['20s', '30s', '30s', '40s', '20s', 'u20', '50s'][i % 7],
     ));
   }
   return out;
@@ -213,7 +247,7 @@ List<Override> demoOverrides() => [
       couponsProvider.overrideWith((ref) => Stream.value(demoCoupons)),
       notificationsProvider.overrideWith((ref) => Stream.value(demoNotifications)),
       ownerRestaurantIdProvider.overrideWith((ref) async => demoRid),
-      ownerDishesProvider.overrideWith((ref, rid) => Stream.value(demoOwnerDishes)),
+      ownerDishesProvider.overrideWith((ref, rid) => DemoDishStore.watch()),
       ownerVisitsProvider.overrideWith((ref, rid) => Stream.value(demoOwnerVisits)),
       ownerReviewsProvider.overrideWith((ref, rid) => Stream.value(demoOwnerReviews)),
       visitHistoryProvider.overrideWith((ref, id) => Stream.value([VisitEvent('confirm', _ago(1, 15))])),

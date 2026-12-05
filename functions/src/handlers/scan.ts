@@ -170,6 +170,8 @@ export async function startVisit(deps: Deps, uid: string, i: StartInput) {
     const who = await tx.get(db.doc(`users/${uid}`));
     tx.set(ref, {
       customerInitials: initialsOf(who.get('name') as string | undefined), ref: visitRef(ref.id),
+      // optional, only for the restaurant's anonymous "who comes here" summary
+      gender: (who.get('gender') as string | undefined) ?? null, ageRange: (who.get('ageRange') as string | undefined) ?? null,
       uid, rid: i.rid, restaurantName: r.restaurantName, kind: r.kind, status: 'started', percent: r.percent, minPurchase: r.minPurchase,
       couponId: r.couponId ?? null, lat: round4(i.lat), lng: round4(i.lng), accuracy: Math.round(i.accuracy), deviceId: i.deviceId,
       flags, retakes: 0, ocrFails: 0, createdAt: Timestamp.fromDate(now), expiresAt: Timestamp.fromDate(expiresAt),

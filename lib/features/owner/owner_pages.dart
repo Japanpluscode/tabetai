@@ -12,6 +12,7 @@ import '../../l10n/app_localizations.dart';
 import '../../services/notification_service.dart';
 import '../../services/providers.dart';
 import '../../models/models.dart';
+import '../../models/owner_models.dart';
 import '../auth/auth_pages.dart';
 import 'app_widgets.dart';
 import 'owner_discount.dart';
@@ -253,7 +254,7 @@ class OwnerOverview extends ConsumerStatefulWidget {
 }
 
 class _OwnerOverviewState extends ConsumerState<OwnerOverview> {
-  int _days = 7; // 1, 7 or 30
+  int _days = 7; // 1, 7, 30 or 0 = all time
 
   @override
   Widget build(BuildContext context) {
@@ -266,14 +267,14 @@ class _OwnerOverviewState extends ConsumerState<OwnerOverview> {
       error: (_, __) => EmptyState(icon: Icons.error_outline, text: l.errGeneric, action: l.retry, onAction: () => ref.invalidate(ownerVisitsProvider(rid))),
       data: (list) {
         final now = jstNow();
-        final since = _days == 1 ? DateTime(now.year, now.month, now.day) : now.subtract(Duration(days: _days));
+        final since = _days == 0 ? DateTime(2000) : _days == 1 ? DateTime(now.year, now.month, now.day) : now.subtract(Duration(days: _days));
         final inRange = list.where((v) => v.counts && toJst(v.createdAt).isAfter(since)).toList();
         final before = _days == 1
             ? now.subtract(const Duration(days: 1))
-            : now.subtract(Duration(days: _days * 2));
+            : now.subtract(Duration(days: (_days == 0 ? 1 : _days) * 2));
         final beforeEnd = _days == 1 ? DateTime(now.year, now.month, now.day) : since;
         final prevCount = list.where((v) => v.counts && toJst(v.createdAt).isAfter(_days == 1 ? DateTime(before.year, before.month, before.day) : before) && toJst(v.createdAt).isBefore(beforeEnd)).length;
-        final trend = prevCount == 0 ? null : (((inRange.length - prevCount) / prevCount) * 100).round();
+        final trend = (prevCount == 0 || _days == 0) ? null : (((inRange.length - prevCount) / prevCount) * 100).round();
         final since30 = now.subtract(const Duration(days: 30));
         final last30 = list.where((v) => v.counts && toJst(v.createdAt).isAfter(since30)).toList();
         final todayStart = DateTime(now.year, now.month, now.day);
@@ -312,7 +313,7 @@ class _OwnerOverviewState extends ConsumerState<OwnerOverview> {
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   decoration: BoxDecoration(color: _days == d ? T.pink : Colors.transparent, borderRadius: BorderRadius.circular(18)),
                   alignment: Alignment.center,
-                  child: Text(label, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: _days == d ? Colors.white : T.rMut)),
+                  child: Text(label, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: _days == d ? Colors.white : T.rMut)),
                 ),
               ),
             );
@@ -353,7 +354,7 @@ class _OwnerOverviewState extends ConsumerState<OwnerOverview> {
           Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22)),
-            child: Row(children: [seg(l.rdToday, 1), seg(l.rd7, 7), seg(l.rd30, 30)]),
+            child: Row(children: [seg(l.rdToday, 1), seg(l.rd7, 7), seg(l.rd30, 30), seg(l.rdAll, 0)]),
           ),
           const SizedBox(height: 12),
           Row(children: [
@@ -368,6 +369,7 @@ class _OwnerOverviewState extends ConsumerState<OwnerOverview> {
             const SizedBox(width: 12), kpi(l.rdRevenue, yen(revenue), l.rdAfterDisc)]),
           const SizedBox(height: 12),
           Row(children: [kpi(l.rdDiscGiven, yen(given), l.rdCostOffer), const SizedBox(width: 12), kpi(l.rdAvgBill, yen(avg), l.rdPerCustomer)]),
+          _AudienceCard(visits: inRange),
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(18),
@@ -378,10 +380,13 @@ class _OwnerOverviewState extends ConsumerState<OwnerOverview> {
                 Text(l.rdVisitsN(inRange.length), style: const TextStyle(color: T.rMut, fontSize: 13)),
               ]),
               const SizedBox(height: 14),
+              if (inRange.isEmpty)
+                Padding(padding: const EdgeInsets.symmetric(vertical: 24), child: Center(child: Text(l.noRestaurants.isEmpty ? '' : '–', style: const TextStyle(color: T.rMut))))
+              else
               SizedBox(
                 height: 130,
                 child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                  for (var d = 0; d < 7; d++)
+                  for (final d in [1, 2, 3, 4, 5, 6, 0].where((d) => byDow[d] > 0))
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -780,4 +785,58 @@ Future<void> showLogoutSheet(BuildContext context, WidgetRef ref) {
       ),
     ]),
   );
+}
+
+/// "Who comes to your restaurant": anonymous gender and age totals from customers who chose to share them.
+class _AudienceCard extends StatelessWidget {
+  final List<OwnerVisit> visits;
+  const _AudienceCard({required this.visits});
+  @override
+  Widget build(BuildContext context) {
+    final ja = Localizations.localeOf(context).languageCode == 'ja';
+    String tr(String en, String jp) => ja ? jp : en;
+    final withAge = visits.where((v) => v.ageRange.isNotEmpty).toList();
+    final withGender = visits.where((v) => v.gender.isNotEmpty).toList();
+    if (withAge.isEmpty && withGender.isEmpty) return const SizedBox.shrink();
+    final ages = [('u20', tr('Under 20', '20歳未満')), ('20s', '20s'), ('30s', '30s'), ('40s', '40s'), ('50s', '50s'), ('60p', tr('60+', '60歳以上'))];
+    final genders = [('f', tr('Women', '女性')), ('m', tr('Men', '男性')), ('o', tr('Other', 'その他'))];
+    int count(List<OwnerVisit> l, bool Function(OwnerVisit) f) => l.where(f).length;
+    final topAge = withAge.isEmpty ? null : ages.reduce((a, b) => count(withAge, (v) => v.ageRange == a.$1) >= count(withAge, (v) => v.ageRange == b.$1) ? a : b);
+    final topGender = withGender.isEmpty ? null : genders.reduce((a, b) => count(withGender, (v) => v.gender == a.$1) >= count(withGender, (v) => v.gender == b.$1) ? a : b);
+    Widget bar(String label, int n, int total) {
+      final pct = total == 0 ? 0.0 : n / total;
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(children: [
+          SizedBox(width: 70, child: Text(label, style: const TextStyle(fontSize: 12.5, color: T.rMut))),
+          Expanded(child: ClipRRect(borderRadius: BorderRadius.circular(6), child: LinearProgressIndicator(value: pct, minHeight: 10, color: T.pink, backgroundColor: T.pinkL))),
+          SizedBox(width: 44, child: Text('${(pct * 100).round()}%', textAlign: TextAlign.right, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800))),
+        ]),
+      );
+    }
+    return Container(
+      key: const Key('audienceCard'),
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(tr('Who comes to you', 'お客様の層'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+        const SizedBox(height: 4),
+        Text(
+          [
+            if (topAge != null) tr('Mostly ${topAge.$2}', '${topAge.$2}が中心'),
+            if (topGender != null) tr('mainly ${topGender.$2.toLowerCase()}', '${topGender.$2}が多い'),
+          ].join(ja ? '・' : ', '),
+          key: const Key('audienceSummary'),
+          style: const TextStyle(fontSize: 13, color: T.pink, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 10),
+        for (final a in ages) if (withAge.isNotEmpty) bar(a.$2, count(withAge, (v) => v.ageRange == a.$1), withAge.length),
+        if (withGender.isNotEmpty) const SizedBox(height: 8),
+        for (final g in genders) if (withGender.isNotEmpty) bar(g.$2, count(withGender, (v) => v.gender == g.$1), withGender.length),
+        const SizedBox(height: 6),
+        Text(tr('Anonymous. Based on customers who chose to share.', '匿名の集計です。共有を選んだお客様のみ。'), style: const TextStyle(fontSize: 11, color: T.rMut)),
+      ]),
+    );
+  }
 }

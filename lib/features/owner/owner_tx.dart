@@ -95,6 +95,25 @@ class _OwnerTxTabState extends ConsumerState<OwnerTxTab> {
                 decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
                 child: Row(children: [seg(l.txAll, 0, 'txAll'), seg(l.txToCheck('${check.length}'), 1, 'txCheck')]),
               ),
+              if (_f == 1)
+                Container(
+                  key: const Key('checkHint'),
+                  margin: const EdgeInsets.only(top: 12),
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(color: T.warnL, borderRadius: BorderRadius.circular(14)),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    const Icon(Icons.info_outline, size: 18, color: T.warn),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        lang == 'ja'
+                            ? 'ここには確認が必要な来店が表示されます（レシートなしで金額を入力した、または普段と違う動きがあったものなど）。お客様が見せた会計画面と金額が合っているか確認してください。'
+                            : 'Visits that need a second look: the customer typed the total without a bill photo, or something looked unusual. Open one and make sure it matches what the customer showed you at the till.',
+                        style: const TextStyle(fontSize: 12.5, height: 1.35),
+                      ),
+                    ),
+                  ]),
+                ),
               if (list.isEmpty) Padding(padding: const EdgeInsets.only(top: 40), child: EmptyState(icon: Icons.receipt_long, text: l.noItems)),
               for (final e in groups.entries) ...[
                 Padding(padding: const EdgeInsets.fromLTRB(4, 18, 0, 8), child: Text(e.key, style: const TextStyle(color: T.rMut, fontWeight: FontWeight.w800, fontSize: 13.5))),

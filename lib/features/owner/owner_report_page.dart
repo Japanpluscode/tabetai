@@ -1,8 +1,6 @@
-import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import '../../core/errors.dart';
@@ -13,6 +11,7 @@ import '../../l10n/app_localizations.dart';
 import '../../models/owner_models.dart';
 import '../../services/providers.dart';
 import 'app_widgets.dart';
+import 'owner_report_pdf.dart';
 
 /// Numbers for one month, worked out from the visits and reviews the app already has.
 class MonthReport {
@@ -104,6 +103,11 @@ class _OwnerReportPageState extends ConsumerState<OwnerReportPage> {
     final reviews = ref.watch(ownerReviewsProvider(widget.rid)).valueOrNull ?? const <OwnerReview>[];
     final r = ref.watch(restaurantProvider(widget.rid)).valueOrNull;
     final rep = MonthReport.build(visits, reviews, m.year, m.month);
+    // Years that have data; with more than one, a year picker shows and the month list follows the chosen year.
+    final years = {now.year, for (final v in visits) toJst(v.createdAt).year}.toList()..sort((a, b) => b.compareTo(a));
+    final List<int> monthBacks = years.length > 1
+        ? [for (var mm = (m.year == now.year ? now.month : 12); mm >= 1; mm--) (now.year - m.year) * 12 + now.month - mm]
+        : [for (var b = 0; b < 6; b++) b];
     final current = _back == 0;
     final last = current ? now.day : DateTime(m.year, m.month + 1, 0).day;
     final short = DateFormat.MMMd(loc);
@@ -179,10 +183,33 @@ class _OwnerReportPageState extends ConsumerState<OwnerReportPage> {
     return OwnerPage(
       title: l.mrTitle2,
       child: ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 24), children: [
+        if (years.length > 1) ...[
+          SizedBox(
+            height: 42,
+            child: ListView(scrollDirection: Axis.horizontal, children: [
+              for (final y in years)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: InkWell(
+                    key: Key('year_$y'),
+                    onTap: () => setState(() => _back = y == now.year ? 0 : (now.year - y) * 12 + now.month - 12),
+                    borderRadius: BorderRadius.circular(22),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(color: y == m.year ? T.ink : Colors.white, borderRadius: BorderRadius.circular(22)),
+                      child: Text('$y', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5, color: y == m.year ? Colors.white : T.rMut)),
+                    ),
+                  ),
+                ),
+            ]),
+          ),
+          const SizedBox(height: 8),
+        ],
         SizedBox(
           height: 42,
           child: ListView(scrollDirection: Axis.horizontal, children: [
-            for (var b = 0; b < 6; b++)
+            for (final b in monthBacks)
               Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: InkWell(
@@ -193,7 +220,7 @@ class _OwnerReportPageState extends ConsumerState<OwnerReportPage> {
                     padding: const EdgeInsets.symmetric(horizontal: 18),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(color: b == _back ? T.pink : Colors.white, borderRadius: BorderRadius.circular(22)),
-                    child: Text(DateFormat.yMMMM(loc).format(DateTime(now.year, now.month - b)), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5, color: b == _back ? Colors.white : T.rMut)),
+                    child: Text(years.length > 1 ? DateFormat.MMM(loc).format(DateTime(now.year, now.month - b)) : DateFormat.yMMMM(loc).format(DateTime(now.year, now.month - b)), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5, color: b == _back ? Colors.white : T.rMut)),
                   ),
                 ),
               ),
@@ -262,52 +289,35 @@ class _OwnerReportPageState extends ConsumerState<OwnerReportPage> {
     final msg = ScaffoldMessenger.of(context);
     setState(() => _busy = true);
     try {
-      final rows = <(String, String)>[
-        (l.rpCustomers, '${rep.customers}'),
-        (l.rpRevenue, yen(rep.revenue)),
-        (l.rpDiscountGiven, yen(rep.given)),
-        (l.rpAvgBill, yen(rep.avgBill)),
-        (l.rpNew, '${rep.newCustomers}'),
-        (l.rpReturning, '${rep.returning}'),
-        (l.rpReturnRate, '${rep.returnRate}%'),
-        (l.rpStamps, '${rep.stamps}'),
-        (l.rpIssued, '${rep.issued}'),
-        (l.rpUsed, '${rep.used}'),
-        (l.rpAverage, rep.ratingCount == 0 ? '-' : rep.ratingAvg.toStringAsFixed(1)),
-        (l.rpNewRatings, '${rep.ratingCount}'),
-        (l.rpTransactions, '${rep.transactions}'),
-        (l.rpCorrected, '${rep.corrected}'),
-        (l.rpCancelled, '${rep.cancelled}'),
-        (l.rpUnchanged, '${rep.unchanged}'),
-      ];
-      final title = '$name - ${DateFormat.yMMMM(loc).format(m)}';
       final theme = pw.ThemeData.withFont(base: await PdfGoogleFonts.notoSansJPRegular(), bold: await PdfGoogleFonts.notoSansJPBold());
-      await Printing.layoutPdf(name: 'tabetai-report-${m.year}-${m.month}.pdf', onLayout: (_) => buildReportPdf(title, period, rows, theme: theme));
+      final wdLabels = [for (var i = 0; i < 7; i++) DateFormat.E(loc).format(DateTime(2024, 1, 1 + i))];
+      final rest = ref.read(restaurantProvider(widget.rid)).valueOrNull;
+      final days = <int>[...(rest?.discountDays ?? const <int>[])]..sort();
+      final data = OwnerPdfData(
+        restaurant: name,
+        title: l.mrTitle2,
+        period: DateFormat.yMMMM(loc).format(m),
+        generated: DateFormat.yMMMd(loc).format(jstNow()),
+        kpis: [(l.rpCustomers, '${rep.customers}'), (l.rpRevenue, yen(rep.revenue)), (l.rpDiscountGiven, yen(rep.given)), (l.rpAvgBill, yen(rep.avgBill))],
+        weekTitle: l.rpPerWeek,
+        weekdayTitle: l.rpByWeekday,
+        weeks: [for (var i = 0; i < 4; i++) (l.rpWk('${i + 1}'), rep.weeks[i])],
+        weekdays: [for (var i = 0; i < 7; i++) (wdLabels[i], rep.weekdays[i])],
+        sections: [
+          (l.rpCustomers, [(l.rpNew, '${rep.newCustomers}'), (l.rpReturning, '${rep.returning}'), (l.rpReturnRate, '${rep.returnRate}%')]),
+          (l.rpStampsCoupons, [(l.rpStamps, '${rep.stamps}'), (l.rpIssued, '${rep.issued}'), (l.rpUsed, '${rep.used}')]),
+          (l.rpRatings, [(l.rpAverage, rep.ratingCount == 0 ? '-' : rep.ratingAvg.toStringAsFixed(1)), (l.rpNewRatings, '${rep.ratingCount}'), (l.rpTransactions, '${rep.transactions}')]),
+          (l.rpFixes, [(l.rpCorrected, '${rep.corrected}'), (l.rpCancelled, '${rep.cancelled}'), (l.rpUnchanged, '${rep.unchanged}')]),
+        ],
+        discountTitle: l.rpDiscountMonth,
+        discounts: [for (final d in days) (DateFormat.E(loc).format(DateTime(2024, 1, 7 + d)), '${rest?.percentOn(d) ?? 0}%')],
+      );
+      final bytes = await buildOwnerReportPdf(data, theme: theme);
+      await Printing.layoutPdf(name: 'tabetai-report-${m.year}-${m.month}.pdf', onLayout: (_) async => bytes);
     } catch (e) {
       if (context.mounted) msg.showSnackBar(SnackBar(content: Text(errorText(context, e))));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
-}
-
-Future<Uint8List> buildReportPdf(String title, String period, List<(String, String)> rows, {pw.ThemeData? theme}) async {
-  final doc = pw.Document(theme: theme);
-  doc.addPage(pw.Page(
-    pageFormat: PdfPageFormat.a4,
-    margin: const pw.EdgeInsets.all(40),
-    build: (_) => pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-      pw.Text(title, style: pw.TextStyle(fontSize: 24, fontWeight: pw.FontWeight.bold, color: const PdfColor.fromInt(0xFFE8197A))),
-      pw.SizedBox(height: 4),
-      pw.Text(period, style: const pw.TextStyle(fontSize: 12)),
-      pw.SizedBox(height: 20),
-      for (final r in rows)
-        pw.Container(
-          padding: const pw.EdgeInsets.symmetric(vertical: 6),
-          decoration: const pw.BoxDecoration(border: pw.Border(bottom: pw.BorderSide(color: PdfColors.grey300))),
-          child: pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [pw.Text(r.$1), pw.Text(r.$2, style: pw.TextStyle(fontWeight: pw.FontWeight.bold))]),
-        ),
-    ]),
-  ));
-  return doc.save();
 }

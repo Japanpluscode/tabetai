@@ -103,8 +103,8 @@ async function deleteAll(db: Firestore, q: FirebaseFirestore.Query) {
 }
 
 /**
- * Anonymizes the account (blueprint 13): profile emptied, devices, notifications, stamps, coupons and bill photos
- * deleted, visits kept without personal data for the restaurant's accounting. Needs a sign-in from the last 5 minutes.
+ * Deletes the account and all its data (blueprint 13). A restaurant account also deletes its restaurant.
+ * Needs a sign-in from the last 5 minutes (when a phone is verified).
  */
 export async function deleteAccount(deps: Deps, uid: string, authTime: number | undefined) {
   const now = deps.now();
@@ -115,23 +115,31 @@ export async function deleteAccount(deps: Deps, uid: string, authTime: number | 
   // verified a phone have no SMS to repeat.
   if (user.get('phone') && (!authTime || now.getTime() - authTime * 1000 > 5 * 60_000)) throw new AppError('REAUTH_REQUIRED');
 
+  // Everything goes: this person's visits and bill photos, ratings, stamps, coupons, notifications, devices, profile.
   const visits = await db.collection('visits').where('uid', '==', uid).get();
   for (const d of visits.docs) {
     const path = d.get('billPath') as string | undefined;
     if (path) await deps.bills.delete(path).catch(() => {});
-    await d.ref.update({ billPath: null, lat: null, lng: null, deviceId: null });
   }
-  await deleteAll(db, db.collection(`users/${uid}/devices`));
-  await deleteAll(db, db.collection(`users/${uid}/notifications`));
-  await deleteAll(db, db.collection(`users/${uid}/strikes`));
+  await deleteAll(db, db.collection('visits').where('uid', '==', uid));
+  await deleteAll(db, db.collection('ratings').where('uid', '==', uid));
   await deleteAll(db, db.collection('stamps').where('uid', '==', uid));
   await deleteAll(db, db.collection('coupons').where('uid', '==', uid));
-  const ratings = await db.collection('ratings').where('uid', '==', uid).get();
-  for (const r of ratings.docs) await r.ref.update({ comment: '' });
-  await db.doc(`users/${uid}`).set({
-    name: '', phone: '', email: '', avatar: '', notifPrefs: {}, deleted: true, deletedAt: Timestamp.fromDate(now),
-    subscription: { status: 'none' },
-  });
+  // A restaurant account also removes its restaurant: menu, staff, and everything recorded for it.
+  const owned = await db.collection('restaurants').where('ownerUid', '==', uid).get();
+  for (const r of owned.docs) {
+    const rv = await db.collection('visits').where('rid', '==', r.id).get();
+    for (const d of rv.docs) {
+      const path = d.get('billPath') as string | undefined;
+      if (path) await deps.bills.delete(path).catch(() => {});
+    }
+    await deleteAll(db, db.collection('visits').where('rid', '==', r.id));
+    await deleteAll(db, db.collection('ratings').where('rid', '==', r.id));
+    await deleteAll(db, db.collection('stamps').where('rid', '==', r.id));
+    await deleteAll(db, db.collection('coupons').where('rid', '==', r.id));
+    await db.recursiveDelete(r.ref);
+  }
+  await db.recursiveDelete(db.doc(`users/${uid}`));
   await deps.deleteAuthUser(uid);
   return { ok: true };
 }

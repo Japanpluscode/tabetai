@@ -36,6 +36,9 @@ class FakeAuth extends Fake implements AuthService {
   String? get currentName => name;
   @override
   String? get currentEmail => email;
+  bool passwordAccount = true;
+  @override
+  bool get usesPassword => passwordAccount;
   @override
   Future<void> signInWithEmail(String e, String p) async {
     if (socialError != null) throw AppError(socialError!);
@@ -124,7 +127,7 @@ class FakeRepo extends Fake implements Repo {
   final updates = <Map<String, String?>>[];
   final prefsSaved = <Map<String, dynamic>>[];
   @override
-  Future<void> updateProfile({String? name, String? email, String? avatar, String? lang, Map<String, dynamic>? notifPrefs}) async {
+  Future<void> updateProfile({String? name, String? email, String? avatar, String? lang, Map<String, dynamic>? notifPrefs, String? gender, String? ageRange}) async {
     if (notifPrefs != null) prefsSaved.add(notifPrefs);
     updates.add({'name': name, 'email': email, 'avatar': avatar});
   }

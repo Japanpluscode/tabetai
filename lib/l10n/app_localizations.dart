@@ -1403,7 +1403,7 @@ abstract class AppLocalizations {
   /// No description provided for @dishPrice.
   ///
   /// In en, this message translates to:
-  /// **'Price (¥)'**
+  /// **'Price (¥, optional)'**
   String get dishPrice;
 
   /// No description provided for @dishHidden.
@@ -8359,6 +8359,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Once per restaurant per day. You can use discounts at other restaurants as many times as you like.'**
   String get faqA7;
+
+  /// No description provided for @rdAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get rdAll;
 }
 
 class _AppLocalizationsDelegate

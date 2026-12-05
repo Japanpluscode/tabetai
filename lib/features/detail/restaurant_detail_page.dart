@@ -7,6 +7,7 @@ import '../../core/errors.dart';
 import '../../core/icons.dart';
 import '../../core/labels.dart';
 import '../../core/theme.dart';
+import '../restaurants/discount_chips.dart';
 import '../stamps/stamps_page.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -25,6 +26,7 @@ class RestaurantDetailPage extends ConsumerStatefulWidget {
 
 class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
   String _menuCat = 'main';
+  bool _showHours = false;
   @override
   void initState() {
     super.initState();
@@ -36,6 +38,13 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
     if (user?.subscribed == true) return;
     final needs = await ref.read(paywallServiceProvider).registerView(widget.id);
     if (needs && mounted) ref.read(wallVisibleProvider.notifier).state = true;
+  }
+
+  String _hoursText(Restaurant r, int d, String lang) {
+    if (r.hours.isEmpty) return lang == 'ja' ? '毎日営業' : 'Open daily';
+    final ranges = (r.hours['$d'] as List?)?.cast<Map>();
+    if (ranges == null || ranges.isEmpty) return lang == 'ja' ? '定休日' : 'Closed';
+    return ranges.map((x) => '${x['open']} – ${x['close']}').join(', ');
   }
 
   void _showDish(Dish d) {
@@ -64,7 +73,7 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Expanded(child: Text(d.name, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20))),
               const SizedBox(width: 12),
-              Text(yen(d.price), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20, color: T.pink)),
+              if (d.price > 0) Text(yen(d.price), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20, color: T.pink)),
             ]),
             if (d.description.isNotEmpty) ...[
               const SizedBox(height: 10),
@@ -163,6 +172,7 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
                         style: const TextStyle(fontSize: 14, color: T.muted)),
                   ]),
                 ),
+                if (today)
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(color: T.card2, borderRadius: BorderRadius.circular(14), border: Border.all(color: T.border)),
@@ -185,16 +195,9 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
                 const SizedBox(height: 10),
                 Row(children: [
                   Expanded(
-                    child: Wrap(spacing: 8, runSpacing: 6, children: [
-                      for (final d in r.discountDays)
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                          decoration: BoxDecoration(
-                              color: d == nowDow ? T.pink : T.pinkL, borderRadius: BorderRadius.circular(12), border: Border.all(color: T.border)),
-                          child: Text(dayNames(l, [d]), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: d == nowDow ? Colors.white : T.ink)),
-                        ),
-                    ]),
+                    child: DiscountChips(r, fontSize: 12.5),
                   ),
+                  const SizedBox(width: 8),
                   InkWell(
                     onTap: () => launchUrl(Uri.parse('https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}'), mode: LaunchMode.externalApplication),
                     child: Container(
@@ -222,6 +225,32 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
                     Expanded(child: Text(r.address, style: const TextStyle(fontSize: 12, color: T.muted))),
                   ]),
                 ],
+                const SizedBox(height: 8),
+                InkWell(
+                  key: const Key('hoursToggle'),
+                  onTap: () => setState(() => _showHours = !_showHours),
+                  child: Row(children: [
+                    const Icon(Icons.schedule_rounded, size: 16, color: T.pink),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(lang == 'ja' ? '営業時間' : 'Opening hours', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700))),
+                    Icon(_showHours ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded, size: 20, color: T.muted),
+                  ]),
+                ),
+                if (_showHours)
+                  Padding(
+                    key: const Key('hoursList'),
+                    padding: const EdgeInsets.only(top: 8, left: 24),
+                    child: Column(children: [
+                      for (final d in const [1, 2, 3, 4, 5, 6, 0])
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 2),
+                          child: Row(children: [
+                            SizedBox(width: 56, child: Text(dayNames(l, [d]), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: d == nowDow ? T.pink : T.ink))),
+                            Text(_hoursText(r, d, lang), style: TextStyle(fontSize: 12, color: d == nowDow ? T.pink : T.muted)),
+                          ]),
+                        ),
+                    ]),
+                  ),
               ]),
             ),
             Container(
@@ -394,8 +423,10 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
                           const SizedBox(height: 4),
                           Text(d.description, style: const TextStyle(fontSize: 13, color: T.muted, height: 1.35)),
                         ],
-                        const SizedBox(height: 8),
-                        Text(yen(d.price), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15, color: T.pink)),
+                        if (d.price > 0) ...[
+                          const SizedBox(height: 8),
+                          Text(yen(d.price), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15, color: T.pink)),
+                        ],
                       ]),
                     ),
                     const SizedBox(width: 14),

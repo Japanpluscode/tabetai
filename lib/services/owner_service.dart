@@ -5,6 +5,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import '../core/constants.dart';
+import '../core/demo.dart';
 import '../models/models.dart';
 
 /// The restaurant's permanent QR.
@@ -53,20 +54,26 @@ class OwnerService {
 
   Future<void> cancelDiscountChange(String rid) => _call('cancelDiscountChange', {'rid': rid}, (_) {});
 
-  Future<QrInfo> getQr(String rid) => _call('getRestaurantQr', {'rid': rid}, (m) => QrInfo(m['payload'] as String, (m['version'] as num).toInt()));
+  Future<QrInfo> getQr(String rid) => demoActive && rid == demoRid ? Future.value(const QrInfo('tabetai://r/demo1?v=1&sig=demo', 1)) : _call('getRestaurantQr', {'rid': rid}, (m) => QrInfo(m['payload'] as String, (m['version'] as num).toInt()));
 
   /// The old printed code stops working at once.
-  Future<QrInfo> regenerateQr(String rid) => _call('regenerateRestaurantQr', {'rid': rid}, (m) => QrInfo(m['payload'] as String, (m['version'] as num).toInt()));
+  Future<QrInfo> regenerateQr(String rid) => demoActive && rid == demoRid ? Future.value(QrInfo('tabetai://r/demo1?v=${DateTime.now().millisecondsSinceEpoch % 1000}&sig=demo', 2)) : _call('regenerateRestaurantQr', {'rid': rid}, (m) => QrInfo(m['payload'] as String, (m['version'] as num).toInt()));
 
   CollectionReference<Map<String, dynamic>> _dishes(String rid) =>
       _db.collection('restaurants').doc(rid).collection('dishes');
 
-  Future<void> addDish(String rid, String name, int price, int order, {String description = '', String category = 'main', String photo = ''}) =>
-      _dishes(rid).add({'name': name, 'price': price, 'hidden': false, 'order': order, 'description': description, 'category': category, 'photo': photo});
+  Future<void> addDish(String rid, String name, int price, int order, {String description = '', String category = 'main', String photo = ''}) async {
+    if (demoActive && rid == demoRid) return DemoDishStore.add(name, price, order, description, category, photo);
+    await _dishes(rid).add({'name': name, 'price': price, 'hidden': false, 'order': order, 'description': description, 'category': category, 'photo': photo});
+  }
 
-  Future<void> deleteDish(String rid, String id) => _dishes(rid).doc(id).delete();
+  Future<void> deleteDish(String rid, String id) async {
+    if (demoActive && rid == demoRid) return DemoDishStore.remove(id);
+    await _dishes(rid).doc(id).delete();
+  }
 
-  Future<void> updateDish(String rid, String id, {String? name, int? price, bool? hidden, String? description, String? category, String? photo}) {
+  Future<void> updateDish(String rid, String id, {String? name, int? price, bool? hidden, String? description, String? category, String? photo}) async {
+    if (demoActive && rid == demoRid) return DemoDishStore.update(id, name: name, price: price, hidden: hidden, description: description, category: category, photo: photo);
     final m = <String, dynamic>{};
     if (photo != null) m['photo'] = photo;
     if (description != null) m['description'] = description;
@@ -74,7 +81,7 @@ class OwnerService {
     if (name != null) m['name'] = name;
     if (price != null) m['price'] = price;
     if (hidden != null) m['hidden'] = hidden;
-    return _dishes(rid).doc(id).update(m);
+    await _dishes(rid).doc(id).update(m);
   }
 
   Future<void> reorderDishes(String rid, List<String> idsInOrder) async {
@@ -96,6 +103,7 @@ class OwnerService {
   Future<void> updateRestaurant(String rid, Map<String, dynamic> fields) => _db.collection('restaurants').doc(rid).update(fields);
 
   Future<String> uploadPhoto(String rid, File f) async {
+    if (demoActive && rid == demoRid) return '';
     final ref = FirebaseStorage.instance.ref('restaurants/$rid/photo_${DateTime.now().millisecondsSinceEpoch}.jpg');
     await ref.putFile(f, SettableMetadata(contentType: 'image/jpeg'));
     return ref.getDownloadURL();

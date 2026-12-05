@@ -27,8 +27,9 @@ class OwnerVisit {
   final bool hasBill, stamped, createdCoupon;
   final int percent;
   final int? correctionAmount; // what the customer says the bill really was
+  final String gender, ageRange; // optional, '' when the customer skipped
   const OwnerVisit(this.id, this.status, this.kind, this.billTotal, this.discountAmount, this.flagged, this.createdAt,
-      {this.customerId = '', this.customer = '', this.ref = '', this.hasBill = true, this.stamped = false, this.createdCoupon = false, this.percent = 0, this.correctionAmount});
+      {this.customerId = '', this.customer = '', this.ref = '', this.hasBill = true, this.stamped = false, this.createdCoupon = false, this.percent = 0, this.correctionAmount, this.gender = '', this.ageRange = ''});
   bool get edited => status == 'edited';
   bool get cancelled => status == 'cancelled' || status == 'expired';
   bool get counts => status == 'approved' || status == 'edited';
@@ -52,6 +53,8 @@ class OwnerVisit {
       createdCoupon: m['createdCouponId'] != null,
       percent: ((m['percent'] ?? 0) as num).toInt(),
       correctionAmount: (m['correctionAmount'] as num?)?.toInt(),
+      gender: (m['gender'] ?? '') as String,
+      ageRange: (m['ageRange'] ?? '') as String,
     );
   }
 }

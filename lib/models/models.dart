@@ -8,6 +8,7 @@ DateTime _dt(dynamic v) {
 
 class AppUser {
   final String uid, name, phone, email, lang, role, avatar;
+  final String gender, ageRange; // optional, '' = not told
   final int freeViews;
   final String subStatus; // none | active | grace | expired
   final DateTime? subExpires;
@@ -22,6 +23,8 @@ class AppUser {
     required this.lang,
     required this.role,
     this.avatar = '',
+    this.gender = '',
+    this.ageRange = '',
     required this.freeViews,
     required this.subStatus,
     required this.subExpires,
@@ -40,6 +43,8 @@ class AppUser {
       lang: (m['lang'] ?? 'en') as String,
       role: (m['role'] ?? 'customer') as String,
       avatar: (m['avatar'] ?? '') as String,
+      gender: (m['gender'] ?? '') as String,
+      ageRange: (m['ageRange'] ?? '') as String,
       freeViews: (m['freeViews'] ?? 0) as int,
       subStatus: (sub['status'] ?? 'none') as String,
       subExpires: sub['expiresAt'] == null ? null : _dt(sub['expiresAt']),

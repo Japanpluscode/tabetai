@@ -19,7 +19,7 @@ void main() {
       home: const SetupFlow(),
     )));
     await t.pumpAndSettle();
-    expect(find.text('STEP 2 OF 5 · TASTES'), findsOneWidget);
+    expect(find.text('STEP 2 OF 6 · TASTES'), findsOneWidget);
     expect(find.text('Skip'), findsOneWidget);
     await t.tap(find.byKey(const Key('taste_Ramen')));
     await t.tap(find.byKey(const Key('taste_Cafe')));
@@ -27,7 +27,7 @@ void main() {
     expect(find.text('Continue (2)'), findsOneWidget);
     await t.tap(find.byKey(const Key('setupNext')));
     await t.pumpAndSettle();
-    expect(find.text('STEP 3 OF 5 · LOCATION'), findsOneWidget);
+    expect(find.text('STEP 3 OF 6 · LOCATION'), findsOneWidget);
     expect(find.text('Where are you eating?'), findsOneWidget);
     await t.tap(find.byKey(const Key('setupCity_Osaka')));
     await t.pump();
@@ -39,11 +39,15 @@ void main() {
     expect(find.text('Yokohama'), findsNothing);
     await t.tap(find.byKey(const Key('setupNext')));
     await t.pumpAndSettle();
-    expect(find.text('STEP 4 OF 5 · ALERTS'), findsOneWidget);
+    expect(find.text('STEP 4 OF 6 · ALERTS'), findsOneWidget);
     expect(find.text('Maybe later'), findsOneWidget);
     await t.tap(find.byKey(const Key('setupLater')));
     await t.pumpAndSettle();
-    expect(find.text('STEP 5 OF 5 · HOW IT WORKS'), findsOneWidget);
+    expect(find.text('STEP 5 OF 6 · ABOUT YOU'), findsOneWidget);
+    expect(find.text('Skip'), findsOneWidget);
+    await t.tap(find.byKey(const Key('setupSkip')));
+    await t.pumpAndSettle();
+    expect(find.text('STEP 6 OF 6 · HOW IT WORKS'), findsOneWidget);
     expect(find.text('Scan the restaurant QR'), findsOneWidget);
     await t.tap(find.byKey(const Key('setupNext')));
     await t.pumpAndSettle();

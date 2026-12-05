@@ -36,7 +36,8 @@ class SettingsPage extends ConsumerWidget {
             ],
           ]),
         );
-    Widget item(String title, {String? sub, Widget? trailing, VoidCallback? onTap, Color? color}) => InkWell(
+    Widget item(String title, {String? sub, Widget? trailing, VoidCallback? onTap, Color? color, Key? key}) => InkWell(
+          key: key,
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -125,6 +126,21 @@ class SettingsPage extends ConsumerWidget {
           card([item(l.termsOfService, trailing: chev(), onTap: () => context.push('/terms')), item(l.privacyPolicy, trailing: chev(), onTap: () => context.push('/privacy'))]),
           group(l.stAccount),
           card([
+            if (ref.watch(authServiceProvider).usesPassword)
+              item(l.owsChangePw, trailing: chev(), key: const Key('changePw'), onTap: () async {
+                final m = ScaffoldMessenger.of(context);
+                final email = ref.read(authServiceProvider).currentEmail;
+                if (email == null || email.isEmpty) {
+                  m.showSnackBar(SnackBar(content: Text(l.owsPwNone)));
+                  return;
+                }
+                try {
+                  await ref.read(authServiceProvider).sendPasswordReset(email);
+                  m.showSnackBar(SnackBar(content: Text(l.owsPwSent(email))));
+                } catch (e) {
+                  if (context.mounted) m.showSnackBar(SnackBar(content: Text(errorText(context, e))));
+                }
+              }),
             item(l.logOut, trailing: chev(), onTap: () async {
               await NotificationService.removeToken();
               await ref.read(authServiceProvider).signOut();

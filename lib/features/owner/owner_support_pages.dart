@@ -101,7 +101,7 @@ class OwnerSettingsPage extends ConsumerWidget {
         ])),
         ACard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           head(l.owsAccount),
-          row(l.owsChangePw, () => _changePassword(context, ref), k: const Key('changePw')),
+          if (ref.watch(authServiceProvider).usesPassword) row(l.owsChangePw, () => _changePassword(context, ref), k: const Key('changePw')),
           row(l.rdLogout, () => showLogoutSheet(context, ref), k: const Key('settingsLogout')),
           row(l.deleteAccount, () => showOwnerDeleteSheet(context, ref), color: T.error, last: true, k: const Key('settingsDelete')),
         ])),

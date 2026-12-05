@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -14,8 +15,6 @@ import '../../models/models.dart';
 import '../../services/notification_service.dart';
 import '../auth/auth_pages.dart';
 import '../../services/providers.dart';
-import 'package:firebase_storage/firebase_storage.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 
 /// No "Preferences" row here (it lives in Settings).
 class ProfilePage extends ConsumerWidget {
@@ -207,7 +206,7 @@ Future<void> showAvatarSheet(BuildContext context, WidgetRef ref) {
     final messenger = ScaffoldMessenger.of(context);
     var dialogOpen = false;
     try {
-      final f = await ref.read(photoPickerProvider).pick(camera: camera, maxWidth: 600);
+      final f = await ref.read(photoPickerProvider).pick(camera: camera, maxWidth: 256);
       if (f == null) return;
       // Loading card while the photo uploads.
       dialogOpen = true;
@@ -231,13 +230,9 @@ Future<void> showAvatarSheet(BuildContext context, WidgetRef ref) {
           ),
         ),
       );
-      final uid = FirebaseAuth.instance.currentUser!.uid;
-      final r = FirebaseStorage.instance.ref('avatars/$uid.jpg');
-      await r.putFile(f, SettableMetadata(contentType: 'image/jpeg'));
-      final url = await r.getDownloadURL();
-      // Same file name every time: add a version so every screen reloads the new picture.
-      final fresh = url.contains('?') ? '$url&v=${DateTime.now().millisecondsSinceEpoch}' : '$url?v=${DateTime.now().millisecondsSinceEpoch}';
-      await ref.read(repoProvider).updateProfile(avatar: fresh);
+      // The picture is small (256 px), so it is saved with the profile itself: it shows everywhere at once.
+      final bytes = await f.readAsBytes();
+      await ref.read(repoProvider).updateProfile(avatar: 'data:image/jpeg;base64,${base64Encode(bytes)}');
       if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
       dialogOpen = false;
     } catch (e) {

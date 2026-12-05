@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/errors.dart';
 import '../../core/labels.dart';
+import '../../core/demo.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -47,7 +48,7 @@ class OwnerMenuTab extends ConsumerWidget {
 
   Future<void> _add(BuildContext context, WidgetRef ref, List<OwnerDish> dishes, String plan) async {
     final l = AppLocalizations.of(context)!;
-    if (plan == 'free' && dishes.length >= freeDishLimit) {
+    if (plan == 'free' && !(demoActive && rid == demoRid) && dishes.length >= freeDishLimit) {
       await showDialog<void>(
         context: context,
         builder: (c) => AlertDialog(
@@ -140,7 +141,7 @@ class OwnerMenuTab extends ConsumerWidget {
                                   Text(dishes[i].name, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
                                   if (dishes[i].description.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 3), child: Text(dishes[i].description, style: const TextStyle(color: T.rMut, fontSize: 13.5, height: 1.3))),
                                   const SizedBox(height: 6),
-                                  Text(yen(dishes[i].price), style: const TextStyle(color: T.pink, fontWeight: FontWeight.w900, fontSize: 16)),
+                                  if (dishes[i].price > 0) Text(yen(dishes[i].price), style: const TextStyle(color: T.pink, fontWeight: FontWeight.w900, fontSize: 16)),
                                   const SizedBox(height: 6),
                                   StatusPill(menuCategoryLabel(l, dishes[i].category), fg: T.rMut, bg: T.card2),
                                 ]),
@@ -202,9 +203,12 @@ class _DishFormState extends ConsumerState<DishForm> {
   }
 
   String? _nameErr(AppLocalizations l) => _name.text.trim().isEmpty ? l.nameRequired : null;
+  // Price is optional: empty = no price shown.
   String? _priceErr(AppLocalizations l) {
-    final n = int.tryParse(_price.text.trim());
-    return n == null || n <= 0 ? l.errGeneric : null;
+    final t = _price.text.trim();
+    if (t.isEmpty) return null;
+    final n = int.tryParse(t);
+    return n == null || n < 0 ? l.errGeneric : null;
   }
 
   Future<void> _save() async {
@@ -214,7 +218,7 @@ class _DishFormState extends ConsumerState<DishForm> {
     setState(() => _busy = true);
     final svc = ref.read(ownerServiceProvider);
     final name = _name.text.trim();
-    final price = int.parse(_price.text.trim());
+    final price = int.tryParse(_price.text.trim()) ?? 0;
     try {
       String? photo;
       if (_photo != null) photo = await svc.uploadPhoto(widget.rid, _photo);

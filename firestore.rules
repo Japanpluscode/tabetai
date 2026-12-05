@@ -23,7 +23,7 @@ service cloud.firestore {
       allow read: if signedIn() && request.auth.uid == uid;
       // Client may change only these fields. Never subscription, strikes, freeViews, role.
       allow update: if signedIn() && request.auth.uid == uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','email','avatar','lang','notifPrefs']);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','email','avatar','lang','notifPrefs','gender','ageRange']);
       match /devices/{id} { allow read, write: if signedIn() && request.auth.uid == uid; }
       match /notifications/{id} {
         allow read: if signedIn() && request.auth.uid == uid;
