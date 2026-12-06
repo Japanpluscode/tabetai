@@ -5,6 +5,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../core/jst.dart';
 import '../models/models.dart';
+import 'translate_service.dart';
 import '../models/owner_models.dart';
 import 'owner_service.dart';
 import 'location_service.dart';
@@ -88,6 +89,7 @@ final ownerRestaurantIdProvider = FutureProvider<String?>((ref) async {
   return s.docs.isEmpty ? null : s.docs.first.id;
 });
 
+final translateServiceProvider = Provider<TranslateService>((_) => TranslateService());
 final ownerDishesProvider = StreamProvider.family<List<OwnerDish>, String>((_, rid) => FirebaseFirestore.instance
     .collection('restaurants')
     .doc(rid)

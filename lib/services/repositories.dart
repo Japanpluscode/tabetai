@@ -52,6 +52,7 @@ class Repo {
       .snapshots()
       .map((s) => s.docs
           .map((d) => Dish((d.data()['name'] ?? '') as String, ((d.data()['price'] ?? 0) as num).toInt(),
+              id: d.id,
               description: (d.data()['description'] ?? '') as String,
               category: (d.data()['category'] ?? 'main') as String,
               photo: (d.data()['photo'] ?? '') as String))

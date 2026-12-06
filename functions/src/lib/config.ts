@@ -1,5 +1,6 @@
 import { Firestore } from 'firebase-admin/firestore';
 import { DEFAULT_LIMITS, LIMITS, Limits } from '../handlers/deps';
+import { applyPrompts } from './prompts';
 
 /**
  * Settings that can be changed live in Firestore `config/app`, with no deploy and no store release.
@@ -55,6 +56,7 @@ export async function refreshConfig(db: Firestore, now: Date, force = false): Pr
   loadedAt = now.getTime();
   try {
     applyConfig((await db.doc('config/app').get()).data());
+    applyPrompts((await db.doc('serverConfig/prompts').get()).data());
   } catch {
     // keep the previous values if Firestore is unreachable
   }
@@ -63,4 +65,5 @@ export async function refreshConfig(db: Firestore, now: Date, force = false): Pr
 export function resetConfigCache(): void {
   loadedAt = 0;
   applyConfig(undefined);
+  applyPrompts(undefined);
 }

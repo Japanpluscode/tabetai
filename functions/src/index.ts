@@ -9,6 +9,8 @@ import { defineSecret } from 'firebase-functions/params';
 import { adminBillStore, exifCaptureTime } from './lib/bill';
 import { fcmPusher } from './lib/fcm';
 import { GeminiBillReader } from './lib/ocr';
+import { GeminiTranslator } from './lib/translate';
+import * as translate from './handlers/translate';
 import { refreshConfig, runtime } from './lib/config';
 import { Deps } from './handlers/deps';
 import * as scan from './handlers/scan';
@@ -38,6 +40,7 @@ function deps(): Deps {
     now: () => new Date(),
     qrSecret: QR_SECRET.value(),
     reader: new GeminiBillReader(GEMINI_API_KEY.value(), () => runtime.geminiModel),
+    translator: new GeminiTranslator(GEMINI_API_KEY.value(), () => runtime.geminiModel),
     bills: adminBillStore,
     pusher: fcmPusher(db),
     exif: exifCaptureTime,
@@ -70,6 +73,10 @@ export const confirmDevice = onCall(opts, async (req) =>
     authTime: req.auth?.token.auth_time,
     provider: req.auth?.token.firebase?.sign_in_provider,
   }));
+export const translateTexts = onCall(opts, async (req) => {
+  uidOf(req);
+  return translate.translateTexts(await ctx(), String(data(req).rid ?? ''), String(data(req).kind ?? ''));
+});
 export const registerFreeView = onCall(opts, async (req) => user.registerFreeView(await ctx(), uidOf(req), String(data(req).rid ?? '')));
 export const getRestaurantQr = onCall(opts, async (req) => user.getRestaurantQr(await ctx(), uidOf(req), String(data(req).rid ?? '')));
 export const regenerateRestaurantQr = onCall(opts, async (req) => user.regenerateRestaurantQr(await ctx(), uidOf(req), String(data(req).rid ?? '')));

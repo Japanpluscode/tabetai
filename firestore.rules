@@ -55,5 +55,8 @@ service cloud.firestore {
     match /reports/{id} { allow read, write: if false; }
     match /billHashes/{id} { allow read, write: if false; }
     match /config/{id} { allow read: if signedIn(); allow write: if false; }
+    // Gemini prompts and cached translations: the server only.
+    match /serverConfig/{id} { allow read, write: if false; }
+    match /translations/{id} { allow read, write: if false; }
   }
 }

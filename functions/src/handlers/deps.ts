@@ -3,6 +3,7 @@ import { BillStore } from '../lib/bill';
 import { BillReader } from '../lib/ocr';
 import { Pusher } from '../lib/notify';
 import { StoreVerifier } from './billing';
+import { Translator } from '../lib/translate';
 
 /** Everything a handler needs from the outside world. Tests pass fakes. */
 export interface Deps {
@@ -10,6 +11,7 @@ export interface Deps {
   now: () => Date;
   qrSecret: string;
   reader: BillReader;
+  translator: Translator;
   bills: BillStore;
   pusher: Pusher;
   /** Real capture instant of the photo, or null when unknown. */

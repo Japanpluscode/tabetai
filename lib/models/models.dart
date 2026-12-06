@@ -55,9 +55,9 @@ class AppUser {
 }
 
 class Dish {
-  final String name, description, category, photo; // category: main | starter | dessert | drinks
+  final String id, name, description, category, photo; // category: main | starter | dessert | drinks
   final int price;
-  Dish(this.name, this.price, {this.description = '', this.category = 'main', this.photo = ''});
+  Dish(this.name, this.price, {this.id = '', this.description = '', this.category = 'main', this.photo = ''});
 }
 
 /// Short tags a customer can pick when rating (also the breakdown bars on the restaurant page).

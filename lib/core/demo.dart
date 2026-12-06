@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/models.dart';
 import '../models/owner_models.dart';
 import '../services/providers.dart';
+import '../services/translate_service.dart';
 
 /// Demo data so every page can be seen filled (restaurants, photos, receipts, stamps, coupons, reviews,
 /// the restaurant dashboard). Only in debug builds: a release build never shows it.
@@ -93,7 +94,7 @@ List<Dish> demoDishes(String rid) {
   const cats = ['main', 'main', 'main', 'starter', 'dessert', 'drinks'];
   return [
     for (var i = 0; i < names.length; i++)
-      Dish(names[i].$1, names[i].$2, description: i < 3 ? 'House favourite, made fresh every day.' : '', category: cats[i], photo: _img('$rid-dish$i', 300, 300)),
+      Dish(names[i].$1, names[i].$2, id: 'dd$i', description: i < 3 ? 'House favourite, made fresh every day.' : '', category: cats[i], photo: _img('$rid-dish$i', 300, 300)),
   ];
 }
 
@@ -240,6 +241,7 @@ List<Override> demoOverrides() => [
       restaurantsProvider.overrideWith((ref) => Stream.value(demoRestaurants)),
       restaurantProvider.overrideWith((ref, id) => Stream.value(_byId(id))),
       dishesProvider.overrideWith((ref, id) => Stream.value(demoDishes(id))),
+      translateServiceProvider.overrideWith((ref) => _DemoTranslate()),
       reviewsProvider.overrideWith((ref, id) => Stream.value(demoReviews(id))),
       visitsProvider.overrideWith((ref) => Stream.value(demoVisits)),
       visitProvider.overrideWith((ref, id) => Stream.value(demoVisits.firstWhere((v) => v.id == id, orElse: () => demoVisits.first))),
@@ -253,3 +255,17 @@ List<Override> demoOverrides() => [
       visitHistoryProvider.overrideWith((ref, id) => Stream.value([VisitEvent('confirm', _ago(1, 15))])),
       nearCouponProvider.overrideWith((ref, rid) => Stream.value(2)),
     ];
+
+/// Demo only: pretends to translate, so the "See in English" button can be tried without the server.
+class _DemoTranslate extends TranslateService {
+  @override
+  Future<Map<String, String>> fetch(String rid, String kind) async {
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    if (kind == 'menu') {
+      return {
+        for (final d in demoDishes(rid)) ...{'${d.id}.name': '${d.name} (EN)', if (d.description.isNotEmpty) '${d.id}.description': '${d.description} (EN)'},
+      };
+    }
+    return {for (final r in demoReviews(rid)) r.id: '${r.comment} (EN)'};
+  }
+}

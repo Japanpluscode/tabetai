@@ -27,6 +27,60 @@ class RestaurantDetailPage extends ConsumerStatefulWidget {
 class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
   String _menuCat = 'main';
   bool _showHours = false;
+  // "See in English" (English app language only): translated texts by key, whether they are shown, and what is loading.
+  final Map<String, Map<String, String>> _en = {};
+  final Set<String> _showEn = {}, _loadingEn = {};
+
+  Future<void> _toggleEn(String kind) async {
+    if (_showEn.contains(kind)) {
+      setState(() => _showEn.remove(kind));
+      return;
+    }
+    if (!_en.containsKey(kind)) {
+      setState(() => _loadingEn.add(kind));
+      try {
+        _en[kind] = await ref.read(translateServiceProvider).fetch(widget.id, kind);
+      } catch (e) {
+        if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(errorText(context, e))));
+      }
+      if (!mounted) return;
+      _loadingEn.remove(kind);
+    }
+    setState(() {
+      if (_en.containsKey(kind)) _showEn.add(kind);
+    });
+  }
+
+  String _tr(String kind, String key, String original) => _showEn.contains(kind) ? (_en[kind]?[key] ?? original) : original;
+
+  Widget _enButton(String kind, String lang) {
+    if (lang != 'en') return const SizedBox.shrink();
+    final on = _showEn.contains(kind), loading = _loadingEn.contains(kind);
+    final label = on ? 'Show original' : (kind == 'menu' ? 'See menu in English' : 'See reviews in English');
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: InkWell(
+          key: Key('translate_$kind'),
+          onTap: loading ? null : () => _toggleEn(kind),
+          borderRadius: BorderRadius.circular(20),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+            decoration: BoxDecoration(color: on ? T.pink : T.pinkL, borderRadius: BorderRadius.circular(20), border: Border.all(color: T.pinkM)),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              if (loading)
+                const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: T.pink))
+              else
+                Icon(Icons.translate_rounded, size: 16, color: on ? Colors.white : T.pink),
+              const SizedBox(width: 8),
+              Text(loading ? 'Translating…' : label, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: on ? Colors.white : T.pink)),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
   @override
   void initState() {
     super.initState();
@@ -71,13 +125,13 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
             ),
             const SizedBox(height: 16),
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Expanded(child: Text(d.name, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20))),
+              Expanded(child: Text(_tr('menu', '${d.id}.name', d.name), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20))),
               const SizedBox(width: 12),
               if (d.price > 0) Text(yen(d.price), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20, color: T.pink)),
             ]),
             if (d.description.isNotEmpty) ...[
               const SizedBox(height: 10),
-              Text(d.description, style: const TextStyle(fontSize: 14, color: T.muted, height: 1.45)),
+              Text(_tr('menu', '${d.id}.description', d.description), style: const TextStyle(fontSize: 14, color: T.muted, height: 1.45)),
             ],
           ]),
         ),
@@ -349,6 +403,7 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
                 ),
               ]),
             ),
+            if (reviews.any((x) => x.comment.isNotEmpty)) _enButton('reviews', lang),
             for (final rv in reviews)
               Container(
                 margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
@@ -364,7 +419,7 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
                   ]),
                   if (rv.comment.isNotEmpty) ...[
                     const SizedBox(height: 8),
-                    Text(rv.comment, style: const TextStyle(fontSize: 14, height: 1.35)),
+                    Text(_tr('reviews', rv.id, rv.comment), style: const TextStyle(fontSize: 14, height: 1.35)),
                   ],
                   const SizedBox(height: 8),
                   Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
@@ -404,6 +459,7 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
                 ]),
               ),
             ),
+            if (dishes.isNotEmpty) _enButton('menu', lang),
             if (dishes.where((d) => d.category == _menuCat).isEmpty)
               Padding(padding: const EdgeInsets.all(28), child: Center(child: Text(l.noDishes, style: const TextStyle(color: T.muted))))
             else
@@ -418,10 +474,10 @@ class _RestaurantDetailPageState extends ConsumerState<RestaurantDetailPage> {
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(d.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                        Text(_tr('menu', '${d.id}.name', d.name), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
                         if (d.description.isNotEmpty) ...[
                           const SizedBox(height: 4),
-                          Text(d.description, style: const TextStyle(fontSize: 13, color: T.muted, height: 1.35)),
+                          Text(_tr('menu', '${d.id}.description', d.description), style: const TextStyle(fontSize: 13, color: T.muted, height: 1.35)),
                         ],
                         if (d.price > 0) ...[
                           const SizedBox(height: 8),
