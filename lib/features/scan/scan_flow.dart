@@ -12,7 +12,6 @@ import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
 import '../../services/location_service.dart';
 import '../../services/notification_service.dart';
-import '../../services/paywall_service.dart';
 import '../paywall/paywall_page.dart';
 import '../../services/providers.dart';
 import 'cashier_page.dart';

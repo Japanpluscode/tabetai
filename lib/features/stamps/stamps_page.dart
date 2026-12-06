@@ -156,7 +156,7 @@ class _StampsPageState extends ConsumerState<StampsPage> {
             if (readyShown.isNotEmpty) ...[
               _Label(l.stampsCouponsReady),
               SizedBox(
-                height: 226,
+                height: 226 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.4),
                 child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 16), children: [
                   for (final c in readyShown)
                     Container(

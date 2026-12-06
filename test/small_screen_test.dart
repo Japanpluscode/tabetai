@@ -59,7 +59,7 @@ void main() {
     }
     await loader.load();
   });
-  const scaleInt = int.fromEnvironment('SCALE', defaultValue: 100);
+  const scaleInt = int.fromEnvironment('SCALE', defaultValue: 130);
   final scale = scaleInt / 100;
   for (final lang in ['en']) {
     for (final e in pages.entries) {

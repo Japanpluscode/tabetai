@@ -20,10 +20,6 @@ import '../../services/providers.dart';
 import '../restaurants/discount_chips.dart';
 import 'drawer.dart';
 
-/// true = fill the screen with sample data so every part is visible (name, savings, stamps, coupons, restaurants).
-/// Set to false for real data.
-const kHomeDemo = false;
-
 String _t(String lang, String en, String ja) => lang == 'ja' ? ja : en;
 
 /// Last known phone position (no permission prompt). null when unknown.
@@ -38,45 +34,23 @@ final _homePosProvider = FutureProvider.autoDispose<Position?>((_) async {
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
-  static Restaurant _demoRest(String id, String ja, String en, int pct, String photo) => Restaurant(
-        id: id, nameJa: ja, nameEn: en, category: '', address: '', photo: photo, status: 'approved',
-        lat: 35.0, lng: 135.7, radiusM: 100, ratingAvg: 4.5, percent: pct, ratingCount: 10, minPurchase: 1000,
-        discountDays: List.generate(7, (i) => i), hours: const {},
-      );
-
-  static Restaurant _demoNear(String id, String ja, String en, String cat, int pct, List<int> days) => Restaurant(
-        id: id, nameJa: ja, nameEn: en, category: cat, address: '', photo: '', status: 'approved',
-        lat: 35.0, lng: 135.7, radiusM: 100, ratingAvg: 4.5, percent: pct, ratingCount: 10, minPurchase: 1000,
-        discountDays: days, hours: const {},
-      );
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
     final lang = ref.watch(localeProvider).languageCode;
     final user = ref.watch(userProvider).valueOrNull;
     if (kDebugMode) debugPrint('HOME avatar is ${(user?.avatar ?? '').isEmpty ? 'empty' : '${user!.avatar.length} characters'}');
-    final rests = kHomeDemo
-        ? AsyncValue<List<Restaurant>>.data([
-            _demoRest('d1', '牛かつ京都', 'Gyukatsu Kyoto', 15, ''),
-            _demoRest('d2', '天ぷら近藤', 'Tempura Kondo', 20, ''),
-            _demoRest('d3', '寿司さくら', 'Sushi Sakura', 18, ''),
-          ])
-        : ref.watch(restaurantsProvider);
-    final unread = kHomeDemo ? 2 : (ref.watch(notificationsProvider).valueOrNull ?? const <AppNotification>[]).where((n) => !n.read).length;
+    final rests = ref.watch(restaurantsProvider);
+    final unread = (ref.watch(notificationsProvider).valueOrNull ?? const <AppNotification>[]).where((n) => !n.read).length;
     final visits = (ref.watch(visitsProvider).valueOrNull ?? const <Visit>[]).where((v) => v.status != 'cancelled');
-    final saved = kHomeDemo ? 3440 : visits.fold<int>(0, (a, v) => a + v.discountAmount);
-    final stamps = kHomeDemo
-        ? [StampCard('a', 'A', 3), StampCard('b', 'B', 2), StampCard('c', 'C', 1)]
-        : ref.watch(stampsProvider).valueOrNull ?? const <StampCard>[];
-    final coupons = kHomeDemo
-        ? [for (var i = 0; i < 4; i++) Coupon('c$i', 'r', 'R', 'available', 25, DateTime.now().add(const Duration(days: 27)))]
-        : (ref.watch(couponsProvider).valueOrNull ?? const <Coupon>[]).where((c) => c.isAvailable).toList();
+    final saved = visits.fold<int>(0, (a, v) => a + v.discountAmount);
+    final stamps = ref.watch(stampsProvider).valueOrNull ?? const <StampCard>[];
+    final coupons = (ref.watch(couponsProvider).valueOrNull ?? const <Coupon>[]).where((c) => c.isAvailable).toList();
     final pos = ref.watch(_homePosProvider).valueOrNull;
     final now = jstNow();
     final hello = now.hour < 12 ? l.homeMorning : (now.hour < 18 ? l.homeAfternoon : l.homeEvening);
     final dayName = DateFormat('EEEE', lang).format(now);
-    final name = kHomeDemo ? 'Hebert Vieira' : (user?.name ?? '');
+    final name = user?.name ?? '';
 
     return Scaffold(
       backgroundColor: T.bg,
@@ -85,7 +59,7 @@ class HomePage extends ConsumerWidget {
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => ErrorRetry(message: errorText(context, e), retry: l.retry, onRetry: () => ref.invalidate(restaurantsProvider)),
           data: (list) {
-            final today = kHomeDemo ? list : (list.where((r) => r.isDiscountDay(now)).toList()..sort((a, b) => b.percentNow().compareTo(a.percentNow())));
+            final today = list.where((r) => r.isDiscountDay(now)).toList()..sort((a, b) => b.percentNow().compareTo(a.percentNow()));
             final inProgress = stamps.where((s) => s.count > 0 && s.count < K.stampsForCoupon).toList();
             // Stamp tiles: one per level (3/4, 2/4, 1/4) with how many restaurants are at that level.
             final byLevel = <int, int>{};
@@ -95,14 +69,9 @@ class HomePage extends ConsumerWidget {
             final levels = byLevel.keys.toList()..sort((a, b) => b.compareTo(a));
             final badge = badgeDefs[currentBadgeIndex(saved)];
             final near = <(Restaurant, double?)>[
-              if (kHomeDemo) ...[
-                (_demoNear('n1', '一蘭ラーメン', 'Ichiran Ramen', 'Ramen', 20, [1, 4]), 0.3),
-                (_demoNear('n2', 'すし斎藤', 'Sushi Saito', 'Sushi', 25, [2, 5]), 0.7),
-                (_demoNear('n3', '牛かつ京都', 'Gyukatsu Kyoto', 'Wagyu', 15, [0, 6]), 1.1),
-              ] else
-                for (final r in list) (r, pos == null ? null : LocationService.distance(pos.latitude, pos.longitude, r.lat, r.lng) / 1000),
+              for (final r in list) (r, pos == null ? null : LocationService.distance(pos.latitude, pos.longitude, r.lat, r.lng) / 1000),
             ];
-            if (!kHomeDemo && pos != null) near.sort((a, b) => a.$2!.compareTo(b.$2!));
+            if (pos != null) near.sort((a, b) => a.$2!.compareTo(b.$2!));
             near.removeRange(near.length < 10 ? near.length : 10, near.length);
             final bestPct = today.isEmpty ? 0 : today.map((r) => r.percentNow()).reduce((a, b) => a > b ? a : b);
             final soonest = coupons.isEmpty ? 0 : coupons.map((c) => c.expiresAt.difference(DateTime.now()).inDays).reduce((a, b) => a < b ? a : b);
@@ -213,7 +182,7 @@ class HomePage extends ConsumerWidget {
                     Container(height: 1, color: T.pinkM.withValues(alpha: .5)),
                     const SizedBox(height: 12),
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Text(l.homeStampsProgress, style: const TextStyle(fontSize: 9.5, color: T.muted, letterSpacing: 1.2, fontWeight: FontWeight.w800)),
+                      Flexible(child: Text(l.homeStampsProgress, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 9.5, color: T.muted, letterSpacing: 1.2, fontWeight: FontWeight.w800))),
                       InkWell(
                         key: const Key('stampsSeeAll'),
                         onTap: () => context.go('/stamps'),
@@ -327,9 +296,7 @@ class HomePage extends ConsumerWidget {
                           _TodayCard(
                             r: r,
                             lang: lang,
-                            km: kHomeDemo
-                                ? (r.id == 'd1' ? 1.1 : r.id == 'd2' ? 1.4 : 2.0)
-                                : (pos == null ? null : LocationService.distance(pos.latitude, pos.longitude, r.lat, r.lng) / 1000),
+                            km: pos == null ? null : LocationService.distance(pos.latitude, pos.longitude, r.lat, r.lng) / 1000,
                           ),
                       ]),
                     ),
@@ -413,14 +380,12 @@ class _TodayCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const demoEmoji = {'d1': '🥩', 'd2': '🍤', 'd3': '🍣'};
-    final emoji = kHomeDemo ? demoEmoji[r.id] : null;
     return Padding(
       padding: const EdgeInsets.only(right: 10, left: 0),
       child: InkWell(
         key: Key('today_${r.id}'),
         borderRadius: BorderRadius.circular(18),
-        onTap: () => kHomeDemo ? null : context.push('/restaurant/${r.id}'),
+        onTap: () => context.push('/restaurant/${r.id}'),
         child: Container(
           width: 150,
           padding: const EdgeInsets.all(6),
@@ -431,14 +396,9 @@ class _TodayCard extends StatelessWidget {
               child: SizedBox(
                 height: 70,
                 width: double.infinity,
-                child: emoji != null
-                    ? Container(
-                        decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFF3B2A24), Color(0xFF6A3B2E)])),
-                        alignment: Alignment.center,
-                        child: Text(emoji, style: const TextStyle(fontSize: 34)))
-                    : (r.photo.isEmpty
-                        ? Container(color: T.pinkDim)
-                        : Image.network(r.photo, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: T.pinkDim))),
+                child: r.photo.isEmpty
+                    ? Container(color: T.pinkDim)
+                    : Image.network(r.photo, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: T.pinkDim)),
               ),
             ),
             Padding(
@@ -478,18 +438,12 @@ class _NearCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const demo = {
-      'n1': ('🍜', Color(0xFFB5381C)),
-      'n2': ('🍣', Color(0xFF1C3A5C)),
-      'n3': ('🥩', Color(0xFF3B3A1C)),
-    };
-    final d = kHomeDemo ? demo[r.id] : null;
     return Padding(
       padding: const EdgeInsets.only(right: 12),
       child: InkWell(
         key: Key('near_${r.id}'),
         borderRadius: BorderRadius.circular(22),
-        onTap: () => kHomeDemo ? null : context.push('/restaurant/${r.id}'),
+        onTap: () => context.push('/restaurant/${r.id}'),
         child: Container(
           width: 190,
           decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22), border: Border.all(color: T.pinkM.withValues(alpha: .6))),
@@ -498,14 +452,9 @@ class _NearCard extends StatelessWidget {
             SizedBox(
               height: 112,
               width: double.infinity,
-              child: d != null
-                  ? Container(
-                      decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [d.$2, d.$2.withValues(alpha: .65)])),
-                      alignment: Alignment.center,
-                      child: Text(d.$1, style: const TextStyle(fontSize: 46)))
-                  : (r.photo.isEmpty
-                      ? Container(color: T.pinkDim)
-                      : Image.network(r.photo, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: T.pinkDim))),
+              child: r.photo.isEmpty
+                  ? Container(color: T.pinkDim)
+                  : Image.network(r.photo, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: T.pinkDim)),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),

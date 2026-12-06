@@ -5,7 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:tabetai/services/paywall_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tabetai/features/owner/owner_discount.dart';
 import 'package:tabetai/features/owner/owner_extra_pages.dart';
 import 'package:tabetai/features/owner/owner_pages.dart';
 import 'package:tabetai/features/owner/register_restaurant_page.dart';

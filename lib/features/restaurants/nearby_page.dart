@@ -549,10 +549,7 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
                 ])),
               ),
               if (shown.isEmpty)
-                SizedBox(
-                    height: 160,
-                    child:
-                        EmptyState(icon: Icons.near_me, text: l.noRestaurants))
+                EmptyState(icon: Icons.near_me, text: l.noRestaurants)
               else if (_grid)
                 GridView.count(
                   shrinkWrap: true,

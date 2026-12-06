@@ -321,13 +321,19 @@ class _RestaurantsPageState extends ConsumerState<RestaurantsPage> {
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
                 children: [
                   Row(children: [
-                    pill(Row(children: [
-                      const Icn(Ic.pin, size: 16, color: T.pink),
-                      const SizedBox(width: 6),
-                      Text(ref.watch(cityProvider) ?? l.myLocation,
-                          style: const TextStyle(
-                              fontWeight: FontWeight.w800, fontSize: 13)),
-                    ])),
+                    Flexible(
+                      child: pill(Row(mainAxisSize: MainAxisSize.min, children: [
+                        const Icn(Ic.pin, size: 16, color: T.pink),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(ref.watch(cityProvider) ?? l.myLocation,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.w800, fontSize: 13)),
+                        ),
+                      ])),
+                    ),
                     const SizedBox(width: 8),
                     pill(
                         const Icon(Icons.grid_view_rounded,

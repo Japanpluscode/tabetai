@@ -364,7 +364,7 @@ class _OwnerOverviewState extends ConsumerState<OwnerOverview> {
                     : Row(children: [
                         Icon(trend >= 0 ? Icons.arrow_drop_up_rounded : Icons.arrow_drop_down_rounded, size: 22, color: trend >= 0 ? T.ok : T.error),
                         Text('${trend >= 0 ? '+' : ''}$trend%', key: const Key('trend'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5, color: trend >= 0 ? T.ok : T.error)),
-                        Text(' ${l.ovVsBefore}', style: const TextStyle(fontSize: 12.5, color: T.rMut)),
+                        Flexible(child: Text(' ${l.ovVsBefore}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5, color: T.rMut))),
                       ])),
             const SizedBox(width: 12), kpi(l.rdRevenue, yen(revenue), l.rdAfterDisc)]),
           const SizedBox(height: 12),

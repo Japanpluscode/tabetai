@@ -69,7 +69,10 @@ class OwnerOnboardingPage extends StatelessWidget {
           child: ListView(padding: EdgeInsets.zero, children: [
             Container(
               padding: EdgeInsets.fromLTRB(24, MediaQuery.of(context).padding.top + 16, 24, 28),
-              decoration: const BoxDecoration(gradient: T.headerGradient, borderRadius: BorderRadius.vertical(bottom: Radius.circular(32))),
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(colors: [T.pink, T.pinkLight], begin: Alignment(-.34, -.94), end: Alignment(.34, .94)),
+                borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
+              ),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 InkWell(
                   key: const Key('ownerIntroBack'),

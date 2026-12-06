@@ -64,6 +64,6 @@ Apple (iOS): not built yet (needs the Mac and App Store Server API key).
 - Legal: final Terms, Privacy Policy and 特定商取引法 page, support email, company name and address.
 
 ## 5. Assets still missing
-- App icon (adaptive, 512x512 for the store) and splash. Today the app still has the Flutter default icon.
+- App icon: a placeholder (pink bowl with a heart) is in place, with the 512x512 store version at `docs/store/icon-512.png`. Replace with your final logo (Android Studio > Image Asset) before launch. Splash screen is still plain.
 - Notification small icon: `res/drawable/ic_notification.xml` is a placeholder bowl, replace with the logo mark.
 - Store screenshots and feature graphic.

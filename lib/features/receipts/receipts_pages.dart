@@ -173,8 +173,9 @@ class ReceiptDetailPage extends ConsumerWidget {
                   padding: const EdgeInsets.symmetric(vertical: 13),
                   decoration: BoxDecoration(border: Border(top: BorderSide(color: first ? T.border : const Color(0xFFF1E6EC)))),
                   child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    Text(a, style: const TextStyle(color: T.muted, fontSize: 14)),
-                    Text(b, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+                    Flexible(child: Text(a, style: const TextStyle(color: T.muted, fontSize: 14))),
+                    const SizedBox(width: 12),
+                    Flexible(child: Text(b, textAlign: TextAlign.right, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14))),
                   ]),
                 );
             return ListView(padding: const EdgeInsets.only(bottom: 24), children: [

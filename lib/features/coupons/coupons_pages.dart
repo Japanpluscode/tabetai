@@ -124,7 +124,7 @@ class _CouponTile extends ConsumerWidget {
       onTap: () => context.push('/coupon/${c.id}'),
       child: Container(
         margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-        height: 104,
+        height: 104 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.5),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(18),
@@ -300,9 +300,9 @@ class CouponDetailPage extends ConsumerWidget {
                     Text(l.cpnOffWhole, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
                     const SizedBox(height: 16),
                     Row(children: [
-                      Text(l.cpnDaysLeft(days), style: TextStyle(color: color, fontWeight: FontWeight.w800, fontSize: 14)),
-                      const Spacer(),
-                      Text(l.validUntil(until), style: const TextStyle(color: T.muted, fontSize: 13)),
+                      Flexible(child: Text(l.cpnDaysLeft(days), style: TextStyle(color: color, fontWeight: FontWeight.w800, fontSize: 14))),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(l.validUntil(until), textAlign: TextAlign.right, style: const TextStyle(color: T.muted, fontSize: 13))),
                     ]),
                     const SizedBox(height: 8),
                     ClipRRect(
@@ -359,9 +359,8 @@ class CouponDetailPage extends ConsumerWidget {
                         Text(l.cpnNoComboD(name, r?.percent ?? 0), style: const TextStyle(fontSize: 13, color: amberFg, height: 1.35)),
                         if (r != null && r.discountDays.isNotEmpty) ...[
                           const SizedBox(height: 12),
-                          Row(children: [
-                            Text(l.cpnDaysLbl, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12, color: amberFg)),
-                            const SizedBox(width: 8),
+                          Wrap(crossAxisAlignment: WrapCrossAlignment.center, runSpacing: 6, children: [
+                            Padding(padding: const EdgeInsets.only(right: 8), child: Text(l.cpnDaysLbl, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12, color: amberFg))),
                             for (final d in r.discountDays)
                               Container(
                                 margin: const EdgeInsets.only(right: 6),

@@ -7,7 +7,7 @@ The app logic is complete and tested. It is **not yet publishable**. The blocker
 
 ## 1. Blockers (must be done before Google Play)
 1. Release signing: the release build is signed with the debug key. Needs an upload keystore (docs/ANDROID_RELEASE.md).
-2. App icon: still the Flutter default.
+2. App icon: now a placeholder (pink bowl), replace with your final logo.
 3. Subscriptions: the Google Play receipt check, renewal/cancel handling and nightly re-check are now built and tested, but need your Play products, the Play API access for the server and the notification topic (docs/ANDROID_RELEASE.md section 3). Until then nobody can subscribe.
 4. Legal and store pages: Terms, Privacy Policy, Partner agreement are drafts. Play needs a public Privacy Policy URL and a public account-deletion page.
 5. Firebase files only on your PC: `google-services.json`, `firebase_options.dart`, `firebase.json`, `.firebaserc`, Gradle plugin lines. A clean checkout cannot build until they are committed.
@@ -24,9 +24,10 @@ The app logic is complete and tested. It is **not yet publishable**. The blocker
 - Screens that had no tests (coupon detail, favourites, nearby, support, welcome, subscription) now have, in English and Japanese; 18 main screens are checked on a 360x640 phone.
 
 ## 3. Known issues (not blockers)
-- Large system font (130%): the Restaurants, Nearby, Receipt detail, Coupons and Restaurant overview screens overflow on a 360x640 phone. Normal font size is fine. Worth fixing before launch if your users use large fonts.
+- Large system font: fixed. All 18 main screens now fit a 360x640 phone at 130% and 150% text (tested in English). 
 - Japanese text widths were not measured (no Japanese font in the test environment). Check on a Japanese phone.
-- The old demo switch `kHomeDemo` in the home page is leftover; remove it.
+- The old `kHomeDemo` switch was removed from the home page.
+- `flutter_map`, `latlong2` and `firebase_app_check` are in pubspec but unused; remove them to shrink the app (touches `pubspec.lock`, which you changed locally).
 - Errors are swallowed silently in a few non-critical places (saving language, cancelling a started visit, draft saving). Not user-facing risks.
 - The 6-dish free limit is checked in the app only (accepted).
 - App Check is off (accepted). Anyone signed in can call the functions; limits are enforced on the server.
