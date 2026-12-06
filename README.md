@@ -12,9 +12,11 @@ Product rules: see the blueprint. Open items for you: `TODO_FOR_YOU.md`. Mac ste
 - `.github/workflows/flutter.yml` runs all tests on every push
 
 ## Status
-- Android build has NOT been run (no Android SDK where this was written). iOS not run either.
-- App: `flutter analyze` clean, 179 tests. Rules: 24 tests. Functions: 190 tests (Firebase emulator).
-- Nothing has talked to a real Firebase project yet.
+- Runs on a real Android phone (debug). iOS not run yet.
+- App: 220 tests. Rules: 24 tests. Functions: 215 tests (Firebase emulator).
+- Languages: Japanese when the phone is Japanese, otherwise English (Settings can override).
+- Gemini prompts (bill reading, translation) are edited in Firestore `serverConfig/prompts`, not in the app (see `TODO_FOR_YOU.md`).
+- In debug builds the app fills every page with demo data (`lib/core/demo.dart`). Release builds never do.
 
 ## Run the tests
 ```bash

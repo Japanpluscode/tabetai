@@ -1,5 +1,18 @@
 # TODO for you (things only you can provide or decide)
 
+## 0. Where we are
+**Built and tested:** customer app (home, restaurants, nearby, detail with opening hours, scan, receipts, stamps, coupons, badges, monthly report with PDF and year picker, favourites, profile with photo, settings, FAQ/support, subscription page), restaurant app (overview with audience card, transactions, menu, discount, QR, reviews, monthly report PDF, settings, help, plan), onboarding with optional gender and age, sign-in (email, Google, phone), paywall, EN/JA text, "See in English" for menu and reviews (Gemini), push notifications, account deletion that removes all data.
+**Not done, needs you:** store products and receipt checking (nobody can subscribe until then), final legal texts, logo, support email, Apple sign-in and iOS, admin web portal.
+**Needs a test on a real phone:** push notifications, phone-SMS new-phone check, the English translation button (deploy first), avatar photo on the home page.
+
+### New since the last list
+- [ ] Deploy again (server and rules changed): `firebase deploy --only functions,firestore:rules,storage --project tabetai-61cd5`
+- [ ] Privacy Policy and Terms must now mention: optional gender and age range (shown to restaurants only as anonymous totals), and that deleting an account deletes the person's visits, ratings, stamps and coupons (a restaurant account also deletes the restaurant).
+- [ ] Have a Japanese speaker read the Japanese texts once (wording pass is done, not native-reviewed).
+- [ ] Optional: create Firestore `serverConfig/prompts` (see the Gemini section below) only when you want to change a prompt.
+- [ ] PDF reports download the Noto Sans JP font on first export (needs internet). Bundle it if you want offline export.
+- [ ] Re-enable App Check before launch if you change your mind (it is off by your decision).
+
 ## 1. Do first (nothing else works without these)
 - [ ] **Package ID**: confirm `com.tabetaiapp.app` (temporary, same for Android and iOS). Change it BEFORE step 2 if you want another. Buy tabetaiapp.com if you keep it.
 - [ ] **Firebase project** (Blaze plan, needed for Cloud Functions). Firestore in region `asia-northeast1` (Native mode). Enable: Authentication (Phone), Firestore, Storage, Functions, Cloud Messaging, App Check, Remote Config, Crashlytics, Analytics.
@@ -51,7 +64,7 @@
 - [ ] When a restaurant edits or cancels a visit where a **coupon** was used: should the customer get the coupon back? (now: no, it stays used)
 - [ ] The 6-dish free limit is checked in the app only. Keep, or move dish writes behind a Cloud Function so it cannot be bypassed?
 - [ ] Held visits (over ¥200,000, or impossible travel) wait for `adminReviewHeldVisit`. OK?
-- [ ] Restaurant categories are a fixed list (Sushi, Ramen, Izakaya, Cafe, Yakiniku, Udon / Soba, Other). Want others?
+- [x] Restaurant categories: one shared list of 17 (Ramen, Sushi, Yakiniku, Tempura, Izakaya, Soba & Udon, Tonkatsu, Okonomiyaki, Curry, Seafood, Italian, Chinese, Korean, Cafe, Dessert, Bar, Other) used everywhere. Tell me if you want to add or remove any.
 
 ## 5. Mac / iOS (after Android works)
 See `docs/MAC_CHECKLIST.md`.

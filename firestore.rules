@@ -8,8 +8,8 @@ service cloud.firestore {
     function dayOpen(h, d) { return (string(d) in h) && h[string(d)].size() > 0; }
     // Changing opening hours must keep both discount days (and any waiting change) open.
     function hoursKeepDiscountDays() {
-      let h = request.resource.data.hours;
-      let dd = request.resource.data.discountDays;
+      let h = request.resource.data.get('hours', {});
+      let dd = request.resource.data.get('discountDays', []);
       let pc = request.resource.data.get('pendingChange', null);
       return h.keys().size() == 0
         || (dd.size() == 0 || (dayOpen(h, dd[0]) && dayOpen(h, dd[1])))
