@@ -69,9 +69,9 @@ class SubscriptionPage extends ConsumerWidget {
         ),
         Expanded(
           child: ListView(padding: const EdgeInsets.fromLTRB(24, 22, 24, 12), children: [
-            perk('🏷️', t('Daily discounts at every partner', '提携店で毎日割引')),
+            perk('🏷️', t('Daily discounts at partner restaurants', '提携レストランで毎日割引')),
             perk('🎟️', t('Stamps and 25% coupons', 'スタンプと25%クーポン')),
-            perk('🏆', t('Badges and monthly report', 'バッジと月間レポート')),
+            perk('🏆', t('Badges and monthly report', 'バッジと月次レポート')),
             if (until != null) ...[
               const SizedBox(height: 14),
               Container(

@@ -798,7 +798,7 @@ class _AudienceCard extends StatelessWidget {
     final withAge = visits.where((v) => v.ageRange.isNotEmpty).toList();
     final withGender = visits.where((v) => v.gender.isNotEmpty).toList();
     if (withAge.isEmpty && withGender.isEmpty) return const SizedBox.shrink();
-    final ages = [('u20', tr('Under 20', '20歳未満')), ('20s', '20s'), ('30s', '30s'), ('40s', '40s'), ('50s', '50s'), ('60p', tr('60+', '60歳以上'))];
+    final ages = [('u20', tr('Under 20', '20歳未満')), ('20s', tr('20s', '20代')), ('30s', tr('30s', '30代')), ('40s', tr('40s', '40代')), ('50s', tr('50s', '50代')), ('60p', tr('60+', '60歳以上'))];
     final genders = [('f', tr('Women', '女性')), ('m', tr('Men', '男性')), ('o', tr('Other', 'その他'))];
     int count(List<OwnerVisit> l, bool Function(OwnerVisit) f) => l.where(f).length;
     final topAge = withAge.isEmpty ? null : ages.reduce((a, b) => count(withAge, (v) => v.ageRange == a.$1) >= count(withAge, (v) => v.ageRange == b.$1) ? a : b);

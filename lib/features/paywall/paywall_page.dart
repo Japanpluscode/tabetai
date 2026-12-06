@@ -224,7 +224,7 @@ class _PaywallBodyState extends ConsumerState<_PaywallBody> {
                             const SizedBox(width: 12),
                             Expanded(
                               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                Text(ja ? 'ラーメンセット' : 'Ramen set for two', style: const TextStyle(fontSize: 12, color: T.muted, fontWeight: FontWeight.w600)),
+                                Text(ja ? '2人分のラーメンセット' : 'Ramen set for two', style: const TextStyle(fontSize: 12, color: T.muted, fontWeight: FontWeight.w600)),
                                 Text.rich(TextSpan(children: [
                                   const TextSpan(text: '¥3,200', style: TextStyle(fontSize: 14, color: T.muted2, decoration: TextDecoration.lineThrough)),
                                   const TextSpan(text: '  ¥2,400', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: T.pink)),

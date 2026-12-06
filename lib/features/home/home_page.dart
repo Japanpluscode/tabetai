@@ -274,7 +274,7 @@ class HomePage extends ConsumerWidget {
                           Text(l.homeCouponsReady(coupons.length).replaceFirst(RegExp(r'^1 coupon'), '1 coupon') + (coupons.length == 1 ? '!' : '!'),
                               style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5, height: 1.2)),
                           Text(
-                            _t(lang, '${coupons.first.percent}% off — $soonest days to expire', '${coupons.first.percent}%オフ — 期限まであと$soonest日'),
+                            _t(lang, '${coupons.first.percent}% off — $soonest days to expire', '${coupons.first.percent}%オフ・期限まであと$soonest日'),
                             style: const TextStyle(fontSize: 11.5, color: T.muted, fontWeight: FontWeight.w600),
                           ),
                         ]),

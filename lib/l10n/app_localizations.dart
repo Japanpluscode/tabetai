@@ -4097,7 +4097,7 @@ abstract class AppLocalizations {
   /// No description provided for @bp4.
   ///
   /// In en, this message translates to:
-  /// **'No codes to type, no apps to juggle. It takes seconds at the table.'**
+  /// **'No codes to type, no apps to juggle. It takes just seconds.'**
   String get bp4;
 
   /// No description provided for @bk5.
@@ -4487,7 +4487,7 @@ abstract class AppLocalizations {
   /// No description provided for @scanQrSub.
   ///
   /// In en, this message translates to:
-  /// **'Find the Tabetai QR code at the table or the counter.'**
+  /// **'Scan the Tabetai QR code at the restaurant.'**
   String get scanQrSub;
 
   /// No description provided for @scanFoundTitle.
@@ -7175,7 +7175,7 @@ abstract class AppLocalizations {
   /// No description provided for @qrSheetSub.
   ///
   /// In en, this message translates to:
-  /// **'Customers scan it at your table to start a visit.'**
+  /// **'Customers scan it to start a visit.'**
   String get qrSheetSub;
 
   /// No description provided for @qrSaveImage.

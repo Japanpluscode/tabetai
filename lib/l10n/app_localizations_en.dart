@@ -2210,7 +2210,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bp4 =>
-      'No codes to type, no apps to juggle. It takes seconds at the table.';
+      'No codes to type, no apps to juggle. It takes just seconds.';
 
   @override
   String get bk5 => 'WATCH IT ADD UP';
@@ -2436,8 +2436,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanQrTitle => 'Scan the restaurant QR';
 
   @override
-  String get scanQrSub =>
-      'Find the Tabetai QR code at the table or the counter.';
+  String get scanQrSub => 'Scan the Tabetai QR code at the restaurant.';
 
   @override
   String get scanFoundTitle => 'You\'re at';
@@ -3927,7 +3926,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get qrSheetTitle => 'Your restaurant QR code';
 
   @override
-  String get qrSheetSub => 'Customers scan it at your table to start a visit.';
+  String get qrSheetSub => 'Customers scan it to start a visit.';
 
   @override
   String get qrSaveImage => 'Save image';

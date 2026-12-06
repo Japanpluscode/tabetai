@@ -322,7 +322,7 @@ class _SetupFlowState extends ConsumerState<SetupFlow> {
           );
       Widget cap(String t) => Padding(padding: const EdgeInsets.fromLTRB(20, 14, 20, 10), child: Text(t, style: const TextStyle(fontSize: 11, color: T.muted, fontWeight: FontWeight.w800, letterSpacing: .8)));
       final genders = [('f', tr('Female', '女性')), ('m', tr('Male', '男性')), ('o', tr('Other', 'その他'))];
-      final ages = [('u20', tr('Under 20', '20歳未満')), ('20s', '20s'), ('30s', '30s'), ('40s', '40s'), ('50s', '50s'), ('60p', tr('60+', '60歳以上'))];
+      final ages = [('u20', tr('Under 20', '20歳未満')), ('20s', tr('20s', '20代')), ('30s', tr('30s', '30代')), ('40s', tr('40s', '40代')), ('50s', tr('50s', '50代')), ('60p', tr('60+', '60歳以上'))];
       body = ListView(children: [
         big(tr('Tell us about you', 'あなたについて教えてください'), tr('Optional. Restaurants only see anonymous totals, like "most of our guests are in their 30s".', '任意です。お店には「30代が多い」のような匿名の集計だけが表示されます。')),
         cap(tr('GENDER', '性別')),

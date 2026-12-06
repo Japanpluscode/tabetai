@@ -12,7 +12,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appName => 'Tabetai';
 
   @override
-  String get tagline => 'もっと食べて、もっと節約';
+  String get tagline => '食べて、もっとお得に';
 
   @override
   String get tabHome => 'ホーム';
@@ -66,31 +66,31 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onb1Title => 'お店が選んだ日に割引';
 
   @override
-  String get onb1Body => '各レストランが週に2日、固定の割引日を設定します。';
+  String get onb1Body => '各店が週に決まった曜日の割引を用意しています。';
 
   @override
   String get onb2Title => 'お店でスキャン';
 
   @override
-  String get onb2Body => 'お店にいるときにテーブルのQRコードをスキャンします。';
+  String get onb2Body => 'お店に着いたら、QRコードをスキャンします。';
 
   @override
   String get onb3Title => 'レシートを撮影';
 
   @override
-  String get onb3Body => '会計のレシートをその場で撮影します。ギャラリーの写真は使えません。';
+  String get onb3Body => 'お会計のレシートをその場で撮影します。ギャラリーの写真は使えません。';
 
   @override
   String get onb4Title => 'スタンプを集める';
 
   @override
-  String get onb4Body => '有効な来店ごとにそのお店のスタンプがたまります。';
+  String get onb4Body => '割引を利用するたびに、そのお店のスタンプが1つたまります。';
 
   @override
   String get onb5Title => '25%クーポンをゲット';
 
   @override
-  String get onb5Body => '同じお店で1か月に4回スタンプで25%クーポンが解放されます。';
+  String get onb5Body => '同じお店で1か月に4個スタンプを集めると、25%オフクーポンがもらえます。';
 
   @override
   String get phoneLabel => '携帯電話番号';
@@ -113,7 +113,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get nameLabel => 'お名前';
 
   @override
-  String get emailLabel => 'メール(任意)';
+  String get emailLabel => 'メールアドレス（任意）';
 
   @override
   String get acceptTerms => '利用規約とプライバシーポリシーに同意します';
@@ -131,7 +131,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get errNetwork => '接続できません。通信環境をご確認ください。';
 
   @override
-  String get errGeneric => '問題が発生しました。';
+  String get errGeneric => 'エラーが発生しました。もう一度お試しください。';
 
   @override
   String greeting(String name) {
@@ -184,7 +184,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String yourStamps(int n) {
-    return 'あなたのスタンプ: $n/4';
+    return 'あなたのスタンプ：$n/4';
   }
 
   @override
@@ -217,7 +217,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get useMyCoupon => 'クーポンを使う';
 
   @override
-  String get errTooFar => 'Tabetai対象のお店にいません。';
+  String get errTooFar => 'Tabetai対象のお店の近くにいません。';
 
   @override
   String get errWeakGps => '現在地を確認できません。屋外に移動してもう一度お試しください。';
@@ -238,10 +238,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get errBillDuplicate => 'このレシート写真はすでに使用されています。';
 
   @override
-  String get errSuspended => 'お客様のアカウントはスキャンが一時停止されています。';
+  String get errSuspended => 'アカウントのスキャン機能が一時停止されています。';
 
   @override
-  String get errSubscription => 'Tabetaiを続けるには購読が必要です。';
+  String get errSubscription => 'Tabetaiをご利用いただくには、プランへの登録が必要です。';
 
   @override
   String get errMock => '模擬位置情報は使用できません。';
@@ -268,7 +268,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scanQrHint => 'お店のQRコードにカメラを向けてください';
 
   @override
-  String get takeBillPhoto => 'レシートを撮影してください';
+  String get takeBillPhoto => 'お会計のレシートを撮影してください';
 
   @override
   String get takePhoto => '撮影';
@@ -292,7 +292,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get billBefore => '会計';
 
   @override
-  String get cancelVisitQ => 'この来店をキャンセルしますか?';
+  String get cancelVisitQ => 'この来店をキャンセルしますか？';
 
   @override
   String get showCashier => 'レジでこの画面を見せてください';
@@ -304,14 +304,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get closeWarning => '今閉じると、レジで確認できなくなる場合があります。';
 
   @override
-  String get stampEarned => 'スタンプを獲得!';
+  String get stampEarned => 'スタンプをゲット！';
 
   @override
-  String get couponUnlocked => 'クーポン解放!';
+  String get couponUnlocked => 'クーポンをゲット！';
 
   @override
   String couponUnlockedBody(String name) {
-    return '$nameで25%オフ。';
+    return '$nameで使える25%オフクーポンです。';
   }
 
   @override
@@ -356,13 +356,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get editHistory => '修正履歴';
 
   @override
-  String get rateTitle => 'いかがでしたか?';
+  String get rateTitle => 'いかがでしたか？';
 
   @override
-  String get rateComment => 'コメント(任意)';
+  String get rateComment => 'コメント（任意）';
 
   @override
-  String get thanks => 'ありがとうございます!';
+  String get thanks => 'ありがとうございます！';
 
   @override
   String get coupons => 'クーポン';
@@ -388,16 +388,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get noCoupons => 'クーポンはありません';
 
   @override
-  String get couponRules => '1回のみ利用可。その日の割引とは併用できません。スタンプは付きません。';
+  String get couponRules => '1回限り有効です。その日の割引とは併用できず、スタンプも付きません。';
 
   @override
   String get badgesTitle => 'バッジと割引';
 
   @override
-  String get savedThisMonth => '今月の節約額';
+  String get savedThisMonth => '今月お得になった金額';
 
   @override
-  String get savedTotal => '累計の節約額';
+  String get savedTotal => 'これまでにお得になった金額';
 
   @override
   String get notifications => 'お知らせ';
@@ -415,13 +415,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get editProfile => 'プロフィールを編集';
 
   @override
-  String get subscription => '購読';
+  String get subscription => 'サブスクリプション';
 
   @override
   String get manage => '管理';
 
   @override
-  String get restore => '購入を復元';
+  String get restore => '購入を復元する';
 
   @override
   String get visits => '来店回数';
@@ -478,7 +478,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reportCategory => 'カテゴリ';
 
   @override
-  String get reportWrongAmount => '金額が違う';
+  String get reportWrongAmount => '金額が違っている';
 
   @override
   String get reportRefused => '割引を断られた';
@@ -498,7 +498,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get paywallTitle => 'もっと食べて、もっと節約';
+  String get paywallTitle => '食べて、もっとお得に';
 
   @override
   String get paywallB1 => 'お店が選んだ日に割引';
@@ -516,13 +516,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get yearly => '年額';
 
   @override
-  String get bestValue => 'おすすめ';
+  String get bestValue => 'いちばんお得';
 
   @override
-  String get subscribe => '購読する';
+  String get subscribe => '登録する';
 
   @override
-  String get notNow => '今はしない';
+  String get notNow => 'あとで';
 
   @override
   String get renewalText => '自動更新されます。ストアの設定からいつでも解約できます。';
@@ -540,7 +540,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String minPurchaseLong(String amount) {
-    return '1回の来店で最低$amount以上のご利用が必要です(2つの割引日で共通)。下回ると割引もスタンプもありません。';
+    return '1回のご利用につき$amount以上が必要です。下回る場合は割引もスタンプもありません。';
   }
 
   @override
@@ -560,7 +560,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get belowMinRetake => '金額が違いますか?写真を撮り直す';
+  String get belowMinRetake => '金額が違いますか？写真を撮り直す';
 
   @override
   String get errBelowMin => '会計金額がお店の最低利用額に届いていません。';
@@ -668,7 +668,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get flaggedLabel => '要確認';
 
   @override
-  String get visitsLatest => '来店(直近200件)';
+  String get visitsLatest => '来店（直近200件）';
 
   @override
   String get showQr => 'QRコードとポスター';
@@ -701,7 +701,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dishLimitBody => '無料プランでは料理は6品までです。プレミアムで無制限になります。';
 
   @override
-  String get discountDaysLabel => '割引日(2日を選択)';
+  String get discountDaysLabel => '割引日（2日を選択）';
 
   @override
   String get percentLabel => '割引率';
@@ -722,10 +722,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cancelVisit => '来店を取消';
 
   @override
-  String get newAmount => '正しい会計額(円)';
+  String get newAmount => '正しい会計額（円）';
 
   @override
-  String get reasonLabel => '理由(必須)';
+  String get reasonLabel => '理由（必須）';
 
   @override
   String get actionDone => '完了しました。お客様に通知しました。';
@@ -754,7 +754,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get minPurchaseLabel => '最低利用額(500円または1,000円)';
+  String get minPurchaseLabel => '最低利用額（500円または1,000円）';
 
   @override
   String get statusLabel => '状態';
@@ -792,13 +792,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get errBillUnreadable => 'お会計を読み取れませんでした。撮り直してください。';
 
   @override
-  String get errAmountInvalid => '有効な金額を入力してください(300円以上)。';
+  String get errAmountInvalid => '有効な金額を入力してください（300円以上）。';
 
   @override
   String get errCouponInvalid => 'このクーポンは利用できません。';
 
   @override
-  String get errRatingClosed => '評価期間(14日間)が終了しました。';
+  String get errRatingClosed => '評価期間（14日間）が終了しました。';
 
   @override
   String get errAlreadyRated => 'この来店はすでに評価済みです。';
@@ -834,10 +834,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get secLicense => '営業許可証';
 
   @override
-  String get nameJaLabel => '店名(日本語)';
+  String get nameJaLabel => '店名（日本語）';
 
   @override
-  String get nameEnLabel => '店名(英語・任意)';
+  String get nameEnLabel => '店名（英語・任意）';
 
   @override
   String get categoryLabel => 'カテゴリ';
@@ -846,10 +846,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get addressLabel => '住所';
 
   @override
-  String get phoneShopLabel => '店舗電話番号(任意)';
+  String get phoneShopLabel => '店舗電話番号（任意）';
 
   @override
-  String get useMyLocation => '現在地を使用(店舗で操作してください)';
+  String get useMyLocation => '現在地を使用（店舗で操作してください）';
 
   @override
   String get locationSet => '位置を保存しました';
@@ -858,7 +858,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get locationNeeded => '先に位置を設定してください';
 
   @override
-  String get radiusLabel => 'スキャン範囲(m)';
+  String get radiusLabel => 'スキャン範囲（m）';
 
   @override
   String get closedDay => '定休日';
@@ -876,7 +876,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get addPhoto => '写真を追加';
 
   @override
-  String get coverPhoto => '最初の写真がカバーになります(最大6枚)';
+  String get coverPhoto => '最初の写真がカバーになります（最大6枚）';
 
   @override
   String get licenseHint => '営業許可証の写真をアップロードしてください。スタッフのみが確認します。';
@@ -909,7 +909,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pauseDiscounts => '割引を一時停止';
 
   @override
-  String get pauseHint => '一時停止中はスキャンできません(閉店扱い)。';
+  String get pauseHint => '一時停止中はスキャンできません（閉店扱い）。';
 
   @override
   String get restProfile => '店舗プロフィール';
@@ -927,13 +927,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get inviteStaff => 'スタッフを招待';
 
   @override
-  String get staffPhone => '電話番号(+81...)';
+  String get staffPhone => '電話番号（+81...）';
 
   @override
   String get roleManager => '店長';
 
   @override
-  String get roleStaff => 'スタッフ(閲覧のみ)';
+  String get roleStaff => 'スタッフ（閲覧のみ）';
 
   @override
   String get staffAdded => 'スタッフを追加しました';
@@ -945,7 +945,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get staffRemove => '削除';
 
   @override
-  String get staffNone => 'スタッフはまだいません(最大5名)';
+  String get staffNone => 'スタッフはまだいません（最大5名）';
 
   @override
   String get staffLimit => 'スタッフは5名までです。';
@@ -972,7 +972,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get replyReview => '返信';
 
   @override
-  String get replyHint => '返信(200文字まで・1回のみ)';
+  String get replyHint => '返信（200文字まで・1回のみ）';
 
   @override
   String get yourReply => 'あなたの返信';
@@ -1198,7 +1198,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeToday => '今日';
 
   @override
-  String get homeTotalSaved => 'これまでの節約額';
+  String get homeTotalSaved => '累計の節約額';
 
   @override
   String get homeStampsProgress => '進行中のスタンプカード';
@@ -1290,7 +1290,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String detNext(Object day) {
-    return '次回: $day';
+    return '次回：$day';
   }
 
   @override
@@ -1366,7 +1366,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cpnTitle => 'マイクーポン';
 
   @override
-  String get cpnSub => '同じお店で4スタンプ貯めると届きます。';
+  String get cpnSub => '同じお店でスタンプを4個集めるともらえます。';
 
   @override
   String get cpnReady => '使えるクーポン';
@@ -1388,7 +1388,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cpnOff => 'OFF';
 
   @override
-  String get cpnWholeBill => 'お会計全体から';
+  String get cpnWholeBill => 'お会計全体がオフ';
 
   @override
   String get cpnHow => '使い方';
@@ -1403,7 +1403,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cpnStep3 => '合計を確認';
 
   @override
-  String get cpnStep4 => '画面を見せて支払い';
+  String get cpnStep4 => '画面を見せてお支払い';
 
   @override
   String get cpnNoStamp => 'クーポン利用ではスタンプは付きません';
@@ -1413,7 +1413,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String bdgSaved(Object amount) {
-    return '$amount 節約';
+    return '$amount節約';
   }
 
   @override
@@ -1443,7 +1443,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mrSub => '割引の履歴';
 
   @override
-  String get mrExport => 'エクスポート';
+  String get mrExport => 'PDFで出力';
 
   @override
   String get mrSavedMonth => '今月の節約額';
@@ -1557,7 +1557,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wlRestSub => '新しい常連さんを増やしましょう。無料・手数料なし。';
 
   @override
-  String get wlTagline => 'もっと食べて、もっとお得に';
+  String get wlTagline => '食べて、もっとお得に';
 
   @override
   String get wlHave => 'アカウントをお持ちですか？';
@@ -1566,7 +1566,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wlLogin => 'ログイン';
 
   @override
-  String get wlAgree => '続けることで以下に同意したものとします：';
+  String get wlAgree => '続けると、次に同意したことになります：';
 
   @override
   String get wlAnd => 'と';
@@ -1632,19 +1632,20 @@ class AppLocalizationsJa extends AppLocalizations {
   String get how1 => 'お店のQRをスキャン';
 
   @override
-  String get how1b => 'お店でTabetaiのQRコードをスキャン。お店にいる方だけが割引を使えます。';
+  String get how1b => 'お店でTabetaiのQRコードをスキャンします。お店にいる方だけが割引を使えます。';
 
   @override
   String get how2 => 'レシートを撮影';
 
   @override
-  String get how2b => 'その場でお会計を撮影（ギャラリーの写真は不可）。合計を読み取るので、内容を確認してください。';
+  String get how2b =>
+      'お会計をその場で撮影します（ギャラリーの写真は使えません）。合計金額は自動で読み取るので、内容をご確認ください。';
 
   @override
-  String get how3 => 'お得に支払い、スタンプを貯める';
+  String get how3 => 'お得にお支払い、スタンプも貯まる';
 
   @override
-  String get how3b => '割引はすぐに適用。同じお店で4スタンプ貯めると25%クーポン、節約額でバッジも解除されます。';
+  String get how3b => '割引はすぐに適用されます。同じお店でスタンプを4個集めると25%クーポン、節約額に応じてバッジも手に入ります。';
 
   @override
   String welcomeToast(String name) {
@@ -1772,7 +1773,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get txReview => '要確認';
 
   @override
-  String get raHeadline => '空いている日にお客さまを。手数料ゼロ。';
+  String get raHeadline => '空いている日にお客様を。手数料ゼロ。';
 
   @override
   String get raChip1 => '加入無料';
@@ -1781,7 +1782,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get raChip2 => '手数料0%';
 
   @override
-  String get raChip3 => '割引日は週2日';
+  String get raChip3 => '割引日は自由に設定';
 
   @override
   String get stAppReceived => '申請を受け付けました';
@@ -1827,7 +1828,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get txDetail => '取引';
 
   @override
-  String get txPaid => 'お客さまのお支払い';
+  String get txPaid => 'お客様のお支払い';
 
   @override
   String get txBill => '会計';
@@ -2100,7 +2101,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get bh4 => 'スキャン。撮影。**節約。**';
 
   @override
-  String get bp4 => 'コードの入力も、アプリの切り替えも不要。テーブルで数秒で終わります。';
+  String get bp4 => 'コードの入力も、アプリの切り替えも不要。数秒で終わります。';
 
   @override
   String get bk5 => '貯まるのが見える';
@@ -2130,7 +2131,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get rh1 => '**空いている曜日**を満席に';
 
   @override
-  String get rp1 => '曜日を2つ選んで、それぞれに割引を設定。お店が必要な日にお客様が来ます。';
+  String get rp1 => '曜日を選んで、それぞれに割引を設定。お店が必要な日にお客様が来ます。';
 
   @override
   String get rk2 => 'リスクなし';
@@ -2301,7 +2302,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scanQrTitle => 'お店のQRをスキャン';
 
   @override
-  String get scanQrSub => 'テーブルまたはレジにあるTabetaiのQRコードを探してください。';
+  String get scanQrSub => 'お店のTabetaiのQRコードをスキャンしてください。';
 
   @override
   String get scanFoundTitle => '現在地';
@@ -3358,7 +3359,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String apThanks(String name) {
-    return '$nameありがとうございます。結果が決まりましたらメールでお知らせします。';
+    return '$nameさん、ありがとうございます。結果が決まりましたらメールでお知らせします。';
   }
 
   @override
@@ -3741,7 +3742,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get qrSheetTitle => 'お店のQRコード';
 
   @override
-  String get qrSheetSub => 'お客様はテーブルでスキャンして来店を始めます。';
+  String get qrSheetSub => 'お客様はスキャンして来店を始めます。';
 
   @override
   String get qrSaveImage => '画像を保存';
@@ -4046,7 +4047,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ohTitle => 'ヘルプセンター';
 
   @override
-  String get ohStill => '解決しない場合は お問い合わせ';
+  String get ohStill => '解決しない場合は、お問い合わせください';
 
   @override
   String get ohQ1 => '割引のしくみは？';
@@ -4243,7 +4244,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get olA7 => 'どちらからもいつでも終了できます。進行中の来店とクーポンは30日間引き続き対応してください。';
 
   @override
-  String get rpExport => 'PDFを書き出す';
+  String get rpExport => 'PDFで出力';
 
   @override
   String rpPeriod(String from, String to) {
@@ -4339,7 +4340,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get apMinSub => 'この金額未満は割引もスタンプもありません。2日とも同じ金額です。';
 
   @override
-  String get errNoBillTooHigh => '会計の写真がない場合、金額は最大10,000円です。会計の写真を撮ってください。';
+  String get errNoBillTooHigh => 'レシートの写真がない場合、金額は最大10,000円です。レシートを撮影してください。';
 
   @override
   String get hoursLockedNote => '割引日は営業日のままです。閉める場合は先に割引を変更してください。';
