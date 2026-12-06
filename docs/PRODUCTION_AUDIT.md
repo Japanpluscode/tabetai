@@ -7,7 +7,7 @@ The app logic is complete and tested. It is **not yet publishable**. The blocker
 
 ## 1. Blockers (must be done before Google Play)
 1. Release signing: the release build is signed with the debug key. Needs an upload keystore (docs/ANDROID_RELEASE.md).
-2. App icon: now a placeholder (pink bowl), replace with your final logo.
+2. App icon: done (white "t" on the pink gradient), also notification icon and splash.
 3. Subscriptions: the Google Play receipt check, renewal/cancel handling and nightly re-check are now built and tested, but need your Play products, the Play API access for the server and the notification topic (docs/ANDROID_RELEASE.md section 3). Until then nobody can subscribe.
 4. Legal and store pages: Terms, Privacy Policy, Partner agreement are drafts. Play needs a public Privacy Policy URL and a public account-deletion page.
 5. Firebase files only on your PC: `google-services.json`, `firebase_options.dart`, `firebase.json`, `.firebaserc`, Gradle plugin lines. A clean checkout cannot build until they are committed.
