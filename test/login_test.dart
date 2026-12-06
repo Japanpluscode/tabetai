@@ -144,11 +144,12 @@ void main() {
         userProvider.overrideWith((_) => Stream.value(user('none'))),
         restaurantsProvider.overrideWith((_) => Stream.value(const <Restaurant>[])),
         couponsProvider.overrideWith((_) => Stream.value(const <Coupon>[])),
-      ]);
+      ], extraRoutes: ['/home']);
       await t.pumpAndSettle();
       expect(c.read(wallVisibleProvider), true);
       expect(PaywallService.dismissedThisSession, false);
-      expect(find.text('Subscribe to keep using Tabetai.'), findsOneWidget);
+      // The scan screen is left behind: the user lands on Home with the paywall on top.
+      expect(find.text('AT /home'), findsOneWidget);
       PaywallService.dismissedThisSession = false;
     });
   });

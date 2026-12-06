@@ -13,6 +13,7 @@ import '../../models/models.dart';
 import '../../services/location_service.dart';
 import '../../services/notification_service.dart';
 import '../../services/paywall_service.dart';
+import '../paywall/paywall_page.dart';
 import '../../services/providers.dart';
 import 'cashier_page.dart';
 
@@ -81,9 +82,14 @@ class _ScanFlowState extends ConsumerState<ScanFlow>
   void _fail(Object e) {
     if (!mounted) return;
     if (e is AppError && e.code == 'SUBSCRIPTION_REQUIRED') {
-      // Show the paywall again, even if the user pressed "Not now" earlier this session.
-      PaywallService.dismissedThisSession = false;
-      ref.read(wallVisibleProvider.notifier).state = true;
+      // Not a subscriber: leave the scan screen and show the paywall (again, even after "Not now" earlier).
+      if (context.canPop()) {
+        context.pop();
+      } else {
+        context.go('/home');
+      }
+      openPaywall(ref.read);
+      return;
     }
     setState(() {
       _busy = false;

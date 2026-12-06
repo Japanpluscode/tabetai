@@ -15,6 +15,7 @@ import '../../models/models.dart';
 import '../../services/notification_service.dart';
 import '../auth/auth_pages.dart';
 import '../../services/providers.dart';
+import '../paywall/paywall_page.dart';
 
 /// No "Preferences" row here (it lives in Settings).
 class ProfilePage extends ConsumerWidget {
@@ -182,7 +183,7 @@ class ProfilePage extends ConsumerWidget {
                 Row(children: [
                   if (user?.subscribed != true) Expanded(child: ElevatedButton(onPressed: () {
                     ref.read(wallFromProfileProvider.notifier).state = true;
-                    ref.read(wallVisibleProvider.notifier).state = true;
+                    openPaywall(ref.read);
                   }, child: Text(l.subscribe))),
                   if (user?.subscribed != true) const SizedBox(width: 8),
                   Expanded(child: OutlinedButton(onPressed: () => InAppPurchase.instance.restorePurchases(), child: Text(l.restore))),

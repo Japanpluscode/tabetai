@@ -8,6 +8,7 @@ import '../../core/icons.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/providers.dart';
+import '../paywall/paywall_page.dart';
 
 /// Menu drawer from the mockup. Pages opened from here get ?menu=1 so Back reopens the menu.
 class AppDrawer extends ConsumerWidget {
@@ -94,7 +95,7 @@ class AppDrawer extends ConsumerWidget {
                   if (active) {
                     context.push('/subscription');
                   } else {
-                    ref.read(wallVisibleProvider.notifier).state = true;
+                    openPaywall(ref.read);
                   }
                 },
                 sub: active ? l.menuPlanActive : l.menuActivateSub,

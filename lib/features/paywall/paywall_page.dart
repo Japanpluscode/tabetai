@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
@@ -7,6 +8,13 @@ import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/paywall_service.dart';
 import '../../services/providers.dart';
+
+/// Opens the paywall now, even if the user pressed "Not now" earlier in this session
+/// (used by the menu, the Scan button and anything else the user taps on purpose).
+void openPaywall(T Function<T>(ProviderListenable<T>) read) {
+  PaywallService.dismissedThisSession = false;
+  read(wallVisibleProvider.notifier).state = true;
+}
 
 /// Overlay above every screen. Rules (blueprint section 4):
 /// - Shows after 5 restaurant detail opens, and on every app open until subscribed.
@@ -64,6 +72,7 @@ class _PaywallOverlayState extends ConsumerState<PaywallOverlay> with WidgetsBin
     });
     final visible = ref.watch(wallVisibleProvider);
     final user = ref.watch(userProvider).valueOrNull;
+    if (kDebugMode) debugPrint('PAYWALL visible=$visible dismissed=${PaywallService.dismissedThisSession} subscribed=${user?.subscribed}');
     if (user?.subscribed == true || !visible || PaywallService.dismissedThisSession) {
       return const SizedBox.shrink();
     }
