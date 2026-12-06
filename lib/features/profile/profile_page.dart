@@ -1,4 +1,4 @@
-import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -232,12 +232,12 @@ Future<void> showAvatarSheet(BuildContext context, WidgetRef ref) {
       );
       // The picture is small (256 px), so it is saved with the profile itself: it shows everywhere at once.
       final bytes = await f.readAsBytes();
-      await ref.read(repoProvider).updateProfile(avatar: 'data:image/jpeg;base64,${base64Encode(bytes)}');
+      await ref.read(repoProvider).updateProfile(avatar: await avatarDataUrl(bytes));
       if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
       dialogOpen = false;
     } catch (e) {
       if (dialogOpen && context.mounted) Navigator.of(context, rootNavigator: true).pop();
-      messenger.showSnackBar(SnackBar(content: Text(errorText(context, e))));
+      messenger.showSnackBar(SnackBar(content: Text(kDebugMode ? 'Photo failed: $e' : errorText(context, e))));
     }
   }
 

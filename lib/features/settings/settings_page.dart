@@ -147,7 +147,6 @@ class SettingsPage extends ConsumerWidget {
             }),
             item(l.deleteAccount, sub: l.stDeleteSub, color: T.error, trailing: chev(), onTap: () => showDeleteAccountDialog(context)),
           ]),
-          const Padding(padding: EdgeInsets.only(top: 18), child: Center(child: Text('Tabetai v1.0', style: TextStyle(fontSize: 11, color: T.muted2)))),
         ]),
       ),
     );

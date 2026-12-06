@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'theme.dart';
 
@@ -44,4 +45,14 @@ class UserAvatar extends StatelessWidget {
   }
 
   Widget _silhouette(double r) => CircleAvatar(radius: r, backgroundColor: const Color(0xFF4A4A4A), child: Icon(Icons.person, size: r * 1.2, color: const Color(0xFFBDBDBD)));
+}
+
+/// Shrinks any picked photo to a 256 px square-ish PNG and returns it as a data URL
+/// (small enough to live inside the profile document, whatever the original size or format).
+Future<String> avatarDataUrl(Uint8List original) async {
+  final codec = await ui.instantiateImageCodec(original, targetWidth: 256);
+  final frame = await codec.getNextFrame();
+  final png = await frame.image.toByteData(format: ui.ImageByteFormat.png);
+  if (png == null) throw StateError('could not read the photo');
+  return 'data:image/png;base64,${base64Encode(png.buffer.asUint8List())}';
 }
