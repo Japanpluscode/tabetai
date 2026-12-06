@@ -221,10 +221,10 @@ Future<void> showAvatarSheet(BuildContext context, WidgetRef ref) {
               key: const Key('avatarUploading'),
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
-              child: const Column(mainAxisSize: MainAxisSize.min, children: [
-                CircularProgressIndicator(color: T.pink),
-                SizedBox(height: 14),
-                Material(color: Colors.transparent, child: Text('Uploading photo…', style: TextStyle(fontWeight: FontWeight.w700, color: T.ink))),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                const CircularProgressIndicator(color: T.pink),
+                const SizedBox(height: 14),
+                Material(color: Colors.transparent, child: Text(Localizations.localeOf(context).languageCode == 'ja' ? '写真をアップロード中…' : 'Uploading photo…', style: TextStyle(fontWeight: FontWeight.w700, color: T.ink))),
               ]),
             ),
           ),
