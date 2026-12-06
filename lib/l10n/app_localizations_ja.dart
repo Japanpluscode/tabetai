@@ -4392,4 +4392,8 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pwRuleSym => '記号を含める（例：! ? # @ \$ %）';
+
+  @override
+  String get pwVerifyFailed =>
+      'お支払いをまだ確認できていません。自動で再試行します。請求されているのに変わらない場合はサポートにご連絡ください。';
 }

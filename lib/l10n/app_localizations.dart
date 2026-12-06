@@ -8383,6 +8383,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A symbol, for example ! ? # @ \$ %'**
   String get pwRuleSym;
+
+  /// No description provided for @pwVerifyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not confirm your payment yet. It will retry automatically. If you were charged and nothing changes, contact support.'**
+  String get pwVerifyFailed;
 }
 
 class _AppLocalizationsDelegate

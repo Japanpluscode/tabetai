@@ -1,6 +1,8 @@
 # TODO for you (things only you can provide or decide)
 
 ## 0. Where we are
+Full audit: `docs/PRODUCTION_AUDIT.md`. Step-by-step to Google Play: `docs/ANDROID_RELEASE.md`.
+
 **Built and tested:** customer app (home, restaurants, nearby, detail with opening hours, scan, receipts, stamps, coupons, badges, monthly report with PDF and year picker, favourites, profile with photo, settings, FAQ/support, subscription page), restaurant app (overview with audience card, transactions, menu, discount, QR, reviews, monthly report PDF, settings, help, plan), onboarding with optional gender and age, sign-in (email, Google, phone), paywall, EN/JA text, "See in English" for menu and reviews (Gemini), push notifications, account deletion that removes all data.
 **Not done, needs you:** store products and receipt checking (nobody can subscribe until then), final legal texts, logo, support email, Apple sign-in and iOS, admin web portal.
 **Needs a test on a real phone:** push notifications, phone-SMS new-phone check, the English translation button (deploy first), avatar photo on the home page.

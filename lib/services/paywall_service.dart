@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -59,7 +60,12 @@ class PaywallService {
 
   Future<void> restore() => InAppPurchase.instance.restorePurchases();
 
+  /// true while a paid purchase could not be confirmed by the server (it is retried at the next app start).
+  static final verifyFailed = ValueNotifier<bool>(false);
+
   /// Listen once at app start. Verifies every purchase on the server.
+  /// A purchase is only completed (acknowledged) after the server accepted it: if the check fails it stays open,
+  /// Google Play delivers it again at the next app start, and an unacknowledged purchase is refunded after 3 days.
   StreamSubscription<List<PurchaseDetails>> listen() {
     return InAppPurchase.instance.purchaseStream.listen((list) async {
       for (final p in list) {
@@ -71,9 +77,14 @@ class PaywallService {
               'productId': p.productID,
               'receipt': p.verificationData.serverVerificationData,
             });
-          } catch (_) {}
+            verifyFailed.value = false;
+            if (p.pendingCompletePurchase) await InAppPurchase.instance.completePurchase(p);
+          } catch (_) {
+            verifyFailed.value = true;
+          }
+        } else if (p.status == PurchaseStatus.error || p.status == PurchaseStatus.canceled) {
+          if (p.pendingCompletePurchase) await InAppPurchase.instance.completePurchase(p);
         }
-        if (p.pendingCompletePurchase) await InAppPurchase.instance.completePurchase(p);
       }
     });
   }

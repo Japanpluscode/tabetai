@@ -3,6 +3,7 @@ import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { notify, NotifType } from '../lib/notify';
 import { DAY, jstDateKey, jstDayOfMonth, jstFirstOfMonth, jstMinutesOfDay, jstMonthKey, jstWeekday, jstDayStart } from '../lib/time';
 import { Deps } from './deps';
+import { recheckLapsed } from './billing';
 import { LIMITS } from './deps';
 
 const ymd = (d: Date) => new Date(d.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
@@ -185,6 +186,7 @@ export const dueTasks: DueTask[] = [
   // 10:00-20:59 only: no reminder pushes in quiet hours (21:00-08:00), even if a tick was late.
   { name: 'reminders', key: (n) => (inWindow(n, 10, 21) ? jstDateKey(n) : null), run: async (d) => { await reminderJobs(d); await discountChangeNotices(d); } },
   { name: 'stampReminders', key: (n) => (jstDayOfMonth(n) === 28 && inWindow(n, 10, 21) ? jstMonthKey(n) : null), run: stampReminders },
+  { name: 'subscriptionRecheck', key: (n) => (atOrAfter(n, 4, 0) ? jstDateKey(n) : null), run: recheckLapsed },
   { name: 'photoCleanup', key: (n) => (jstWeekday(n) === 1 && atOrAfter(n, 3, 0) ? jstDateKey(n) : null), run: deleteOldBillPhotos },
 ];
 

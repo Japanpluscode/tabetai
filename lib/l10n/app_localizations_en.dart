@@ -4601,4 +4601,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pwRuleSym => 'A symbol, for example ! ? # @ \$ %';
+
+  @override
+  String get pwVerifyFailed =>
+      'We could not confirm your payment yet. It will retry automatically. If you were charged and nothing changes, contact support.';
 }

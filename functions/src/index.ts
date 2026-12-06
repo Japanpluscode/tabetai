@@ -10,6 +10,9 @@ import { adminBillStore, exifCaptureTime } from './lib/bill';
 import { fcmPusher } from './lib/fcm';
 import { GeminiBillReader } from './lib/ocr';
 import { GeminiTranslator } from './lib/translate';
+import { GoogleAuth } from 'google-auth-library';
+import { onMessagePublished } from 'firebase-functions/v2/pubsub';
+import { GooglePlayVerifier, storeRouter } from './lib/play';
 import * as translate from './handlers/translate';
 import { refreshConfig, runtime } from './lib/config';
 import { Deps } from './handlers/deps';
@@ -33,6 +36,13 @@ const GEMINI_API_KEY = defineSecret('GEMINI_API_KEY');
 /** Every callable: Tokyo region, App Check required (blueprint F14). */
 const opts = { region: 'asia-northeast1', enforceAppCheck: false, secrets: [QR_SECRET, GEMINI_API_KEY] };
 
+const playAuth = new GoogleAuth({ scopes: ['https://www.googleapis.com/auth/androidpublisher'] });
+async function googleAccessToken(): Promise<string> {
+  const t = await playAuth.getAccessToken();
+  if (!t) throw new Error('no Google access token');
+  return t;
+}
+
 function deps(): Deps {
   const db = getFirestore();
   return {
@@ -44,8 +54,8 @@ function deps(): Deps {
     bills: adminBillStore,
     pusher: fcmPusher(db),
     exif: exifCaptureTime,
-    // Replace with the real Apple / Google verifier once the store accounts exist (TODO_FOR_YOU.md).
-    verifier: billing.unconfiguredVerifier,
+    // Google Play is live; Apple is added with the iOS release (TODO_FOR_YOU.md).
+    verifier: storeRouter(new GooglePlayVerifier(googleAccessToken), billing.unconfiguredVerifier),
     deleteAuthUser: (uid) => getAuth().deleteUser(uid),
   };
 }
@@ -132,4 +142,13 @@ export const adminReviewHeldVisit = onCall(opts, async (req) => admin.reviewHeld
  */
 export const jobTick = onSchedule({ schedule: 'every 5 minutes', timeZone: 'Asia/Tokyo', region: 'asia-northeast1', secrets: [QR_SECRET, GEMINI_API_KEY] }, async () => {
   await jobs.runDue(await ctx());
+});
+
+/**
+ * Google Play real-time developer notifications (renewals, cancellations, expiry, refunds).
+ * Play Console > Monetization setup > Real-time developer notifications: topic `projects/<project>/topics/play-rtdn`.
+ */
+export const playNotifications = onMessagePublished({ topic: 'play-rtdn', region: 'asia-northeast1', secrets: [QR_SECRET, GEMINI_API_KEY] }, async (event) => {
+  const body = event.data.message.json as unknown;
+  await billing.handlePlayNotification(await ctx(), body);
 });

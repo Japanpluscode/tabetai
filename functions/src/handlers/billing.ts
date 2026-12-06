@@ -48,7 +48,7 @@ export async function verifyPurchase(deps: Deps, uid: string, i: { store: string
       moveFrom = cur.get('uid') as string;
     }
     if (moveFrom) tx.set(db.doc(`users/${moveFrom}`), { subscription: { status: 'none' } }, { merge: true });
-    tx.set(link, { uid, store: i.store, updatedAt: Timestamp.fromDate(deps.now()) }, { merge: true });
+    tx.set(link, { uid, store: i.store, token: i.receipt, productId: i.productId, updatedAt: Timestamp.fromDate(deps.now()) }, { merge: true });
     tx.set(db.doc(`users/${uid}`), {
       subscription: { status: p.status, plan: p.plan, expiresAt: Timestamp.fromDate(p.expiresAt), store: i.store, originalTransactionId: p.originalTransactionId },
     }, { merge: true });
@@ -70,7 +70,7 @@ export async function verifyRestaurantPurchase(deps: Deps, uid: string, i: { sto
     const link = db.doc(`subscriptions/${p.originalTransactionId}`);
     const cur = await tx.get(link);
     if (cur.exists && cur.get('rid') !== rref.id) throw new AppError('FORBIDDEN');
-    tx.set(link, { rid: rref.id, uid, store: i.store, updatedAt: Timestamp.fromDate(deps.now()) }, { merge: true });
+    tx.set(link, { rid: rref.id, uid, store: i.store, token: i.receipt, productId: i.productId, updatedAt: Timestamp.fromDate(deps.now()) }, { merge: true });
     tx.update(rref, {
       plan: PREMIUM_ON.includes(p.status) ? 'premium' : 'free',
       premium: { status: p.status, plan: p.plan, expiresAt: Timestamp.fromDate(p.expiresAt), store: i.store, originalTransactionId: p.originalTransactionId },
@@ -99,4 +99,53 @@ export async function applyStoreEvent(
   if (e.status === 'grace') await notify(db, deps.pusher, uid, 'N15', {}, '/profile', now);
   if (e.status === 'expired') await notify(db, deps.pusher, uid, 'N16', {}, '/profile', now, false);
   return { applied: true };
+}
+
+/**
+ * Google Play real-time notification (a Pub/Sub message): re-reads the subscription from Google and applies it.
+ * Also used by the daily check below. Unknown tokens are ignored.
+ */
+export async function recheckByToken(deps: Deps, token: string, productId: string): Promise<{ applied: boolean }> {
+  const { db } = deps;
+  let p: VerifiedPurchase;
+  try {
+    p = await deps.verifier.verify({ store: 'google_play', productId, receipt: token });
+  } catch (e) {
+    // Google no longer knows the token (very old / refunded): treat as expired.
+    if (e instanceof AppError && e.appCode === 'INVALID_ARGUMENT') {
+      const id = (await db.collection('subscriptions').where('token', '==', token).limit(1).get()).docs[0]?.id;
+      return id ? applyStoreEvent(deps, { originalTransactionId: id, status: 'expired', expiresAt: deps.now() }) : { applied: false };
+    }
+    throw e;
+  }
+  return applyStoreEvent(deps, { originalTransactionId: p.originalTransactionId, status: p.status, expiresAt: p.expiresAt });
+}
+
+export async function handlePlayNotification(deps: Deps, message: unknown): Promise<{ applied: boolean }> {
+  const m = (message ?? {}) as { subscriptionNotification?: { purchaseToken?: string; subscriptionId?: string } };
+  const n = m.subscriptionNotification;
+  if (!n || typeof n.purchaseToken !== 'string' || typeof n.subscriptionId !== 'string') return { applied: false };
+  return recheckByToken(deps, n.purchaseToken, n.subscriptionId);
+}
+
+/** Daily safety net (a missed notification must not leave a lapsed plan on): re-check subscriptions whose end date has passed. */
+export async function recheckLapsed(deps: Deps): Promise<number> {
+  const now = deps.now();
+  const q = await deps.db.collection('users').where('subscription.expiresAt', '<=', Timestamp.fromDate(now)).limit(200).get();
+  let n = 0;
+  for (const u of q.docs) {
+    const sub = (u.get('subscription') ?? {}) as { status?: string; originalTransactionId?: string };
+    if (!sub.originalTransactionId || !['active', 'grace', 'cancelled_active_until_period_end'].includes(String(sub.status))) continue;
+    const link = await deps.db.doc(`subscriptions/${sub.originalTransactionId}`).get();
+    const token = link.get('token') as string | undefined;
+    const productId = link.get('productId') as string | undefined;
+    if (!token || !productId) continue;
+    try {
+      await recheckByToken(deps, token, productId);
+      n++;
+    } catch {
+      // Google unreachable: try again tomorrow
+    }
+  }
+  return n;
 }

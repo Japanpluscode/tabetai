@@ -106,6 +106,7 @@ class _PaywallBodyState extends ConsumerState<_PaywallBody> {
   List<ProductDetails> _products = [];
   String _selected = K.yearlyProductId;
   bool _busy = false;
+  bool _buyFailed = false;
 
   @override
   void initState() {
@@ -269,8 +270,15 @@ class _PaywallBodyState extends ConsumerState<_PaywallBody> {
                 onPressed: _busy || find(_selected) == null
                     ? null
                     : () async {
-                        setState(() => _busy = true);
-                        await ref.read(paywallServiceProvider).buy(find(_selected)!);
+                        setState(() {
+                          _busy = true;
+                          _buyFailed = false;
+                        });
+                        try {
+                          await ref.read(paywallServiceProvider).buy(find(_selected)!);
+                        } catch (_) {
+                          _buyFailed = true;
+                        }
                         if (mounted) setState(() => _busy = false);
                       },
                 style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 58), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)), elevation: 10, shadowColor: const Color(0x99E8197A)),
@@ -279,6 +287,15 @@ class _PaywallBodyState extends ConsumerState<_PaywallBody> {
                   const SizedBox(width: 8),
                   const Icon(Icons.arrow_forward_rounded, size: 22),
                 ]),
+              ),
+              ValueListenableBuilder<bool>(
+                valueListenable: PaywallService.verifyFailed,
+                builder: (_, failed, __) => (failed || _buyFailed)
+                    ? Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(failed ? l.pwVerifyFailed : l.errGeneric, key: const Key('pwError'), textAlign: TextAlign.center, style: const TextStyle(color: T.error, fontSize: 12.5, fontWeight: FontWeight.w600)),
+                      )
+                    : const SizedBox.shrink(),
               ),
               const SizedBox(height: 6),
               Text(l.pwCancelAny, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: T.muted, fontWeight: FontWeight.w600)),
