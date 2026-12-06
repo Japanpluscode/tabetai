@@ -190,7 +190,14 @@ class HomePage extends ConsumerWidget {
                           FittedBox(
                             fit: BoxFit.scaleDown,
                             alignment: Alignment.centerLeft,
-                            child: Text(yen(saved), style: const TextStyle(fontFamily: 'Poppins', fontSize: 42, fontWeight: FontWeight.w900, letterSpacing: -1.5, height: 1)),
+                            child: Text.rich(
+                              TextSpan(children: [
+                                const TextSpan(text: '¥', style: TextStyle(fontSize: 30, letterSpacing: 0)),
+                                const WidgetSpan(child: SizedBox(width: 6)),
+                                TextSpan(text: yen(saved).replaceFirst('¥', '')),
+                              ]),
+                              style: const TextStyle(fontFamily: 'Poppins', fontSize: 42, fontWeight: FontWeight.w900, letterSpacing: -1, height: 1),
+                            ),
                           ),
                         ]),
                       ),
