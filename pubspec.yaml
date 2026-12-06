@@ -59,7 +59,7 @@ flutter:
     - assets/illustrations/
     - assets/stamps/
   fonts:
-    # One step lighter than the file names suggest: w600 -> Medium, w700 -> SemiBold, w800/w900 -> Bold.
+    # Two steps lighter than the weight names: w700 -> Medium, w800/w900 -> SemiBold.
     - family: Poppins
       fonts:
         - asset: assets/fonts/Poppins-Regular.ttf
@@ -68,9 +68,9 @@ flutter:
           weight: 500
         - asset: assets/fonts/Poppins-Medium.ttf
           weight: 600
-        - asset: assets/fonts/Poppins-SemiBold.ttf
+        - asset: assets/fonts/Poppins-Medium.ttf
           weight: 700
-        - asset: assets/fonts/Poppins-Bold.ttf
+        - asset: assets/fonts/Poppins-SemiBold.ttf
           weight: 800
-        - asset: assets/fonts/Poppins-Bold.ttf
+        - asset: assets/fonts/Poppins-SemiBold.ttf
           weight: 900
