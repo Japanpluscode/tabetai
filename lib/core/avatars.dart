@@ -47,12 +47,17 @@ class UserAvatar extends StatelessWidget {
   Widget _silhouette(double r) => CircleAvatar(radius: r, backgroundColor: const Color(0xFF4A4A4A), child: Icon(Icons.person, size: r * 1.2, color: const Color(0xFFBDBDBD)));
 }
 
-/// Shrinks any picked photo to a 256 px square-ish PNG and returns it as a data URL
-/// (small enough to live inside the profile document, whatever the original size or format).
+/// Crops the middle square of any picked photo, shrinks it to 256 px and returns a PNG data URL
+/// (about 100 KB, small enough to live inside the profile document whatever the original size or format).
 Future<String> avatarDataUrl(Uint8List original) async {
   final codec = await ui.instantiateImageCodec(original, targetWidth: 256);
-  final frame = await codec.getNextFrame();
-  final png = await frame.image.toByteData(format: ui.ImageByteFormat.png);
+  final img = (await codec.getNextFrame()).image;
+  final side = img.width < img.height ? img.width : img.height;
+  final src = ui.Rect.fromLTWH((img.width - side) / 2, (img.height - side) / 2, side.toDouble(), side.toDouble());
+  final rec = ui.PictureRecorder();
+  ui.Canvas(rec).drawImageRect(img, src, const ui.Rect.fromLTWH(0, 0, 256, 256), ui.Paint()..filterQuality = ui.FilterQuality.high);
+  final square = await rec.endRecording().toImage(256, 256);
+  final png = await square.toByteData(format: ui.ImageByteFormat.png);
   if (png == null) throw StateError('could not read the photo');
   return 'data:image/png;base64,${base64Encode(png.buffer.asUint8List())}';
 }

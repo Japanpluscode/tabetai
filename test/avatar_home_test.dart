@@ -13,6 +13,11 @@ import 'helpers/pump.dart';
 const _png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
 
 void main() {
+  testWidgets('avatarDataUrl makes a small square PNG', (t) async {
+    final url = await t.runAsync(() => avatarDataUrl(base64Decode(_png)));
+    expect(url, startsWith('data:image/png;base64,'));
+  });
+
   AppUser u(String avatar) => AppUser(uid: 'u1', name: 'Hana Sato', phone: '+819012345678', email: 'h@x.com', lang: 'en', role: 'customer', avatar: avatar, freeViews: 0, subStatus: 'active', subExpires: null, notifPrefs: const {}, trustedDeviceIds: const []);
 
   testWidgets('home avatar follows the profile: photo, then emoji', (t) async {

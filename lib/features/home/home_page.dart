@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
@@ -54,6 +55,7 @@ class HomePage extends ConsumerWidget {
     final l = AppLocalizations.of(context)!;
     final lang = ref.watch(localeProvider).languageCode;
     final user = ref.watch(userProvider).valueOrNull;
+    if (kDebugMode) debugPrint('HOME avatar is ${(user?.avatar ?? '').isEmpty ? 'empty' : '${user!.avatar.length} characters'}');
     final rests = kHomeDemo
         ? AsyncValue<List<Restaurant>>.data([
             _demoRest('d1', '牛かつ京都', 'Gyukatsu Kyoto', 15, ''),

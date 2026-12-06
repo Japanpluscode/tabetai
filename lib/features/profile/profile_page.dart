@@ -232,11 +232,17 @@ Future<void> showAvatarSheet(BuildContext context, WidgetRef ref) {
       );
       // The picture is small (256 px), so it is saved with the profile itself: it shows everywhere at once.
       final bytes = await f.readAsBytes();
-      await ref.read(repoProvider).updateProfile(avatar: await avatarDataUrl(bytes));
+      debugPrint('AVATAR picked ${f.path} (${bytes.length} bytes)');
+      final url = await avatarDataUrl(bytes);
+      debugPrint('AVATAR resized to ${url.length} characters, saving to the profile');
+      await ref.read(repoProvider).updateProfile(avatar: url);
+      debugPrint('AVATAR saved');
+      messenger.showSnackBar(SnackBar(content: Text(Localizations.localeOf(context).languageCode == 'ja' ? '写真を更新しました' : 'Photo updated')));
       if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
       dialogOpen = false;
     } catch (e) {
       if (dialogOpen && context.mounted) Navigator.of(context, rootNavigator: true).pop();
+      debugPrint('AVATAR failed: $e');
       messenger.showSnackBar(SnackBar(content: Text(kDebugMode ? 'Photo failed: $e' : errorText(context, e))));
     }
   }
