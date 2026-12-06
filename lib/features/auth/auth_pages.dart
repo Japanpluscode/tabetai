@@ -451,6 +451,25 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
               if (!_signedIn) ...[
                 const SizedBox(height: 14),
                 KeyedSubtree(key: _passKey, child: AuthField(fieldKey: const Key('regPassword'), label: l.suPass, hint: l.suPassHint, controller: _pass, password: true, onChanged: (_) => setState(() {}), error: _tried && !passwordOk(_pass.text) ? l.errPass : null)),
+                Padding(
+                  key: const Key('pwRules'),
+                  padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+                  child: Column(children: [
+                    for (final r in [
+                      (l.pwRule8, _pass.text.length >= 8),
+                      (l.pwRuleCap, RegExp(r'[A-Z]').hasMatch(_pass.text)),
+                      (l.pwRuleSym, RegExp(r'[^A-Za-z0-9\s]').hasMatch(_pass.text)),
+                    ])
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 2),
+                        child: Row(children: [
+                          Icon(r.$2 ? Icons.check_circle_rounded : Icons.radio_button_unchecked, size: 16, color: r.$2 ? T.green : T.muted2),
+                          const SizedBox(width: 8),
+                          Expanded(child: Text(r.$1, style: TextStyle(fontSize: 12.5, color: r.$2 ? T.green : T.muted, fontWeight: FontWeight.w600))),
+                        ]),
+                      ),
+                  ]),
+                ),
                 const SizedBox(height: 14),
                 KeyedSubtree(
                   key: _pass2Key,

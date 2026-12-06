@@ -1099,7 +1099,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'このメールアドレスはすでに登録されています。「すでにアカウントをお持ちの方」からログインしてください。';
 
   @override
-  String get errWeakPassword => 'より安全なパスワードを選んでください（8文字以上）。';
+  String get errWeakPassword => 'より安全なパスワードにしてください。8文字以上で、大文字と記号を含めてください。';
 
   @override
   String get emailRequired => '有効なメールアドレスを入力してください';
@@ -4383,4 +4383,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rdAll => '全期間';
+
+  @override
+  String get pwRule8 => '8文字以上';
+
+  @override
+  String get pwRuleCap => '大文字（A〜Z）を含める';
+
+  @override
+  String get pwRuleSym => '記号を含める（例：! ? # @ \$ %）';
 }

@@ -6,6 +6,7 @@
 **Needs a test on a real phone:** push notifications, phone-SMS new-phone check, the English translation button (deploy first), avatar photo on the home page.
 
 ### New since the last list
+- [ ] **Password rule on the server (do this):** the app already requires 8+ characters, a capital letter and a symbol, but an app check can be bypassed. In the Firebase console go to Authentication > Settings > Password policy, set minimum length 8, require uppercase and require a non-alphanumeric character, and choose **Enforce**. Then the rule holds no matter what client is used.
 - [ ] Deploy again (server and rules changed): `firebase deploy --only functions,firestore:rules,storage --project tabetai-61cd5`
 - [ ] Privacy Policy and Terms must now mention: optional gender and age range (shown to restaurants only as anonymous totals), and that deleting an account deletes the person's visits, ratings, stamps and coupons (a restaurant account also deletes the restaurant).
 - [ ] Have a Japanese speaker read the Japanese texts once (wording pass is done, not native-reviewed).
@@ -61,10 +62,10 @@
 - [ ] Deploy: `firebase deploy --only functions,firestore:rules --project tabetai-61cd5` (needed again: ratings now store tags and the customer's first name)
 
 ## 4. Decisions I need from you
-- [ ] When a restaurant edits or cancels a visit where a **coupon** was used: should the customer get the coupon back? (now: no, it stays used)
-- [ ] The 6-dish free limit is checked in the app only. Keep, or move dish writes behind a Cloud Function so it cannot be bypassed?
-- [ ] Held visits (over ¥200,000, or impossible travel) wait for `adminReviewHeldVisit`. OK?
-- [x] Restaurant categories: one shared list of 17 (Ramen, Sushi, Yakiniku, Tempura, Izakaya, Soba & Udon, Tonkatsu, Okonomiyaki, Curry, Seafood, Italian, Chinese, Korean, Cafe, Dessert, Bar, Other) used everywhere. Tell me if you want to add or remove any.
+- [x] Coupon on a cancelled visit: the customer does not get it back (your answer: no).
+- [x] The 6-dish free limit stays checked in the app only (your answer: fine if safe). It can be bypassed only by someone who modifies the app, and the cost is a few extra dishes, so it is low risk.
+- [x] Held visits: you answered "impossible". I understood it as: these cases should not happen in normal use, so no extra screen now. Tell me if you meant something else.
+- [x] Categories stay as they are (your answer). One shared list of 17 (Ramen, Sushi, Yakiniku, Tempura, Izakaya, Soba & Udon, Tonkatsu, Okonomiyaki, Curry, Seafood, Italian, Chinese, Korean, Cafe, Dessert, Bar, Other) used everywhere. Tell me if you want to add or remove any.
 
 ## 5. Mac / iOS (after Android works)
 See `docs/MAC_CHECKLIST.md`.

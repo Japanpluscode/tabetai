@@ -2207,7 +2207,7 @@ abstract class AppLocalizations {
   /// No description provided for @errWeakPassword.
   ///
   /// In en, this message translates to:
-  /// **'Choose a stronger password (at least 8 characters).'**
+  /// **'Choose a stronger password: at least 8 characters, a capital letter and a symbol.'**
   String get errWeakPassword;
 
   /// No description provided for @emailRequired.
@@ -8365,6 +8365,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All time'**
   String get rdAll;
+
+  /// No description provided for @pwRule8.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get pwRule8;
+
+  /// No description provided for @pwRuleCap.
+  ///
+  /// In en, this message translates to:
+  /// **'A capital letter (A-Z)'**
+  String get pwRuleCap;
+
+  /// No description provided for @pwRuleSym.
+  ///
+  /// In en, this message translates to:
+  /// **'A symbol, for example ! ? # @ \$ %'**
+  String get pwRuleSym;
 }
 
 class _AppLocalizationsDelegate

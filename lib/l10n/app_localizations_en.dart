@@ -1134,7 +1134,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errWeakPassword =>
-      'Choose a stronger password (at least 8 characters).';
+      'Choose a stronger password: at least 8 characters, a capital letter and a symbol.';
 
   @override
   String get emailRequired => 'Enter a valid email';
@@ -4592,4 +4592,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rdAll => 'All time';
+
+  @override
+  String get pwRule8 => 'At least 8 characters';
+
+  @override
+  String get pwRuleCap => 'A capital letter (A-Z)';
+
+  @override
+  String get pwRuleSym => 'A symbol, for example ! ? # @ \$ %';
 }

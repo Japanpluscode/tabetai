@@ -465,7 +465,7 @@
   "signUpOr": "Or create your account with your details",
   "passwordHint": "At least 6 characters. You will use it to sign in with your email.",
   "errEmailInUse": "This email already has an account. Use \"I already have an account\".",
-  "errWeakPassword": "Choose a stronger password (at least 8 characters).",
+  "errWeakPassword": "Choose a stronger password: at least 8 characters, a capital letter and a symbol.",
   "emailRequired": "Enter a valid email",
   "verifyDeviceTitle": "Confirm this phone",
   "verifyDeviceBody": "For your security, we will send a code to your phone number {phone}. This is needed once on every new phone.",
@@ -2119,5 +2119,8 @@
   "oneADay": "One discount per restaurant per day. You can use discounts at other restaurants as often as you like.",
   "faqQ7": "Can I use the discount twice in one day?",
   "faqA7": "Once per restaurant per day. You can use discounts at other restaurants as many times as you like.",
-  "rdAll": "All time"
+  "rdAll": "All time",
+  "pwRule8": "At least 8 characters",
+  "pwRuleCap": "A capital letter (A-Z)",
+  "pwRuleSym": "A symbol, for example ! ? # @ $ %"
 }
