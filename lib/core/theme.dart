@@ -53,7 +53,7 @@ ThemeData buildTheme(Locale locale) {
   );
   final text = locale.languageCode == 'ja'
       ? GoogleFonts.notoSansJpTextTheme(base.textTheme)
-      : GoogleFonts.poppinsTextTheme(base.textTheme);
+      : base.textTheme.apply(fontFamily: 'Poppins');
   return base.copyWith(
     textTheme: text.apply(bodyColor: T.ink, displayColor: T.ink),
     appBarTheme: const AppBarTheme(
