@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
@@ -135,65 +134,115 @@ void backOrMenu(BuildContext context, bool fromMenu) {
   }
 }
 
+/// "Rate the app". 4-5 stars: Google's in-app review card (or the Store page). 1-3 stars: a short
+/// "What went wrong?" box that goes to our support team, so complaints do not become public store ratings.
 Future<void> showRateAppDialog(BuildContext context) {
+  final container = ProviderScope.containerOf(context);
   final l = AppLocalizations.of(context)!;
   var stars = 0;
+  var feedback = false;
+  var sending = false;
+  final text = TextEditingController();
   return showDialog<void>(
     context: context,
     builder: (ctx) => StatefulBuilder(
-      builder: (ctx, set) => Dialog(
-        backgroundColor: Colors.white,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 20),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 24, 20, 18),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(l.rateAppTitle, textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, letterSpacing: -.3)),
-            const SizedBox(height: 8),
-            Text(l.rateAppSub, textAlign: TextAlign.center, style: const TextStyle(color: T.muted, fontSize: 13.5)),
-            const SizedBox(height: 22),
-            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              for (var i = 1; i <= 5; i++)
-                GestureDetector(
-                  key: Key('star_$i'),
-                  onTap: () => set(() => stars = i),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    child: Icon(i <= stars ? Icons.star_rounded : Icons.star_outline_rounded,
-                        color: i <= stars ? T.gold : const Color(0xFFD9C2CE), size: 40),
-                  ),
-                ),
-            ]),
-            const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              height: 52,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: T.pink,
-                  foregroundColor: Colors.white,
-                  disabledBackgroundColor: const Color(0xFFE6E6E6),
-                  disabledForegroundColor: Colors.white,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                ),
-                onPressed: stars == 0
-                    ? null
-                    : () async {
-                        Navigator.pop(ctx);
-                        await launchUrl(Uri.parse('https://play.google.com/store/apps/details?id=com.tabetaiapp.app'), mode: LaunchMode.externalApplication);
-                      },
-                child: Text(stars == 0 ? l.rateAppSelect : l.rateAppSend, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-              ),
-            ),
-            const SizedBox(height: 10),
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: Text(l.rateAppLater, style: const TextStyle(color: T.muted, fontWeight: FontWeight.w600)),
-            ),
-          ]),
-        ),
-      ),
+      builder: (ctx, set) {
+        Future<void> sendFeedback() async {
+          set(() => sending = true);
+          final messenger = ScaffoldMessenger.of(context);
+          try {
+            await container.read(scanServiceProvider).submitReport(null, 'other', '[App rating $stars/5] ${text.text.trim()}');
+            if (ctx.mounted) Navigator.pop(ctx);
+            messenger.showSnackBar(SnackBar(content: Text(l.rateFbThanks)));
+          } catch (_) {
+            if (ctx.mounted) set(() => sending = false);
+            messenger.showSnackBar(SnackBar(content: Text(l.errGeneric)));
+          }
+        }
+
+        final primary = ElevatedButton.styleFrom(
+          backgroundColor: T.pink,
+          foregroundColor: Colors.white,
+          disabledBackgroundColor: const Color(0xFFE6E6E6),
+          disabledForegroundColor: Colors.white,
+          elevation: 0,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        );
+        return Dialog(
+          backgroundColor: Colors.white,
+          insetPadding: const EdgeInsets.symmetric(horizontal: 20),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(20, 24, 20, 18 + MediaQuery.of(ctx).viewInsets.bottom),
+            child: feedback
+                ? Column(mainAxisSize: MainAxisSize.min, children: [
+                    Text(l.rateFbTitle, textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, letterSpacing: -.3)),
+                    const SizedBox(height: 8),
+                    Text(l.rateFbSub, textAlign: TextAlign.center, style: const TextStyle(color: T.muted, fontSize: 13.5)),
+                    const SizedBox(height: 16),
+                    TextField(
+                      key: const Key('rateFeedback'),
+                      controller: text,
+                      maxLength: 450,
+                      maxLines: 4,
+                      onChanged: (_) => set(() {}),
+                      decoration: InputDecoration(hintText: l.rateFbHint, border: OutlineInputBorder(borderRadius: BorderRadius.circular(14))),
+                    ),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 52,
+                      child: ElevatedButton(
+                        key: const Key('rateFeedbackSend'),
+                        style: primary,
+                        onPressed: sending || text.text.trim().isEmpty ? null : sendFeedback,
+                        child: Text(l.rateFbSend, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                      ),
+                    ),
+                    TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.rateAppLater, style: const TextStyle(color: T.muted, fontWeight: FontWeight.w600))),
+                  ])
+                : Column(mainAxisSize: MainAxisSize.min, children: [
+                    Text(l.rateAppTitle, textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, letterSpacing: -.3)),
+                    const SizedBox(height: 8),
+                    Text(l.rateAppSub, textAlign: TextAlign.center, style: const TextStyle(color: T.muted, fontSize: 13.5)),
+                    const SizedBox(height: 22),
+                    Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      for (var i = 1; i <= 5; i++)
+                        GestureDetector(
+                          key: Key('star_$i'),
+                          onTap: () => set(() => stars = i),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 6),
+                            child: Icon(i <= stars ? Icons.star_rounded : Icons.star_outline_rounded, color: i <= stars ? T.gold : const Color(0xFFD9C2CE), size: 40),
+                          ),
+                        ),
+                    ]),
+                    const SizedBox(height: 24),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 52,
+                      child: ElevatedButton(
+                        key: const Key('rateContinue'),
+                        style: primary,
+                        onPressed: stars == 0
+                            ? null
+                            : () async {
+                                if (stars <= 3) {
+                                  set(() => feedback = true);
+                                } else {
+                                  Navigator.pop(ctx);
+                                  await container.read(rateServiceProvider).rate();
+                                }
+                              },
+                        child: Text(stars == 0 ? l.rateAppSelect : (stars <= 3 ? l.next : l.rateAppSend), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.rateAppLater, style: const TextStyle(color: T.muted, fontWeight: FontWeight.w600))),
+                  ]),
+          ),
+        );
+      },
     ),
   );
 }

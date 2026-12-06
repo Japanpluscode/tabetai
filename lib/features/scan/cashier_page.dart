@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:screen_brightness/screen_brightness.dart';
 import '../../core/labels.dart';
@@ -10,6 +11,7 @@ import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
 import '../../services/notification_service.dart';
+import '../../services/providers.dart';
 
 class CashierArgs {
   final bool noBill, coupon;
@@ -72,7 +74,16 @@ class _CashierPageState extends State<CashierPage> {
     // Ask for push permission after the FIRST successful visit, never at launch.
     await NotificationService.requestPermission();
     await NotificationService.registerToken();
-    if (mounted) context.go('/home');
+    if (!mounted) return;
+    // A good moment to ask for a rating: after the 3rd successful discount, then every 4 months at most.
+    final container = ProviderScope.containerOf(context);
+    bool ask = false;
+    try {
+      ask = await container.read(rateServiceProvider).visitDone();
+    } catch (_) {}
+    if (!mounted) return;
+    if (ask) container.read(ratePromptProvider.notifier).state = true;
+    context.go('/home');
   }
 
   late final DateTime _shownAt = DateTime.now();

@@ -4396,4 +4396,19 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get pwVerifyFailed =>
       'お支払いをまだ確認できていません。自動で再試行します。請求されているのに変わらない場合はサポートにご連絡ください。';
+
+  @override
+  String get rateFbTitle => 'どこが良くなかったですか？';
+
+  @override
+  String get rateFbSub => '改善のためにお聞かせください。内容はストアではなく、サポートチームに届きます。';
+
+  @override
+  String get rateFbHint => 'メッセージ';
+
+  @override
+  String get rateFbSend => '送信する';
+
+  @override
+  String get rateFbThanks => 'ありがとうございます。内容を確認します。';
 }

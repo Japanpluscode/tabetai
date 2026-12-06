@@ -38,6 +38,14 @@ class HomePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
     final lang = ref.watch(localeProvider).languageCode;
+    ref.listen(ratePromptProvider, (_, on) {
+      if (!on) return;
+      ref.read(ratePromptProvider.notifier).state = false;
+      ref.read(rateServiceProvider).markAsked();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) showRateAppDialog(context);
+      });
+    });
     final user = ref.watch(userProvider).valueOrNull;
     if (kDebugMode) debugPrint('HOME avatar is ${(user?.avatar ?? '').isEmpty ? 'empty' : '${user!.avatar.length} characters'}');
     final rests = ref.watch(restaurantsProvider);

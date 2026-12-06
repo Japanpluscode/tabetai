@@ -4605,4 +4605,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pwVerifyFailed =>
       'We could not confirm your payment yet. It will retry automatically. If you were charged and nothing changes, contact support.';
+
+  @override
+  String get rateFbTitle => 'What went wrong?';
+
+  @override
+  String get rateFbSub =>
+      'Tell us so we can fix it. This goes to our support team, not to the store.';
+
+  @override
+  String get rateFbHint => 'Your message';
+
+  @override
+  String get rateFbSend => 'Send feedback';
+
+  @override
+  String get rateFbThanks => 'Thank you. We will look into it.';
 }

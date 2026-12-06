@@ -2123,5 +2123,10 @@
   "pwRule8": "At least 8 characters",
   "pwRuleCap": "A capital letter (A-Z)",
   "pwRuleSym": "A symbol, for example ! ? # @ $ %",
-  "pwVerifyFailed": "We could not confirm your payment yet. It will retry automatically. If you were charged and nothing changes, contact support."
+  "pwVerifyFailed": "We could not confirm your payment yet. It will retry automatically. If you were charged and nothing changes, contact support.",
+  "rateFbTitle": "What went wrong?",
+  "rateFbSub": "Tell us so we can fix it. This goes to our support team, not to the store.",
+  "rateFbHint": "Your message",
+  "rateFbSend": "Send feedback",
+  "rateFbThanks": "Thank you. We will look into it."
 }

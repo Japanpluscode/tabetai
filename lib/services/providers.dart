@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../core/jst.dart';
 import '../models/models.dart';
 import 'translate_service.dart';
+import 'rate_service.dart';
 import '../models/owner_models.dart';
 import 'owner_service.dart';
 import 'location_service.dart';
@@ -74,6 +75,9 @@ final notificationsProvider = StreamProvider<List<AppNotification>>((ref) {
 });
 
 /// True while the wall overlay should cover the app.
+final rateServiceProvider = Provider<RateService>((_) => RateService());
+/// Set when the rating card should be offered (after a good moment); the Home screen shows it once.
+final ratePromptProvider = StateProvider<bool>((_) => false);
 final wallVisibleProvider = StateProvider<bool>((_) => false);
 
 /// True when the paywall was opened by the user (Profile > Subscribe): shows Back instead of "Not now".

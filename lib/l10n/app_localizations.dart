@@ -8389,6 +8389,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We could not confirm your payment yet. It will retry automatically. If you were charged and nothing changes, contact support.'**
   String get pwVerifyFailed;
+
+  /// No description provided for @rateFbTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What went wrong?'**
+  String get rateFbTitle;
+
+  /// No description provided for @rateFbSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us so we can fix it. This goes to our support team, not to the store.'**
+  String get rateFbSub;
+
+  /// No description provided for @rateFbHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get rateFbHint;
+
+  /// No description provided for @rateFbSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get rateFbSend;
+
+  /// No description provided for @rateFbThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. We will look into it.'**
+  String get rateFbThanks;
 }
 
 class _AppLocalizationsDelegate
