@@ -188,7 +188,7 @@ class HomePage extends ConsumerWidget {
                           FittedBox(
                             fit: BoxFit.scaleDown,
                             alignment: Alignment.centerLeft,
-                            child: Text(yen(saved), style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w900, letterSpacing: -1.5, height: 1)),
+                            child: Text(yen(saved), style: const TextStyle(fontFamily: 'Poppins', fontSize: 42, fontWeight: FontWeight.w900, letterSpacing: -1.5, height: 1)),
                           ),
                         ]),
                       ),
@@ -306,7 +306,7 @@ class HomePage extends ConsumerWidget {
                         ),
                         Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
                           Text(_t(lang, 'Discount up to', '最大割引'), style: const TextStyle(fontSize: 10.5, color: T.muted, fontWeight: FontWeight.w600)),
-                          Text('$bestPct%', style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: T.pink, height: 1, letterSpacing: -1)),
+                          Text('$bestPct%', style: const TextStyle(fontFamily: 'Poppins', fontSize: 32, fontWeight: FontWeight.w900, color: T.pink, height: 1, letterSpacing: -1)),
                         ]),
                       ]),
                     ),
