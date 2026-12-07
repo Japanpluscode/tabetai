@@ -41,9 +41,9 @@ class T {
   );
 }
 
-/// Logo only: M PLUS Rounded 1c, weight 900, letter-spacing -0.6.
+/// Logo only: M PLUS Rounded 1c, weight 900 (bundled in assets/fonts), letter-spacing -0.6.
 TextStyle logoStyle({double size = 20, Color color = T.pink}) =>
-    GoogleFonts.mPlusRounded1c(fontSize: size, fontWeight: FontWeight.w900, letterSpacing: -0.6, color: color);
+    TextStyle(fontFamily: 'MPlusRounded1c', fontSize: size, fontWeight: FontWeight.w900, letterSpacing: -0.6, color: color);
 
 ThemeData buildTheme(Locale locale) {
   final base = ThemeData(

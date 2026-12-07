@@ -8,6 +8,7 @@ import 'core/router.dart';
 import 'services/push_service.dart';
 import 'core/theme.dart';
 import 'features/paywall/paywall_page.dart';
+import 'features/splash/splash_overlay.dart';
 import 'l10n/app_localizations.dart';
 import 'services/providers.dart';
 
@@ -39,7 +40,7 @@ class _TabetaiAppState extends ConsumerState<TabetaiApp> {
     final locale = ref.watch(localeProvider);
     final router = ref.watch(routerProvider);
     return MaterialApp.router(
-      title: 'Tabetai',
+      title: 'tabetai',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(locale),
       locale: locale,
@@ -56,6 +57,7 @@ class _TabetaiAppState extends ConsumerState<TabetaiApp> {
         child: Stack(children: [
           child ?? const SizedBox.shrink(),
           const PaywallOverlay(),
+          const Positioned.fill(child: SplashOverlay()),
         ]),
       ),
     );

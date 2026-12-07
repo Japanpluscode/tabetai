@@ -75,3 +75,8 @@ flutter:
           weight: 800
         - asset: assets/fonts/Poppins-SemiBold.ttf
           weight: 900
+    # The "tabetai" word logo (Latin subset, 28 KB).
+    - family: MPlusRounded1c
+      fonts:
+        - asset: assets/fonts/MPlusRounded1c-Black.ttf
+          weight: 900
