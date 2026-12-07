@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Splash while the app starts: plain app pink. The word "tabetai" animates in the app right after. -->
+<!-- Splash while the app starts: app pink with the white "t". The animated word "tabetai" follows inside the app. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/splash_pink" />
+    <item>
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/splash_t" />
+    </item>
 </layer-list>
